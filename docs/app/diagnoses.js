@@ -405,7 +405,7 @@ export function draw(main) {
         hits.innerHTML = found.map(x => {
             const sid = x.sections[0] || "other";
             const also = x.sections.map(id => esc(sectionTitle(id))).join(", ");
-            const ownTag = isOwnDx(x.name) ? ` <span class="dx-tag own">${esc(I18n.t("set.exam.own", "своё"))}</span>` : "";
+            const ownTag = isOwnDx(x.name) ? ` <span class="dx-tag own">${esc(I18n.t("set.dx.own", "своё"))}</span>` : "";
             return `<a class="dx-hit" href="#/settings/diagnoses/${encodeURIComponent(sid)}/${encodeURIComponent(x.name)}">
         <span class="dx-hit-title">${esc(x.title)}${ownTag}</span>
         <small class="muted">${also || esc(I18n.t("set.dx.no_sec", "без специальности"))}</small>
@@ -657,7 +657,7 @@ function dxBody(name) {
 /** В строке списка — только метка «своё»; число признаков смотрят внутри раскрытия. */
 function dxStatus(name) {
     return (!!ownSigns()[name] || isOwnDx(name))
-        ? `<span class="dx-tag own">${esc(I18n.t("set.exam.own", "своё"))}</span>`
+        ? `<span class="dx-tag own">${esc(I18n.t("set.dx.own", "своё"))}</span>`
         : "";
 }
 function collect(form, name) {
@@ -850,7 +850,7 @@ function openSectionAgentsDialog(secId, onSaved) {
         .map(a => `<option value="${esc(a.id)}">${esc(a.name)}${a.enabled ? "" : ` (${I18n.t("set.dx.sec_agents_off", "выкл.")})`}</option>`).join("");
     ov.innerHTML = `<div class="cv-dialog dx-doc-dlg" role="dialog" aria-modal="true" aria-labelledby="dx-sa-title">
     <div class="cv-head"><b id="dx-sa-title">${esc(I18n.t("set.dx.sec_agents_title", "Врачи: {name}", { name: title }))}</b>
-      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("set.exam.close_aria", "закрыть"))}">✕</button></div>
+      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close_aria", "закрыть"))}">✕</button></div>
     <p class="muted">${esc(I18n.t("set.dx.sec_agents_lead", "Кто по умолчанию предлагается в «Поговорить» для диагнозов этого раздела. Список чата при этом полный — привязанных подсвечиваем."))}</p>
     <div id="dx-sa-list" class="dx-doc-list"></div>
     <div class="dx-doc-add">
@@ -911,7 +911,7 @@ function openAddDxDialog() {
         .map(s => `<option value="${esc(s.id)}">${esc(secLabel(s.id, s.title))}</option>`).join("");
     ov.innerHTML = `<div class="cv-dialog dx-doc-dlg" role="dialog" aria-modal="true" aria-labelledby="dx-add-title">
     <div class="cv-head"><b id="dx-add-title">${esc(I18n.t("set.dx.add_title", "Новый диагноз"))}</b>
-      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("set.exam.close_aria", "закрыть"))}">✕</button></div>
+      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close_aria", "закрыть"))}">✕</button></div>
     <p class="muted">${esc(I18n.t("set.dx.add_lead", "Диагноз сохранится в ваших настройках (не в каталоге сайта). После создания откроется редактор признаков."))}</p>
     <label class="dx-add-field">${esc(I18n.t("set.dx.add_name", "Название"))}
       <input type="text" id="dx-add-name" maxlength="200" placeholder="${esc(I18n.t("set.dx.add_name_ph", "например, Метаболический синдром"))}" autocomplete="off">
@@ -1024,7 +1024,7 @@ function openDoctorsDialog(name, onSaved) {
         .map(s => `<option value="${esc(s.id)}">${esc(secLabel(s.id, s.title))}</option>`).join("");
     ov.innerHTML = `<div class="cv-dialog dx-doc-dlg" role="dialog" aria-modal="true" aria-labelledby="dx-doc-title">
     <div class="cv-head"><b id="dx-doc-title">${esc(I18n.t("set.dx.doc_title", "Разделы: {name}", { name: item ? item.title : name }))}</b>
-      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("set.exam.close_aria", "закрыть"))}">✕</button></div>
+      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close_aria", "закрыть"))}">✕</button></div>
     <p class="muted">${esc(I18n.t("set.dx.doc_lead", "В каких специальностях показывать диагноз. Чтобы перенести — уберите старый раздел и добавьте новый. От разделов берутся врачи в «Поговорить»."))}</p>
     <div id="dx-doc-list" class="dx-doc-list"></div>
     <div class="dx-doc-add">

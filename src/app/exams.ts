@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Электродоктор — справочник пунктов осмотра (группы по системам, без дублей).
-// У пункта — признаки и вложенные группы (например ШКГ); значение — в карточке клиента.
-// Тексты описаний — docs/articles/exams/ и docs/data/exam-descs.json.
+// Электродоктор — справочник пунктов осмотра (группы по системам).
+// Пока только Настройки → Осмотр (конфигурация); в карточку клиента не подключено.
+// Тела описаний — docs/data/exam-descs.json (без ссылок на статьи сайта).
 import type { Field } from "./types.js";
 
 export interface ExamGroup {
@@ -22,9 +22,9 @@ export interface ExamLine {
   label: string;
   /** Свои правки и импорт .md; у встроенных тело обычно из exam-descs.json. */
   desc?: string;
-  /** Имя статьи в docs/articles/exams/ без .md. */
+  /** Устарело: раньше имя статьи на сайте; в UI больше не используется. */
   article?: string;
-  /** Как вводить значение в карточке. По умолчанию — шкала. */
+  /** Как вводить значение. По умолчанию — шкала. */
   reply?: ExamReply;
   /** Устарело: 1 = reply "scale". */
   scale?: ExamScale;
@@ -156,10 +156,9 @@ export function resolvedDesc(examId: string, line: ExamLine): string {
   return body;
 }
 
-export function articleHref(line: ExamLine): string | undefined {
-  const name = (line.article || "").trim();
-  if (!name) return undefined;
-  return "../articles/exams/" + encodeURIComponent(name) + ".html";
+/** Больше не ведём на статьи сайта — осмотр в настройках автономен. */
+export function articleHref(_line: ExamLine): string | undefined {
+  return undefined;
 }
 
 export const DESCS_URL = "../data/exam-descs.json";
@@ -174,7 +173,12 @@ interface ExamDescPack {
 }
 
 let descs: Record<string, ExamDescPack> = {};
+let descsReady = false;
 export let descsError = "";
+
+export function descsLoaded(): boolean {
+  return descsReady;
+}
 
 export async function loadDescs(): Promise<void> {
   try {
@@ -188,6 +192,8 @@ export async function loadDescs(): Promise<void> {
     descs = {};
     descsError = "Не загрузились описания осмотра (" + DESCS_URL + "): " + ((e instanceof Error && e.message) || e);
     console.error(descsError);
+  } finally {
+    descsReady = true;
   }
 }
 
@@ -229,7 +235,7 @@ export function flatSigns(it: ExamItem): ExamLine[] {
   return out;
 }
 
-/** Встроенный набор. Тексты — docs/articles/exams/ и docs/data/exam-descs.json. */
+/** Встроенный набор. Тела описаний — docs/data/exam-descs.json. */
 export const BUILTIN: ExamItem[] = [
   E("gen_state", "general", "Общее состояние", [
     L("severity", "Тяжесть состояния", "scale", "Тяжесть состояния", "здоров", "срочно в больницу"),

@@ -8,8 +8,8 @@ from urllib.parse import quote
 base = sys.argv[1]
 NAMES = {
     'diagnoses': 'Диагнозы', 'lab-tests': 'Анализы', 'exams': 'Осмотры', 'supplements': 'БАДы', 'peptides': 'Пептиды',
-    'probiotics': 'Пробиотики', 'drugs': 'Лекарства', 'general': 'Общие статьи', 'therapy': 'Терапия',
-    'practices': 'Философия и практики', 'education': 'Образование',
+    'probiotics': 'Пробиотики', 'drugs': 'Лекарства', 'general': 'Общие', 'therapy': 'Терапия',
+    'practices': 'Философия', 'education': 'Образование',
 }
 LAT = [chr(c) for c in range(ord('A'), ord('Z') + 1)]
 CYR = list('АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ')
@@ -42,7 +42,10 @@ def plural(n):
     return 'статей'
 
 STYLE = """<style>
-.ed-search { position: relative; margin: 16px 0 10px; }
+.ed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.ed-head h1 { margin: 0; border-bottom: 0; padding-bottom: 0; }
+.ed-lead { margin: 0; opacity: .75; font-size: .95em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ed-search { position: relative; margin: 0 0 10px; }
 .ed-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; background: transparent; color: inherit; }
 .ed-search input:focus { outline: 2px solid rgba(47,111,214,.35); border-color: #2f6fd6; }
 .ed-found { margin: 6px 2px 0; font-size: 14px; opacity: .7; min-height: 1.2em; }
@@ -51,11 +54,20 @@ STYLE = """<style>
 .ed-abc a { border: 1px solid rgba(127,127,127,.3); }
 .ed-abc a:hover { border-color: #2f6fd6; background: rgba(47,111,214,.1); }
 .ed-abc span { opacity: .3; border: 1px solid transparent; }
-.ed-list h3 { scroll-margin-top: 12px; margin-top: 22px; }
-.ed-list ul { margin-top: 6px; }
-.ed-list li small { opacity: .6; }
+@media (max-width: 640px) { #ed-abc { display: none !important; } }
+.ed-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.ed-group { display: flex; align-items: baseline; gap: 10px 14px; }
+.ed-group h3 {
+  flex: none; margin: 0; min-width: 1.15em; scroll-margin-top: 72px;
+  border: 0; padding: 0; font-size: 1.15em; line-height: 1.35;
+}
+.ed-group ul {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0;
+  margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
+}
+.ed-group li { margin: 0; line-height: 1.45; }
+.ed-group li:not(:last-child)::after { content: ",\\00a0"; opacity: .55; }
 .ed-hide { display: none !important; }
-.ed-top { font-size: 13px; margin-left: 8px; font-weight: 400; text-decoration: none; opacity: .6; }
 </style>"""
 
 SCRIPT = """<script>
@@ -110,22 +122,23 @@ for folder, name in NAMES.items():
         lis = []
         for title, aliases, url in groups[c]:
             k = ' '.join([title] + aliases)
-            extra = f' <small>{html.escape(", ".join(aliases))}</small>' if aliases else ''
-            lis.append(f'<li data-k="{html.escape(k)}"><a href="{url}">{html.escape(title)}</a>{extra}</li>')
-        parts.append(f'<div class="ed-group"><h3 id="{gid(c)}">{c}<a class="ed-top" href="#ed-q">↑ наверх</a></h3>\n<ul>\n' + '\n'.join(lis) + '\n</ul></div>')
+            lis.append(f'<li data-k="{html.escape(k)}"><a href="{url}">{html.escape(title)}</a></li>')
+        parts.append(f'<div class="ed-group"><h3 id="{gid(c)}">{c}</h3>\n<ul>\n' + '\n'.join(lis) + '\n</ul></div>')
 
     abc_rows = []
     if any(c in groups for c in LAT): abc_rows.append(row(LAT))
     if any(c in groups for c in CYR): abc_rows.append(row(CYR))
     if '#' in groups: abc_rows.insert(0, row(['#']))
 
+    n = len(items)
     page = f"""---
 title: {name} — Электродоктор
 ---
 
-# {name}
-
-[← Все статьи](../) · {len(items)} {plural(len(items))}
+<div class="ed-head">
+  <h1>{html.escape(name)}</h1>
+  <p class="ed-lead">{n} {plural(n)}</p>
+</div>
 
 {STYLE}
 

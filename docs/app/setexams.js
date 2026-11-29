@@ -243,32 +243,26 @@ function openReplyEditor(card, persist) {
     };
     ov.querySelector("input[name=exam-reply]:checked")?.focus();
 }
-/** Просмотр описания: из кабинета статьи в репозиторий не пишутся. */
-function openDescViewer(card) {
+/** Правка описания признака — только в настройках, без ссылок на статьи сайта. */
+function openDescEditor(card, persist) {
     const store = card.querySelector("[name=ldesc]");
+    const btn = card.querySelector("[data-exam-act=edit-desc]");
     const label = card.querySelector("[name=llabel]")?.value.trim() || I18n.t("set.exam.sign_label", "Признак");
-    const article = card.querySelector("[name=larticle]")?.value.trim() || "";
-    const text = store.value.trim();
-    const artHref = article ? Exams.articleHref({ id: "", label, article }) : undefined;
-    const body = text
-        ? `<pre class="exam-desc-view">${esc(text)}</pre>`
-        : `<p class="muted">${esc(I18n.t("set.exam.desc_empty", "Описания пока нет."))}</p>`;
-    const artLink = artHref
-        ? `<p class="exam-help-art"><a href="${esc(artHref)}" target="_blank" rel="noopener">${esc(I18n.t("set.exam.desc_article", "Статья на сайте ↗"))}</a></p>`
-        : "";
     const ov = document.createElement("div");
     ov.className = "cv-overlay";
     ov.innerHTML = `<div class="cv-dialog exam-desc-dlg" role="dialog" aria-modal="true" aria-labelledby="exam-desc-title">
     <div class="cv-head"><b id="exam-desc-title">${esc(I18n.t("set.exam.desc_title", "Описание: {label}", { label }))}</b>
       <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("set.exam.close_aria", "закрыть"))}">✕</button></div>
-    ${body}${artLink}
-    <p class="muted exam-desc-hint">${esc(I18n.t("set.exam.desc_hint", "Чтобы изменить описание, скачайте проект себе на компьютер и правьте статью Markdown локально (папка docs/articles/exams/) — из кабинета в файлы сайта это не записывается."))}</p>
+    <textarea name="exam-desc-edit" class="exam-desc-edit" rows="12" style="width:100%;box-sizing:border-box">${esc(store.value)}</textarea>
+    <p class="muted exam-desc-hint">${esc(I18n.t("set.exam.desc_hint", "Описание хранится в настройках кабинета. Со статьями сайта не связано."))}</p>
     <div class="exam-actions" style="margin-top:12px">
-      <button type="button" class="btn" data-close>${esc(I18n.t("common.close", "Закрыть"))}</button>
+      <button type="button" class="btn primary" data-save>${esc(I18n.t("common.save", "Сохранить"))}</button>
+      <button type="button" class="btn" data-close>${esc(I18n.t("common.cancel", "Отмена"))}</button>
     </div>
   </div>`;
     document.body.appendChild(ov);
     lockScroll();
+    const ta = ov.querySelector("[name=exam-desc-edit]");
     const close = () => {
         document.removeEventListener("keydown", onKey);
         ov.remove();
@@ -280,7 +274,14 @@ function openDescViewer(card) {
     ov.addEventListener("click", e => { if (e.target === ov)
         close(); });
     ov.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
-    ov.querySelector("[data-close]")?.focus();
+    ov.querySelector("[data-save]").onclick = () => {
+        store.value = ta.value;
+        if (btn)
+            syncDescTip(btn, ta.value);
+        persist();
+        close();
+    };
+    ta.focus();
 }
 function bindLineActs(scope, persist) {
     scope.querySelectorAll("[data-exam-act=rm-line]").forEach(btn => {
@@ -290,7 +291,7 @@ function bindLineActs(scope, persist) {
         btn.onclick = () => {
             const card = btn.closest("[data-line]");
             if (card)
-                openDescViewer(card);
+                openDescEditor(card, persist);
         };
     });
     scope.querySelectorAll("[data-exam-act=edit-reply]").forEach(btn => {
@@ -333,7 +334,7 @@ function drawGroup(main, group, focusId) {
     main.innerHTML = `<div class="set-head">
       <h2><a class="muted" href="#/settings/exam">${esc(I18n.t("set.head.exam", "Осмотр"))}</a> · ${esc(gTitle)}</h2>
       <span class="muted">${list.length} ${plural(list.length)}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.group_lead", "{desc}. Признаки, вложенные группы; описание — текст или статья Markdown.", { desc: gDesc }))}</p>
+    <p class="muted dx-lead">${esc(I18n.t("set.exam.group_lead", "{desc}. Признаки, вложенные группы; описание правится здесь.", { desc: gDesc }))}</p>
     <div class="dx-acc exam-list">${list.map(it => itemFold(it, focusId === it.id)).join("")
         || `<p class="muted">${esc(I18n.t("set.exam.empty", "В этой группе пока пусто."))}</p>`}</div>
     <div class="card exam-add">
@@ -420,13 +421,22 @@ export function draw(main) {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     const sub = decodeURIComponent(parts[2] || "");
     const group = Exams.GROUPS.find(g => g.id === sub);
-    if (group)
-        return drawGroup(main, group);
-    const total = Exams.all().length;
-    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.exam", "Осмотр"))}</h2><span class="muted">${esc(I18n.t("set.exam.count", "{n} {word} в {groups} группах", { n: total, word: plural(total), groups: Exams.GROUPS.length }))}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.lead", "Справочник пунктов осмотра по системам. У пункта — признаки и вложенные группы (например ШКГ)."))}</p>
+    const paint = () => {
+        if (group)
+            return drawGroup(main, group);
+        const total = Exams.all().length;
+        main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.exam", "Осмотр"))}</h2><span class="muted">${esc(I18n.t("set.exam.count", "{n} {word} в {groups} группах", { n: total, word: plural(total), groups: Exams.GROUPS.length }))}</span></div>
+    <p class="muted dx-lead">${esc(I18n.t("set.exam.lead", "Конфигурация осмотров по системам. Пока только здесь в настройках — в карточку клиента не подключено. У пункта — признаки и вложенные группы (например ШКГ)."))}</p>
     <div class="dx-grid">${Exams.GROUPS.map(g => {
-        const n = Exams.inGroup(g.id).length;
-        return `<a class="dx-card" href="#/settings/exam/${esc(g.id)}"><span class="dx-name">${esc(groupTitle(g))}</span><span class="dx-desc">${esc(groupDesc(g))}</span><span class="dx-count">${n} ${plural(n)}</span></a>`;
-    }).join("")}</div>`;
+            const n = Exams.inGroup(g.id).length;
+            return `<a class="dx-card" href="#/settings/exam/${esc(g.id)}"><span class="dx-name">${esc(groupTitle(g))}</span><span class="dx-desc">${esc(groupDesc(g))}</span><span class="dx-count">${n} ${plural(n)}</span></a>`;
+        }).join("")}</div>`;
+    };
+    // тела описаний из exam-descs.json — только для редактора настроек, не ссылки на сайт
+    if (!Exams.descsLoaded()) {
+        main.innerHTML = `<p class="muted">${esc(I18n.t("set.exam.loading", "Загружаю описания осмотра…"))}</p>`;
+        Exams.loadDescs().finally(paint);
+        return;
+    }
+    paint();
 }

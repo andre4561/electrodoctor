@@ -33,7 +33,7 @@
       "home.github": "Репозиторий на GitHub",
       "home.footer": "Код — GNU AGPL v3, данные — CC BY-SA 4.0.",
       "articles.title": "Статьи",
-      "articles.lead": "{n} {word} в {sections} разделах. Выберите раздел, чтобы открыть список статей.",
+      "articles.lead": "{n} {word}",
       "articles.word.one": "статья",
       "articles.word.few": "статьи",
       "articles.word.many": "статей",
@@ -51,11 +51,11 @@
       "articles.sec.probiotics.desc": "Штаммы бактерий и дрожжей",
       "articles.sec.drugs": "Лекарства",
       "articles.sec.drugs.desc": "Препараты и их действие",
-      "articles.sec.general": "Общие статьи",
+      "articles.sec.general": "Общие",
       "articles.sec.general.desc": "Клетка, метаболизм, долголетие",
       "articles.sec.therapy": "Терапия",
       "articles.sec.therapy.desc": "Физические и клеточные методы",
-      "articles.sec.practices": "Философия и практики",
+      "articles.sec.practices": "Философия",
       "articles.sec.practices.desc": "Дыхание, питание, энергия",
       "articles.sec.education": "Образование",
       "articles.sec.education.desc": "Обзоры групп заболеваний"
@@ -83,7 +83,7 @@
       "home.github": "GitHub repository",
       "home.footer": "Code — GNU AGPL v3, data — CC BY-SA 4.0.",
       "articles.title": "Articles",
-      "articles.lead": "{n} {word} in {sections} sections. Choose a section to open the list.",
+      "articles.lead": "{n} {word}",
       "articles.word.one": "article",
       "articles.word.few": "articles",
       "articles.word.many": "articles",
@@ -105,7 +105,7 @@
       "articles.sec.general.desc": "Cell, metabolism, longevity",
       "articles.sec.therapy": "Therapy",
       "articles.sec.therapy.desc": "Physical and cellular methods",
-      "articles.sec.practices": "Philosophy & practices",
+      "articles.sec.practices": "Philosophy",
       "articles.sec.practices.desc": "Breathing, nutrition, energy",
       "articles.sec.education": "Education",
       "articles.sec.education.desc": "Overviews of disease groups"
@@ -154,8 +154,7 @@
       if (!key) return;
       if (key === "articles.lead") {
         var n = +(el.getAttribute("data-n") || 0);
-        var sections = el.getAttribute("data-sections") || "";
-        el.textContent = t(key, "", { n: n, sections: sections, word: articleWord(n) });
+        el.textContent = t(key, "", { n: n, word: articleWord(n) });
         return;
       }
       el.textContent = t(key);

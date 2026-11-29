@@ -19,7 +19,6 @@ import * as LabPick from "./labpick.js";
 import { secOfLab } from "./setlabs.js";
 import * as Cmp from "./complaints.js";
 import * as Talk from "./talk.js";
-import * as Exams from "./exams.js";
 import * as I18n from "./i18n.js";
 import { articleUrl } from "./articles.js";
 const KEY = "electrodoctor.clients.v1";
@@ -114,14 +113,7 @@ async function syncFolder() {
     return changed;
 }
 // ---------- поля ----------
-function syncExamCatalog() {
-    Exams.applyOwn(Settings.load().exams);
-}
-function examFields() {
-    syncExamCatalog();
-    return Exams.allFields();
-}
-const fieldsOf = (step) => step.sections.flatMap(s => step.id === "params" && s.title === "Осмотр" ? examFields() : s.fields);
+const fieldsOf = (step) => step.sections.flatMap(s => step.id === "params" && s.title === "Осмотр" ? [] : s.fields);
 const isFilled = (f, v) => f && f.type === "files" ? Array.isArray(v) && v.length > 0
     : f && f.type === "table"
         ? Array.isArray(v) && v.some(r => Object.values(r).some(x => String(x).trim() !== ""))
@@ -413,42 +405,6 @@ function openDxNote() {
     openOverlayDialog(I18n.t("dx.about_title", "О расчёте"), `<p class="dxt-note">${I18n.t("dx.note.body", "Это подсказка расчёта по анализам, а не диагноз. Сверху — самые вероятные. Учитываются только анализы; осмотр, жалобы и исследования пока не входят в расчёт. Признаки диагнозов — черновик ИИ, их можно поправить в <a href=\"#/settings/diagnoses\">Настройки → Диагнозы</a>.")}</p>`, "dxt-note-dlg");
 }
 /** Короткий текст для подсказки при наведении (~2 строки). Полный — по клику. */
-function examTipPreview(desc, max = 120) {
-    const t = desc.replace(/\s+/g, " ").trim();
-    if (!t)
-        return "";
-    if (t.length <= max)
-        return t;
-    const cut = t.slice(0, max - 1);
-    const sp = cut.lastIndexOf(" ");
-    return ((sp > max * 0.55 ? cut.slice(0, sp) : cut).trimEnd()) + "…";
-}
-/** Подсказка по признаку осмотра: своё описание или статья из exam-descs. */
-function openExamSignHelp(code) {
-    const p = Exams.parseLineCode(code);
-    const it = p ? Exams.get(p.examId) : undefined;
-    const line = it ? Exams.findLine(it, p.lineId) : undefined;
-    if (!line)
-        return;
-    const text = Exams.resolvedDesc(it.id, line).trim();
-    const art = Exams.articleHref(line);
-    const artLink = art
-        ? `<p class="exam-help-art"><a href="${esc(art)}" target="_blank" rel="noopener">${esc(I18n.t("exam.help.article", "Статья об осмотре ↗"))}</a></p>`
-        : "";
-    const body = text
-        ? `<p class="exam-help-body">${esc(text)}</p>${artLink}`
-        : `<p class="muted">${I18n.t("exam.help.no_desc", "Описания пока нет — добавьте в <a href=\"#/settings/exam\">Настройки → Осмотр</a> или подтяните файл Markdown.")}</p>${artLink}`;
-    openOverlayDialog(line.label, body, "exam-help-dlg");
-}
-function examSignLinkHtml(code, label) {
-    const p = Exams.parseLineCode(code);
-    const line = p && Exams.get(p.examId) ? Exams.findLine(Exams.get(p.examId), p.lineId) : undefined;
-    const tip = examTipPreview(line && p ? Exams.resolvedDesc(p.examId, line) : "");
-    const tipAttr = tip ? ` data-tip="${esc(tip)}"` : "";
-    const cls = "exam-sign-link" + (tip ? " has-tip" : "");
-    const title = tip ? "" : ` title="${esc(I18n.t("exam.sign.how_title", "как оценивать"))}"`;
-    return `<button type="button" class="${cls}" data-exam-help="${esc(code)}"${tipAttr}${title}><span class="exam-sign-txt">${esc(label)}</span></button>`;
-}
 function bindDxNote(box) {
     box.querySelector(".dxt-info")?.addEventListener("click", openDxNote);
 }
@@ -1065,15 +1021,9 @@ function labSaveHtml(c) {
 // В историю входят меняющиеся поля; рост и генетика всегда в c.values без дат.
 const PARAM_STEP = STEPS.find(s => s.id === "params");
 const PARAM_BASE_HIST = new Set(["WEIGHT", "WAIST", "BMI", "BP_SYS", "BP_DIA", "PULSE", "TEMP", "SPO2"]);
-const isParamHistCode = (code) => {
-    if (PARAM_BASE_HIST.has(code))
-        return true;
-    syncExamCatalog();
-    return Exams.isExamLineCode(code);
-};
+const isParamHistCode = (code) => PARAM_BASE_HIST.has(code);
 function paramHistFields() {
-    const base = PARAM_STEP ? PARAM_STEP.sections.flatMap(s => s.fields).filter(f => PARAM_BASE_HIST.has(f.code)) : [];
-    return [...base, ...examFields()];
+    return PARAM_STEP ? PARAM_STEP.sections.flatMap(s => s.fields).filter(f => PARAM_BASE_HIST.has(f.code)) : [];
 }
 const sortedParamSets = (c) => [...(c.params || [])].sort((a, b) => setKey(a).localeCompare(setKey(b)) || a.savedAt.localeCompare(b.savedAt));
 function paramDateLabel(c, s) {
@@ -1418,12 +1368,6 @@ function renderClient(id, stepId) {
         }
     });
     form.addEventListener("click", ev => {
-        const help = ev.target.closest("[data-exam-help]");
-        if (help) {
-            ev.preventDefault();
-            openExamSignHelp(help.dataset.examHelp || "");
-            return;
-        }
         const clr = ev.target.closest("[data-slider-clear]");
         if (!clr)
             return;
@@ -2772,62 +2716,8 @@ function sectionHtml(step, sec, c) {
       <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button></div>${note}${fields}</div>`;
     }
     if (step.id === "params" && sec.title === "Осмотр") {
-        syncExamCatalog();
-        const signWord = (n) => {
-            if (n % 10 === 1 && n % 100 !== 11)
-                return "признак";
-            if (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14))
-                return "признака";
-            return "признаков";
-        };
-        const itemWord = (n) => {
-            if (n % 10 === 1 && n % 100 !== 11)
-                return "пункт";
-            if (n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14))
-                return "пункта";
-            return "пунктов";
-        };
-        const blockFields = (fields) => {
-            if (!fields.length)
-                return "";
-            // шкала и число осмотра — одна сетка: название-ссылка, значение справа
-            const compact = fields.every(f => f.type === "slider" || (f.type === "number" && Exams.isExamLineCode(f.code)));
-            return compact
-                ? `<div class="exam-slider-grid">${fields.map(f => fieldHtml(f, c.values[f.code], c)).join("")}</div>`
-                : fieldsLayoutHtml(fields, c);
-        };
-        // группа систем → пункты; раскрывалка пункта только если признаков больше одного (или есть вложенные группы)
-        const blocks = Exams.GROUPS.map(g => {
-            const items = Exams.inGroup(g.id);
-            if (!items.length)
-                return "";
-            const inner = items.map(it => {
-                const top = Exams.topFields(it);
-                const nests = Exams.nestFields(it);
-                const n = Exams.flatSigns(it).length;
-                const status = n ? `${n} ${signWord(n)}` : "пусто";
-                let body;
-                if (!top.length && !nests.length) {
-                    body = `<p class="muted">Строк пока нет — добавьте в <a href="#/settings/exam/${esc(g.id)}">настройках</a>.</p>`;
-                }
-                else {
-                    const nestHtml = nests.map(({ nest, fields }) => `<details class="exam-nest-card">
-              <summary><span class="exam-nest-mark" aria-hidden="true"></span><span class="exam-nest-title">${esc(nest.name)}</span>
-                <span class="muted">${fields.length}</span></summary>
-              <div class="exam-nest-card-body">${blockFields(fields) || `<p class="muted">Пусто</p>`}</div>
-            </details>`).join("");
-                    body = `${blockFields(top)}${nestHtml}`;
-                }
-                // один признак без вложенных групп — поле сразу, без лишней раскрывалки
-                if (n <= 1 && !nests.length)
-                    return `<div class="exam-flat-item">${body}</div>`;
-                return fold(`exam.${g.id}.${it.id}`, it.name, status, body);
-            }).join("");
-            return `<div class="exam-sec">${fold(`exam.${g.id}`, g.title, `${items.length} ${itemWord(items.length)}`, `<p class="muted exam-sys-desc">${esc(g.desc)}</p><div class="exam-sys-items">${inner}</div>`)}</div>`;
-        }).join("");
         return `<div class="sec"><h2>${esc(secTitle(step, sec))}</h2>
-      <p class="muted sec-note">Список из <a href="#/settings/exam">Настройки → Осмотр</a> — те же группы и пункты, что в настройках.</p>
-      ${blocks || `<p class="muted">В справочнике пока нет пунктов.</p>`}</div>`;
+      <p class="muted">${esc(I18n.t("params.exam.todo", "Здесь нужно сделать добавление осмотра."))}</p></div>`;
     }
     return `<div class="sec">${sec.title ? `<h2>${esc(secTitle(step, sec))}</h2>` : ""}${note}${fields}</div>`;
 }
@@ -2859,11 +2749,7 @@ function fieldHtml(f, v, own) {
         ? `<a class="lab-norm-edit" href="#/settings/weights/${encodeURIComponent(secOfLab(f.code).id)}/${encodeURIComponent(f.code)}" title="${esc(I18n.t("field.norm_edit", "норма и кривая — Настройки → Нормы и веса"))}" aria-label="${esc(I18n.t("field.norm_aria", "настроить норму «{name}»", { name: flabel }))}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></a>`
         : "";
     const name = edit ? `${title}<span class="lab-name-gap"></span>${edit}` : title;
-    const exam = Exams.isExamLineCode(f.code);
-    // у осмотра описание — наведение/клик по названию, не <small> под полем
-    const lbl = exam
-        ? examSignLinkHtml(f.code, flabel) + (f.required ? ' <span class="req">*</span>' : "")
-        : `${name}${f.required ? ' <span class="req">*</span>' : ""}${fhint ? `<small>${esc(fhint)}</small>` : ""}`;
+    const lbl = `${name}${f.required ? ' <span class="req">*</span>' : ""}${fhint ? `<small>${esc(fhint)}</small>` : ""}`;
     const id = "f_" + f.code;
     const s = v === undefined || v === null || v === "" ? "" : String(v);
     let ctl = "";
@@ -2872,12 +2758,6 @@ function fieldHtml(f, v, own) {
             ctl = `<input type="text" id="${id}" data-code="${f.code}" value="${esc(v)}">`;
             break;
         case "textarea":
-            if (exam) {
-                return `<div class="field wide exam-text-field">
-          ${examSignLinkHtml(f.code, flabel)}
-          <textarea id="${id}" data-code="${f.code}" rows="3" placeholder="${esc(I18n.t("field.exam_ph", "по описанию признака"))}">${esc(v)}</textarea>
-        </div>`;
-            }
             return `<div class="field wide"><label for="${id}">${lbl}</label><textarea id="${id}" data-code="${f.code}">${esc(v)}</textarea></div>`;
         case "date":
             ctl = `<input type="date" id="${id}" data-code="${f.code}" value="${esc(v)}">`;
@@ -2892,13 +2772,6 @@ function fieldHtml(f, v, own) {
             break;
         case "number": {
             ctl = `<input type="number" inputmode="decimal" id="${id}" data-code="${f.code}" value="${esc(v)}"${f.min != null ? ` min="${f.min}"` : ""}${f.max != null ? ` max="${f.max}"` : ""} step="${f.step || "any"}"${f.computed ? ` readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}"` : ""}>${f.computed ? `<span class="unit">${esc(I18n.t("field.auto", "авто"))}</span>` : `<span class="unit">${esc(funit)}</span>`}${Norms.colsHtml(f.code, f.unit || "", v, own)}`;
-            if (exam) {
-                return `<div class="field wide exam-num-field">
-          <div class="slider-line">
-            ${examSignLinkHtml(f.code, flabel)}
-            <span class="ctl exam-num-ctl">${ctl}</span>
-          </div></div>`;
-            }
             break;
         }
         case "yesno":
@@ -2915,16 +2788,10 @@ function fieldHtml(f, v, own) {
             const lo = f.min ?? 0, hi = f.max ?? 100;
             const empty = s === "";
             const num = empty ? lo : Math.min(hi, Math.max(lo, Number(s) || lo));
-            const exam = Exams.isExamLineCode(f.code);
-            // у осмотра: наведение — короткий текст; клик — полное описание
-            const title = exam
-                ? examSignLinkHtml(f.code, flabel)
-                : `<label for="${id}" class="slider-name">${name}${f.required ? ' <span class="req">*</span>' : ""}</label>`;
-            const ends = exam ? "" : `<span class="slider-span">${esc(f.scaleFrom || String(lo))} — ${esc(f.scaleTo || String(hi))}</span>`;
             return `<div class="field wide slider-field">
         <div class="slider-line">
-          ${title}
-          ${ends}
+          <label for="${id}" class="slider-name">${name}${f.required ? ' <span class="req">*</span>' : ""}</label>
+          <span class="slider-span">${esc(f.scaleFrom || String(lo))} — ${esc(f.scaleTo || String(hi))}</span>
           <span class="slider-control">
             <input type="range" id="${id}" data-code="${f.code}" data-slider="1" min="${lo}" max="${hi}" step="1" value="${num}"${empty ? ` data-empty="1"` : ""} aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${num}" aria-label="${esc(flabel)}">
             <span class="slider-val" data-slider-val="${esc(f.code)}">${empty ? "" : esc(num)}</span>
@@ -2963,9 +2830,6 @@ const FIELD_BY_CODE = {};
 const STEP_OF_CODE = {};
 for (const step of STEPS)
     for (const sec of step.sections) {
-        // Осмотр подставляется динамически — в статичный индекс не кладём
-        if (step.id === "params" && sec.title === "Осмотр")
-            continue;
         for (const f of sec.fields) {
             FIELD_BY_CODE[f.code] = f;
             STEP_OF_CODE[f.code] = step.id;
@@ -2976,10 +2840,7 @@ const fieldByAny = (code) => {
     if (Labs.has(code) || LAB_FORM_CODES.has(code)) {
         return Labs.resolveField(code, FIELD_BY_CODE[code] || null);
     }
-    if (FIELD_BY_CODE[code])
-        return FIELD_BY_CODE[code];
-    syncExamCatalog();
-    return Exams.fieldByLineCode(code);
+    return FIELD_BY_CODE[code] || null;
 };
 const isLabCode = (code) => STEP_OF_CODE[code] === "labs" || isExtraCode(code);
 // Дата в файле: ISO / дд.мм.гггг → ISO; day0, пусто, относительные — сегодня
@@ -3536,7 +3397,7 @@ Settings.setClientFolderHooks({
     clientsWord,
 });
 window.addEventListener("hashchange", route);
-Promise.all([FS.init().catch(folderError), Settings.Store.init(), Norms.loadNorms(), Labs.loadLabs(), Exams.loadDescs()])
+Promise.all([FS.init().catch(folderError), Settings.Store.init(), Norms.loadNorms(), Labs.loadLabs()])
     .then(() => Labs.applyOwn(Settings.load().labs))
     .finally(route);
 // настройки дочитались из папки, открылся доступ или введён пароль — перерисовать страницу настроек

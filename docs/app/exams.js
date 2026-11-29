@@ -98,15 +98,17 @@ export function resolvedDesc(examId, line) {
     }
     return body;
 }
-export function articleHref(line) {
-    const name = (line.article || "").trim();
-    if (!name)
-        return undefined;
-    return "../articles/exams/" + encodeURIComponent(name) + ".html";
+/** Больше не ведём на статьи сайта — осмотр в настройках автономен. */
+export function articleHref(_line) {
+    return undefined;
 }
 export const DESCS_URL = "../data/exam-descs.json";
 let descs = {};
+let descsReady = false;
 export let descsError = "";
+export function descsLoaded() {
+    return descsReady;
+}
 export async function loadDescs() {
     try {
         const res = await fetch(DESCS_URL, { cache: "no-cache" });
@@ -122,6 +124,9 @@ export async function loadDescs() {
         descs = {};
         descsError = "Не загрузились описания осмотра (" + DESCS_URL + "): " + ((e instanceof Error && e.message) || e);
         console.error(descsError);
+    }
+    finally {
+        descsReady = true;
     }
 }
 function L(id, label, reply, article, from, to) {
@@ -155,7 +160,7 @@ export function flatSigns(it) {
     }
     return out;
 }
-/** Встроенный набор. Тексты — docs/articles/exams/ и docs/data/exam-descs.json. */
+/** Встроенный набор. Тела описаний — docs/data/exam-descs.json. */
 export const BUILTIN = [
     E("gen_state", "general", "Общее состояние", [
         L("severity", "Тяжесть состояния", "scale", "Тяжесть состояния", "здоров", "срочно в больницу"),

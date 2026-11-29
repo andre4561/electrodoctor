@@ -40,9 +40,9 @@ SECTIONS = [
     ('peptides', 'Пептиды', 'Регуляторные и исследуемые пептиды'),
     ('probiotics', 'Пробиотики', 'Штаммы бактерий и дрожжей'),
     ('drugs', 'Лекарства', 'Препараты и их действие'),
-    ('general', 'Общие статьи', 'Клетка, метаболизм, долголетие'),
+    ('general', 'Общие', 'Клетка, метаболизм, долголетие'),
     ('therapy', 'Терапия', 'Физические и клеточные методы'),
-    ('practices', 'Философия и практики', 'Дыхание, питание, энергия'),
+    ('practices', 'Философия', 'Дыхание, питание, энергия'),
     ('education', 'Образование', 'Обзоры групп заболеваний'),
 ]
 
@@ -63,33 +63,36 @@ for folder, name, desc in SECTIONS:
     key = f'articles.sec.{folder}'
     cards.append(
         f'<a class="ed-card" href="{folder}/">'
-        f'<svg class="ed-ico" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" {S}>{ICONS[folder]}</svg>'
+        f'<span class="ed-row">'
+        f'<svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" {S}>{ICONS[folder]}</svg>'
         f'<span class="ed-name" data-i18n="{key}">{name}</span>'
-        f'<span class="ed-desc" data-i18n="{key}.desc">{desc}</span>'
+        f'</span>'
         f'<span class="ed-count" data-i18n-count="{n}">{n} {plural(n)}</span></a>'
     )
 
-n_sec = len(cards)
 page = f'''---
 title: Статьи — Электродоктор
 ---
 
-<h1 data-i18n="articles.title">Статьи</h1>
-
-<p class="ed-lead" data-i18n="articles.lead" data-n="{total}" data-sections="{n_sec}">{total} {plural(total)} в {n_sec} разделах. Выберите раздел, чтобы открыть список статей.</p>
+<div class="ed-head">
+  <h1 data-i18n="articles.title">Статьи</h1>
+  <p class="ed-lead" data-i18n="articles.lead" data-n="{total}">{total} {plural(total)}</p>
+</div>
 
 <style>
-.ed-lead {{ opacity: .75; }}
-.ed-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 20px 0 32px; }}
+.ed-head {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 20px; }}
+.ed-head h1 {{ margin: 0; border-bottom: 0; padding-bottom: 0; }}
+.ed-lead {{ margin: 0; opacity: .75; font-size: .95em; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+.ed-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 32px; }}
 @media (max-width: 860px) {{ .ed-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
 @media (max-width: 640px) {{ .ed-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }} }}
-.ed-card {{ display: flex; flex-direction: column; gap: 6px; padding: 18px 16px 16px; min-height: 170px;
+.ed-card {{ display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px;
   border: 1px solid rgba(127,127,127,.28); border-radius: 12px; background: rgba(127,127,127,.05);
   color: inherit !important; text-decoration: none !important; transition: border-color .15s, background .15s, transform .15s; }}
 .ed-card:hover, .ed-card:focus-visible {{ border-color: #2f6fd6; background: rgba(47,111,214,.08); transform: translateY(-2px); }}
-.ed-ico {{ color: #2f6fd6; margin-bottom: 6px; }}
-.ed-name {{ font-weight: 600; font-size: 1.05em; line-height: 1.25; }}
-.ed-desc {{ font-size: .85em; opacity: .7; line-height: 1.35; flex: 1; }}
+.ed-row {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
+.ed-ico {{ flex: none; color: #2f6fd6; width: 1.25em; height: 1.25em; }}
+.ed-name {{ font-weight: 600; font-size: 1.05em; line-height: 1.25; min-width: 0; }}
 .ed-count {{ font-size: .85em; font-variant-numeric: tabular-nums; opacity: .85; }}
 @media (prefers-color-scheme: dark) {{ .ed-ico {{ color: #6aa0ff; }} }}
 </style>

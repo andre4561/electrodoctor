@@ -1,13 +1,17 @@
 ---
-title: Философия и практики — Электродоктор
+title: Философия — Электродоктор
 ---
 
-# Философия и практики
-
-[← Все статьи](../) · 3 статьи
+<div class="ed-head">
+  <h1>Философия</h1>
+  <p class="ed-lead">3 статьи</p>
+</div>
 
 <style>
-.ed-search { position: relative; margin: 16px 0 10px; }
+.ed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.ed-head h1 { margin: 0; border-bottom: 0; padding-bottom: 0; }
+.ed-lead { margin: 0; opacity: .75; font-size: .95em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ed-search { position: relative; margin: 0 0 10px; }
 .ed-search input { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; padding: 10px 14px; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; background: transparent; color: inherit; }
 .ed-search input:focus { outline: 2px solid rgba(47,111,214,.35); border-color: #2f6fd6; }
 .ed-found { margin: 6px 2px 0; font-size: 14px; opacity: .7; min-height: 1.2em; }
@@ -16,11 +20,20 @@ title: Философия и практики — Электродоктор
 .ed-abc a { border: 1px solid rgba(127,127,127,.3); }
 .ed-abc a:hover { border-color: #2f6fd6; background: rgba(47,111,214,.1); }
 .ed-abc span { opacity: .3; border: 1px solid transparent; }
-.ed-list h3 { scroll-margin-top: 12px; margin-top: 22px; }
-.ed-list ul { margin-top: 6px; }
-.ed-list li small { opacity: .6; }
+@media (max-width: 640px) { #ed-abc { display: none !important; } }
+.ed-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.ed-group { display: flex; align-items: baseline; gap: 10px 14px; }
+.ed-group h3 {
+  flex: none; margin: 0; min-width: 1.15em; scroll-margin-top: 72px;
+  border: 0; padding: 0; font-size: 1.15em; line-height: 1.35;
+}
+.ed-group ul {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 0;
+  margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
+}
+.ed-group li { margin: 0; line-height: 1.45; }
+.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .55; }
 .ed-hide { display: none !important; }
-.ed-top { font-size: 13px; margin-left: 8px; font-weight: 400; text-decoration: none; opacity: .6; }
 </style>
 
 <div class="ed-search"><input id="ed-q" type="search" placeholder="Поиск по названию или синониму" aria-label="Поиск статьи" autocomplete="off"><div class="ed-found" id="ed-found"></div></div>
@@ -30,15 +43,15 @@ title: Философия и практики — Электродоктор
 </div>
 
 <div class="ed-list" id="ed-list">
-<div class="ed-group"><h3 id="l-%D0%9F">П<a class="ed-top" href="#ed-q">↑ наверх</a></h3>
+<div class="ed-group"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Питание, Минимализм вкуса как философия. Минимализм вкуса"><a href="%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F.html">Питание, Минимализм вкуса как философия.</a> <small>Минимализм вкуса</small></li>
+<li data-k="Питание, Минимализм вкуса как философия. Минимализм вкуса"><a href="%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F.html">Питание, Минимализм вкуса как философия.</a></li>
 </ul></div>
-<div class="ed-group"><h3 id="l-%D0%A3">У<a class="ed-top" href="#ed-q">↑ наверх</a></h3>
+<div class="ed-group"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Удджайи (Победоносное дыхание) Ujjayi"><a href="%D0%A3%D0%B4%D0%B4%D0%B6%D0%B0%D0%B9%D0%B8%20%28%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B4%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D0%B5%29.html">Удджайи (Победоносное дыхание)</a> <small>Ujjayi</small></li>
+<li data-k="Удджайи (Победоносное дыхание) Ujjayi"><a href="%D0%A3%D0%B4%D0%B4%D0%B6%D0%B0%D0%B9%D0%B8%20%28%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D0%BE%D0%BD%D0%BE%D1%81%D0%BD%D0%BE%D0%B5%20%D0%B4%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D0%B5%29.html">Удджайи (Победоносное дыхание)</a></li>
 </ul></div>
-<div class="ed-group"><h3 id="l-%D0%A7">Ч<a class="ed-top" href="#ed-q">↑ наверх</a></h3>
+<div class="ed-group"><h3 id="l-%D0%A7">Ч</h3>
 <ul>
 <li data-k="Чакры"><a href="%D0%A7%D0%B0%D0%BA%D1%80%D1%8B.html">Чакры</a></li>
 </ul></div>

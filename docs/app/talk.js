@@ -1,6 +1,5 @@
 import * as Settings from "./settings.js";
 import * as Call from "./aicall.js";
-import * as Exams from "./exams.js";
 import * as Labs from "./labs.js";
 import { STEPS } from "./fields.js";
 import { t } from "./i18n.js";
@@ -9,17 +8,15 @@ export const FORMAT = "electrodoctor-talk";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const str = (v) => (v == null ? "" : String(v)).trim();
 const SKIP_TYPES = new Set(["table", "files", "aiimport"]);
-/** Поля одной вкладки (без таблиц/файлов); осмотр на params — из справочника. */
+/** Поля одной вкладки (без таблиц/файлов). */
 function talkFieldsForStep(steps, stepId) {
     const g = steps.find(s => s.id === stepId);
     if (!g)
         return [];
-    if (stepId === "params") {
-        Exams.applyOwn(Settings.load().exams);
-        const staticF = g.sections.filter(s => s.title !== "Осмотр").flatMap(s => s.fields);
-        return [...staticF, ...Exams.allFields()].filter(f => !SKIP_TYPES.has(f.type) && !f.computed);
-    }
-    return g.sections.flatMap(s => s.fields).filter(f => !SKIP_TYPES.has(f.type));
+    return g.sections
+        .filter(s => !(stepId === "params" && s.title === "Осмотр"))
+        .flatMap(s => s.fields)
+        .filter(f => !SKIP_TYPES.has(f.type) && !f.computed);
 }
 /**
  * Поля для помощника / выписки.

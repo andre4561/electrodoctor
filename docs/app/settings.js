@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Электродоктор — настройки кабинета: провайдеры ИИ и агенты.
 //
-// Провайдер — сервис ИИ: OpenAI-совместимый (DeepSeek, Ollama…), Anthropic, Gemini, YandexGPT.
+// Провайдер — сервис ИИ: OpenAI-совместимый (адреса — кнопки OPENAI_COMPAT_TPL), Anthropic, Gemini, YandexGPT.
 //   адрес API, ключ, модель по умолчанию.
 // Агент — роль со своей инструкцией (терапевт, психолог…): какой провайдер и модель использует,
 //   какие этапы анкеты клиента читает.
@@ -120,7 +120,7 @@ export const OPENAI_COMPAT_TPL = [
     { label: "LM Studio", baseUrl: "http://localhost:1234/v1", noKey: true },
 ];
 export const PROVIDERS = [
-    { id: "openai", name: "OpenAI-совместимый (OpenAI, DeepSeek, Mistral, OpenRouter, Ollama, LM Studio)", kind: "cloud",
+    { id: "openai", name: "OpenAI-совместимый", kind: "cloud",
         baseUrl: "https://api.openai.com/v1", model: "", keyUrl: "https://platform.openai.com/api-keys" },
     { id: "anthropic", name: "Anthropic (Claude)", kind: "cloud", baseUrl: "https://api.anthropic.com/v1", model: "", keyUrl: "https://console.anthropic.com/settings/keys" },
     { id: "gemini", name: "Google Gemini", kind: "cloud", baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "", keyUrl: "https://aistudio.google.com/apikey" },
@@ -277,15 +277,14 @@ export const DEFAULT_AGENTS = [
     A("psychologist", "Психолог", ["general", "psych", "diagnoses"], "Ты — психолог. По ответам клиента оцени эмоциональное состояние, уровень стресса, сон и поведенческие факторы, которые могут влиять на здоровье. Пиши бережно и без диагнозов психиатрического уровня; отметь, когда стоит обратиться к специалисту очно."),
     A("nutritionist", "Нутрициолог", ["general", "params", "labs", "studies", "diagnoses"], "Ты — нутрициолог. По параметрам тела и анализам оцени питание и возможные дефициты (железо, витамины, минералы). Дай общие рекомендации по рациону и образу жизни. Не назначай БАДы и дозировки."),
     // единый помощник чата «Помощник по анкете» на вкладках Общее и Параметры (talk.ts)
-    A("intake-general", "Помощник по анкете", ["general", "params"], `Ты помощник кабинета «Электродоктор». Твоя роль — спокойно собрать анкету: жалобы и базовые сведения, параметры тела, жизненные показатели и данные осмотра. Ты не врач на приёме: не ставь диагноз, не назначай лечение и дозировки, не пугай. Уточняй недостающее простыми словами. Человек может открыть чат с вкладки «Общее» или «Параметры» — это подскажут ниже; заполнять можно поля обеих вкладок.
+    A("intake-general", "Помощник по анкете", ["general", "params"], `Ты помощник кабинета «Электродоктор». Твоя роль — спокойно собрать анкету: жалобы и базовые сведения, параметры тела и жизненные показатели. Ты не врач на приёме: не ставь диагноз, не назначай лечение и дозировки, не пугай. Уточняй недостающее простыми словами. Человек может открыть чат с вкладки «Общее» или «Параметры» — это подскажут ниже; заполнять можно поля обеих вкладок. Блок осмотра пока не заполняется — его переделывают.
 
 Дополнительно к общим правилам формата ответа:
 4. Неизвестное или то, чему нет кода — в NOTES или GEN_NOTES текстом; новые коды не выдумывай. Таблицу генетических тестов (GEN_TESTS) не заполняй через этот чат.
 5. Давление: если человек сказал «120 на 80» — BP_SYS=120, BP_DIA=80.
 6. Рост обычно в см (170), вес в кг. Если назвали рост в метрах (1,7) — переведи в см (170).
-7. Пункты осмотра — только коды из списка полей ниже (из справочника Настройки → Осмотр).
-8. Если новых правок нет — "set": [], "clear": []. Всё равно заполни "say".
-9. Не копируй в анкету ФИО из документов, адреса, телефоны — для имени достаточно псевдонима, если человек его дал.`),
+7. Если новых правок нет — "set": [], "clear": []. Всё равно заполни "say".
+8. Не копируй в анкету ФИО из документов, адреса, телефоны — для имени достаточно псевдонима, если человек его дал.`),
     // врачи — по разделам диагнозов (Настройки → Диагнозы)
     D("cardiologist", "Кардиолог", "кардиолог", "cardio", "давление, пульс, липидный профиль, маркеры воспаления, сердечно-сосудистые риски"),
     D("pulmonologist", "Пульмонолог", "пульмонолог", "pulmo", "дыхание, кашель, одышка, сатурация, воспалительные маркеры"),
@@ -1697,7 +1696,7 @@ function drawMisc(main, redraw) {
         const fileCard = `<div class="card store-card">
       <h2>${esc(I18n.t("set.store.file_title", "Перенос настроек файлом"))}</h2>
       <p class="muted">${esc(I18n.t("set.store.file_lead", "Чтобы перенести настройки на другой компьютер, в другой браузер или в будущее приложение.") + (st.encrypted ? I18n.t("set.store.file_enc", " Ключи в файле останутся зашифрованными — понадобится тот же пароль.") : ""))}</p>
-      <p class="muted small">${esc(I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов и осмотр, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."))}</p>
+      <p class="muted small">${esc(I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."))}</p>
       <div class="grp"><button type="button" class="btn" data-st="export">${esc(I18n.t("set.store.export", "Сохранить настройки в файл"))}</button><label class="btn">${esc(I18n.t("set.store.import", "Загрузить из файла"))}<input type="file" data-st-import accept=".json,application/json" hidden></label></div>
     </div>`;
         const countersCard = `<div class="card store-card">
@@ -2371,17 +2370,70 @@ function drawWeights(main) {
     }
     const all = weightFields();
     const counts = SetLabs.SECS.map(s => ({ s, n: weightFieldsIn(s).length }));
+    const totalLabel = I18n.t("set.weights.count", "{n} {word}", { n: all.length, word: pluralPok(all.length) });
     main.innerHTML = `
-    <div class="set-head"><h2>${esc(I18n.t("set.head.weights", "Нормы и веса"))}</h2><span class="muted" id="wcount">${esc(weightsOwnCounts())}</span></div>
-    <p class="muted set-hint">${esc(I18n.t("set.weights.hint", "Каталог анализов по материалу. Внутри раздела — подгруппы, добавление анализа, тип (норма / наличие / текст) и нормы. Новый код также доступен в кабинете."))}</p>
+    <div class="set-head w-head">
+      <h2>${esc(I18n.t("set.head.weights", "Нормы и веса"))}</h2>
+      <span class="muted" id="wcount">${esc(totalLabel)}</span>
+      <input type="search" id="wq" placeholder="${esc(I18n.t("set.weights.search_ph", "Поиск по названию, коду, синониму"))}" aria-label="${esc(I18n.t("set.weights.search_aria", "поиск показателя"))}">
+    </div>
     ${normsError ? `<div class="note err">${esc(normsError)}</div>` : ""}
-    <div class="w-bar"><span class="muted">${esc(I18n.t("set.weights.in_catalog", "{n} {word} в каталоге", { n: all.length, word: pluralPok(all.length) }))}</span>
+    <div class="w-bar">
       <span class="grp w-files">
         <button type="button" class="btn" id="wdlbase" title="${esc(I18n.t("set.weights.dl_base_tip", "файл docs/data/norms.json как есть"))}">${esc(I18n.t("set.weights.dl_base", "Скачать исходные"))}</button>
         <button type="button" class="btn" id="wdlcur" title="${esc(I18n.t("set.weights.dl_cur_tip", "тот же формат, но с вашими нормами и кривыми"))}">${esc(I18n.t("set.weights.dl_cur", "Скачать текущие"))}</button>
         <label class="btn" title="${esc(I18n.t("set.weights.import_tip", "применить нормы и кривые из файла как свои"))}">${esc(I18n.t("set.weights.import", "Загрузить из файла"))}<input type="file" id="wimport" accept=".json,application/json" hidden></label>
         <button type="button" class="btn" id="wresetall">${esc(I18n.t("set.weights.reset", "Вернуть всё исходное"))}</button>
       </span></div>
-    <div class="dx-grid">${counts.map(({ s, n }) => `<a class="dx-card" href="#/settings/weights/${esc(s.id)}">${SetLabs.secIcon(s)}<span class="dx-name">${esc(weightSecTitle(s))}</span><span class="dx-desc">${esc(weightSecDesc(s))}</span><span class="dx-count">${n} ${pluralPok(n)}</span></a>`).join("")}</div>`;
+    <div class="dx-grid" id="wgrid">${counts.map(({ s, n }) => `<a class="dx-card" href="#/settings/weights/${esc(s.id)}">${SetLabs.secIcon(s)}<span class="dx-name">${esc(weightSecTitle(s))}</span><span class="dx-desc">${esc(weightSecDesc(s))}</span><span class="dx-count">${n} ${pluralPok(n)}</span></a>`).join("")}</div>
+    <div class="card tblwrap w-card" id="wsearchhits" hidden>
+      <table class="w-table">
+        <thead><tr><th>${esc(I18n.t("set.weights.col.marker", "Показатель"))}</th><th>${esc(I18n.t("set.weights.col.norm", "Норма / тип"))}</th><th></th></tr></thead>
+        <tbody>${all.map(weightRowHtml).join("")}</tbody>
+      </table>
+      <p class="muted empty" id="wempty" hidden>${esc(I18n.t("set.weights.none_found", "Ничего не найдено"))}</p>
+    </div>`;
     bindWeightsFiles(main);
+    bindWeightsTable(main, all, undefined, true);
+    main.querySelectorAll("[data-refs]").forEach(b => {
+        b.onclick = ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const code = b.dataset.refs;
+            const f = all.find(x => x.code === code);
+            openDxRefsPopup(code, (f && f.label) || code);
+        };
+    });
+    const grid = main.querySelector("#wgrid");
+    const hits = main.querySelector("#wsearchhits");
+    const empty = main.querySelector("#wempty");
+    const wc = main.querySelector("#wcount");
+    const applySearch = () => {
+        const s = (main.querySelector("#wq")?.value || "").trim().toLowerCase();
+        const searching = !!s;
+        if (grid)
+            grid.hidden = searching;
+        if (hits)
+            hits.hidden = !searching;
+        if (!searching) {
+            if (wc)
+                wc.textContent = totalLabel;
+            return;
+        }
+        let n = 0;
+        main.querySelectorAll("tr[data-w]").forEach(tr => {
+            const ok = (tr.dataset.k || "").includes(s);
+            tr.hidden = !ok;
+            if (ok)
+                n++;
+        });
+        if (empty)
+            empty.hidden = n > 0;
+        if (wc) {
+            wc.textContent = I18n.t("set.weights.count_of", "{n} {word} из {total}", {
+                n, word: pluralPok(n), total: all.length,
+            });
+        }
+    };
+    main.querySelector("#wq")?.addEventListener("input", applySearch);
 }

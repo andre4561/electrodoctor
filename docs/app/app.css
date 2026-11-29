@@ -639,6 +639,13 @@ textarea { width: 100%; min-height: 80px; resize: vertical; }
 .set-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .set-head h2 { font-size: 18px; margin: 0; }
 .set-head .muted { font-size: 14px; }
+.set-head.w-head { align-items: center; }
+.set-head.w-head #wcount { flex: none; }
+.set-head.w-head input[type=search] {
+  flex: 1 1 200px; min-width: 140px; max-width: 420px; margin-left: auto;
+  font: inherit; font-size: 14px; padding: 7px 12px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
+}
 .set-hint { margin: 6px 0 14px; font-size: 14px; }
 .set-tpls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .set-tpls .btn { padding: 4px 10px; font-size: 13px; }
