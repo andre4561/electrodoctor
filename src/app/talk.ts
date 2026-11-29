@@ -159,8 +159,8 @@ export function buildSystem(c: Client, steps: Step[] = STEPS, stepId: TalkStepId
   "format": "${FORMAT}",
   "version": 1,
   "say": "текст человеку: вопросы, пересказ «я понял так…», без кодов полей",
-  "set": [ { "code": "PAIN_CHEST", "value": "1" } ],
-  "clear": [ "PAIN_CHEST_STABBING" ]
+  "set": [ { "code": "AGE", "value": "42" } ],
+  "clear": [ "VISIT_REASON" ]
 }
 
 Правила:

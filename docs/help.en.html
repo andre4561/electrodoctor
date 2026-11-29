@@ -115,7 +115,17 @@
 <div class="help">
   <nav class="help-nav" aria-label="Оглавление помощи">
     <h1>Помощь</h1>
-    <details open>
+    <details>
+      <summary>Site menu</summary>
+      <ul>
+        <li><a href="#nav-home">Home</a></li>
+        <li><a href="#nav-clients">Clients</a></li>
+        <li><a href="#nav-settings">Settings</a></li>
+        <li><a href="#nav-info">Info</a></li>
+        <li><a href="#nav-help">Help</a></li>
+      </ul>
+    </details>
+    <details>
       <summary>О проекте</summary>
       <ul>
         <li><a href="#about" class="on">Что это</a></li>
@@ -123,14 +133,13 @@
         <li><a href="#data">Данные расчёта</a></li>
       </ul>
     </details>
-    <details open>
+    <details>
       <summary>Как пользоваться</summary>
       <ul>
-        <li><a href="#menu">Где что искать</a></li>
         <li><a href="#start">Быстрый старт</a></li>
       </ul>
     </details>
-    <details open>
+    <details>
       <summary>Для разработчиков</summary>
       <ul>
         <li><a href="#structure">Структура репозитория</a></li>
@@ -142,6 +151,41 @@
 
   <div class="help-main">
     <p class="help-note" role="status"><strong>This page still needs to be rewritten in English.</strong> / Эту страницу нужно переписать на английском языке. Пока ниже — копия русской версии.</p>
+    <section id="nav-home">
+      <h2>Home</h2>
+      <p>Landing page: a short intro and links into the cabinet and articles. Usual starting point for the site.</p>
+    </section>
+
+    <section id="nav-clients">
+      <h2>Clients</h2>
+      <p>The cabinet — client list and per-person work. Card tabs: general (name, sex, age, complaints), vitals and exam, labs, studies, diagnoses with probability scores. Also storage (browser and/or a folder), import/export, and chats with the intake helper and doctors.</p>
+    </section>
+
+    <section id="nav-settings">
+      <h2>Settings</h2>
+      <p>Cabinet-wide options, not tied to one client:</p>
+      <ul>
+        <li><strong>Providers</strong> — AI service keys and endpoints</li>
+        <li><strong>Doctors</strong> — agents: prompts, models, which form steps they see</li>
+        <li><strong>Norms &amp; weights</strong> — lab catalog, references, criticality curves</li>
+        <li><strong>Exam</strong> — exam checklist by body systems</li>
+        <li><strong>Diagnoses</strong> — signs and weights for probability scoring</li>
+        <li><strong>Formula</strong> — deviation strength method (criticality or % from norm)</li>
+        <li><strong>Language</strong> — label dictionary</li>
+        <li><strong>Other</strong> — where settings/clients are stored, key encryption, counters, CSS</li>
+      </ul>
+    </section>
+
+    <section id="nav-info">
+      <h2>Info</h2>
+      <p>Site articles: diagnoses, lab tests, exams, and related topics. Reference text for the data the cabinet uses — not the form itself and not settings.</p>
+    </section>
+
+    <section id="nav-help">
+      <h2>Help</h2>
+      <p>This page: how the site and cabinet are organized, what the top menu covers, quick start, and notes for developers. The “?” in the header opens it.</p>
+    </section>
+
     <section id="about">
       <h2>Что это</h2>
       <p class="help-lead">Открытый вычислитель дифференциальной диагностики: анализы, жалобы и данные осмотра на входе, 3–4 вероятных диагноза с процентами на выходе.</p>
@@ -176,16 +220,6 @@
       </ul>
       <p>В Нормах и весах у названия показателя — цифра «в скольких диагнозах»; клик открывает список со ссылками сразу в редактор признаков этого диагноза.</p>
       <p>Форматы: <a href="data-format.html">data-format</a>. Дорожная карта: <a href="roadmap.html">roadmap</a>. Задачи и аудит — в корне репозитория (<code>TODO.md</code>, <code>AUDIT.md</code>).</p>
-    </section>
-
-    <section id="menu">
-      <h2>Где что искать</h2>
-      <ul>
-        <li><a href="app/#/clients"><strong>Клиенты</strong></a> — кабинет: анкеты, анализы, расчёт диагнозов.</li>
-        <li><a href="app/#/settings"><strong>Настройки</strong></a> — провайдеры ИИ, агенты, нормы и веса, осмотр, признаки диагнозов, хранение.</li>
-        <li><a href="articles/"><strong>Информация</strong></a> — статьи об анализах, диагнозах и смежных темах.</li>
-        <li><a href="./"><strong>Главная</strong></a> — вход на сайт.</li>
-      </ul>
     </section>
 
     <section id="start">

@@ -50,7 +50,13 @@ hr { border: 0; border-top: 1px solid #eaecef; margin: 24px 0; }
 #ed-sitenav button.n-btn { appearance: none; }
 #ed-sitenav .n-btn:hover { border-color: var(--n-acc); color: var(--n-acc); }
 #ed-sitenav .n-btn.on { border-color: var(--n-acc); background: var(--n-soft); color: var(--n-acc); font-weight: 600; }
+#ed-sitenav .n-btn.n-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; padding-left: 0; padding-right: 0;
+}
+#ed-sitenav .n-btn.n-icon svg { display: block; }
 @media (max-width: 560px) {
+  #ed-sitenav .n-brand { display: none; }
   #ed-sitenav nav { gap: 6px; }
   #ed-sitenav .n-btn { padding: 6px 10px; }
 }

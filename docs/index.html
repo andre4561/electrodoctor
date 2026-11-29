@@ -16,12 +16,13 @@
     --bg: #12151a; --card: #1b2028; --ink: #e8ebef; --muted: #9aa4b2; --line: #2c333d;
     --accent: #6aa0ff; --accent-soft: #1d2a40; --note-bg: #332a12; --note-ink: #f1d58a;
   }
-  .theme-toggle, .locale-toggle {
+  .theme-toggle, .locale-toggle, .btn.n-icon {
     display: inline-flex; align-items: center; justify-content: center;
     width: 38px; padding-left: 0; padding-right: 0; cursor: pointer;
   }
-  .theme-toggle svg { display: block; }
+  .theme-toggle svg, .btn.n-icon svg { display: block; }
   .locale-toggle { font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  @media (max-width: 560px) { .brand { display: none; } }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
     font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -35,17 +36,13 @@
   .wrap { max-width: 880px; margin: 0 auto; padding: 36px 16px 48px; }
   h1 { margin: 0; font-size: 34px; letter-spacing: -0.02em; }
   .lead { margin: 10px 0 0; color: var(--muted); font-size: 17px; max-width: 640px; }
-  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px 0 20px; }
-  @media (max-width: 640px) { .choices { grid-template-columns: 1fr; } .top nav { gap: 6px; } .btn { padding: 6px 10px; } }
-  .choice { display: block; text-decoration: none; color: var(--ink); background: var(--card);
-    border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 20px;
-    transition: border-color .15s, transform .15s; }
-  .choice:hover, .choice:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
-  .choice h2 { margin: 0 0 6px; font-size: 20px; }
-  .choice p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-  .choice .go { display: inline-block; padding: 8px 18px; border-radius: 999px; font-weight: 600; font-size: 14px;
-    border: 1px solid var(--accent); color: var(--accent); }
-  .choice.primary .go { background: var(--accent); color: #fff; }
+  .enter { margin: 28px 0 24px; }
+  .enter .btn {
+    display: inline-block; padding: 10px 28px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border-color: var(--accent); background: var(--accent); color: #fff;
+  }
+  .enter .btn:hover { background: transparent; color: var(--accent); }
+  @media (max-width: 640px) { .top nav { gap: 6px; } .btn { padding: 6px 10px; } .enter .btn { padding: 10px 28px; } }
   .note { padding: 10px 14px; border-radius: var(--radius); background: var(--note-bg); color: var(--note-ink); font-size: 14px; }
   .links { margin-top: 24px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
   a { color: var(--accent); }
@@ -57,26 +54,22 @@
   <div class="top-in">
     <a class="brand" href="./" data-i18n="nav.brand">Электродоктор</a>
     <nav data-i18n-aria="nav.sections" aria-label="Разделы сайта">
-      <a class="btn on" href="./" aria-current="page" data-i18n="nav.home">Главная</a>
-      <a class="btn" href="app/#/clients" data-i18n="nav.clients">Клиенты</a>
-      <a class="btn" href="app/#/settings" data-i18n="nav.settings">Настройки</a>
-      <a class="btn" href="articles/" data-i18n="nav.info">Информация</a>
-      <a class="btn" href="help.ru.html" data-i18n="nav.help" data-help-link="">Помощь</a>
+      <a class="btn on n-icon" href="./" aria-current="page" data-i18n-aria="nav.home_aria" title="Главная" aria-label="Главная"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></a>
+      <a class="btn n-icon" href="app/#/clients" data-i18n-aria="nav.clients" title="Клиенты" aria-label="Клиенты"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></a>
+      <a class="btn n-icon" href="app/#/settings" data-i18n-aria="nav.settings" title="Настройки" aria-label="Настройки"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg></a>
+      <a class="btn n-icon" href="articles/" data-i18n-aria="nav.info" title="Инфо" aria-label="Инфо"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></a>
+      <a class="btn" href="help.ru.html" data-i18n="nav.help" data-help-link="" data-i18n-aria="nav.help_aria" title="Помощь" aria-label="Помощь">?</a>
       <button type="button" class="btn locale-toggle" data-locale-toggle title="English" aria-label="English">EN</button>
       <button type="button" class="btn theme-toggle" data-theme-toggle title="Тема" aria-label="Тема">◐</button>
     </nav>
   </div>
 </header>
 <div class="wrap">
-  <p class="lead" data-i18n="home.lead">Открытая система поддержки диагностики: анализы и жалобы на входе — прозрачный расчёт — вероятные диагнозы и следующий самый полезный анализ.</p>
+  <h1 data-i18n="home.lead">Путь к здоровью</h1>
 
-  <nav class="choices" data-i18n-aria="home.choices" aria-label="Разделы">
-    <a class="choice primary" href="app/#/clients">
-      <h2 data-i18n="home.app.title">Приложение</h2>
-      <p data-i18n="home.app.body">Кабинет: клиенты, анкеты по этапам, анализы и подсказки расчёта. Данные хранятся только у вас — в браузере или в выбранной папке.</p>
-      <span class="go" data-i18n="home.app.go">Открыть приложение</span>
-    </a>
-  </nav>
+  <p class="enter">
+    <a class="btn" href="app/#/clients" data-i18n="home.enter">Вход</a>
+  </p>
 
   <div class="note" data-i18n="home.note">Исследовательский проект, не медицинское изделие. Не для самодиагностики.</div>
 

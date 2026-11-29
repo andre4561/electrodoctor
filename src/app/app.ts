@@ -175,24 +175,59 @@ function route(): void {
   location.hash = "#/clients";
 }
 
+const ICON_HOME = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>`;
+const ICON_USERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+const ICON_BOOK = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
+const ICON_SLIDERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>`;
+const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
+const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
+
 function renderNav(): void {
   const h = location.hash || "";
-  const n = (href: string, label: string, on: boolean) =>
-    `<a class="btn${on ? " on" : ""}" href="${href}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
+  const n = (href: string, label: string, on: boolean, opts?: { icon?: boolean; title?: string }) => {
+    const title = opts?.title || label;
+    return `<a class="btn${on ? " on" : ""}${opts?.icon ? " n-icon" : ""}" href="${href}"${on ? ' aria-current="page"' : ""} title="${esc(title)}" aria-label="${esc(title)}">${label}</a>`;
+  };
   const w = window as unknown as {
     EDTheme?: { buttonHtml: (c: string) => string };
     EDLocale?: { buttonHtml: (c: string) => string };
   };
   const brand = document.querySelector<HTMLElement>(".brand[data-i18n], a.brand");
   if (brand) brand.textContent = I18n.t("nav.brand", "Электродоктор");
+  const homeAria = I18n.t("nav.home_aria", "Главная");
+  const clientsAria = I18n.t("nav.clients", "Клиенты");
+  const settingsAria = I18n.t("nav.settings", "Настройки");
+  const infoAria = I18n.t("nav.info", "Инфо");
+  const helpAria = I18n.t("nav.help_aria", "Помощь");
+  const savedAria = I18n.t("nav.saved_aria", "Сохранение");
   $("#nav").innerHTML =
-    n("../", I18n.t("nav.home", "Главная"), false) +
-    n("#/clients", I18n.t("nav.clients", "Клиенты"), h.startsWith("#/clients") || h.startsWith("#/client/")) +
-    n("#/settings", I18n.t("nav.settings", "Настройки"), h.startsWith("#/settings")) +
-    n("../articles/", I18n.t("nav.info", "Информация"), false) +
-    n("../" + (I18n.getLocale() === "en" ? "help.en.html" : "help.ru.html"), I18n.t("nav.help", "Помощь"), false) +
+    n("../", ICON_HOME, false, { icon: true, title: homeAria }) +
+    n("#/clients", ICON_USERS, h.startsWith("#/clients") || h.startsWith("#/client/"), { icon: true, title: clientsAria }) +
+    n("#/settings", ICON_SLIDERS, h.startsWith("#/settings"), { icon: true, title: settingsAria }) +
+    n("../articles/", ICON_BOOK, false, { icon: true, title: infoAria }) +
+    n("../" + (I18n.getLocale() === "en" ? "help.en.html" : "help.ru.html"), I18n.t("nav.help", "?"), false, { title: helpAria }) +
+    `<span class="nav-saved" id="nav-saved" title="${esc(savedAria)}" aria-label="${esc(savedAria)}" hidden></span>` +
     (w.EDLocale ? w.EDLocale.buttonHtml("btn locale-toggle") : `<button type="button" class="btn locale-toggle" data-locale-toggle title="English" aria-label="English">EN</button>`) +
     (w.EDTheme ? w.EDTheme.buttonHtml("btn theme-toggle") : `<button type="button" class="btn theme-toggle" data-theme-toggle title="Тема" aria-label="Тема">◐</button>`);
+}
+
+/** Мигающий значок автосохранения в закреплённой шапке. */
+function flashSaved(ok: boolean, tip?: string): void {
+  const el = document.getElementById("nav-saved");
+  if (!el) return;
+  el.hidden = false;
+  el.className = "nav-saved" + (ok ? " ok flash" : " bad");
+  el.title = tip || (ok ? I18n.t("nav.saved_ok", "Сохранено") : I18n.t("nav.saved_fail", "Не сохраняется в браузере"));
+  el.setAttribute("aria-label", el.title);
+  window.setTimeout(() => { el.classList.remove("flash"); }, 700);
+}
+
+const STORE_CHOSEN_KEY = "electrodoctor.store.chosen";
+function storeChosen(): boolean {
+  try { return localStorage.getItem(STORE_CHOSEN_KEY) === "1"; } catch { return false; }
+}
+function markStoreChosen(): void {
+  try { localStorage.setItem(STORE_CHOSEN_KEY, "1"); } catch { /* */ }
 }
 
 // ---------- клиенты ----------
@@ -209,21 +244,25 @@ function renderClients(): void {
   renderNav();
   const all = Object.values(loadAll().clients).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
   const store = Settings.clientFolderStatus();
+  const expTip = I18n.t("clients.export", "Выгрузить всех");
+  const impTip = I18n.t("clients.import", "Загрузить из файла");
   view.innerHTML = `
-    <h1>${esc(I18n.t("clients.title", "Клиенты"))}</h1>
+    <div class="clients-head">
+      <h1 class="clients-title">${esc(I18n.t("clients.title", "Клиенты"))}</h1>
+      <a class="clients-store-link${store.needAttention ? " err" : ""}" href="#/settings/misc">${esc(I18n.t("clients.store.summary", "Хранение данных"))}</a>
+    </div>
     ${storageOk ? "" : `<div class="note">${esc(I18n.t("clients.private"))}</div>`}
-    <p class="muted clients-store-line${store.needAttention ? " err" : ""}">${esc(I18n.t("clients.store.summary", "Хранение данных: {where}", { where: store.label }))}
-      · <a href="#/settings/storage">${esc(I18n.t("clients.store.settings_link", "настроить в Настройки → Хранение"))}</a></p>
-    <div class="bar">
+    <div class="bar clients-bar">
       <input class="search" id="q" type="search" placeholder="${esc(I18n.t("clients.search", "Поиск по имени"))}" aria-label="${esc(I18n.t("clients.search_aria", "Поиск"))}">
       <div class="grp">
-        <button class="btn" id="exp" ${all.length ? "" : "disabled"}>${esc(I18n.t("clients.export", "Выгрузить всех"))}</button>
-        <button class="btn" id="imp">${esc(I18n.t("clients.import", "Загрузить из файла"))}</button>
+        <button class="btn n-icon" id="exp" ${all.length ? "" : "disabled"} title="${esc(expTip)}" aria-label="${esc(expTip)}">${ICON_UP}</button>
+        <button class="btn n-icon" id="imp" title="${esc(impTip)}" aria-label="${esc(impTip)}">${ICON_DOWN}</button>
         <input type="file" id="impfile" accept=".json,application/json" hidden>
         <a class="btn primary" href="#/client/new">${esc(I18n.t("clients.add", "Добавить клиента"))}</a>
       </div>
     </div>
     <div class="card tblwrap" id="list"></div>`;
+  if (!storeChosen()) maybeFirstStoreDialog();
   const draw = () => {
     const q = $<HTMLInputElement>("#q").value.trim().toLowerCase();
     const rows = all.filter(c => !q || displayName(c).toLowerCase().includes(q));
@@ -258,6 +297,35 @@ function renderClients(): void {
       alert(I18n.t("clients.import_ok", "Загружено клиентов: {n}", { n }));
       renderClients();
     } catch (e) { alert(I18n.t("clients.import_err")); }
+  };
+}
+
+/** Первый вход: спросить, где хранить клиентов; потом только ссылка в настройках. */
+function maybeFirstStoreDialog(): void {
+  if (storeChosen() || document.querySelector("[data-first-store]")) return;
+  const ov = document.createElement("div");
+  ov.className = "cv-overlay";
+  ov.setAttribute("data-first-store", "1");
+  ov.innerHTML = `<div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="first-store-title">
+    <div class="cv-head"><b id="first-store-title">${esc(I18n.t("clients.store.first_title", "Где хранить данные клиентов?"))}</b></div>
+    <p class="muted">${esc(I18n.t("clients.store.first_lead", "Можно держать анкеты только в браузере или ещё копировать в папку на компьютере. Позже это можно изменить в Настройки → Прочее."))}</p>
+    <div class="grp first-store-actions">
+      <button type="button" class="btn primary" data-fs="browser">${esc(I18n.t("clients.store.first_browser", "Только в браузере"))}</button>
+      ${FS.supported ? `<button type="button" class="btn" data-fs="folder">${esc(I18n.t("clients.store.first_folder", "Выбрать папку на компьютере"))}</button>` : ""}
+      <button type="button" class="btn" data-fs="skip">${esc(I18n.t("clients.store.first_skip", "Решу позже"))}</button>
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  lockScroll();
+  const close = () => { ov.remove(); unlockScroll(); };
+  const done = () => { markStoreChosen(); close(); if (location.hash === "#/clients" || !location.hash) renderClients(); };
+  ov.querySelector<HTMLButtonElement>('[data-fs="browser"]')!.onclick = () => done();
+  ov.querySelector<HTMLButtonElement>('[data-fs="skip"]')!.onclick = () => done();
+  const folderBtn = ov.querySelector<HTMLButtonElement>('[data-fs="folder"]');
+  if (folderBtn) folderBtn.onclick = async () => {
+    markStoreChosen();
+    close();
+    location.hash = "#/settings/misc";
   };
 }
 
@@ -1060,15 +1128,15 @@ function renderClient(id: string, stepId: string): void {
   const params = step.id === "params";
   const studies = step.id === "studies";
 
+  const expTip = I18n.t("client.export", "Выгрузить");
+  const impTip = I18n.t("client.import", "Загрузить");
   view.innerHTML = `
     <div class="head">
-      <a class="head-back" href="#/clients">${esc(I18n.t("client.back", "← Клиенты"))}</a>
       <h1 id="title">${esc(isNew && !c.values.NAME ? I18n.t("client.new", "Новый клиент") : displayName(c))}</h1>
       <div class="head-actions">
-        <button type="button" class="btn" id="export" ${isNew ? "disabled" : ""}>${esc(I18n.t("client.export", "Выгрузить"))}</button>
-        <button type="button" class="btn" id="import">${esc(I18n.t("client.import", "Загрузить"))}</button>
+        <button type="button" class="btn n-icon" id="export" ${isNew ? "disabled" : ""} title="${esc(expTip)}" aria-label="${esc(expTip)}">${ICON_UP}</button>
+        <button type="button" class="btn n-icon" id="import" title="${esc(impTip)}" aria-label="${esc(impTip)}">${ICON_DOWN}</button>
         <input type="file" id="import-file" accept=".csv,.md,.markdown,.txt,text/csv,text/markdown,text/plain" hidden>
-        <span class="saved" id="saved">${isNew ? esc(I18n.t("client.unsaved", "Ещё не сохранён")) : ""}</span>
       </div>
     </div>
     <div class="steps" role="tablist">${STEPS.map((s, i) => {
@@ -1103,22 +1171,18 @@ function renderClient(id: string, stepId: string): void {
     compute(c);
     const bmi = $<HTMLInputElement>('[data-code="BMI"]'); if (bmi) bmi.value = c.values.BMI == null ? "" : String(c.values.BMI);
     if (!isFilled(null, c.values.NAME) && !getClient(id)) {
-      $("#saved").textContent = I18n.t("client.need_name", "Заполните имя, чтобы сохранить");
+      flashSaved(false, I18n.t("client.need_name", "Заполните имя, чтобы сохранить"));
       return;
     }
     const written = putClient(c);
     delete drafts[id];
     $("#title").textContent = displayName(c);
     ["export", "del"].forEach(b => { const el = document.querySelector<HTMLButtonElement>("#" + b); if (el) el.disabled = false; });
-    const locTag = I18n.getLocale() === "en" ? "en-GB" : "ru-RU";
-    const time = new Date().toLocaleTimeString(locTag, { hour: "2-digit", minute: "2-digit" });
-    $("#saved").textContent = storageOk
-      ? I18n.t("client.saved", "Сохранено {time}", { time })
-      : I18n.t("client.saved_fail", "Не сохраняется в браузере — выгрузите файл");
+    if (!storageOk) flashSaved(false, I18n.t("client.saved_fail", "Не сохраняется в браузере — выгрузите файл"));
+    else flashSaved(true);
     written.then(folder => {
-      if (!$("#saved")) return;
-      if (folder) $("#saved").textContent = I18n.t("client.saved_folder", "Сохранено {time} · в папку", { time });
-      else if (FS.ready() && folderErr) $("#saved").textContent = I18n.t("client.folder_fail", "В папку не записалось: {err}", { err: folderErr });
+      if (folder) flashSaved(true, I18n.t("nav.saved_ok", "Сохранено") + " · " + I18n.t("clients.store.status_folder", "в папке «{name}»", { name: FS.state.name }));
+      else if (FS.ready() && folderErr) flashSaved(false, I18n.t("client.folder_fail", "В папку не записалось: {err}", { err: folderErr }));
     });
     document.querySelectorAll(".step").forEach((el, i) => {
       const p = progress(c, STEPS[i]);
@@ -1681,7 +1745,9 @@ function renderClient(id: string, stepId: string): void {
       const v = b.dataset.v;
       box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b && v !== ""));
       if (box.classList.contains("seg") && v === "") b.classList.add("on");
-      set(box.dataset.choice as string, v === "" ? "" : Number(v));
+      // SEX — строки M/F; yesno/scale — числа
+      const val = v === "" ? "" : (box.classList.contains("sex-seg") || !/^-?\d+(\.\d+)?$/.test(v!) ? v! : Number(v));
+      set(box.dataset.choice as string, val);
       return;
     }
     const tbl = b.closest<HTMLElement>("[data-table]");
@@ -2074,7 +2140,7 @@ function sectionHtml(step: Step, sec: Section, c: Client): string {
   const fields = head + fieldsLayoutHtml(sec.fields, c);
   if (sec.fold && sec.id) return `<div class="sec">${fold(step.id + "." + sec.id, secTitle(step, sec), foldStatusHtml(sec, c), note + fields)}</div>`;
   if (step.id === "general" && sec.title === "Клиент") {
-    return `<div class="sec"><div class="sec-head"><h2>${esc(secTitle(step, sec))}</h2>
+    return `<div class="sec"><div class="sec-head">
       <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button></div>${note}${fields}</div>`;
   }
   if (step.id === "params" && sec.title === "Тело") {
@@ -2187,6 +2253,12 @@ function fieldHtml(f: Field, v: Value | undefined, own?: Norms.Ctx): string {
     case "date":
       ctl = `<input type="date" id="${id}" data-code="${f.code}" value="${esc(v)}">`; break;
     case "select":
+      if (f.code === "SEX") {
+        // М / Ж — как сегментные переключатели, без слова «Пол» в подписи поля
+        ctl = `<span class="seg sex-seg" data-choice="${f.code}" role="group" aria-label="${esc(flabel)}">${(f.options || []).map(([val, t]) =>
+          `<button type="button" data-v="${esc(val)}" class="${s === val ? "on" : ""}">${esc(fieldOpt(f.code, val, t))}</button>`).join("")}</span>`;
+        return `<div class="field sex-field"><div class="ctl">${ctl}</div></div>`;
+      }
       ctl = `<select id="${id}" data-code="${f.code}"><option value="">—</option>${(f.options || []).map(([val, t]) => `<option value="${esc(val)}"${v === val ? " selected" : ""}>${esc(fieldOpt(f.code, val, t))}</option>`).join("")}</select>`; break;
     case "number": {
       ctl = `<input type="number" inputmode="decimal" id="${id}" data-code="${f.code}" value="${esc(v)}"${f.min != null ? ` min="${f.min}"` : ""}${f.max != null ? ` max="${f.max}"` : ""} step="${f.step || "any"}"${f.computed ? ` readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}"` : ""}>${f.computed ? `<span class="unit">${esc(I18n.t("field.auto", "авто"))}</span>` : `<span class="unit">${esc(funit)}</span>`}${Norms.colsHtml(f.code, f.unit || "", v, own)}`;

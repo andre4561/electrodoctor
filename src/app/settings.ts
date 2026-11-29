@@ -216,7 +216,7 @@ const LEGACY_PROVIDERS: ProviderPreset[] = [
   { id: "lmstudio", name: "LM Studio (на своём компьютере)", kind: "local", baseUrl: "http://localhost:1234/v1", model: "", note: "Ключ не нужен. Включите сервер в LM Studio." },
 ];
 
-const STEP_IDS_ALL = ["general", "params", "labs", "studies", "psych", "diagnoses"];
+const STEP_IDS_ALL = ["general", "params", "labs", "studies", "diagnoses"];
 const DOC_STEPS = ["general", "params", "labs", "studies", "diagnoses"];
 const A = (id: string, name: string, steps: string[], prompt: string, section?: string): Agent =>
   ({ id, name, enabled: true, provider: "", model: "", temperature: 0.3, steps, prompt, ...(section ? { section } : {}) });
@@ -363,14 +363,12 @@ export const DEFAULT_AGENTS: Agent[] = [
     `Ты помощник кабинета «Электродоктор». Твоя роль — спокойно собрать анкету: жалобы и базовые сведения, параметры тела, жизненные показатели и данные осмотра. Ты не врач на приёме: не ставь диагноз, не назначай лечение и дозировки, не пугай. Уточняй недостающее простыми словами. Человек может открыть чат с вкладки «Общее» или «Параметры» — это подскажут ниже; заполнять можно поля обеих вкладок.
 
 Дополнительно к общим правилам формата ответа:
-4. Неизвестное или то, чему нет кода — в COMPLAINTS_OTHER, NOTES или GEN_NOTES текстом; новые коды не выдумывай. Таблицу генетических тестов (GEN_TESTS) не заполняй через этот чат.
-5. Для жалобы «боль в груди»: сначала PAIN_CHEST=1, затем атрибуты (PRESSING, STABBING, IRRAD_LARM, EXERTION, RELIEF_REST) и PAIN_CHEST_NRS 0–100, описание — PAIN_CHEST_NOTE.
-6. Интенсивность боли: если человек сказал «6 из 10» — пиши 60 в шкале 0–100.
-7. Давление: если человек сказал «120 на 80» — BP_SYS=120, BP_DIA=80.
-8. Рост обычно в см (170), вес в кг. Если назвали рост в метрах (1,7) — переведи в см (170).
-9. Пункты осмотра — только коды из списка полей ниже (из справочника Настройки → Осмотр).
-10. Если новых правок нет — "set": [], "clear": []. Всё равно заполни "say".
-11. Не копируй в анкету ФИО из документов, адреса, телефоны — для имени достаточно псевдонима, если человек его дал.`),
+4. Неизвестное или то, чему нет кода — в NOTES или GEN_NOTES текстом; новые коды не выдумывай. Таблицу генетических тестов (GEN_TESTS) не заполняй через этот чат.
+5. Давление: если человек сказал «120 на 80» — BP_SYS=120, BP_DIA=80.
+6. Рост обычно в см (170), вес в кг. Если назвали рост в метрах (1,7) — переведи в см (170).
+7. Пункты осмотра — только коды из списка полей ниже (из справочника Настройки → Осмотр).
+8. Если новых правок нет — "set": [], "clear": []. Всё равно заполни "say".
+9. Не копируй в анкету ФИО из документов, адреса, телефоны — для имени достаточно псевдонима, если человек его дал.`),
   // врачи — по разделам диагнозов (Настройки → Диагнозы)
   D("cardiologist", "Кардиолог", "кардиолог", "cardio", "давление, пульс, липидный профиль, маркеры воспаления, сердечно-сосудистые риски"),
   D("pulmonologist", "Пульмонолог", "пульмонолог", "pulmo", "дыхание, кашель, одышка, сатурация, воспалительные маркеры"),
@@ -626,28 +624,27 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
     location.replace(location.hash.replace(/^#\/settings\/labs/, "#/settings/weights"));
     return;
   }
-  const t = tab === "agents" ? "agents" : tab === "storage" ? "storage" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "formula" ? "formula" : tab === "council" ? "council" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
+  // старый #/settings/storage → Прочее; #/settings/council → врачи
+  if (tab === "storage") { location.replace("#/settings/misc"); return; }
+  if (tab === "council") { location.replace("#/settings/agents"); return; }
+  const t = tab === "agents" ? "agents" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "formula" ? "formula" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
   view.innerHTML = `
-    <h1>${esc(I18n.t("set.title", "Настройки"))}</h1>
-    <p class="muted set-lead">${esc(whereText())} ${esc(I18n.t("set.lead.key", "Ключ API отправляется только своему провайдеру."))} <a href="#/settings/storage">${esc(I18n.t("set.lead.storage", "Где хранить →"))}</a></p>
+    <h1 class="set-title">${esc(I18n.t("set.title", "Настройки"))}</h1>
     <div class="set">
       <aside class="set-side" aria-label="${esc(I18n.t("set.side", "Разделы настроек"))}">
         <a class="set-tab${t === "providers" ? " on" : ""}" href="#/settings/providers">${esc(I18n.t("set.tab.providers", "Провайдеры"))}</a>
         <a class="set-tab${t === "agents" ? " on" : ""}" href="#/settings/agents">${esc(I18n.t("set.tab.agents", "Врачи"))}</a>
-        <a class="set-tab${t === "council" ? " on" : ""}" href="#/settings/council">${esc(I18n.t("set.tab.council", "Консилиум"))}</a>
         <a class="set-tab${t === "weights" ? " on" : ""}" href="#/settings/weights">${esc(I18n.t("set.tab.weights", "Нормы и веса"))}</a>
         <a class="set-tab${t === "exam" ? " on" : ""}" href="#/settings/exam">${esc(I18n.t("set.tab.exam", "Осмотр"))}</a>
         <a class="set-tab${t === "diagnoses" ? " on" : ""}" href="#/settings/diagnoses">${esc(I18n.t("set.tab.diagnoses", "Диагнозы"))}</a>
         <a class="set-tab${t === "formula" ? " on" : ""}" href="#/settings/formula">${esc(I18n.t("set.tab.formula", "Формула"))}</a>
         <a class="set-tab${t === "lang" ? " on" : ""}" href="#/settings/lang">${esc(I18n.t("set.tab.lang", "Язык"))}</a>
-        <a class="set-tab${t === "storage" ? " on" : ""}" href="#/settings/storage">${esc(I18n.t("set.tab.storage", "Хранение"))}</a>
         <a class="set-tab${t === "misc" ? " on" : ""}" href="#/settings/misc">${esc(I18n.t("set.tab.misc", "Прочее"))}</a>
       </aside>
       <section class="set-main" id="setmain"></section>
     </div>`;
   const main = q(view, "#setmain");
   const redraw = () => render(view, t, steps);
-  if (t === "storage") { drawStorage(main, redraw); return; }
   if (t === "formula") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     drawFormula(main); return;
@@ -656,7 +653,7 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     drawLang(main); return;
   }
-  if (t === "misc") { drawMisc(main); return; }
+  if (t === "misc") { drawMisc(main, redraw); return; }
   if (t === "exam") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     SetExams.draw(main); return;
@@ -664,10 +661,6 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
   if (t === "diagnoses") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     Dx.draw(main); return;
-  }
-  if (t === "council") {   // пока пусто
-    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.council", "Консилиум"))}</h2></div><div class="card"><p class="muted">${esc(I18n.t("set.head.council_stub", "Раздел в разработке."))}</p></div>`;
-    return;
   }
   if (t === "weights") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
@@ -732,12 +725,14 @@ function drawProviders(main: HTMLElement, focus = ""): void {
   main.querySelectorAll<HTMLElement>("[data-prov]").forEach(box => {
     const id = box.dataset.prov!;
     const p = list.find(x => x.id === id)!;
+    const details = box.closest<HTMLDetailsElement>("details");
+    const enSw = details?.querySelector<HTMLInputElement>(".fold-trail [name=enabled]");
     const store = () => {
       const st = load();
       const prev = st.providers[id] || {};
       const c: ProviderConf = {
         ...prev,
-        enabled: q<HTMLInputElement>(box, "[name=enabled]").checked,
+        enabled: !!(enSw || box.querySelector<HTMLInputElement>("[name=enabled]"))?.checked,
         apiKey: q<HTMLInputElement>(box, "[name=apiKey]").value.trim(),
         baseUrl: q<HTMLInputElement>(box, "[name=baseUrl]").value.trim(),
         model: q<HTMLInputElement>(box, "[name=model]").value.trim(),
@@ -753,7 +748,7 @@ function drawProviders(main: HTMLElement, focus = ""): void {
       const cr = box.querySelector<HTMLElement>("[data-conn]"); if (cr) cr.innerHTML = connHtml(c);
       st.providers[id] = c;
       save(st);
-      const status = box.closest("details")?.querySelector(".fold-status");
+      const status = details?.querySelector(".fold-status");
       if (status) status.innerHTML = provStatus(p, c);
       savedFlash(box.querySelector(".set-saved"));
       const cnt = main.querySelector("#provcount");
@@ -766,9 +761,11 @@ function drawProviders(main: HTMLElement, focus = ""): void {
       const need = p.kind !== "local" && !M.isLocalUrl(url);
       row.hidden = !need;
     };
+    details?.querySelector(".fold-trail")?.addEventListener("click", ev => ev.stopPropagation());
     box.querySelectorAll("input").forEach(i => i.addEventListener("change", () => { store(); syncKeyRow(); }));
     // включили или выключили — перестраиваем список, блок едет на своё место и остаётся на виду
-    q<HTMLInputElement>(box, "[name=enabled]").addEventListener("change", () => {
+    if (enSw) enSw.addEventListener("change", () => {
+      store();
       try { localStorage.setItem("electrodoctor.fold.prov-" + id, "1"); } catch (e) { /* не страшно */ }
       window.setTimeout(() => drawProviders(main, id), 220);
     });
@@ -866,13 +863,8 @@ const provCount = (n: number) => n
 function provStatus(p: ProviderPreset, c: ProviderConf): string {
   if (!c.enabled) return I18n.t("set.prov.off", "выключен");
   if (isReady(p, c)) {
-    const k = c.check;
-    const conn = !k
-      ? `<span class="conn"><i class="dot"></i>${esc(I18n.t("set.prov.conn.unchecked", "связь не проверена"))}</span>`
-      : k.ok
-        ? `<span class="conn ok"><i class="dot"></i>${esc(I18n.t("set.prov.conn.ok", "связь есть"))}</span>`
-        : `<span class="conn bad"><i class="dot"></i>${esc(I18n.t("set.prov.conn.bad", "нет связи"))}</span>`;
-    return `${esc(I18n.t("set.prov.on", "включён"))} · ${conn}${c.model ? " · " + esc(c.model) : ""}`;
+    // в шапке — только модель; статус связи живёт рядом с кнопкой проверки
+    return c.model ? esc(c.model) : `<span class="muted">${esc(I18n.t("set.prov.on", "включён"))}</span>`;
   }
   const miss = !c.baseUrl
     ? I18n.t("set.prov.miss.url", "нет адреса")
@@ -896,8 +888,7 @@ function providerBlock(s: Settings, p: ProviderPreset): string {
   const body = `<div class="set-form" data-prov="${esc(p.id)}">
     ${note ? `<p class="muted">${esc(note)}</p>` : ""}
     ${tpls}
-    <div class="set-row"><span>${esc(enabledLbl)}</span><span>${switchHtml("enabled", c.enabled, enabledLbl)}</span></div>
-    <div class="set-row"><span>${esc(I18n.t("set.prov.conn.label", "Связь с провайдером"))}<small class="err" data-connerr>${esc(c.check && !c.check.ok ? c.check.msg || "" : "")}</small></span><span class="mp-row"><span data-conn>${connHtml(c)}</span><button type="button" class="btn" data-act="check">${esc(I18n.t("set.prov.conn.check", "Проверить связь"))}</button></span></div>
+    <div class="set-row"><span><small class="err" data-connerr>${esc(c.check && !c.check.ok ? c.check.msg || "" : "")}</small></span><span class="mp-row"><span data-conn>${connHtml(c)}</span><button type="button" class="btn" data-act="check">${esc(I18n.t("set.prov.conn.check", "Проверить связь"))}</button>${custom ? `<button class="btn danger" type="button" data-act="del">${esc(I18n.t("set.prov.del", "Удалить"))}</button>` : ""}</span></div>
     ${custom ? `<label class="set-row"><span>${esc(I18n.t("set.prov.name_lbl", "Название"))}</span><input type="text" name="pname" value="${esc(c.name || "")}"></label>` : ""}
     ${p.kind === "local" ? "" : `<label class="set-row" data-keyrow${wantKey ? "" : " hidden"}><span>${esc(I18n.t("set.prov.key", "Ключ API"))}${p.keyUrl ? ` <a href="${esc(p.keyUrl)}" target="_blank" rel="noopener" data-keylink>${esc(keyLink)}</a>` : `<a href="#" target="_blank" rel="noopener" data-keylink hidden>${esc(keyLink)}</a>`}</span>
       <span class="ctl"><input type="password" name="apiKey" value="${esc(c.apiKey)}" autocomplete="off" spellcheck="false"${Store.state.locked ? ` disabled placeholder="${esc(I18n.t("set.prov.key_locked", "зашифрован — введите пароль"))}"` : ""}><button class="btn" type="button" data-act="show">${esc(I18n.t("set.prov.show", "Показать"))}</button></span></label>`}
@@ -907,9 +898,11 @@ function providerBlock(s: Settings, p: ProviderPreset): string {
     <label class="set-row"><span>${esc(I18n.t("set.prov.url", "Адрес API"))}</span><input type="text" name="baseUrl" value="${esc(c.baseUrl)}" spellcheck="false" placeholder="https://…"></label>
     <div class="set-row"><span>${esc(I18n.t("set.prov.model", "Модель по умолчанию"))}<small data-mstat class="muted">${esc(modelsStatus(c))}</small></span>
       <span class="mp-row">${M.pickerHtml("model", c.model, c.models, I18n.t("set.prov.model_ph", "название модели у провайдера"))}<button type="button" class="btn" data-act="models">${esc(c.models ? I18n.t("set.prov.models.refresh", "Обновить список") : I18n.t("set.prov.models.load", "Загрузить список моделей"))}</button></span></div>
-    <div class="set-foot"><span class="set-saved ok"></span>${custom ? `<button class="btn danger" type="button" data-act="del">${esc(I18n.t("set.prov.del", "Удалить"))}</button>` : ""}</div>
+    <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
-  return fold("prov-" + p.id, custom ? (c.name || customProvName()) : provName(p), provStatus(p, c), body);
+  return fold("prov-" + p.id, custom ? (c.name || customProvName()) : provName(p), provStatus(p, c), body, {
+    trail: switchHtml("enabled", c.enabled, enabledLbl),
+  });
 }
 
 function drawAgents(main: HTMLElement, steps: StepInfo[]): void {
@@ -919,18 +912,33 @@ function drawAgents(main: HTMLElement, steps: StepInfo[]): void {
   if (focusId) {
     try { localStorage.setItem("electrodoctor.fold.agent-" + focusId, "1"); } catch (e) { /* */ }
   }
+  const def = s.agentDefaults || { provider: "", model: "" };
+  const dp = provs.find(x => x.id === def.provider);
+  const sharedStatus = dp
+    ? (isReady(dp, providerConf(s, dp))
+      ? esc(provName(dp))
+      : `<span class="err">${esc(provName(dp))} ${esc(I18n.t("set.agents.err.not_ready", "не настроен"))}</span>`)
+    : `<span class="muted">${esc(I18n.t("set.agents.shared_none", "Общий — не выбран"))}</span>`;
+  const rt = recognizerRuntime(s);
+  const recStatus = rt.preset
+    ? (rt.conf && isReady(rt.preset, rt.conf)
+      ? esc(provName(rt.preset))
+      : `<span class="err">${esc(provName(rt.preset))} ${esc(I18n.t("set.agents.err.not_ready", "не настроен"))}</span>`)
+    : `<span class="muted">${esc(I18n.t("set.agents.shared_none", "Общий — не выбран"))}</span>`;
   main.innerHTML = `
     <div class="set-head"><h2>${esc(I18n.t("set.head.agents", "Врачи"))}</h2><span class="muted" id="agentcount">${esc(I18n.t("set.agents.enabled", "{on} из {total} включены", { on: s.agents.filter(a => a.enabled).length, total: s.agents.length }))}</span></div>
+    <div class="set-list set-agent-top">
+      ${fold("agent-shared", I18n.t("set.agents.shared_title", "Общий провайдер"), sharedStatus, sharedDialogForm(s, provs))}
+      ${fold("agent-rec", I18n.t("set.agents.rec.title", "Распознавание анализов"), recStatus, recognizerDialogForm(s, provs))}
+    </div>
     <div class="grp set-add">
-      <button class="btn" type="button" id="openshared">${esc(I18n.t("set.agents.shared_btn", "Общий провайдер"))}</button>
-      <button class="btn" type="button" id="openrec">${esc(I18n.t("set.agents.rec.btn", "Распознавание анализов"))}</button>
       <button class="btn" id="addagent">${esc(I18n.t("set.agents.add", "Добавить агента"))}</button>
       <button class="btn" id="resetagents">${esc(I18n.t("set.agents.reset", "Вернуть стандартных"))}</button>
     </div>
     ${agentGroups(s, provs, steps)}`;
 
-  q<HTMLButtonElement>(main, "#openshared").onclick = () => openSharedProviderDialog(() => drawAgents(main, steps));
-  q<HTMLButtonElement>(main, "#openrec").onclick = () => openRecognizerDialog(() => drawAgents(main, steps));
+  bindSharedPanel(main, () => drawAgents(main, steps));
+  bindRecognizerPanel(main, () => drawAgents(main, steps));
 
   main.querySelectorAll<HTMLElement>("[data-agent]").forEach(box => {
     const id = box.dataset.agent!;
@@ -1019,10 +1027,10 @@ const sharedProvLabel = (dp?: ProviderPreset) => dp
 
 function agentStatus(a: Agent, provs: ProviderPreset[], s: Settings): string {
   const r = agentRuntime(s, a);
-  const tag = r.shared ? I18n.t("set.agents.tag_shared", "общий") + " · " : "";
   if (!r.preset) return `<span class="err">${esc(r.shared ? I18n.t("set.agents.err.shared_unset", "общий провайдер не выбран") : I18n.t("set.agents.err.unset", "провайдер не выбран"))}</span>`;
   const nm = provName(r.preset);
-  // модель в шапке не показываем — только «общий» и провайдер; вкл/выкл — переключатель справа
+  const tag = r.shared ? I18n.t("set.agents.tag_shared", "общий") + " · " : "";
+  // в шапке после имени — провайдер (модель смотрят внутри панели)
   return isReady(r.preset, r.conf!)
     ? `${esc(tag)}${esc(nm)}`
     : `<span class="err">${esc(tag)}${esc(nm)} ${esc(I18n.t("set.agents.err.not_ready", "не настроен"))}</span>`;
@@ -1105,68 +1113,55 @@ function openSettingsOverlay(title: string, render: (dialog: HTMLElement) => voi
   paint();
 }
 
-function openSharedProviderDialog(onClose: () => void): void {
-  openSettingsOverlay(I18n.t("set.agents.shared_title", "Общий провайдер для агентов"), body => {
-    const s = load();
-    const provs = allProviders(s);
-    body.innerHTML = sharedDialogForm(s, provs);
-    const sh = q<HTMLElement>(body, "[data-shared]");
-    const store = (redraw: boolean) => {
-      const st = load();
-      st.agentDefaults = {
-        provider: q<HTMLSelectElement>(sh, "[name=provider]").value,
-        model: q<HTMLInputElement>(sh, "[name=model]").value.trim(),
-      };
-      save(st);
-      if (redraw) {
-        const dlg = body.closest(".cv-dialog") as any;
-        dlg?._repaint?.();
-      } else savedFlash(sh.querySelector(".set-saved"));
+function bindSharedPanel(main: HTMLElement, redraw: () => void): void {
+  const sh = main.querySelector<HTMLElement>("[data-shared]");
+  if (!sh) return;
+  const store = (full: boolean) => {
+    const st = load();
+    st.agentDefaults = {
+      provider: q<HTMLSelectElement>(sh, "[name=provider]").value,
+      model: q<HTMLInputElement>(sh, "[name=model]").value.trim(),
     };
-    sh.querySelectorAll("input, select").forEach(i => i.addEventListener("change", () => {
-      store((i as HTMLElement).matches("[name=provider]"));
-    }));
-    M.bindPicker(sh.querySelector<HTMLElement>("[data-mp]")!, () => {
-      const pid = q<HTMLSelectElement>(sh, "[name=provider]").value;
-      const pr = allProviders(load()).find(x => x.id === pid);
-      return pr ? providerConf(load(), pr).models : undefined;
-    });
-    const clr = sh.querySelector<HTMLButtonElement>("button[data-act=clearown]");
-    if (clr) clr.onclick = () => {
-      const st = load();
-      const own = st.agents.filter(a => a.provider || a.model).length;
-      if (!own || !confirm(I18n.t("set.agents.clear_own_confirm", "Убрать свои провайдеры и модели у агентов ({n}) — все будут работать на общем?", { n: own }))) return;
-      for (const a of st.agents) { a.provider = ""; a.model = ""; }
-      save(st);
-      const dlg = body.closest(".cv-dialog") as any;
-      dlg?._repaint?.();
-    };
-  }, onClose);
+    save(st);
+    if (full) redraw();
+    else savedFlash(sh.querySelector(".set-saved"));
+  };
+  sh.querySelectorAll("input, select").forEach(i => i.addEventListener("change", () => {
+    store((i as HTMLElement).matches("[name=provider]"));
+  }));
+  M.bindPicker(sh.querySelector<HTMLElement>("[data-mp]")!, () => {
+    const pid = q<HTMLSelectElement>(sh, "[name=provider]").value;
+    const pr = allProviders(load()).find(x => x.id === pid);
+    return pr ? providerConf(load(), pr).models : undefined;
+  });
+  const clr = sh.querySelector<HTMLButtonElement>("button[data-act=clearown]");
+  if (clr) clr.onclick = () => {
+    const st = load();
+    const own = st.agents.filter(a => a.provider || a.model).length;
+    if (!own || !confirm(I18n.t("set.agents.clear_own_confirm", "Убрать свои провайдеры и модели у агентов ({n}) — все будут работать на общем?", { n: own }))) return;
+    for (const a of st.agents) { a.provider = ""; a.model = ""; }
+    save(st);
+    redraw();
+  };
 }
 
-function openRecognizerDialog(onClose: () => void): void {
-  openSettingsOverlay(I18n.t("set.agents.rec.title", "Распознавание анализов по фото"), body => {
-    const s = load();
-    const provs = allProviders(s);
-    body.innerHTML = recognizerDialogForm(s, provs);
-    const rb = q<HTMLElement>(body, "[data-recognizer]");
-    rb.querySelectorAll("input, select").forEach(i => i.addEventListener("change", () => {
-      const st = load();
-      st.recognizer = {
-        provider: q<HTMLSelectElement>(rb, "[name=provider]").value,
-        model: q<HTMLInputElement>(rb, "[name=model]").value.trim(),
-      };
-      save(st);
-      if ((i as HTMLElement).matches("[name=provider]")) {
-        const dlg = body.closest(".cv-dialog") as any;
-        dlg?._repaint?.();
-      } else savedFlash(rb.querySelector(".set-saved"));
-    }));
-    M.bindPicker(rb.querySelector<HTMLElement>("[data-mp]")!, () => {
-      const r = recognizerRuntime(load());
-      return r.conf ? r.conf.models : undefined;
-    });
-  }, onClose);
+function bindRecognizerPanel(main: HTMLElement, redraw: () => void): void {
+  const rb = main.querySelector<HTMLElement>("[data-recognizer]");
+  if (!rb) return;
+  rb.querySelectorAll("input, select").forEach(i => i.addEventListener("change", () => {
+    const st = load();
+    st.recognizer = {
+      provider: q<HTMLSelectElement>(rb, "[name=provider]").value,
+      model: q<HTMLInputElement>(rb, "[name=model]").value.trim(),
+    };
+    save(st);
+    if ((i as HTMLElement).matches("[name=provider]")) redraw();
+    else savedFlash(rb.querySelector(".set-saved"));
+  }));
+  M.bindPicker(rb.querySelector<HTMLElement>("[data-mp]")!, () => {
+    const r = recognizerRuntime(load());
+    return r.conf ? r.conf.models : undefined;
+  });
 }
 // Агенты: помощник анкеты, общие роли, врачи (по карте раздел → агенты)
 function agentGroups(s: Settings, provs: ProviderPreset[], steps: StepInfo[]): string {
@@ -1233,8 +1228,10 @@ function agentBlock(a: Agent, provs: ProviderPreset[], s: Settings, steps: StepI
   const mh = agentModelHint(s, provs, a.provider);
   const mp = provs.find(x => x.id === (a.provider || def.provider));
   const enabledAria = I18n.t("set.prov.enabled", "Включён");
+  const delTip = I18n.t("set.agents.del", "Удалить агента");
+  const delBtn = `<button type="button" class="btn n-icon agent-del" data-act="del" title="${esc(delTip)}" aria-label="${esc(delTip)}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>`;
   const body = `<div class="set-form" data-agent="${esc(a.id)}">
-    <label class="set-row"><span>${esc(I18n.t("set.agents.name", "Название"))}</span><input type="text" name="name" value="${esc(a.name)}"></label>
+    <div class="set-row"><span>${esc(I18n.t("set.agents.name", "Название"))}</span><span class="ctl agent-name-row"><input type="text" name="name" value="${esc(a.name)}">${delBtn}</span></div>
     <label class="set-row"><span>${esc(I18n.t("set.agents.provider", "Провайдер"))}</span><select name="provider" class="prov-sel${mh.ready ? " ready" : ""}">${opts}</select></label>
     <div class="set-row"><span>${esc(I18n.t("set.agents.model", "Модель"))}</span>${M.pickerHtml("model", a.model, mp ? providerConf(s, mp).models : undefined, mh.placeholder)}</div>
     <label class="set-row"><span>${esc(I18n.t("set.agents.temp", "Температура"))} <span class="muted">${esc(I18n.t("set.agents.temp_hint", "(0 — строго, 1 — свободнее)"))}</span></span><input type="number" name="temperature" min="0" max="2" step="0.1" value="${esc(a.temperature)}"></label>
@@ -1245,7 +1242,7 @@ function agentBlock(a: Agent, provs: ProviderPreset[], s: Settings, steps: StepI
       ${a.id === "endocrinologist" ? `<button type="button" class="btn" data-edit="examMap">${esc(I18n.t("set.agents.exam_map", "Карта обследования"))}</button>` : ""}
       <button type="button" class="btn" data-edit="protocols">${esc(I18n.t("set.agents.protocols", "Протоколы осмотра"))}</button>
     </span></div>
-    <div class="set-foot"><span class="set-saved ok"></span><button class="btn danger" type="button" data-act="del">${esc(I18n.t("set.agents.del", "Удалить агента"))}</button></div>
+    <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
   return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, provs, s), body, {
     trail: switchHtml("enabled", a.enabled, enabledAria),
@@ -1336,20 +1333,13 @@ export function bindGate(root: HTMLElement, after: () => void): void {
   };
 }
 
-function articlesCssStatusText(): string {
-  return load().articlesCss
-    ? I18n.t("set.misc.css_own", "Свой CSS в этом браузере.")
-    : I18n.t("set.misc.css_base", "Исходный CSS из репозитория.");
-}
-
 function openArticlesCssEditor(onDone: () => void): void {
   const own = load().articlesCss || "";
   const ov = document.createElement("div");
   ov.className = "cv-overlay";
   ov.innerHTML = `<div class="cv-dialog articles-css-dlg" role="dialog" aria-modal="true" aria-labelledby="articles-css-title">
-    <div class="cv-head"><b id="articles-css-title">${esc(I18n.t("set.misc.css", "Стили статей"))}</b>
+    <div class="cv-head"><b id="articles-css-title">${esc(I18n.t("set.misc.css", "CSS"))}</b>
       <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close", "Закрыть"))}">✕</button></div>
-    <p class="muted small">${esc(I18n.t("set.misc.css_dlg_lead", "Правки только в этом браузере. Для всех посетителей меняйте docs/assets/articles.css в репозитории и выгружайте сайт. Кабинет этими стилями не трогаем."))}</p>
     <textarea class="articles-css" spellcheck="false" disabled>${esc(I18n.t("set.misc.css_loading", "Загрузка…"))}</textarea>
     <p class="muted small" data-css-hint></p>
     <div class="grp">
@@ -1541,13 +1531,16 @@ function drawLang(main: HTMLElement): void {
     const builtin = I18n.builtinDict(loc);
     const eff = I18n.effectiveDict(loc);
     const ownCount = Object.keys(load().i18n?.[loc] || {}).length;
-    const chips = I18n.LOCALE_IDS.map(id =>
-      `<a class="dx-chip${id === loc ? " on" : ""}" href="#/settings/lang/${id}">${esc(I18n.LOCALE_LABEL[id])}</a>`
-    ).join("");
+    const chips = I18n.LOCALE_IDS.map(id => {
+      const code = id.toUpperCase();
+      const name = I18n.LOCALE_LABEL[id];
+      return `<a class="dx-chip lang-chip${id === loc ? " on" : ""}" href="#/settings/lang/${id}" title="${esc(name)}" aria-label="${esc(name)}">${esc(code)}</a>`;
+    }).join("");
     const text = langDictText(eff);
-    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.lang", "Язык"))}</h2><span class="muted">${esc(I18n.t("set.head.lang_note"))}</span></div>
-      <p class="muted">${esc(I18n.t("set.lang.lead", "Словарь подписей для выписки и (позже) интерфейса — один JSON на язык. Скопируйте целиком в переводчик или ИИ, вставьте обратно и сохраните. Ключи не переименовывайте. Переключатель языка интерфейса — отдельным шагом."))}</p>
+    main.innerHTML = `<div class="set-head">
+      <h2>${esc(I18n.t("set.head.lang", "Язык"))}</h2>
       <div class="dx-chips" role="tablist" aria-label="${esc(I18n.t("set.lang.dicts", "Словарь"))}">${chips}</div>
+    </div>
       <div class="card i18n-card">
         <div class="grp">
           <button type="button" class="btn primary" data-i18n-save>${esc(I18n.t("set.lang.save", "Сохранить"))}</button>
@@ -1605,35 +1598,66 @@ function drawLang(main: HTMLElement): void {
   paint();
 }
 
-function drawMisc(main: HTMLElement): void {
+function drawMisc(main: HTMLElement, redraw: () => void): void {
   const paint = () => {
-    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.misc", "Прочее"))}</h2></div>
-    <div class="card store-card">
+    const st = Store.state;
+    const nowFolder = I18n.t("set.store.now_folder", "в папке «{name}», файл {file}", { name: st.folderName, file: Store.FILE })
+      + (st.loaded ? "" : ' — <span class="err">' + esc(I18n.t("set.store.no_access", "нет доступа")) + "</span>");
+    const folderCard = `<div class="card store-card">
+      <h2>${esc(I18n.t("set.store.where_title", "Где хранить настройки"))}</h2>
+      <p class="muted">${esc(I18n.t("set.store.where_lead", "Провайдеры, ключи API, агенты — всё, что есть в настройках, хранится одним файлом у вас. На сервер ничего не уходит."))}</p>
+      <p><b>${esc(I18n.t("set.store.now", "Сейчас:"))}</b> ${st.where === "folder" ? nowFolder : esc(I18n.t("set.store.now_browser", "в этом браузере"))}.</p>
+      ${Store.folderSupported ? `<div class="grp">
+        <button type="button" class="btn primary" data-st="folder">${esc(st.where === "folder"
+          ? I18n.t("set.store.pick_other", "Выбрать другую папку")
+          : I18n.t("set.store.pick", "Хранить в папке на компьютере"))}</button>
+        ${st.where === "folder" && !st.loaded ? `<button type="button" class="btn" data-gate="grant">${esc(I18n.t("set.gate.grant", "Разрешить доступ к папке"))}</button>` : ""}
+        ${st.where === "folder" ? `<button type="button" class="btn" data-st="browser">${esc(I18n.t("set.store.to_browser", "Хранить в браузере"))}</button>` : ""}
+      </div>
+      <p class="muted small">${esc(I18n.t("set.store.folder_hint", "В папке настройки переживут очистку браузера, и их легко перенести на другой компьютер. После перезапуска браузер может один раз спросить разрешение на доступ к папке. Выберите отдельную папку — не ту, где лежат клиенты."))}</p>`
+      : `<p class="muted">${esc(I18n.t("set.store.no_fs", "Этот браузер не умеет работать с папками на компьютере — нужен Chrome, Edge, Яндекс.Браузер или Opera. Настройки можно переносить файлом (ниже)."))}</p>`}
+    </div>`;
+    const encLabel = I18n.t("set.store.enc_label", "Шифровать ключи API");
+    const encCard = `<div class="card store-card">
+      <h2>${esc(I18n.t("set.store.enc_title", "Шифрование ключей паролем"))}</h2>
+      <div class="set-row"><span>${esc(encLabel)}<small>${esc(I18n.t("set.store.enc_hint", "если кто-то получит доступ к компьютеру или папке, ключи без пароля бесполезны"))}</small></span><span>${switchHtml("enc", st.encrypted, encLabel)}</span></div>
+      <form class="enc-form" data-enc-on hidden>
+        <p class="muted small">${esc(I18n.t("set.store.enc_note", "Пароль нигде не сохраняется. После перезагрузки страницы кабинет попросит его снова. Если пароль забыть, ключи придётся ввести заново."))}</p>
+        <div class="grp"><input type="password" name="p1" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}" aria-label="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}"><input type="password" name="p2" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}" aria-label="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}"><button type="submit" class="btn primary">${esc(I18n.t("set.store.enc_go", "Зашифровать"))}</button><button type="button" class="btn" data-enc-cancel>${esc(I18n.t("common.cancel", "Отмена"))}</button></div>
+      </form>
+      ${st.locked ? `<p class="muted small">${esc(I18n.t("set.store.enc_locked", "Сейчас ключи закрыты — введите пароль на вкладке «Провайдеры» или здесь:"))}</p>${gateHtml()}` : ""}
+      <div class="err" data-enc-err></div>
+    </div>`;
+    const fileCard = `<div class="card store-card">
+      <h2>${esc(I18n.t("set.store.file_title", "Перенос настроек файлом"))}</h2>
+      <p class="muted">${esc(I18n.t("set.store.file_lead", "Чтобы перенести настройки на другой компьютер, в другой браузер или в будущее приложение.") + (st.encrypted ? I18n.t("set.store.file_enc", " Ключи в файле останутся зашифрованными — понадобится тот же пароль.") : ""))}</p>
+      <p class="muted small">${esc(I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов и осмотр, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."))}</p>
+      <div class="grp"><button type="button" class="btn" data-st="export">${esc(I18n.t("set.store.export", "Сохранить настройки в файл"))}</button><label class="btn">${esc(I18n.t("set.store.import", "Загрузить из файла"))}<input type="file" data-st-import accept=".json,application/json" hidden></label></div>
+    </div>`;
+    const countersCard = `<div class="card store-card">
       <h2>${esc(I18n.t("set.misc.counters", "Счётчики сайта"))}</h2>
       <p class="muted">${esc(I18n.t("set.misc.counters_lead", "Яндекс.Метрику, Google Analytics и другой код шапки вставляйте в docs/assets/site-inject.html в репозитории (или на хостинге), затем выгружайте сайт. Из кабинета это не пишется — на статическом хосте нет защиты от правок гостей."))}</p>
-    </div>
-    <div class="card store-card">
-      <h2>${esc(I18n.t("set.misc.css", "Стили статей"))}</h2>
-      <p class="muted">${esc(I18n.t("set.misc.css_lead", "CSS страниц статей и шапки. Правки здесь — только в этом браузере; для всех посетителей меняйте docs/assets/articles.css в репозитории."))}</p>
-      <p class="muted small" data-css-status>${esc(articlesCssStatusText())}</p>
-      <div class="grp">
-        <button type="button" class="btn primary" data-css="edit">${esc(I18n.t("set.misc.css_edit", "Редактировать"))}</button>
-        <button type="button" class="btn" data-css="reset-card"${load().articlesCss ? "" : " disabled"}>${esc(I18n.t("set.misc.css_reset", "Сбросить к исходному"))}</button>
+    </div>`;
+    const cssCard = `<div class="card store-card">
+      <div class="misc-css-row">
+        <h2>${esc(I18n.t("set.misc.css", "CSS"))}</h2>
+        <button type="button" class="btn n-icon" data-css="edit" title="${esc(I18n.t("set.misc.css_edit", "Редактировать"))}" aria-label="${esc(I18n.t("set.misc.css_edit", "Редактировать"))}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button>
+        <button type="button" class="btn n-icon" data-css="reset-card"${load().articlesCss ? "" : " disabled"} title="${esc(I18n.t("set.misc.css_reset", "Сбросить к исходному"))}" aria-label="${esc(I18n.t("set.misc.css_reset", "Сбросить к исходному"))}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
         <span class="muted" data-css-flash></span>
       </div>
-    </div>
-    <div class="card store-card">
-      <h2>${esc(I18n.t("set.misc.audit", "Аудит проекта"))}</h2>
-      <p class="muted">${esc(I18n.t("set.misc.audit_lead", "Проверка кода и данных без правок: инструкция для ИИ — файл AUDIT.md в корне репозитория. Заключения складывайте в audit/reports/ по шаблону audit/REPORT_TEMPLATE.md, потом по ним чините в IDE."))}</p>
     </div>`;
+    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.misc", "Прочее"))}</h2><span class="muted">${esc(whereText())}</span></div>
+      ${st.error ? `<div class="note err">${esc(st.error)}</div>` : ""}
+      ${folderCard}${clientsFolderCardHtml()}${encCard}${fileCard}${countersCard}${cssCard}`;
+    bindStorageControls(main, redraw);
     q<HTMLButtonElement>(main, '[data-css="edit"]').onclick = () => openArticlesCssEditor(paint);
     const resetCard = q<HTMLButtonElement>(main, '[data-css="reset-card"]');
     resetCard.onclick = () => {
       if (!load().articlesCss) return;
       if (!confirm(I18n.t("set.misc.css_reset_confirm", "Сбросить свой CSS статей в этом браузере к исходному из репозитория?"))) return;
-      const st = load();
-      st.articlesCss = "";
-      save(st);
+      const st2 = load();
+      st2.articlesCss = "";
+      save(st2);
       paint();
       savedFlash(q(main, "[data-css-flash]"));
     };
@@ -1724,44 +1748,8 @@ function bindClientsFolder(main: HTMLElement, redraw: () => void): void {
   };
 }
 
-function drawStorage(main: HTMLElement, redraw: () => void): void {
+function bindStorageControls(main: HTMLElement, redraw: () => void): void {
   const st = Store.state;
-  const nowFolder = I18n.t("set.store.now_folder", "в папке «{name}», файл {file}", { name: st.folderName, file: Store.FILE })
-    + (st.loaded ? "" : ' — <span class="err">' + esc(I18n.t("set.store.no_access", "нет доступа")) + "</span>");
-  const folderCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.where_title", "Где хранить настройки"))}</h2>
-      <p class="muted">${esc(I18n.t("set.store.where_lead", "Провайдеры, ключи API, агенты — всё, что есть в настройках, хранится одним файлом у вас. На сервер ничего не уходит."))}</p>
-      <p><b>${esc(I18n.t("set.store.now", "Сейчас:"))}</b> ${st.where === "folder" ? nowFolder : esc(I18n.t("set.store.now_browser", "в этом браузере"))}.</p>
-      ${Store.folderSupported ? `<div class="grp">
-        <button type="button" class="btn primary" data-st="folder">${esc(st.where === "folder"
-          ? I18n.t("set.store.pick_other", "Выбрать другую папку")
-          : I18n.t("set.store.pick", "Хранить в папке на компьютере"))}</button>
-        ${st.where === "folder" && !st.loaded ? `<button type="button" class="btn" data-gate="grant">${esc(I18n.t("set.gate.grant", "Разрешить доступ к папке"))}</button>` : ""}
-        ${st.where === "folder" ? `<button type="button" class="btn" data-st="browser">${esc(I18n.t("set.store.to_browser", "Хранить в браузере"))}</button>` : ""}
-      </div>
-      <p class="muted small">${esc(I18n.t("set.store.folder_hint", "В папке настройки переживут очистку браузера, и их легко перенести на другой компьютер. После перезапуска браузер может один раз спросить разрешение на доступ к папке. Выберите отдельную папку — не ту, где лежат клиенты."))}</p>`
-      : `<p class="muted">${esc(I18n.t("set.store.no_fs", "Этот браузер не умеет работать с папками на компьютере — нужен Chrome, Edge, Яндекс.Браузер или Opera. Настройки можно переносить файлом (ниже)."))}</p>`}
-    </div>`;
-  const encLabel = I18n.t("set.store.enc_label", "Шифровать ключи API");
-  const encCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.enc_title", "Шифрование ключей паролем"))}</h2>
-      <div class="set-row"><span>${esc(encLabel)}<small>${esc(I18n.t("set.store.enc_hint", "если кто-то получит доступ к компьютеру или папке, ключи без пароля бесполезны"))}</small></span><span>${switchHtml("enc", st.encrypted, encLabel)}</span></div>
-      <form class="enc-form" data-enc-on hidden>
-        <p class="muted small">${esc(I18n.t("set.store.enc_note", "Пароль нигде не сохраняется. После перезагрузки страницы кабинет попросит его снова. Если пароль забыть, ключи придётся ввести заново."))}</p>
-        <div class="grp"><input type="password" name="p1" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}" aria-label="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}"><input type="password" name="p2" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}" aria-label="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}"><button type="submit" class="btn primary">${esc(I18n.t("set.store.enc_go", "Зашифровать"))}</button><button type="button" class="btn" data-enc-cancel>${esc(I18n.t("common.cancel", "Отмена"))}</button></div>
-      </form>
-      ${st.locked ? `<p class="muted small">${esc(I18n.t("set.store.enc_locked", "Сейчас ключи закрыты — введите пароль на вкладке «Провайдеры» или здесь:"))}</p>${gateHtml()}` : ""}
-      <div class="err" data-enc-err></div>
-    </div>`;
-  const fileCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.file_title", "Перенос настроек файлом"))}</h2>
-      <p class="muted">${esc(I18n.t("set.store.file_lead", "Чтобы перенести настройки на другой компьютер, в другой браузер или в будущее приложение.") + (st.encrypted ? I18n.t("set.store.file_enc", " Ключи в файле останутся зашифрованными — понадобится тот же пароль.") : ""))}</p>
-      <p class="muted small">${esc(I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов и осмотр, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."))}</p>
-      <div class="grp"><button type="button" class="btn" data-st="export">${esc(I18n.t("set.store.export", "Сохранить настройки в файл"))}</button><label class="btn">${esc(I18n.t("set.store.import", "Загрузить из файла"))}<input type="file" data-st-import accept=".json,application/json" hidden></label></div>
-    </div>`;
-  main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.storage", "Хранение"))}</h2><span class="muted">${esc(whereText())}</span></div>
-    ${st.error ? `<div class="note err">${esc(st.error)}</div>` : ""}
-    ${folderCard}${clientsFolderCardHtml()}${encCard}${fileCard}`;
   bindGate(main, redraw);
   bindClientsFolder(main, redraw);
   const fail = (e: unknown) => { if (e instanceof DOMException && e.name === "AbortError") return; alert((e instanceof Error && e.message) || String(e)); };
@@ -1775,29 +1763,32 @@ function drawStorage(main: HTMLElement, redraw: () => void): void {
     Store.toBrowser().then(redraw).catch(fail);
   };
 
-  const sw = main.querySelector<HTMLInputElement>("[name=enc]")!;
-  const onForm = main.querySelector<HTMLFormElement>("[data-enc-on]")!;
-  const encErr = main.querySelector<HTMLElement>("[data-enc-err]")!;
-  sw.addEventListener("change", () => {
-    encErr.textContent = "";
-    if (sw.checked && !st.encrypted) { onForm.hidden = false; onForm.querySelector<HTMLInputElement>("[name=p1]")!.focus(); return; }
-    if (!sw.checked && st.encrypted) {
-      if (st.locked) { sw.checked = true; encErr.textContent = I18n.t("set.store.need_unlock", "Сначала введите пароль — иначе ключи не расшифровать."); return; }
-      if (!confirm(I18n.t("set.store.confirm_plain", "Выключить шифрование? Ключи будут храниться открытым текстом."))) { sw.checked = true; return; }
-      Store.disableEncryption().then(redraw).catch(fail);
-    }
-  });
-  main.querySelector<HTMLButtonElement>("[data-enc-cancel]")!.onclick = () => { onForm.hidden = true; sw.checked = false; };
-  onForm.onsubmit = ev => {
-    ev.preventDefault();
-    const p1 = onForm.querySelector<HTMLInputElement>("[name=p1]")!.value, p2 = onForm.querySelector<HTMLInputElement>("[name=p2]")!.value;
-    if (p1.length < 6) { encErr.textContent = I18n.t("set.store.pw_short", "Пароль — не короче 6 символов."); return; }
-    if (p1 !== p2) { encErr.textContent = I18n.t("set.store.pw_mismatch", "Пароли не совпадают."); return; }
-    encErr.textContent = I18n.t("set.store.encrypting", "Шифрую…");
-    Store.enableEncryption(p1).then(redraw).catch(fail);
-  };
+  const sw = main.querySelector<HTMLInputElement>("[name=enc]");
+  const onForm = main.querySelector<HTMLFormElement>("[data-enc-on]");
+  const encErr = main.querySelector<HTMLElement>("[data-enc-err]");
+  if (sw && onForm && encErr) {
+    sw.addEventListener("change", () => {
+      encErr.textContent = "";
+      if (sw.checked && !st.encrypted) { onForm.hidden = false; onForm.querySelector<HTMLInputElement>("[name=p1]")!.focus(); return; }
+      if (!sw.checked && st.encrypted) {
+        if (st.locked) { sw.checked = true; encErr.textContent = I18n.t("set.store.need_unlock", "Сначала введите пароль — иначе ключи не расшифровать."); return; }
+        if (!confirm(I18n.t("set.store.confirm_plain", "Выключить шифрование? Ключи будут храниться открытым текстом."))) { sw.checked = true; return; }
+        Store.disableEncryption().then(redraw).catch(fail);
+      }
+    });
+    main.querySelector<HTMLButtonElement>("[data-enc-cancel]")!.onclick = () => { onForm.hidden = true; sw.checked = false; };
+    onForm.onsubmit = ev => {
+      ev.preventDefault();
+      const p1 = onForm.querySelector<HTMLInputElement>("[name=p1]")!.value, p2 = onForm.querySelector<HTMLInputElement>("[name=p2]")!.value;
+      if (p1.length < 6) { encErr.textContent = I18n.t("set.store.pw_short", "Пароль — не короче 6 символов."); return; }
+      if (p1 !== p2) { encErr.textContent = I18n.t("set.store.pw_mismatch", "Пароли не совпадают."); return; }
+      encErr.textContent = I18n.t("set.store.encrypting", "Шифрую…");
+      Store.enableEncryption(p1).then(redraw).catch(fail);
+    };
+  }
 
-  main.querySelector<HTMLButtonElement>('[data-st="export"]')!.onclick = async () => {
+  const exp = main.querySelector<HTMLButtonElement>('[data-st="export"]');
+  if (exp) exp.onclick = async () => {
     if (!st.encrypted && Object.values(load().providers).some(c => c && c.apiKey)
       && !confirm(I18n.t("set.store.export_warn", "Ключи API попадут в файл открытым текстом. Храните файл в надёжном месте (или сначала включите шифрование). Сохранить?"))) return;
     const text = await Store.exportText();
@@ -1807,8 +1798,8 @@ function drawStorage(main: HTMLElement, redraw: () => void): void {
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
-  const imp = main.querySelector<HTMLInputElement>("[data-st-import]")!;
-  imp.onchange = async () => {
+  const imp = main.querySelector<HTMLInputElement>("[data-st-import]");
+  if (imp) imp.onchange = async () => {
     const f = imp.files && imp.files[0]; imp.value = ""; if (!f) return;
     if (!confirm(I18n.t("set.store.import_confirm", "Заменить текущие настройки настройками из файла «{name}»?", { name: f.name }))) return;
     try { await Store.importText(await f.text()); redraw(); } catch (e) { fail(e); }
@@ -1972,7 +1963,9 @@ function weightRowHtml(f: WeightField): string {
   const kind = valueKindOf(f.code);
   const n = NORMS[f.code], mine = typeof own[f.code] === "number", myCurve = !!curves[f.code];
   const art = weightArtUrl(f.code);
-  const artLink = art ? `<a class="dx-art" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.weights.article", "статья об анализе"))}" aria-label="${esc(I18n.t("set.weights.article_short", "статья"))}">↗</a>` : "";
+  const nameHtml = art
+    ? `<a class="lab-name-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.weights.article", "статья об анализе"))}"><b>${esc(f.label)}</b></a>`
+    : `<b>${esc(f.label)}</b>`;
   const unit = f.unit ? `<span class="lab-unit">${esc(f.unit)}</span>` : "";
   const dxN = Dx.diagnosesUsingLab(f.code).length;
   const refsBtn = dxN
@@ -1996,7 +1989,7 @@ function weightRowHtml(f: WeightField): string {
     ? `<span class="w-own" title="${esc(I18n.t("set.weights.own_tip", "норма или кривая изменены"))}">${esc(I18n.t("set.weights.own", "своя"))}</span>`
     : "";
   return `<tr data-w="${esc(f.code)}" data-g="${esc(f.group)}" data-k="${esc(search)}">
-    <td><span class="lab-name"><b>${esc(f.label)}</b>${artLink}${unit}${refsBtn}</span><small>${esc(f.code)}${n && n.note ? " · " + esc(n.note) : ""}</small></td>
+    <td><span class="lab-name">${nameHtml}${unit}${refsBtn}</span><small>${esc(f.code)}${n && n.note ? " · " + esc(n.note) : ""}</small></td>
     <td class="w-safe" title="${esc(tip)}" data-safe>${mid}</td>
     <td><span class="w-curvecell"><button type="button" class="btn w-curve${myCurve || mine ? " own" : ""}" data-curve>${esc(I18n.t("set.weights.edit", "Настроить"))}</button>${ownMark}</span></td>
   </tr>`;

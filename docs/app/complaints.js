@@ -1,21 +1,7 @@
 import * as I18n from "./i18n.js";
 import { lockScroll, unlockScroll } from "./ui.js";
-export const COMPLAINTS = [
-    {
-        id: "chest",
-        title: "Боль в груди",
-        main: "PAIN_CHEST",
-        attrs: [
-            { code: "PAIN_CHEST_PRESSING", label: "давящая" },
-            { code: "PAIN_CHEST_STABBING", label: "колющая" },
-            { code: "PAIN_CHEST_IRRAD_LARM", label: "отдаёт в левую руку" },
-            { code: "PAIN_CHEST_EXERTION", label: "при нагрузке" },
-            { code: "PAIN_CHEST_RELIEF_REST", label: "проходит в покое" },
-        ],
-        scale: { code: "PAIN_CHEST_NRS", max: 100 },
-        note: "PAIN_CHEST_NOTE",
-    },
-];
+/** Каталог жалоб-чипов на вкладке «Общее». Сейчас пусто — блок не рисуется. */
+export const COMPLAINTS = [];
 const managed = new Set();
 for (const d of COMPLAINTS) {
     managed.add(d.main);

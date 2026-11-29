@@ -16,24 +16,10 @@ export const STEPS: Step[] = [
     id: "general", title: "Общее",
     sections: [
       { title: "Клиент", fields: [
-        { code: "NAME", label: "Имя или псевдоним", type: "text", required: true,
-          hint: "Лучше псевдоним или инициалы — данные хранятся только на этом компьютере" },
-        { code: "SEX", label: "Пол", type: "select", options: [["F", "женский"], ["M", "мужской"]] },
-        { code: "AGE", label: "Возраст", type: "number", unit: "лет", min: 0, max: 120, step: 1 },
+        { code: "NAME", label: "Имя", type: "text", required: true, row: "who" },
+        { code: "SEX", label: "Пол", type: "select", options: [["M", "М"], ["F", "Ж"]], row: "who" },
+        { code: "AGE", label: "Возраст", type: "number", unit: "лет", min: 0, max: 120, step: 1, row: "who" },
         { code: "VISIT_REASON", label: "Повод обращения", type: "textarea" }
-      ]},
-      { title: "Жалобы", fields: [
-        { code: "C_FATIGUE", label: "Слабость, усталость", type: "yesno" },
-        // Боль в груди: в списке — чип (complaints.ts); детали скрыты, коды для расчёта/выгрузки
-        { code: "PAIN_CHEST", label: "Боль в груди", type: "yesno" },
-        { code: "PAIN_CHEST_PRESSING", label: "Боль в груди: давящая", type: "yesno", hidden: true },
-        { code: "PAIN_CHEST_STABBING", label: "Боль в груди: колющая", type: "yesno", hidden: true },
-        { code: "PAIN_CHEST_IRRAD_LARM", label: "Боль в груди: отдаёт в левую руку", type: "yesno", hidden: true },
-        { code: "PAIN_CHEST_EXERTION", label: "Боль в груди: при нагрузке", type: "yesno", hidden: true },
-        { code: "PAIN_CHEST_RELIEF_REST", label: "Боль в груди: проходит в покое", type: "yesno", hidden: true },
-        { code: "PAIN_CHEST_NRS", label: "Боль в груди: интенсивность", type: "scale", max: 100, hidden: true },
-        { code: "PAIN_CHEST_NOTE", label: "Боль в груди: описание", type: "textarea", hidden: true },
-        { code: "COMPLAINTS_OTHER", label: "Другие жалобы", type: "textarea" }
       ]},
       { title: "Заметки", fields: [
         { code: "NOTES", label: "Заметки", type: "textarea" }
@@ -274,21 +260,7 @@ export const STEPS: Step[] = [
   },
   // UI вкладки — в app.ts (список заключений); секции пустые, как у «Диагнозы»
   { id: "studies", title: "Исследования", sections: [] },
-  {
-    id: "psych", title: "Психолог",
-    sections: [
-      { title: "Самочувствие", fields: [
-        { code: "PSY_STRESS", label: "Уровень стресса", type: "scale", max: 10 },
-        { code: "PSY_MOOD", label: "Настроение (0 — очень плохое)", type: "scale", max: 10 },
-        { code: "PSY_ANXIETY", label: "Тревога", type: "scale", max: 10 },
-        { code: "PSY_SLEEP", label: "Качество сна (0 — очень плохое)", type: "scale", max: 10 },
-        { code: "PSY_SLEEP_HOURS", label: "Сон в сутки", type: "number", unit: "ч", min: 0, max: 24, step: 0.5 }
-      ]},
-      { title: "Беседа", fields: [
-        { code: "PSY_NOTES", label: "Заметки психолога", type: "textarea" }
-      ]}
-    ]
-  },
+  // вкладка «Психолог» убрана из UI (поля PSY_* в данных клиентов могут остаться)
   { id: "diagnoses", title: "Диагнозы", sections: [] },
   { id: "other", title: "Прочее", sections: [] }
 ];
