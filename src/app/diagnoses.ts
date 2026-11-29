@@ -85,6 +85,64 @@ function ownDiagnoses(): Record<string, DxItem> {
 export function isOwnDx(name: string): boolean {
   return !!ownDiagnoses()[name];
 }
+
+/** Избранные диагнозы и режим Все / Избранное (настройки + расчёт в кабинете). */
+export type DxScope = "all" | "fav";
+export function favoriteList(): string[] {
+  const raw = Settings.Store.getData()?.favoriteDiagnoses;
+  return Array.isArray(raw) ? raw.filter(x => typeof x === "string" && x) : [];
+}
+export function favoriteSet(): Set<string> {
+  return new Set(favoriteList());
+}
+export function favoriteCount(): number {
+  return favoriteList().length;
+}
+export function isFavorite(name: string): boolean {
+  return favoriteSet().has(name);
+}
+export function dxScope(): DxScope {
+  const d = Settings.Store.getData();
+  if (d?.dxScope === "fav" && favoriteCount() > 0) return "fav";
+  return "all";
+}
+export function setDxScope(scope: DxScope): void {
+  const st = Settings.load();
+  if (scope === "fav" && !(st.favoriteDiagnoses || []).length) {
+    st.dxScope = "all";
+  } else {
+    st.dxScope = scope === "fav" ? "fav" : "all";
+  }
+  Settings.save(st);
+}
+/** Вкл/выкл звезду. Если сняли последнюю при режиме «Избранное» — режим → Все. */
+export function toggleFavorite(name: string): boolean {
+  const st = Settings.load();
+  const set = new Set(st.favoriteDiagnoses || []);
+  if (set.has(name)) set.delete(name); else set.add(name);
+  st.favoriteDiagnoses = [...set];
+  if (!st.favoriteDiagnoses.length) st.dxScope = "all";
+  Settings.save(st);
+  return set.has(name);
+}
+function favBtn(name: string, on: boolean): string {
+  return `<button type="button" class="dx-fav${on ? " on" : ""}" data-dx-fav="${esc(name)}" aria-pressed="${on ? "true" : "false"}" title="${esc(on
+    ? I18n.t("set.dx.fav_off", "Убрать из избранного")
+    : I18n.t("set.dx.fav_on", "В избранное"))}" aria-label="${esc(on
+    ? I18n.t("set.dx.fav_off", "Убрать из избранного")
+    : I18n.t("set.dx.fav_on", "В избранное"))}">★</button>`;
+}
+function scopeSegHtml(): string {
+  const scope = dxScope();
+  const n = favoriteCount();
+  return `<span class="seg dx-scope" role="group" aria-label="${esc(I18n.t("set.dx.scope_aria", "Показ диагнозов"))}">
+    <button type="button" data-dx-scope="all"${scope === "all" ? ' class="on"' : ""}>${esc(I18n.t("set.dx.scope_all", "Все"))}</button>
+    <button type="button" data-dx-scope="fav"${scope === "fav" ? ' class="on"' : ""}${n ? "" : " disabled"} title="${esc(n
+      ? I18n.t("set.dx.scope_fav_tip", "Только избранные, без разделов")
+      : I18n.t("set.dx.scope_fav_empty", "Сначала отметьте диагнозы звёздочкой"))}">${esc(I18n.t("set.dx.scope_fav", "Избранное"))}${n ? ` ${n}` : ""}</button>
+  </span>`;
+}
+
 /** Каталог + свои диагнозы из настроек (своё перекрывает ключ при совпадении). */
 function itemsAll(): Record<string, DxItem> {
   if (!data) return { ...ownDiagnoses() };
@@ -131,7 +189,7 @@ function secAbbr(title: string): string {
   const letters = [...title].filter(c => /\p{L}/u.test(c));
   return letters.slice(0, 3).join("").toLocaleLowerCase("ru");
 }
-function sectionsShortHtml(name: string, item: DxItem): string {
+export function sectionsShortHtml(name: string, item: DxItem): string {
   const secs = sectionsOf(name, item);
   if (!secs.length) return "";
   return `<span class="dx-sec-abbrs" data-dx-secs>${secs.map(id => {
@@ -197,7 +255,89 @@ export function draw(main: HTMLElement): void {
     return xs.map(a => esc(a.name)).join(", ");
   };
   const agentsBtnIco = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" ${S}><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
-  main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.diagnoses", "Диагнозы"))}</h2><span class="muted">${esc(I18n.t("set.dx.count", "{n} {word} в {sections} {secWord}", { n: names.length, word: plural(names.length), sections: data.sections.length, secWord: secWord(data.sections.length) }))}</span></div>
+  const scope = dxScope();
+  const fav = favoriteSet();
+  const favHits = all.filter(x => fav.has(x.name));
+  const headCount = scope === "fav"
+    ? I18n.t("set.dx.fav_count", "{n} в избранном", { n: favHits.length })
+    : I18n.t("set.dx.count", "{n} {word} в {sections} {secWord}", { n: names.length, word: plural(names.length), sections: data.sections.length, secWord: secWord(data.sections.length) });
+  // «Все» — только карточки разделов. «Избранное» — плоский список тех же строк, что в разделе.
+  if (scope === "fav") {
+    const favList = sortSecList(favHits.map(x => [x.name, items[x.name]] as [string, DxItem]));
+    main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.diagnoses", "Диагнозы"))}</h2>${scopeSegHtml()}<span class="muted" id="dxcount">${esc(headCount)}</span></div>
+      <div class="dx-secbar dx-fav-bar">
+        <span class="seg dx-sec-sort" role="group" aria-label="${esc(I18n.t("set.dx.sort_aria", "Сортировка"))}">
+          <button type="button" data-sec-sort="alpha"${secSort === "alpha" ? ' class="on"' : ""} title="${esc(I18n.t("set.dx.sort_alpha", "по алфавиту"))}">${I18n.getLocale() === "en" ? "A–Z" : "А–Я"}</button>
+          <button type="button" data-sec-sort="prior"${secSort === "prior" ? ' class="on"' : ""} title="${esc(I18n.t("set.dx.sort_prior", "по распространённости (как часто встречается)"))}">${I18n.getLocale() === "en" ? "By %" : "По %"}</button>
+        </span>
+        <input type="search" id="dxq" placeholder="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}" aria-label="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}">
+        <button type="button" class="btn primary" id="dx-add">${esc(I18n.t("set.dx.add", "Добавить диагноз"))}</button>
+      </div>
+      <div class="dx-acc" id="dx-favs">${favList.map(([name, it]) => dxItemRowHtml(name, it)).join("")
+        || `<p class="muted">${esc(I18n.t("set.dx.fav_list_empty", "В избранном пока пусто."))}</p>`}</div>
+      <p class="muted empty" id="dxempty" hidden>${esc(I18n.t("set.dx.empty", "Ничего не найдено"))}</p>`;
+    const acc = main.querySelector<HTMLElement>("#dx-favs")!;
+    const total = favList.length;
+    bindDxItemAcc(main, acc, {
+      onFavChange: (name, on) => {
+        if (on) return;
+        const row = acc.querySelector<HTMLElement>(`details[data-dx="${CSS.escape(name)}"]`);
+        row?.remove();
+        if (!favoriteCount()) { setDxScope("all"); draw(main); return; }
+        const left = acc.querySelectorAll(".dx-item").length;
+        const cnt = main.querySelector<HTMLElement>("#dxcount");
+        if (cnt) cnt.textContent = I18n.t("set.dx.fav_count", "{n} в избранном", { n: left });
+        // обновить чип «Избранное N»
+        const seg = main.querySelector(".dx-scope");
+        if (seg) seg.outerHTML = scopeSegHtml();
+        main.querySelectorAll<HTMLButtonElement>("[data-dx-scope]").forEach(b => b.addEventListener("click", () => {
+          if (b.disabled) return;
+          const next = (b.dataset.dxScope || "all") as DxScope;
+          if (next === dxScope()) return;
+          setDxScope(next);
+          draw(main);
+        }));
+      },
+    });
+    const qi = main.querySelector<HTMLInputElement>("#dxq")!;
+    const apply = () => {
+      const s = qi.value.trim().toLowerCase(); let n = 0;
+      acc.querySelectorAll<HTMLElement>(".dx-item").forEach(li => {
+        const ok = !s || (li.dataset.k || "").includes(s);
+        li.hidden = !ok; if (ok) n++;
+      });
+      main.querySelector<HTMLElement>("#dxempty")!.hidden = n > 0 || !total;
+      const cnt = main.querySelector<HTMLElement>("#dxcount");
+      if (cnt) cnt.textContent = I18n.t("set.dx.fav_count", "{n} в избранном", { n }) + (n !== total && total ? ` · ${total}` : "");
+    };
+    const reorder = () => {
+      const rows = [...acc.querySelectorAll<HTMLElement>(".dx-item")];
+      rows.sort((a, b) => secSort === "prior"
+        ? (+b.dataset.prior! - +a.dataset.prior!) || (a.dataset.title || "").localeCompare(b.dataset.title || "", "ru")
+        : (a.dataset.title || "").localeCompare(b.dataset.title || "", "ru"));
+      rows.forEach(el => acc.appendChild(el));
+      apply();
+    };
+    qi.addEventListener("input", apply);
+    main.querySelectorAll<HTMLButtonElement>("[data-sec-sort]").forEach(b => b.addEventListener("click", () => {
+      const next = (b.dataset.secSort || "alpha") as SecSort;
+      if (next === secSort) return;
+      secSort = next;
+      main.querySelectorAll("[data-sec-sort]").forEach(x => x.classList.toggle("on", x === b));
+      reorder();
+    }));
+    main.querySelectorAll<HTMLButtonElement>("[data-dx-scope]").forEach(b => b.addEventListener("click", () => {
+      if (b.disabled) return;
+      const next = (b.dataset.dxScope || "all") as DxScope;
+      if (next === dxScope()) return;
+      setDxScope(next);
+      draw(main);
+    }));
+    main.querySelector<HTMLButtonElement>("#dx-add")!.addEventListener("click", () => openAddDxDialog());
+    return;
+  }
+
+  main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.diagnoses", "Диагнозы"))}</h2>${scopeSegHtml()}<span class="muted">${esc(headCount)}</span></div>
     <div class="dx-home-bar">
       <input type="search" id="dxq-all" placeholder="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}" aria-label="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}">
       <button type="button" class="btn primary" id="dx-add">${esc(I18n.t("set.dx.add", "Добавить диагноз"))}</button>
@@ -243,6 +383,13 @@ export function draw(main: HTMLElement): void {
   };
   qi.addEventListener("input", apply);
   main.querySelector<HTMLButtonElement>("#dx-add")!.addEventListener("click", () => openAddDxDialog());
+  main.querySelectorAll<HTMLButtonElement>("[data-dx-scope]").forEach(b => b.addEventListener("click", () => {
+    if (b.disabled) return;
+    const next = (b.dataset.dxScope || "all") as DxScope;
+    if (next === dxScope()) return;
+    setDxScope(next);
+    draw(main);
+  }));
   secsEl.addEventListener("click", e => {
     const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-sec-agents]");
     if (!btn) return;
@@ -289,7 +436,10 @@ export function rank(values: Record<string, unknown>, ctx: Norms.Ctx): Ranked[] 
   if (!data) return [];
   const m = method(), out: Ranked[] = [], sex = String(values.SEX || "");
   const catalog = itemsAll();
-  const withSigns = Object.keys(catalog).map(n => ({ n, s: signsFor(n) })).filter(x => x.s && Sg.labSigns(x.s).length) as { n: string; s: Sg.Signs }[];
+  const favOnly = dxScope() === "fav";
+  const fav = favOnly ? favoriteSet() : null;
+  let withSigns = Object.keys(catalog).map(n => ({ n, s: signsFor(n) })).filter(x => x.s && Sg.labSigns(x.s).length) as { n: string; s: Sg.Signs }[];
+  if (fav) withSigns = withSigns.filter(x => fav.has(x.n));
   const spec = Sg.specificity(withSigns.map(x => x.s));
   for (const { n: name, s } of withSigns) {
     const base = catalog[name];
@@ -304,6 +454,42 @@ export function rank(values: Record<string, unknown>, ctx: Norms.Ctx): Ranked[] 
 type Own = Record<string, Sg.Signs>;
 const ownSigns = (): Own => signsOwn() as Own;
 const method = (): Sg.Method => (Settings.Store.getData()?.signMethod === "dev" ? "dev" : "crit");
+/** Способ силы отклонения — тот же, что Настройки → Формула. */
+export function signMethod(): Sg.Method { return method(); }
+export function setSignMethod(m: Sg.Method): void {
+  const st = Settings.load();
+  st.signMethod = m === "dev" ? "dev" : "crit";
+  Settings.save(st);
+}
+
+/** Фильтр по разделам на вкладке Диагнозы: Все / Избранные разделы. */
+export type DxSecFilter = "all" | "fav";
+export function favoriteSections(): string[] {
+  const raw = Settings.Store.getData()?.favoriteSections;
+  return Array.isArray(raw) ? raw.filter(x => typeof x === "string" && x) : [];
+}
+export function dxSecFilter(): DxSecFilter {
+  const d = Settings.Store.getData();
+  if (d?.dxSecFilter === "fav" && favoriteSections().length) return "fav";
+  return "all";
+}
+export function setDxSecFilter(f: DxSecFilter): void {
+  const st = Settings.load();
+  if (f === "fav" && !(st.favoriteSections || []).length) st.dxSecFilter = "all";
+  else st.dxSecFilter = f === "fav" ? "fav" : "all";
+  Settings.save(st);
+}
+/** Сохранить отмеченные разделы; пустой список → режим «Все». */
+export function setFavoriteSections(ids: string[]): void {
+  const st = Settings.load();
+  const uniq = [...new Set(ids.filter(x => typeof x === "string" && x))];
+  st.favoriteSections = uniq;
+  st.dxSecFilter = uniq.length ? "fav" : "all";
+  Settings.save(st);
+}
+export function sectionCatalog(): DxSection[] {
+  return data ? data.sections.slice() : [];
+}
 const signsFor = (name: string): Sg.Signs | undefined => ownSigns()[name] || Sg.FILE_SIGNS[name];
 function putOwn(name: string, s: Sg.Signs | null): void {
   const st = Settings.load(); const own = { ...(st.signs || {}) };
@@ -450,10 +636,125 @@ function collect(form: HTMLElement, name: string): Sg.Signs {
 type SecSort = "alpha" | "prior";
 let secSort: SecSort = "alpha";
 const priorOf = (name: string) => signsFor(name)?.prior ?? Sg.DEFAULT_PRIOR;
+/** Подпись распространённости в списке раздела: «2%», «0,5%». */
+function priorBadge(name: string): string {
+  const p = priorOf(name);
+  const text = Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
+  return `<span class="dx-prior" title="${esc(I18n.t("set.dx.prior", "Распространённость"))}">${esc(text)}%</span>`;
+}
 function sortSecList(list: [string, DxItem][]): [string, DxItem][] {
   return [...list].sort((a, b) => secSort === "prior"
     ? priorOf(b[0]) - priorOf(a[0]) || a[1].title.localeCompare(b[1].title, "ru")
     : a[1].title.localeCompare(b[1].title, "ru"));
+}
+
+/** Одна строка списка диагноза: ★ · % · название · статус · краткие разделы · шеврон. */
+function dxItemRowHtml(name: string, it: DxItem): string {
+  const title = data && data.items[name]
+    ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
+    : `<span class="fold-title">${esc(it.title)}</span>`;
+  return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
+    <summary>${favBtn(name, isFavorite(name))}${priorBadge(name)}<span class="dx-title">${title}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <div class="fold-body" data-dxbody></div></details>`;
+}
+
+/** Раскрытие, правка признаков, звезда. secId — текущий раздел (если убрали раздел — строка исчезает). */
+function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
+  secId?: string;
+  onFavChange?: (name: string, on: boolean) => void;
+}): void {
+  acc.querySelectorAll<HTMLAnchorElement>("a.dx-art").forEach(a => {
+    a.addEventListener("click", e => e.stopPropagation());
+  });
+  acc.querySelectorAll<HTMLButtonElement>("[data-dx-fav]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      const name = btn.dataset.dxFav!;
+      const on = toggleFavorite(name);
+      btn.classList.toggle("on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.title = on
+        ? I18n.t("set.dx.fav_off", "Убрать из избранного")
+        : I18n.t("set.dx.fav_on", "В избранное");
+      btn.setAttribute("aria-label", btn.title);
+      opts?.onFavChange?.(name, on);
+    });
+  });
+  acc.addEventListener("toggle", ev => {
+    const d = ev.target as HTMLDetailsElement;
+    if (!d.matches || !d.matches("details[data-dx]") || !d.open) return;
+    const body = d.querySelector<HTMLElement>("[data-dxbody]")!;
+    if (!body.firstChild) body.innerHTML = dxBody(d.dataset.dx!);
+  }, true);
+  const store = (form: HTMLElement) => {
+    const name = form.dataset.dxform!;
+    const s = collect(form, name);
+    putOwn(name, s);
+    const d = form.closest("details")!;
+    d.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
+    const cnt = form.querySelector<HTMLElement>("[data-dx-signcount]");
+    if (cnt) cnt.textContent = I18n.t("set.dx.status_n", "признаков: {n}", { n: signCountOf(s) });
+    const foot = form.querySelector<HTMLElement>(".dx-foot");
+    if (foot && !foot.querySelector("[data-dx-act=reset]")) {
+      foot.insertAdjacentHTML("beforeend", `<button type="button" class="btn" data-dx-act="reset">${Sg.FILE_SIGNS[name] ? I18n.t("set.dx.reset_file", "Вернуть исходные признаки") : I18n.t("set.dx.reset_clear", "Очистить признаки")}</button>`);
+    }
+    const sv = form.querySelector<HTMLElement>("[data-dxsaved]");
+    if (sv) { sv.textContent = I18n.t("set.dx.saved", "Сохранено"); setTimeout(() => { sv.textContent = ""; }, 1500); }
+  };
+  acc.addEventListener("change", ev => {
+    const el = ev.target as HTMLElement;
+    if (el.matches("[name=code]")) {
+      const tr = el.closest<HTMLElement>("tr")!;
+      delete tr.dataset.why; delete tr.dataset.kind; delete tr.dataset.src;
+      tr.querySelector(".dx-why")?.remove();
+    }
+    const f = el.closest<HTMLElement>("[data-dxform]");
+    if (f) store(f);
+  });
+  acc.addEventListener("click", ev => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-dx-act]");
+    if (!b) return;
+    const form = b.closest<HTMLElement>("[data-dxform]")!, name = form.dataset.dxform!;
+    if (b.dataset.dxAct === "doctors") {
+      openDoctorsDialog(name, secs => {
+        const det = form.closest("details")!;
+        const item = itemOf(name) || { title: name, sections: secs };
+        const also = form.querySelector<HTMLElement>(".dx-also");
+        if (also) also.innerHTML = sectionsHtml(name, item);
+        const abbr = det.querySelector<HTMLElement>("[data-dx-secs]");
+        const short = sectionsShortHtml(name, item);
+        if (abbr) {
+          if (short) abbr.outerHTML = short;
+          else abbr.remove();
+        } else if (short) {
+          det.querySelector(".fold-status")?.insertAdjacentHTML("afterend", short);
+        }
+        if (opts?.secId && !secs.includes(opts.secId)) {
+          det.remove();
+          const left = acc.querySelectorAll(".dx-item").length;
+          const cnt = main.querySelector<HTMLElement>("#dxcount");
+          if (cnt) cnt.textContent = `${left} ${plural(left)}`;
+        }
+      });
+      return;
+    }
+    if (b.dataset.dxAct === "export") { downloadSignsMd(name, form); return; }
+    if (b.dataset.dxAct === "import") return;
+    if (b.dataset.dxAct === "add") {
+      form.querySelector("tbody")!.insertAdjacentHTML("beforeend", labRow());
+      form.querySelector<HTMLSelectElement>("tr[data-sign]:last-child [name=code]")!.focus();
+    } else if (b.dataset.dxAct === "rm") {
+      b.closest("tr")!.remove();
+      store(form);
+    } else if (b.dataset.dxAct === "reset") {
+      if (!confirm(I18n.t("set.dx.reset_confirm", "Убрать свои правки признаков у этого диагноза?"))) return;
+      putOwn(name, null);
+      const body = form.parentElement!;
+      body.innerHTML = dxBody(name);
+      body.closest("details")!.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
+    }
+  });
 }
 
 function openSectionAgentsDialog(secId: string, onSaved: () => void): void {
@@ -684,81 +985,9 @@ function drawSection(main: HTMLElement, d: DxData, sec: DxSection, focusDx?: str
       </span>
       <input type="search" id="dxq" placeholder="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}" aria-label="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}">
     </div>
-    <div class="dx-acc">${list.map(([name, it]) => {
-      const title = data && data.items[name]
-        ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
-        : `<span class="fold-title">${esc(it.title)}</span>`;
-      return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
-        <summary><span class="dx-title">${title}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
-        <div class="fold-body" data-dxbody></div></details>`;
-    }).join("")}</div><p class="muted empty" id="dxempty" hidden>${esc(I18n.t("set.dx.empty", "Ничего не найдено"))}</p>`;
-  // клик по названию-ссылке не должен раскрывать/сворачивать строку
-  main.querySelectorAll<HTMLAnchorElement>("a.dx-art").forEach(a => {
-    a.addEventListener("click", e => e.stopPropagation());
-  });
-  // Содержимое строки собирается при раскрытии — страница остаётся лёгкой даже на 150 диагнозов
+    <div class="dx-acc">${list.map(([name, it]) => dxItemRowHtml(name, it)).join("")}</div><p class="muted empty" id="dxempty" hidden>${esc(I18n.t("set.dx.empty", "Ничего не найдено"))}</p>`;
   const acc = main.querySelector<HTMLElement>(".dx-acc")!;
-  acc.addEventListener("toggle", ev => {
-    const d = ev.target as HTMLDetailsElement; if (!d.matches || !d.matches("details[data-dx]") || !d.open) return;
-    const body = d.querySelector<HTMLElement>("[data-dxbody]")!;
-    if (!body.firstChild) body.innerHTML = dxBody(d.dataset.dx!);
-  }, true);
-  const store = (form: HTMLElement) => {
-    const name = form.dataset.dxform!;
-    const s = collect(form, name);
-    putOwn(name, s);
-    const d = form.closest("details")!;
-    d.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
-    const cnt = form.querySelector<HTMLElement>("[data-dx-signcount]");
-    if (cnt) cnt.textContent = I18n.t("set.dx.status_n", "признаков: {n}", { n: signCountOf(s) });
-    const foot = form.querySelector<HTMLElement>(".dx-foot");
-    if (foot && !foot.querySelector("[data-dx-act=reset]")) foot.insertAdjacentHTML("beforeend", `<button type="button" class="btn" data-dx-act="reset">${Sg.FILE_SIGNS[name] ? I18n.t("set.dx.reset_file", "Вернуть исходные признаки") : I18n.t("set.dx.reset_clear", "Очистить признаки")}</button>`);
-    const sv = form.querySelector<HTMLElement>("[data-dxsaved]"); if (sv) { sv.textContent = I18n.t("set.dx.saved", "Сохранено"); setTimeout(() => { sv.textContent = ""; }, 1500); }
-  };
-  acc.addEventListener("change", ev => {
-    const el = ev.target as HTMLElement;
-    if (el.matches("[name=code]")) { const tr = el.closest<HTMLElement>("tr")!; delete tr.dataset.why; delete tr.dataset.kind; delete tr.dataset.src; tr.querySelector(".dx-why")?.remove(); }
-    const f = el.closest<HTMLElement>("[data-dxform]"); if (f) store(f);
-  });
-  acc.addEventListener("click", ev => {
-    const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-dx-act]"); if (!b) return;
-    const form = b.closest<HTMLElement>("[data-dxform]")!, name = form.dataset.dxform!;
-    if (b.dataset.dxAct === "doctors") {
-      openDoctorsDialog(name, secs => {
-        const det = form.closest("details")!;
-        const item = itemOf(name) || { title: name, sections: secs };
-        const also = form.querySelector<HTMLElement>(".dx-also");
-        if (also) also.innerHTML = sectionsHtml(name, item);
-        const abbr = det.querySelector<HTMLElement>("[data-dx-secs]");
-        const short = sectionsShortHtml(name, item);
-        if (abbr) {
-          if (short) abbr.outerHTML = short;
-          else abbr.remove();
-        } else if (short) {
-          det.querySelector(".fold-status")?.insertAdjacentHTML("afterend", short);
-        }
-        if (!secs.includes(sec.id)) {
-          // убрали текущий раздел — строка больше не из этого списка
-          det.remove();
-          const left = acc.querySelectorAll(".dx-item").length;
-          main.querySelector<HTMLElement>("#dxcount")!.textContent = `${left} ${plural(left)}`;
-        }
-      });
-      return;
-    }
-    if (b.dataset.dxAct === "export") { downloadSignsMd(name, form); return; }
-    if (b.dataset.dxAct === "import") return;
-    if (b.dataset.dxAct === "add") {
-      form.querySelector("tbody")!.insertAdjacentHTML("beforeend", labRow());
-      form.querySelector<HTMLSelectElement>("tr[data-sign]:last-child [name=code]")!.focus();
-    } else if (b.dataset.dxAct === "rm") { b.closest("tr")!.remove(); store(form); }
-    else if (b.dataset.dxAct === "reset") {
-      if (!confirm(I18n.t("set.dx.reset_confirm", "Убрать свои правки признаков у этого диагноза?"))) return;
-      putOwn(name, null);
-      const body = form.parentElement!; body.innerHTML = dxBody(name);
-      body.closest("details")!.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
-    }
-  });
+  bindDxItemAcc(main, acc, { secId: sec.id });
   const qi = main.querySelector<HTMLInputElement>("#dxq")!;
   const apply = () => {
     const s = qi.value.trim().toLowerCase(); let n = 0;

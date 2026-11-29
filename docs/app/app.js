@@ -382,6 +382,24 @@ const dxSortUi = () => `<span class="seg dxt-sort" role="group" aria-label="${es
   <button type="button" data-dx-sort="p"${dxSort === "p" ? ' class="on"' : ""} title="${esc(I18n.t("dx.sort.by_pct_title", "по убыванию вероятности"))}">${esc(I18n.t("dx.sort.by_pct", "По %"))}</button>
   <button type="button" data-dx-sort="lift"${dxSort === "lift" ? ' class="on"' : ""} title="${esc(I18n.t("dx.sort.by_lift_title", "насколько анализы подняли вероятность над распространённостью"))}">${esc(I18n.t("dx.sort.by_lift", "По приросту"))}</button>
 </span>`;
+const dxScopeUi = () => {
+    const scope = Dx.dxScope();
+    const n = Dx.favoriteCount();
+    return `<span class="seg dxt-scope" role="group" aria-label="${esc(I18n.t("dx.scope.aria", "Считать по"))}">
+    <button type="button" data-dx-scope="all"${scope === "all" ? ' class="on"' : ""} title="${esc(I18n.t("dx.scope.all_tip", "Все диагнозы с признаками"))}">${esc(I18n.t("dx.scope.all", "Все"))}</button>
+    <button type="button" data-dx-scope="fav"${scope === "fav" ? ' class="on"' : ""}${n ? "" : " disabled"} title="${esc(n
+        ? I18n.t("dx.scope.fav_tip", "Только избранные диагнозы")
+        : I18n.t("dx.scope.fav_empty", "Отметьте диагнозы звёздочкой в Настройки → Диагнозы"))}">${esc(I18n.t("dx.scope.fav", "Избранное"))}${n ? ` ${n}` : ""}</button>
+  </span>`;
+};
+/** Сила отклонения — тот же переключатель, что Настройки → Формула. */
+const dxMethodUi = () => {
+    const m = Dx.signMethod();
+    return `<span class="seg dxt-method" role="group" aria-label="${esc(I18n.t("dx.method.aria", "Сила отклонения"))}">
+    <button type="button" data-dx-method="crit"${m === "crit" ? ' class="on"' : ""} title="${esc(I18n.t("dx.method.crit_tip", "по кривой критичности показателя (0–100); в безопасной зоне вклад 0"))}">${esc(I18n.t("dx.method.crit", "Критичность"))}</button>
+    <button type="button" data-dx-method="dev"${m === "dev" ? ' class="on"' : ""} title="${esc(I18n.t("dx.method.dev_tip", "по проценту отклонения от нормы; лёгкие отклонения уже дают силу"))}">${esc(I18n.t("dx.method.dev", "% отклонения"))}</button>
+  </span>`;
+};
 function switchDxLab(c, setId) {
     if (setId === (c.labSel || ""))
         return;
@@ -446,52 +464,115 @@ function drawDxTab(c, err) {
     const values = c.values;
     const filled = labFieldsOf(c).filter(f => (f.type === "number" || f.type === "select") && isFilled(f, c.values[f.code])).length;
     const src = dxSrcHtml(c);
-    const head = (withSort) => `<div class="dxt-head"><div class="dxt-title"><h2>${esc(I18n.t("dx.title", "Вероятные диагнозы"))}</h2><button type="button" class="dxt-info" aria-label="${esc(I18n.t("dx.about_aria", "О расчёте"))}" title="${esc(I18n.t("dx.about_aria", "О расчёте"))}">!</button>${withSort ? dxSortUi() : ""}</div>${src}</div>`;
+    const head = (withSort) => `<div class="dxt-head"><div class="dxt-title"><h2>${esc(I18n.t("dx.title", "Вероятные диагнозы"))}</h2><button type="button" class="dxt-info" aria-label="${esc(I18n.t("dx.about_aria", "О расчёте"))}" title="${esc(I18n.t("dx.about_aria", "О расчёте"))}">!</button>${dxScopeUi()}${withSort ? dxSortUi() : ""}${filled ? dxMethodUi() : ""}</div>${src}</div>`;
+    const bindScope = () => {
+        box.querySelectorAll("[data-dx-scope]").forEach(b => b.addEventListener("click", () => {
+            if (b.disabled)
+                return;
+            const next = (b.dataset.dxScope || "all");
+            if (next === Dx.dxScope())
+                return;
+            Dx.setDxScope(next);
+            drawDxTab(c, err);
+        }));
+    };
+    const bindMethod = () => {
+        box.querySelectorAll("[data-dx-method]").forEach(b => b.addEventListener("click", () => {
+            const next = (b.dataset.dxMethod === "dev" ? "dev" : "crit");
+            if (next === Dx.signMethod())
+                return;
+            Dx.setSignMethod(next);
+            drawDxTab(c, err);
+        }));
+    };
     if (!filled) {
         box.innerHTML = head(false) + `<div class="empty">${I18n.t("dx.empty_no_labs", "Анализов пока нет. Заполните или загрузите их на вкладке <a href=\"#/client/{id}/labs\">«Анализы»</a>.", { id: esc(c.id) })}</div>`;
         bindDxNote(box);
         bindDxSrc(box, c);
+        bindScope();
         return;
     }
     const all = Dx.rank(values, c);
     const list = sortDx(all.filter(r => r.score.p >= DX_SHOW_MIN && r.score.p - r.prior >= DX_LIFT_MIN && r.score.contribs.some(x => x.c > 0)));
     if (!list.length) {
-        box.innerHTML = head(false) + `<div class="empty">${esc(I18n.t("dx.empty_no_lift", "По этим анализам вероятность ни одного диагноза заметно не выросла."))}</div>`;
+        const emptyMsg = Dx.dxScope() === "fav"
+            ? I18n.t("dx.empty_fav", "Среди избранных ни один диагноз заметно не вырос. Переключите на «Все» или отметьте другие диагнозы.")
+            : I18n.t("dx.empty_no_lift", "По этим анализам вероятность ни одного диагноза заметно не выросла.");
+        box.innerHTML = head(false) + `<div class="empty">${esc(emptyMsg)}</div>`;
         bindDxNote(box);
         bindDxSrc(box, c);
+        bindScope();
+        bindMethod();
         return;
     }
-    const secs = [...new Set(list.flatMap(r => r.item.sections))];
     const row = (r) => {
         const up = r.score.contribs.filter(x => x.c > 0).sort((a, b) => b.c - a.c), down = r.score.contribs.filter(x => x.c < 0).sort((a, b) => a.c - b.c);
         const chip = (x) => {
             const v = c.values[x.code], u = typeof v === "number" ? Dx.labUnit(x.code) : "", d = Norms.deviation(x.code, v, c);
             const sign = x.c > 0 ? "+" : "−";
             const contrib = Math.abs(x.c).toFixed(1).replace(".", ",");
-            return `<span class="dxt-chip ${x.c > 0 ? "pro" : "con"}" title="${esc(I18n.t("dx.chip.contrib", "вклад в расчёт: {sign}{value}", { sign, value: contrib }))}">${esc(Dx.labName(x.code))} <b>${esc(String(v).replace(".", ","))}</b>${u ? " " + esc(u) : ""}${d.cls !== "empty" ? ` <small>${esc(d.text)}</small>` : ""}</span>`;
+            // рамка: зелёная, если по кривой ещё безопасная зона (как ★ на графике); красная — уже вне неё
+            const k = Norms.criticality(x.code, v, c).k;
+            const inSafe = typeof k === "number" && k <= Curve.SAFE_MAX;
+            const tone = x.c > 0 ? (inSafe ? "safe" : "pro") : "con";
+            const tip = I18n.t("dx.chip.norm_tip", "норма и кривая · вклад: {sign}{value}", { sign, value: contrib });
+            let dev = "";
+            if (d.cls === "up" || d.cls === "down") {
+                const m = /^([↑↓])\s*(.*)$/.exec(d.text);
+                if (m) {
+                    // стрелка цветом, цифры обычным текстом — без второй рамки
+                    dev = ` <span class="dxt-arrow ${d.cls}">${m[1]}</span> ${esc(m[2])}`;
+                }
+            }
+            else if (d.cls !== "empty") {
+                dev = ` ${esc(d.text)}`;
+            }
+            return `<button type="button" class="dxt-chip ${tone}" data-dx-norm="${esc(x.code)}" title="${esc(tip)}">${esc(Dx.labName(x.code))} <b>${esc(String(v).replace(".", ","))}</b>${u ? " " + esc(u) : ""}${dev}</button>`;
         };
         const weight = (code) => (Sg.labSigns(r.signs).find(l => l.code === code) || { w: 0 }).w;
         const miss = [...new Set(r.score.missing)].filter(code => weight(code) >= 5).sort((a, b) => weight(b) - weight(a));
         const look = [...(r.signs.exam || []), ...(r.signs.instr || [])].filter(x => (x.w ?? 0) >= 7).sort((a, b) => (b.w ?? 0) - (a.w ?? 0)).slice(0, 5);
-        const art = Dx.isOwnDx(r.name) ? "" : `<a class="dx-art" href="${Dx.articleUrl(r.name)}" target="_blank" rel="noopener" title="${esc(I18n.t("dx.article_title", "статья о диагнозе — в новой вкладке"))}" aria-label="${esc(I18n.t("dx.article_aria", "статья"))}">↗</a>`;
-        return `<details class="fold dxt-item" data-secs="${esc(r.item.sections.join(" "))}" data-p="${r.score.p}" data-lift="${r.score.p - r.prior}">
-      <summary><span class="dxt-p ${pctCls(r.score.p)}">${pct(r.score.p)}%</span><span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${art}${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}<small class="muted dx-also">${r.item.sections.map(s => esc(Dx.sectionTitle(s))).join(", ")}</small></span><button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
+        const favOn = Dx.isFavorite(r.name);
+        const fav = `<button type="button" class="dx-fav${favOn ? " on" : ""}" data-dx-fav="${esc(r.name)}" aria-pressed="${favOn ? "true" : "false"}" title="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}" aria-label="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}">★</button>`;
+        return `<details class="fold dxt-item" data-dx="${esc(r.name)}" data-secs="${esc(r.item.sections.join(" "))}" data-p="${r.score.p}" data-lift="${r.score.p - r.prior}">
+      <summary><span class="dxt-p ${pctCls(r.score.p)}">${pct(r.score.p)}%</span>${fav}<span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}</span>${Dx.sectionsShortHtml(r.name, r.item)}<button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
       <div class="fold-body dxt-body">
-        <p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.for", "За"))}</span>${up.map(chip).join("")}</p>
+        <div class="dxt-pros" aria-label="${esc(I18n.t("dx.lbl.for", "За"))}">${up.map(chip).join("")}</div>
         ${down.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.against", "Против"))}</span>${down.map(chip).join("")}</p>` : ""}
         ${miss.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.order", "Досдать"))}</span>${miss.map(code => `<button type="button" class="dxt-chip miss" data-dx-add="${esc(code)}" title="${esc(I18n.t("dx.lbl.order_title", "добавить в бланк анализов и перейти к нему"))}">${esc(Dx.labName(code))}</button>`).join("")}</p>` : ""}
         ${look.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.check", "Проверить"))}</span><span class="dxt-look">${look.map(x => esc(x.name)).join(" · ")}</span></p>` : ""}
         <p class="muted dxt-meta">${I18n.t("dx.meta", "без анализов {prior}% → по анализам {p}% · признаков-анализов {n} · <a href=\"#/settings/diagnoses/{sec}/{name}\">признаки в настройках</a>", { prior: pct(r.prior), p: pct(r.score.p), n: Sg.labSigns(r.signs).length, sec: esc(r.item.sections[0] || ""), name: encodeURIComponent(r.name) })}</p>
       </div></details>`;
     };
-    box.innerHTML = head(true) + `<div class="dx-chips dxt-filter" role="group" aria-label="${esc(I18n.t("dx.filter.aria", "Раздел"))}"><button type="button" class="dx-chip on" data-sec="">${esc(I18n.t("dx.filter.all", "Все {n}", { n: list.length }))}</button>${secs.map(s => `<button type="button" class="dx-chip" data-sec="${esc(s)}">${esc(Dx.sectionTitle(s))} ${list.filter(r => r.item.sections.includes(s)).length}</button>`).join("")}</div>
+    const favSecs = () => new Set(Dx.favoriteSections());
+    const matchFav = (el) => {
+        const set = favSecs();
+        if (!set.size)
+            return false;
+        return (el.dataset.secs || "").split(" ").some(s => s && set.has(s));
+    };
+    const favCount = list.filter(r => {
+        const set = favSecs();
+        return set.size && r.item.sections.some(s => set.has(s));
+    }).length;
+    const hasFavSecs = favSecs().size > 0;
+    const secMode = Dx.dxSecFilter();
+    const editSvg = `<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+    box.innerHTML = head(true) + `<div class="dx-chips dxt-filter" role="group" aria-label="${esc(I18n.t("dx.filter.aria", "Раздел"))}">
+      <button type="button" class="dx-chip${secMode === "all" ? " on" : ""}" data-sec-filter="all">${esc(I18n.t("dx.filter.all", "Все {n}", { n: list.length }))}</button>
+      <button type="button" class="dx-chip${secMode === "fav" ? " on" : ""}" data-sec-filter="fav"${hasFavSecs ? "" : " disabled"} title="${esc(hasFavSecs
+        ? I18n.t("dx.filter.fav_tip", "Показать только избранные разделы")
+        : I18n.t("dx.filter.fav_empty", "Сначала отметьте разделы кнопкой редактирования"))}">${esc(I18n.t("dx.filter.fav", "Избранное"))}${hasFavSecs ? ` ${favCount}` : ""}</button>
+      <button type="button" class="dxt-sec-edit" data-sec-edit title="${esc(I18n.t("dx.filter.fav_edit", "Выбрать разделы"))}" aria-label="${esc(I18n.t("dx.filter.fav_edit", "Выбрать разделы"))}">${editSvg}</button>
+    </div>
     <div class="dx-acc" id="dxtlist">${list.map(row).join("")}</div>
     <p class="muted dxt-more" id="dxtmore" hidden><button type="button" class="btn" id="dxtmorebtn">${esc(I18n.t("dx.show_all", "Показать все"))}</button></p>`;
-    let sec = "", showAll = false;
+    let showAll = false;
     const apply = () => {
+        const mode = Dx.dxSecFilter();
         let n = 0, shown = 0;
         box.querySelectorAll(".dxt-item").forEach(el => {
-            const ok = !sec || (el.dataset.secs || "").split(" ").includes(sec);
+            const ok = mode === "all" || matchFav(el);
             if (ok)
                 n++;
             el.hidden = !ok || (!showAll && n > DX_PAGE);
@@ -501,6 +582,9 @@ function drawDxTab(c, err) {
         const more = box.querySelector("#dxtmore");
         more.hidden = shown >= n;
         box.querySelector("#dxtmorebtn").textContent = I18n.t("dx.show_all_n", "Показать все {n}", { n });
+        box.querySelectorAll("[data-sec-filter]").forEach(b => {
+            b.classList.toggle("on", b.dataset.secFilter === mode);
+        });
     };
     const reorder = () => {
         const listEl = box.querySelector("#dxtlist");
@@ -518,12 +602,47 @@ function drawDxTab(c, err) {
         box.querySelectorAll("[data-dx-sort]").forEach(x => x.classList.toggle("on", x === b));
         reorder();
     }));
-    box.querySelectorAll(".dxt-filter .dx-chip").forEach(b => b.addEventListener("click", () => {
-        sec = b.dataset.sec || "";
-        box.querySelectorAll(".dxt-filter .dx-chip").forEach(x => x.classList.toggle("on", x === b));
+    box.querySelector('[data-sec-filter="all"]').addEventListener("click", () => {
+        if (Dx.dxSecFilter() === "all")
+            return;
+        Dx.setDxSecFilter("all");
         apply();
-    }));
+    });
+    box.querySelector('[data-sec-filter="fav"]').addEventListener("click", () => {
+        if (!Dx.favoriteSections().length || Dx.dxSecFilter() === "fav")
+            return;
+        Dx.setDxSecFilter("fav");
+        apply();
+    });
+    box.querySelector("[data-sec-edit]").addEventListener("click", () => {
+        openDxSecFavPopup(list, () => drawDxTab(c, err));
+    });
     box.querySelector("#dxtmorebtn").addEventListener("click", () => { showAll = true; apply(); });
+    box.querySelectorAll("[data-dx-fav]").forEach(btn => {
+        btn.addEventListener("click", ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const name = btn.dataset.dxFav;
+            const on = Dx.toggleFavorite(name);
+            if (Dx.dxScope() === "fav" && !on) {
+                // сняли звезду в режиме избранного — пересчитать список
+                drawDxTab(c, err);
+                return;
+            }
+            btn.classList.toggle("on", on);
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.title = on
+                ? I18n.t("set.dx.fav_off", "Убрать из избранного")
+                : I18n.t("set.dx.fav_on", "В избранное");
+            btn.setAttribute("aria-label", btn.title);
+            // обновить чип «Избранное N» / disabled
+            const scopeSlot = box.querySelector(".dxt-scope");
+            if (scopeSlot) {
+                scopeSlot.outerHTML = dxScopeUi();
+                bindScope();
+            }
+        });
+    });
     box.querySelectorAll("[data-dx-talk]").forEach(btn => {
         btn.addEventListener("click", ev => {
             ev.preventDefault();
@@ -542,6 +661,14 @@ function drawDxTab(c, err) {
             Talk.openDxTalkDialog(c, { file: r.name, title: r.item.title, sections: r.item.sections, brief });
         });
     });
+    // чип «За»/«Против» → просмотр нормы и кривой; «Редактировать» — карточка в Настройки → Нормы и веса
+    box.addEventListener("click", ev => {
+        const chip = ev.target.closest("[data-dx-norm]");
+        if (!chip)
+            return;
+        const code = chip.dataset.dxNorm;
+        openDxNormView(code, c);
+    });
     // «Досдать» → пустая строка показателя на вкладке «Анализы» и переход к ней
     box.addEventListener("click", ev => {
         const b = ev.target.closest("[data-dx-add]");
@@ -555,7 +682,92 @@ function drawDxTab(c, err) {
     });
     bindDxNote(box);
     bindDxSrc(box, c);
+    bindScope();
+    bindMethod();
     apply();
+}
+/** Попап: какие разделы показывать в режиме «Избранное». */
+function openDxSecFavPopup(list, onSaved) {
+    const picked = new Set(Dx.favoriteSections());
+    const counts = new Map();
+    for (const r of list)
+        for (const s of r.item.sections)
+            counts.set(s, (counts.get(s) || 0) + 1);
+    const catalog = Dx.sectionCatalog();
+    const rows = catalog.map(s => {
+        const n = counts.get(s.id) || 0;
+        const on = picked.has(s.id);
+        return `<label class="dxt-secpick${n ? "" : " muted"}">
+      <input type="checkbox" value="${esc(s.id)}"${on ? " checked" : ""}>
+      <span class="dxt-secpick-name">${esc(Dx.sectionTitle(s.id))}</span>
+      <span class="dxt-secpick-n">${n}</span>
+    </label>`;
+    }).join("");
+    const ov = document.createElement("div");
+    ov.className = "cv-overlay";
+    ov.innerHTML = `<div class="cv-dialog dxt-secfav-dlg" role="dialog" aria-modal="true" aria-label="${esc(I18n.t("dx.filter.fav_dlg", "Избранные разделы"))}">
+    <div class="cv-head"><div><b>${esc(I18n.t("dx.filter.fav_dlg", "Избранные разделы"))}</b>
+      <div class="muted cv-ro">${esc(I18n.t("dx.filter.fav_hint", "Отметьте направления — в режиме «Избранное» покажутся только диагнозы из них."))}</div></div>
+      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close", "Закрыть"))}">✕</button></div>
+    <div class="dxt-secpick-list">${rows || `<p class="muted">${esc(I18n.t("dx.filter.fav_empty_cat", "Разделы ещё не загружены."))}</p>`}</div>
+    <div class="dxt-secfav-actions">
+      <button type="button" class="btn" data-all>${esc(I18n.t("dx.filter.fav_check_all", "Отметить все"))}</button>
+      <button type="button" class="btn" data-none>${esc(I18n.t("dx.filter.fav_check_none", "Снять все"))}</button>
+      <span class="grow"></span>
+      <button type="button" class="btn" data-close>${esc(I18n.t("common.cancel", "Отмена"))}</button>
+      <button type="button" class="btn primary" data-save>${esc(I18n.t("common.save", "Сохранить"))}</button>
+    </div>
+  </div>`;
+    document.body.appendChild(ov);
+    lockScroll();
+    const close = () => { document.removeEventListener("keydown", onKey); ov.remove(); unlockScroll(); };
+    const onKey = (e) => { if (e.key === "Escape")
+        close(); };
+    document.addEventListener("keydown", onKey);
+    ov.addEventListener("click", e => { if (e.target === ov)
+        close(); });
+    ov.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
+    ov.querySelector("[data-all]").addEventListener("click", () => {
+        ov.querySelectorAll(".dxt-secpick input").forEach(i => { i.checked = true; });
+    });
+    ov.querySelector("[data-none]").addEventListener("click", () => {
+        ov.querySelectorAll(".dxt-secpick input").forEach(i => { i.checked = false; });
+    });
+    ov.querySelector("[data-save]").addEventListener("click", () => {
+        const ids = [...ov.querySelectorAll(".dxt-secpick input:checked")].map(i => i.value);
+        Dx.setFavoriteSections(ids);
+        close();
+        onSaved();
+    });
+    ov.querySelector("[data-save]").focus();
+}
+/** Просмотр нормы/кривой показателя из чипа диагноза (без правок). */
+function openDxNormView(code, c) {
+    const t = Labs.LABS[code]?.type;
+    const kind = t === "qual" ? "presence" : t === "text" ? "text" : "norm";
+    const hasN = Norms.hasNorm(code);
+    const dummy = Curve.defaultCurve(1, "до 1");
+    // норма/кривая как в расчёте (с учётом клиента), чтобы ★ совпала с ↑ на чипе
+    const r = hasN ? Norms.resolve(code, c) : null;
+    const norm = r?.norm ?? 1;
+    const normBase = r?.general.norm ?? Norms.NORMS[code]?.v ?? 1;
+    const curve = r?.curve ?? dummy;
+    const base = r?.general.curve ?? Norms.baseCurve(code) ?? dummy;
+    const raw = c.values[code];
+    const markValue = typeof raw === "number" && isFinite(raw) ? raw
+        : (() => { const n = Number(String(raw ?? "").replace(",", ".")); return isFinite(n) ? n : undefined; })();
+    const editHref = `${location.pathname}${location.search}#/settings/weights/${encodeURIComponent(secOfLab(code).id)}/${encodeURIComponent(code)}`;
+    Curve.openEditor({
+        title: Dx.labName(code),
+        unit: Dx.labUnit(code) || Labs.LABS[code]?.unit || "",
+        norm, normBase, curve, base,
+        showKind: true, kind,
+        readonly: true,
+        editHref,
+        editLabel: I18n.t("dx.chip.edit", "Редактировать"),
+        markValue,
+        onClose: () => { },
+    });
 }
 // ---------- анализы по датам ----------
 // На вкладке «Анализы» пустой бланк не показывают: только даты, загрузка через ИИ и показатели,
@@ -1890,9 +2102,13 @@ function renderClient(id, stepId) {
         const code = chip.dataset.norm;
         const f = fieldByCode(code);
         const r = Norms.resolve(code, c);
+        const raw = c.values[code];
+        const markValue = typeof raw === "number" && isFinite(raw) ? raw
+            : (() => { const n = Number(String(raw ?? "").replace(",", ".")); return isFinite(n) ? n : undefined; })();
         Curve.openEditor({
             title: (f && f.label) || code, unit: (f && f.unit) || "", subtitle: "для клиента: " + displayName(c),
             norm: r.norm, normBase: r.general.norm, curve: r.curve, base: r.general.curve, baseLabel: "Вернуть общую кривую",
+            markValue,
             onClose: (cv, isBase, nv) => {
                 const norms = { ...(c.norms || {}) };
                 if (nv === r.general.norm)

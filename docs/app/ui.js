@@ -31,8 +31,9 @@ export function fold(id, title, status, body, opts = {}) {
     const open = opts.open || (foldOpen(id) ?? false);
     // forced: раскрыт программой, а не человеком — такое состояние не запоминаем
     const forced = opts.open && !foldOpen(id) ? ` data-forced="1"` : "";
+    const trail = opts.trail ? `<span class="fold-trail">${opts.trail}</span>` : "";
     return `<details class="fold${opts.warn ? " warn" : ""}" data-fold="${esc(id)}"${open ? " open" : ""}${forced}>
-    <summary><span class="fold-title">${esc(title)}</span>${status ? `<span class="fold-status">${status}</span>` : ""}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <summary><span class="fold-title">${esc(title)}</span>${status ? `<span class="fold-status">${status}</span>` : ""}${trail}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body">${body}</div>
   </details>`;
 }

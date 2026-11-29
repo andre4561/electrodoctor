@@ -87,6 +87,13 @@ export interface EditorOpts {
   /** Показать выбор типа (Норма / Наличие / Текст) — в Настройках; у клиента не нужно. */
   showKind?: boolean;
   kind?: ValueKind;
+  /** Только просмотр: без правок; синяя линия на графике остаётся. */
+  readonly?: boolean;
+  /** Кнопка «Редактировать» в шапке — открыть ссылку (обычно в новой вкладке). */
+  editHref?: string;
+  editLabel?: string;
+  /** Значение анализа клиента — звёздочка на кривой (отклонение от текущей нормы). */
+  markValue?: number;
   onClose: (c: Curve, isBase: boolean, norm: number, kind: ValueKind) => void;
 }
 const esc = (s: unknown) => String(s == null ? "" : s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } as Record<string, string>)[ch]);
@@ -107,50 +114,71 @@ export function openEditor(o: EditorOpts): void {
   let c = copy(o.curve), drag = -1, probeP = Math.round(c.L / 3), norm = o.norm;
   let kind: ValueKind = o.kind === "presence" || o.kind === "text" ? o.kind : "norm";
   const showKind = !!o.showKind;
+  const readonly = !!o.readonly;
+  const markVal = typeof o.markValue === "number" && isFinite(o.markValue) ? o.markValue : null;
+  // стартовая синяя линия — у значения анализа, если оно задано
+  if (markVal != null && o.norm > 0) probeP = Math.round(((markVal - o.norm) / o.norm) * 100);
   const W = 700, H = 380, X0 = 60, X1 = 680, Y0 = 290, Y1 = 20, XM = (X0 + X1) / 2;
   const sx = (p: number) => p < 0 ? X0 + (p - c.L) / -c.L * (XM - X0) : XM + p / c.R * (X1 - XM);
   const ix = (x: number) => x < XM ? c.L + (x - X0) / (XM - X0) * -c.L : (x - XM) / (X1 - XM) * c.R;
   const sy = (v: number) => Y0 - v / 100 * (Y0 - Y1), iy = (y: number) => (Y0 - y) / (Y0 - Y1) * 100;
   const frac = (p: number) => p < 0 ? p / -c.L : p / c.R;
   const isFixed = (i: number) => i === 0 || i === c.pts.length - 1 || c.pts[i][0] === 0;
+  const dis = readonly ? " disabled" : "";
 
   const kindsHtml = showKind ? `<div class="cv-kinds" role="radiogroup" aria-label="Тип показателя">
-      <label class="cv-kind"><input type="radio" name="cv-kind" value="norm"${kind === "norm" ? " checked" : ""}> Норма</label>
-      <label class="cv-kind"><input type="radio" name="cv-kind" value="presence"${kind === "presence" ? " checked" : ""}> Наличие</label>
-      <label class="cv-kind"><input type="radio" name="cv-kind" value="text"${kind === "text" ? " checked" : ""}> Текст</label>
+      <label class="cv-kind"><input type="radio" name="cv-kind" value="norm"${kind === "norm" ? " checked" : ""}${dis}> Норма</label>
+      <label class="cv-kind"><input type="radio" name="cv-kind" value="presence"${kind === "presence" ? " checked" : ""}${dis}> Наличие</label>
+      <label class="cv-kind"><input type="radio" name="cv-kind" value="text"${kind === "text" ? " checked" : ""}${dis}> Текст</label>
     </div>` : "";
+
+  const editBtn = o.editHref
+    ? `<a class="btn primary cv-edit" href="${esc(o.editHref)}" target="_blank" rel="noopener">${esc(o.editLabel || "Редактировать")}</a>`
+    : "";
+
+  const hasMark = typeof o.markValue === "number" && isFinite(o.markValue) && o.markValue >= 0;
+  const helpEdit = readonly
+    ? `<li>Просмотр нормы и кривой. Синяя линия следует за мышкой: отклонение, значение и критичность.</li>
+      ${hasMark ? "<li>★ — значение анализа из анкеты на этой кривой.</li>" : ""}
+      <li>Безопасно — там, где критичность не выше ${SAFE_MAX}. 100 — «уже скорая».</li>
+      <li>Чтобы изменить — кнопка «${esc(o.editLabel || "Редактировать")}» вверху (откроется в новой вкладке).</li>
+      <li>Закрыть окно — крестик, Esc или щелчок мимо окна.</li>`
+    : `<li>Перетаскивайте точки мышкой. Синяя линия следует за мышкой: под ней — отклонение, значение анализа и критичность.</li>
+      ${hasMark ? "<li>★ — текущее значение анализа на кривой.</li>" : ""}
+      <li>Двойной щелчок по пустому месту — добавить точку, по точке — удалить (крайние точки и точка нормы не удаляются).</li>
+      <li>Края по горизонтали задаются отдельно слева и справа; точки этой стороны растягиваются пропорционально.</li>
+      <li>Безопасно — там, где критичность не выше ${SAFE_MAX}. 100 — «уже скорая», выше кривая не поднимается.</li>
+      <li>Закрыть окно — крестик, Esc или щелчок мимо окна. Всё сохраняется само.</li>`;
 
   const ov = document.createElement("div");
   ov.className = "cv-overlay";
-  ov.innerHTML = `<div class="cv-dialog" role="dialog" aria-modal="true" aria-label="Настройка показателя: ${esc(o.title)}">
-    <div class="cv-head"><div><b>${esc(o.title)}</b>${o.subtitle ? ` <span class="muted cv-sub">${esc(o.subtitle)}</span>` : ""}<div class="cv-safe" data-safe></div></div>
-      <button type="button" class="btn cv-x" data-close aria-label="закрыть">✕</button></div>
+  ov.innerHTML = `<div class="cv-dialog${readonly ? " cv-readonly" : ""}" role="dialog" aria-modal="true" aria-label="${readonly ? "Просмотр" : "Настройка"} показателя: ${esc(o.title)}">
+    <div class="cv-head"><div><b>${esc(o.title)}</b>${o.subtitle ? ` <span class="muted cv-sub">${esc(o.subtitle)}</span>` : ""}${readonly ? ` <span class="muted cv-ro">${esc("только просмотр")}</span>` : ""}<div class="cv-safe" data-safe></div></div>
+      <div class="cv-head-actions">${editBtn}<button type="button" class="btn cv-x" data-close aria-label="закрыть">✕</button></div></div>
     ${kindsHtml}
     <div data-kind-panel="norm">
-    <div class="cv-norm"><label>Норма <input type="text" inputmode="decimal" data-norm value="${fmt(norm, 3)}" aria-label="норма"></label><span class="muted">${esc(o.unit)}</span>
-      <button type="button" class="btn cv-nreset" data-nreset title="вернуть норму ${fmt(o.normBase, 3)}">↺ ${fmt(o.normBase, 3)}</button>
+    <div class="cv-norm"><label>Норма <input type="text" inputmode="decimal" data-norm value="${fmt(norm, 3)}" aria-label="норма"${dis}></label><span class="muted">${esc(o.unit)}</span>
+      ${readonly ? "" : `<button type="button" class="btn cv-nreset" data-nreset title="вернуть норму ${fmt(o.normBase, 3)}">↺ ${fmt(o.normBase, 3)}</button>`}
       <span class="muted cv-nhint">точка 0% на графике; кривая задана в процентах от неё</span></div>
-    <p class="note cv-zero" data-zero hidden>Норма 0 — отклонение в процентах не считается, поэтому кривой критичности у этого показателя нет. Можно задать только норму.</p>
+    <p class="note cv-zero" data-zero hidden>Норма 0 — отклонение в процентах не считается, поэтому кривой критичности у этого показателя нет.${readonly ? "" : " Можно задать только норму."}</p>
     <div data-chart>
     <div class="cv-ctrls">
-      <label>Левый край, % <input type="number" data-l min="-100" max="-5" step="5" value="${c.L}"></label>
-      <label>Правый край, % <input type="number" data-r min="5" max="2000" step="5" value="${c.R}"></label>
-      <span class="seg" role="group" aria-label="вид кривой"><button type="button" data-mode="smooth" class="${c.linear ? "" : "on"}">Плавная</button><button type="button" data-mode="linear" class="${c.linear ? "on" : ""}">Прямые</button></span>
-      <button type="button" class="btn" data-base>${esc(o.baseLabel || "Вернуть исходную")}</button>
+      <label>Левый край, % <input type="number" data-l min="-100" max="-5" step="5" value="${c.L}"${dis}></label>
+      <label>Правый край, % <input type="number" data-r min="5" max="2000" step="5" value="${c.R}"${dis}></label>
+      <span class="seg" role="group" aria-label="вид кривой"><button type="button" data-mode="smooth" class="${c.linear ? "" : "on"}"${dis}>Плавная</button><button type="button" data-mode="linear" class="${c.linear ? "on" : ""}"${dis}>Прямые</button></span>
+      ${readonly ? "" : `<button type="button" class="btn" data-base>${esc(o.baseLabel || "Вернуть исходную")}</button>`}
     </div>
     <svg class="cv-svg" viewBox="0 0 ${W} ${H}" aria-label="график кривой">
       <g data-grid></g><path data-area class="cv-area"></path><path data-line class="cv-line"></path>
       <line data-probe class="cv-probe" y1="${Y1}"></line><circle data-pdot r="5" class="cv-pdot"></circle>
       <g><rect data-lbox rx="8" height="26" class="cv-lbox"></rect><text data-ltxt text-anchor="middle" class="cv-ltxt"></text></g>
       <g data-pts></g>
+      <line data-markline class="cv-markline" y1="${Y1}" hidden></line>
+      <g data-mark hidden><text class="cv-mark" text-anchor="middle" dominant-baseline="central">★</text></g>
     </svg>
     </div>
     <details class="fold cv-help"><summary><span class="fold-title">Справка</span><span class="fold-chev" aria-hidden="true"></span></summary><div class="fold-body"><ul>
-      <li>Перетаскивайте точки мышкой. Синяя линия следует за мышкой: под ней — отклонение, значение анализа и критичность.</li>
-      <li>Двойной щелчок по пустому месту — добавить точку, по точке — удалить (крайние точки и точка нормы не удаляются).</li>
-      <li>Края по горизонтали задаются отдельно слева и справа; точки этой стороны растягиваются пропорционально.</li>
-      <li>Безопасно — там, где критичность не выше ${SAFE_MAX}. 100 — «уже скорая», выше кривая не поднимается.</li>
-      <li>Закрыть окно — крестик, Esc или щелчок мимо окна. Всё сохраняется само.</li>
+      ${helpEdit}
     </ul></div></details>
     </div>
     <div data-kind-panel="presence" hidden>
@@ -172,7 +200,7 @@ export function openEditor(o: EditorOpts): void {
     else if (kind === "text") safe.textContent = "Тип: текст (значение — в карточке клиента)";
     else if (kind === "norm") draw();
   };
-  if (showKind) {
+  if (showKind && !readonly) {
     ov.querySelectorAll<HTMLInputElement>('input[name="cv-kind"]').forEach(r => {
       r.addEventListener("change", () => {
         const v = r.value;
@@ -213,12 +241,33 @@ export function openEditor(o: EditorOpts): void {
     $("[data-safe]").textContent = zero ? "Кривая не применяется: норма 0" : `Безопасно (критичность ≤ ${SAFE_MAX}): ${st.range}`;
     const pts = $<SVGGElement>("[data-pts]"); pts.innerHTML = "";
     c.pts.forEach((p, i) => {
-      const e = mk(pts, "circle", { cx: sx(p[0] < 0 ? p[0] * -c.L : p[0] * c.R), cy: sy(p[1]), r: drag === i ? 9 : 7, class: "cv-pt" + (isFixed(i) ? " fixed" : "") });
-      e.addEventListener("pointerdown", ev => { ev.stopPropagation(); drag = i; svg.setPointerCapture((ev as PointerEvent).pointerId); draw(); });
-      e.addEventListener("dblclick", ev => { ev.stopPropagation(); if (isFixed(i)) return; c.pts.splice(i, 1); draw(); });
+      const e = mk(pts, "circle", { cx: sx(p[0] < 0 ? p[0] * -c.L : p[0] * c.R), cy: sy(p[1]), r: drag === i ? 9 : 7, class: "cv-pt" + (isFixed(i) ? " fixed" : "") + (readonly ? " ro" : "") });
+      if (!readonly) {
+        e.addEventListener("pointerdown", ev => { ev.stopPropagation(); drag = i; svg.setPointerCapture((ev as PointerEvent).pointerId); draw(); });
+        e.addEventListener("dblclick", ev => { ev.stopPropagation(); if (isFixed(i)) return; c.pts.splice(i, 1); draw(); });
+      }
     });
+    mark();
     probe();
   }
+  function mark() {
+    const g = $<SVGGElement>("[data-mark]"), ml = $("[data-markline]");
+    if (markVal == null || !(norm > 0) || zeroish()) {
+      g.setAttribute("hidden", ""); ml.setAttribute("hidden", "");
+      return;
+    }
+    const pct = ((markVal - norm) / norm) * 100;
+    const p = clamp(pct, c.L, c.R), y = evaluate(c, p), x = sx(p);
+    const star = g.querySelector("text")!;
+    star.setAttribute("x", String(x));
+    star.setAttribute("y", String(sy(y)));
+    const tip = `${fmt(markVal, norm >= 100 ? 0 : 2)}${o.unit ? " " + o.unit : ""} · ${pct > 0 ? "+" : ""}${Math.round(pct)}% · критичность ${Math.round(y)}`;
+    star.setAttribute("title", tip);
+    g.removeAttribute("hidden");
+    ml.setAttribute("x1", String(x)); ml.setAttribute("x2", String(x)); ml.setAttribute("y2", String(Y0));
+    ml.removeAttribute("hidden");
+  }
+  function zeroish() { return !(norm > 0); }
   function probe() {
     const p = clamp(probeP, c.L, c.R), y = evaluate(c, p), x = sx(p);
     const pr = $("[data-probe]"); pr.setAttribute("x1", String(x)); pr.setAttribute("x2", String(x)); pr.setAttribute("y2", String(Y0 + 30));
@@ -232,36 +281,38 @@ export function openEditor(o: EditorOpts): void {
   const pos = (e: MouseEvent) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
   svg.addEventListener("pointermove", e => {
     const [px, py] = pos(e);
-    if (drag < 0) { probeP = Math.round(ix(clamp(px, X0, X1))); probe(); return; }
+    if (readonly || drag < 0) { probeP = Math.round(ix(clamp(px, X0, X1))); probe(); return; }
     let q = frac(ix(clamp(px, X0, X1)));
     const y = Math.round(clamp(iy(py), 0, 100));
     if (drag === 0) q = -1; else if (drag === c.pts.length - 1) q = 1; else if (c.pts[drag][0] === 0) q = 0;
     else q = clamp(q, c.pts[drag - 1][0] + 0.01, c.pts[drag + 1][0] - 0.01);
     c.pts[drag] = [Math.round(q * 1000) / 1000, y]; draw();
   });
-  svg.addEventListener("pointerup", () => { drag = -1; draw(); });
-  svg.addEventListener("dblclick", e => {
-    const [px, py] = pos(e); if (px < X0 || px > X1 || py < Y1 || py > Y0) return;
-    const q = frac(ix(px)), i = c.pts.findIndex(p => p[0] > q); if (i <= 0) return;
-    c.pts.splice(i, 0, [Math.round(q * 1000) / 1000, Math.round(clamp(iy(py), 0, 100))]); draw();
-  });
-  const li = $<HTMLInputElement>("[data-l]"), ri = $<HTMLInputElement>("[data-r]");
-  li.addEventListener("change", () => { c.L = clamp(Math.round(Number(li.value) || -60), -100, -5); li.value = String(c.L); grid(); draw(); });
-  ri.addEventListener("change", () => { c.R = clamp(Math.round(Number(ri.value) || 60), 5, 2000); ri.value = String(c.R); grid(); draw(); });
-  ov.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach(b => b.addEventListener("click", () => {
-    c.linear = b.dataset.mode === "linear";
-    ov.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); draw();
-  }));
-  $<HTMLButtonElement>("[data-base]").addEventListener("click", () => {
-    c = copy(o.base); li.value = String(c.L); ri.value = String(c.R);
-    ov.querySelectorAll<HTMLElement>("[data-mode]").forEach(x => x.classList.toggle("on", (x.dataset.mode === "linear") === !!c.linear));
-    grid(); draw();
-  });
-  const ni = $<HTMLInputElement>("[data-norm]");
-  const readNorm = () => { const v = Number(ni.value.trim().replace(/\s+/g, "").replace(",", ".")); if (ni.value.trim() !== "" && isFinite(v) && v >= 0) { norm = v; ni.classList.remove("bad"); } else ni.classList.add("bad"); draw(); };
-  ni.addEventListener("input", readNorm);
-  ni.addEventListener("keydown", e => { if (e.key === "Enter") ni.blur(); });
-  $<HTMLButtonElement>("[data-nreset]").addEventListener("click", () => { norm = o.normBase; ni.value = fmt(norm, 3); ni.classList.remove("bad"); draw(); });
+  if (!readonly) {
+    svg.addEventListener("pointerup", () => { drag = -1; draw(); });
+    svg.addEventListener("dblclick", e => {
+      const [px, py] = pos(e); if (px < X0 || px > X1 || py < Y1 || py > Y0) return;
+      const q = frac(ix(px)), i = c.pts.findIndex(p => p[0] > q); if (i <= 0) return;
+      c.pts.splice(i, 0, [Math.round(q * 1000) / 1000, Math.round(clamp(iy(py), 0, 100))]); draw();
+    });
+    const li = $<HTMLInputElement>("[data-l]"), ri = $<HTMLInputElement>("[data-r]");
+    li.addEventListener("change", () => { c.L = clamp(Math.round(Number(li.value) || -60), -100, -5); li.value = String(c.L); grid(); draw(); });
+    ri.addEventListener("change", () => { c.R = clamp(Math.round(Number(ri.value) || 60), 5, 2000); ri.value = String(c.R); grid(); draw(); });
+    ov.querySelectorAll<HTMLButtonElement>("[data-mode]").forEach(b => b.addEventListener("click", () => {
+      c.linear = b.dataset.mode === "linear";
+      ov.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); draw();
+    }));
+    $<HTMLButtonElement>("[data-base]").addEventListener("click", () => {
+      c = copy(o.base); li.value = String(c.L); ri.value = String(c.R);
+      ov.querySelectorAll<HTMLElement>("[data-mode]").forEach(x => x.classList.toggle("on", (x.dataset.mode === "linear") === !!c.linear));
+      grid(); draw();
+    });
+    const ni = $<HTMLInputElement>("[data-norm]");
+    const readNorm = () => { const v = Number(ni.value.trim().replace(/\s+/g, "").replace(",", ".")); if (ni.value.trim() !== "" && isFinite(v) && v >= 0) { norm = v; ni.classList.remove("bad"); } else ni.classList.add("bad"); draw(); };
+    ni.addEventListener("input", readNorm);
+    ni.addEventListener("keydown", e => { if (e.key === "Enter") ni.blur(); });
+    $<HTMLButtonElement>("[data-nreset]").addEventListener("click", () => { norm = o.normBase; ni.value = fmt(norm, 3); ni.classList.remove("bad"); draw(); });
+  }
   const close = () => {
     document.removeEventListener("keydown", onKey);
     ov.remove(); unlockScroll();
@@ -273,5 +324,6 @@ export function openEditor(o: EditorOpts): void {
   $<HTMLButtonElement>("[data-close]").addEventListener("click", close);
   grid(); draw();
   applyKind();
-  $<HTMLButtonElement>("[data-close]").focus();
+  const focusEl = o.editHref ? ov.querySelector<HTMLElement>(".cv-edit") : $<HTMLButtonElement>("[data-close]");
+  if (focusEl) focusEl.focus();
 }

@@ -181,7 +181,9 @@ function dataFromSettings(s) {
         agentDefaults: s.agentDefaults, agentsRev: s.agentsRev || AGENTS_REV,
         signs: s.signs || {}, dxSections: s.dxSections || {}, ownDiagnoses: s.ownDiagnoses || {},
         sectionAgents: s.sectionAgents || {}, sectionAgentsRev: s.sectionAgentsRev,
-        signMethod: s.signMethod, recognizer: s.recognizer, labs: s.labs || {}, exams: s.exams || {},
+        signMethod: s.signMethod, favoriteDiagnoses: s.favoriteDiagnoses || [], dxScope: s.dxScope === "fav" ? "fav" : "all",
+        favoriteSections: s.favoriteSections || [], dxSecFilter: s.dxSecFilter === "fav" ? "fav" : "all",
+        recognizer: s.recognizer, labs: s.labs || {}, exams: s.exams || {},
         articlesCss: s.articlesCss || "", i18n: s.i18n || {},
     };
 }
@@ -335,7 +337,9 @@ export function load() {
     const s = JSON.parse(JSON.stringify({ version: 1, providers: d.providers || {}, agents: d.agents || [], norms: d.norms || {}, curves: d.curves || {},
         agentDefaults: d.agentDefaults || { provider: "", model: "" }, agentsRev: d.agentsRev || 1, signs: d.signs || {}, dxSections: d.dxSections || {}, ownDiagnoses: d.ownDiagnoses || {},
         sectionAgents: d.sectionAgents || {}, sectionAgentsRev: d.sectionAgentsRev || 0,
-        signMethod: d.signMethod, recognizer: d.recognizer || { provider: "", model: "" }, labs: d.labs || {}, exams: d.exams || {}, articlesCss: d.articlesCss || "", i18n: d.i18n || {} }));
+        signMethod: d.signMethod, favoriteDiagnoses: d.favoriteDiagnoses || [], dxScope: d.dxScope === "fav" ? "fav" : "all",
+        favoriteSections: d.favoriteSections || [], dxSecFilter: d.dxSecFilter === "fav" ? "fav" : "all",
+        recognizer: d.recognizer || { provider: "", model: "" }, labs: d.labs || {}, exams: d.exams || {}, articlesCss: d.articlesCss || "", i18n: d.i18n || {} }));
     let dirty = false;
     // В набор добавились новые стандартные агенты (врачи по разделам) — дописать недостающих один раз; удалённые потом не возвращаются
     if ((s.agentsRev || 1) < AGENTS_REV) {
@@ -942,13 +946,15 @@ function drawAgents(main, steps) {
     q(main, "#openrec").onclick = () => openRecognizerDialog(() => drawAgents(main, steps));
     main.querySelectorAll("[data-agent]").forEach(box => {
         const id = box.dataset.agent;
+        const details = box.closest("details");
+        const enSw = details?.querySelector(".fold-trail [name=enabled]");
         const store = () => {
             const st = load();
             const a = st.agents.find(x => x.id === id);
             if (!a)
                 return;
             a.name = q(box, "[name=name]").value.trim() || I18n.t("set.agents.unnamed", "Без названия");
-            a.enabled = q(box, "[name=enabled]").checked;
+            a.enabled = !!(enSw || box.querySelector("[name=enabled]"))?.checked;
             a.provider = q(box, "[name=provider]").value;
             box.querySelector("[data-mp]")?._mpRefresh?.();
             const mh = agentModelHint(st, provs, a.provider);
@@ -966,11 +972,17 @@ function drawAgents(main, steps) {
             const status = d?.querySelector(".fold-status");
             if (status)
                 status.innerHTML = agentStatus(a, provs, st);
+            d?.classList.toggle("agent-off", !a.enabled);
             savedFlash(box.querySelector(".set-saved"));
             const cnt = main.querySelector("#agentcount");
             if (cnt)
                 cnt.textContent = I18n.t("set.agents.enabled", "{on} из {total} включены", { on: st.agents.filter(x => x.enabled).length, total: st.agents.length });
         };
+        // переключатель в шапке не должен раскрывать/сворачивать карточку
+        details?.querySelector(".fold-trail")?.addEventListener("click", ev => ev.stopPropagation());
+        if (enSw)
+            enSw.addEventListener("change", store);
+        details?.classList.toggle("agent-off", !enSw?.checked);
         box.querySelectorAll("input, select, textarea").forEach(i => i.addEventListener("change", store));
         M.bindPicker(box.querySelector("[data-mp]"), () => {
             const st = load();
@@ -1029,15 +1041,14 @@ const sharedProvLabel = (dp) => dp
     ? I18n.t("set.agents.shared_of", "Общий — {name}", { name: provName(dp) })
     : I18n.t("set.agents.shared_none", "Общий — не выбран");
 function agentStatus(a, provs, s) {
-    if (!a.enabled)
-        return I18n.t("set.prov.off", "выключен");
     const r = agentRuntime(s, a);
     const tag = r.shared ? I18n.t("set.agents.tag_shared", "общий") + " · " : "";
     if (!r.preset)
         return `<span class="err">${esc(r.shared ? I18n.t("set.agents.err.shared_unset", "общий провайдер не выбран") : I18n.t("set.agents.err.unset", "провайдер не выбран"))}</span>`;
     const nm = provName(r.preset);
+    // модель в шапке не показываем — только «общий» и провайдер; вкл/выкл — переключатель справа
     return isReady(r.preset, r.conf)
-        ? `${esc(tag)}${esc(nm)}${r.model ? " · " + esc(r.model) : ""}`
+        ? `${esc(tag)}${esc(nm)}`
         : `<span class="err">${esc(tag)}${esc(nm)} ${esc(I18n.t("set.agents.err.not_ready", "не настроен"))}</span>`;
 }
 /** Содержимое окна «Общий провайдер». */
@@ -1255,9 +1266,8 @@ function agentBlock(a, provs, s, steps) {
     const opts = providerOptions(s, provs, a.provider, sharedProvLabel(dp));
     const mh = agentModelHint(s, provs, a.provider);
     const mp = provs.find(x => x.id === (a.provider || def.provider));
-    const enabledLbl = I18n.t("set.prov.enabled", "Включён");
+    const enabledAria = I18n.t("set.prov.enabled", "Включён");
     const body = `<div class="set-form" data-agent="${esc(a.id)}">
-    <div class="set-row"><span>${esc(enabledLbl)}</span><span>${switchHtml("enabled", a.enabled, enabledLbl)}</span></div>
     <label class="set-row"><span>${esc(I18n.t("set.agents.name", "Название"))}</span><input type="text" name="name" value="${esc(a.name)}"></label>
     <label class="set-row"><span>${esc(I18n.t("set.agents.provider", "Провайдер"))}</span><select name="provider" class="prov-sel${mh.ready ? " ready" : ""}">${opts}</select></label>
     <div class="set-row"><span>${esc(I18n.t("set.agents.model", "Модель"))}</span>${M.pickerHtml("model", a.model, mp ? providerConf(s, mp).models : undefined, mh.placeholder)}</div>
@@ -1270,7 +1280,9 @@ function agentBlock(a, provs, s, steps) {
     </span></div>
     <div class="set-foot"><span class="set-saved ok"></span><button class="btn danger" type="button" data-act="del">${esc(I18n.t("set.agents.del", "Удалить агента"))}</button></div>
   </div>`;
-    return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, provs, s), body);
+    return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, provs, s), body, {
+        trail: switchHtml("enabled", a.enabled, enabledAria),
+    });
 }
 /** Редактор длинного текста агента (инструкция / карта / протоколы) во всплывающем окне. */
 function openAgentTextEditor(opts) {
@@ -2312,7 +2324,7 @@ function drawWeightsSection(main, sec, focusCode = "") {
             openDxRefsPopup(code, (f && f.label) || code);
         };
     });
-    // переход из кабинета: #/settings/weights/<раздел>/<КОД> — прокрутить к строке и подсветить
+    // переход из кабинета: #/settings/weights/<раздел>/<КОД> — прокрутить к строке, подсветить и открыть редактор
     if (focusCode) {
         const tr = main.querySelector(`tr[data-w="${CSS.escape(focusCode)}"]`);
         if (tr) {
@@ -2323,10 +2335,12 @@ function drawWeightsSection(main, sec, focusCode = "") {
                     chipBtn.click();
             }
             tr.classList.add("w-focus");
-            requestAnimationFrame(() => tr.scrollIntoView({ block: "center", behavior: "smooth" }));
-            const btn = tr.querySelector("[data-curve]");
-            if (btn)
-                btn.focus();
+            requestAnimationFrame(() => {
+                tr.scrollIntoView({ block: "center", behavior: "smooth" });
+                const btn = tr.querySelector("[data-curve]");
+                if (btn)
+                    btn.click();
+            });
         }
     }
 }

@@ -23,12 +23,13 @@ const FOLD_KEY = "electrodoctor.fold.";
 function foldOpen(id: string): boolean | null {
   try { const v = localStorage.getItem(FOLD_KEY + id); return v === null ? null : v === "1"; } catch (e) { return null; }
 }
-export function fold(id: string, title: string, status: string, body: string, opts: { open?: boolean; warn?: boolean } = {}): string {
+export function fold(id: string, title: string, status: string, body: string, opts: { open?: boolean; warn?: boolean; trail?: string } = {}): string {
   const open = opts.open || (foldOpen(id) ?? false);
   // forced: раскрыт программой, а не человеком — такое состояние не запоминаем
   const forced = opts.open && !foldOpen(id) ? ` data-forced="1"` : "";
+  const trail = opts.trail ? `<span class="fold-trail">${opts.trail}</span>` : "";
   return `<details class="fold${opts.warn ? " warn" : ""}" data-fold="${esc(id)}"${open ? " open" : ""}${forced}>
-    <summary><span class="fold-title">${esc(title)}</span>${status ? `<span class="fold-status">${status}</span>` : ""}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <summary><span class="fold-title">${esc(title)}</span>${status ? `<span class="fold-status">${status}</span>` : ""}${trail}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body">${body}</div>
   </details>`;
 }

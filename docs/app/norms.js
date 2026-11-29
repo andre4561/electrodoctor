@@ -115,7 +115,7 @@ export const fmtNum = (n) => String(n).replace(".", ",");
 const fmt = (n) => String(n).replace(".", ",");
 const decimals = (n) => { const s = String(n); const i = s.indexOf("."); return i < 0 ? 0 : s.length - i - 1; };
 const q = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-// Отклонение: значение − норма в единицах и в процентах. Меньше нормы — со знаком минус.
+// Отклонение от нормы: ↑/↓, абсолютная разница и процент (без знака ±).
 export function deviation(code, value, ctx) {
     const nv = normFor(code, ctx), v = toNum(value);
     if (nv === undefined || !isFinite(v))
@@ -124,9 +124,10 @@ export function deviation(code, value, ctx) {
     const diff = Math.round((v - nv) * 10 ** d) / 10 ** d;
     if (diff === 0)
         return { text: "0", cls: "zero" };
-    const p = nv !== 0 ? Math.round((v - nv) / nv * 100) : null;
-    const sign = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + fmt(Math.abs(x));
-    return { text: sign(diff) + (p !== null ? " · " + sign(p) + "%" : ""), cls: diff > 0 ? "up" : "down" };
+    const p = nv !== 0 ? Math.round(Math.abs((v - nv) / nv) * 100) : null;
+    const arrow = diff > 0 ? "↑" : "↓";
+    const abs = fmt(Math.abs(diff));
+    return { text: arrow + " " + abs + (p !== null ? " / " + fmt(p) + "%" : ""), cls: diff > 0 ? "up" : "down" };
 }
 export function critHtml(code, value, ctx) {
     const k = criticality(code, value, ctx);
@@ -153,7 +154,7 @@ export function colsHtml(code, unit, value, ctx) {
     if (!NORMS[code])
         return "";
     const dv = deviation(code, value, ctx);
-    return `<span class="lab-cols">${normHtml(code, unit, ctx)}<span class="dev ${dv.cls}" data-dev="${code}" title="значение минус норма: в единицах и в процентах">${dv.text}</span>${critHtml(code, value, ctx)}${marksHtml(code, unit, ctx)}</span>`;
+    return `<span class="lab-cols">${normHtml(code, unit, ctx)}<span class="dev ${dv.cls}" data-dev="${code}" title="отклонение от нормы: в единицах и в процентах">${dv.text}</span>${critHtml(code, value, ctx)}${marksHtml(code, unit, ctx)}</span>`;
 }
 export function normHtml(code, unit = "", ctx) {
     const n = NORMS[code];
