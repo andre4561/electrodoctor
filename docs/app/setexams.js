@@ -7,7 +7,18 @@ import * as I18n from "./i18n.js";
 import { lockScroll, unlockScroll } from "./ui.js";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function syncOwn() {
-    Exams.applyOwn(Settings.load().exams);
+    const st = Settings.load();
+    const raw = st.exams;
+    const cleaned = Exams.applyOwn(raw);
+    const rawN = raw ? Object.keys(raw).length : 0;
+    const cleanN = cleaned ? Object.keys(cleaned).length : 0;
+    if (raw && rawN !== cleanN) {
+        if (cleaned)
+            st.exams = cleaned;
+        else
+            delete st.exams;
+        Settings.save(st);
+    }
 }
 function putOwn(id, patch) {
     const st = Settings.load();
@@ -52,7 +63,26 @@ function replyLabelUi(reply) {
         ? I18n.t("set.exam.reply.number_short", "поле")
         : reply === "text"
             ? I18n.t("set.exam.reply.text_short", "текст")
-            : I18n.t("set.exam.reply.scale_short", "шкала");
+            : reply === "check"
+                ? I18n.t("set.exam.reply.check_short", "галочка")
+                : I18n.t("set.exam.reply.scale_short", "шкала");
+}
+function bodyLines(it) {
+    return Exams.flatSigns(it).filter(l => l.id !== "note" && !(Exams.usesText(l) && l.id === "note"));
+}
+/** Только галочки (+ where_ + комментарий). */
+function isCheckLayout(it) {
+    const body = bodyLines(it).filter(l => !Exams.usesText(l));
+    return body.length > 0 && body.every(l => Exams.usesCheck(l));
+}
+/** Одно число (+ комментарий). */
+function isNumberLayout(it) {
+    const body = bodyLines(it).filter(l => !Exams.usesText(l));
+    return body.length === 1 && Exams.usesNumber(body[0]);
+}
+/** Фиксированный просмотр без редактора признаков — все встроенные. */
+function isPreviewOnly(it) {
+    return Exams.isLockedExam(it.id);
 }
 function descBtnClass(desc) {
     return "btn exam-desc-btn" + (desc.trim() ? " has-tip" : " empty");
@@ -90,60 +120,145 @@ function lineCard(line, examId) {
         <input type="text" name="llabel" value="${esc(line.label)}" placeholder="${esc(I18n.t("set.exam.sign_ph", "название признака"))}" maxlength="200"></label>
       <button type="button" class="${descBtnClass(desc)}" data-exam-act="edit-desc"${tip}${title}>${esc(I18n.t("set.exam.desc_btn", "описание"))}</button>
       ${replyBtn(line)}
-      <button type="button" class="btn danger" data-exam-act="rm-line" title="${esc(I18n.t("set.exam.rm_sign", "удалить признак"))}" aria-label="${esc(I18n.t("set.exam.rm_sign", "удалить признак"))}">×</button>
     </div>
     <textarea name="ldesc" hidden>${esc(desc)}</textarea>
     <input type="hidden" name="lreply" value="${esc(reply)}">
     <input type="hidden" name="larticle" value="${esc(line.article || "")}">
   </div>`;
 }
-function nestFold(nest, examId) {
-    const n = nest.lines.length;
-    return `<details class="exam-nest" data-nest="${esc(nest.id)}" open>
-    <summary class="exam-nest-sum">
-      <span class="exam-nest-mark" aria-hidden="true"></span>
-      <input type="text" name="nname" class="exam-nest-name" value="${esc(nest.name)}" maxlength="120" placeholder="${esc(I18n.t("set.exam.nest_ph", "название группы"))}">
-      <span class="muted exam-nest-count">${n} ${linesPlural(n)}</span>
-      <button type="button" class="btn danger" data-exam-act="rm-nest" title="${esc(I18n.t("set.exam.rm_nest", "удалить группу"))}" aria-label="${esc(I18n.t("set.exam.rm_nest", "удалить группу"))}">×</button>
-    </summary>
-    <div class="exam-nest-body">
-      <div class="exam-line-list" data-nest-lines>${nest.lines.map(l => lineCard(l, examId)).join("")}</div>
-      <button type="button" class="btn" data-exam-act="add-line-nest" style="margin-top:8px">${esc(I18n.t("set.exam.add_sign", "+ признак"))}</button>
+function checkBoxesHtml(lines, cols2) {
+    if (!lines.length)
+        return "";
+    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" disabled> <span>${esc(l.label)}</span></label>`).join("")}</div>`;
+}
+function checkLayoutHtml(it) {
+    const lines = Exams.flatSigns(it);
+    const findings = lines.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
+    const where = lines.filter(l => l.id.startsWith("where_"));
+    const note = lines.find(l => Exams.usesText(l) || l.id === "note");
+    const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
+    return `${checkBoxesHtml(findings, true)}
+    <hr class="exam-sep" aria-hidden="true">
+    ${checkBoxesHtml(where, true)}
+    <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
+      <textarea name="exam-comment" rows="3" disabled placeholder="${esc(notePh)}"></textarea></label>`;
+}
+function numberLayoutHtml(it) {
+    const lines = Exams.flatSigns(it);
+    const num = lines.find(l => Exams.usesNumber(l));
+    const note = lines.find(l => l.id === "note" || Exams.usesText(l));
+    const hint = it.id === "gen_resp_rate"
+        ? I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту")
+        : (num?.label || "");
+    const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
+    return `<label class="exam-num-preview">
+    <input type="number" disabled inputmode="numeric" step="1" min="0" aria-label="${esc(hint || num?.label || "")}">
+    ${hint ? `<span class="muted">— ${esc(hint)}</span>` : ""}
+  </label>
+  ${note ? `<hr class="exam-sep" aria-hidden="true">
+    <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
+      <textarea name="exam-comment" rows="3" disabled placeholder="${esc(notePh)}"></textarea></label>` : ""}`;
+}
+function radioRowHtml(line, disabled) {
+    const opts = line.options || [];
+    const name = "exam-r-" + line.id;
+    return `<div class="exam-sign-row" data-line="${esc(line.id)}">
+    <b>${esc(line.label)}</b>
+    <div class="exam-sign-radios" role="radiogroup" aria-label="${esc(line.label)}">${opts.map(([val, t]) => `<label class="choice-radio"><input type="radio" name="${esc(name)}" value="${esc(val)}"${disabled ? " disabled" : ""}> ${esc(t)}</label>`).join("")}</div>
+  </div>`;
+}
+function scaleRowHtml(line, disabled) {
+    const ends = Exams.scaleEnds(line) || { from: "0", to: "100" };
+    return `<div class="exam-sign-row" data-line="${esc(line.id)}">
+    <b>${esc(line.label)}</b>
+    <div class="exam-sign-scale">
+      <span class="muted">${esc(ends.from)}</span>
+      <input type="range" min="0" max="100" value="50"${disabled ? " disabled" : ""} aria-label="${esc(line.label)}">
+      <span class="muted">${esc(ends.to)}</span>
     </div>
-  </details>`;
+  </div>`;
 }
-function entryHtml(e, examId) {
-    return Exams.isNest(e) ? nestFold(e, examId) : lineCard(e, examId);
+function numberRowHtml(line, disabled) {
+    return `<div class="exam-sign-row" data-line="${esc(line.id)}">
+    <b>${esc(line.label)}</b>
+    <label class="exam-num-preview">
+      <input type="number" inputmode="numeric" step="any"${disabled ? " disabled" : ""} aria-label="${esc(line.label)}">
+    </label>
+  </div>`;
 }
-function itemFold(it, open) {
-    const n = Exams.flatSigns(it).length;
-    const status = n ? `${n} ${linesPlural(n)}` : I18n.t("set.exam.no_signs", "нет признаков");
-    const entries = it.entries || [];
-    return `<details class="fold exam-item"${open ? " open" : ""} data-exam="${esc(it.id)}">
-    <summary><span class="fold-title">${esc(it.name)}</span>
-      <span class="fold-status">${esc(status)}${it.own ? " · " + I18n.t("set.exam.own", "своё") : ""}</span>
-      <span class="fold-chev" aria-hidden="true"></span></summary>
-    <div class="fold-body exam-body">
-      <label class="exam-field"><span>${esc(I18n.t("set.exam.name", "Название"))}</span>
-        <input type="text" name="name" value="${esc(it.name)}" maxlength="120"></label>
-      <div class="exam-lines-wrap">
-        <div class="exam-lines-head"><b>${esc(I18n.t("set.exam.signs_head", "Признаки и группы"))}</b>
-          <span class="muted">${esc(I18n.t("set.exam.signs_hint", "«описание»; тип — «шкала» / «поле» / «текст»; группа — вложенный список"))}</span></div>
-        <div class="exam-entry-list" data-entries>${entries.map(e => entryHtml(e, it.id)).join("")}</div>
-        <div class="exam-add-row">
-          <button type="button" class="btn" data-exam-act="add-line">${esc(I18n.t("set.exam.add_sign", "+ признак"))}</button>
-          <button type="button" class="btn" data-exam-act="add-nest">${esc(I18n.t("set.exam.add_nest", "+ группа"))}</button>
-        </div>
+function checkRowHtml(line, disabled) {
+    return `<label class="exam-check exam-sign-check"><input type="checkbox"${disabled ? " disabled" : ""}> <span>${esc(line.label)}</span></label>`;
+}
+/** Раскладка признаков: радио / шкала / поле / галочки + where + комментарий. */
+function signsLayoutHtml(it, disabled) {
+    const lines = Exams.flatSigns(it);
+    const note = lines.find(l => l.id === "note" || (Exams.usesText(l) && l === lines[lines.length - 1]));
+    const body = lines.filter(l => l !== note);
+    const where = body.filter(l => l.id.startsWith("where_"));
+    const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
+    const rest = body.filter(l => !Exams.usesCheck(l));
+    const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
+    const rows = rest.map(l => {
+        if (Exams.usesRadio(l))
+            return radioRowHtml(l, disabled);
+        if (Exams.usesSlider(l))
+            return scaleRowHtml(l, disabled);
+        if (Exams.usesNumber(l))
+            return numberRowHtml(l, disabled);
+        if (Exams.usesText(l)) {
+            return `<div class="exam-sign-row"><b>${esc(l.label)}</b>
+        <textarea rows="2"${disabled ? " disabled" : ""} placeholder="${esc(l.label)}"></textarea></div>`;
+        }
+        return radioRowHtml(l, disabled);
+    }).join("");
+    return `<div class="exam-signs-preview">
+    ${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled)).join("")}</div>` : ""}
+    ${rows}
+    ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true)}` : ""}
+    <hr class="exam-sep" aria-hidden="true">
+    <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
+      <textarea name="exam-comment" rows="3"${disabled ? " disabled" : ""} placeholder="${esc(notePh)}"></textarea></label>
+  </div>`;
+}
+function foldBodyHtml(it, lines) {
+    if (isPreviewOnly(it)) {
+        if (isCheckLayout(it))
+            return checkLayoutHtml(it);
+        if (isNumberLayout(it))
+            return numberLayoutHtml(it);
+        return signsLayoutHtml(it, true);
+    }
+    return `<div class="exam-lines-wrap">
+        <div class="exam-lines-head"><b>${esc(I18n.t("set.exam.signs_head", "Признаки"))}</b>
+          <span class="muted">${esc(I18n.t("set.exam.signs_hint", "«описание»; тип — «шкала» / «поле» / «текст»"))}</span></div>
+        <div class="exam-entry-list" data-entries>${lines.map(l => lineCard(l, it.id)).join("")}</div>
       </div>
       <div class="exam-actions">
         <button type="button" class="btn primary" data-exam-act="save">${esc(I18n.t("common.save", "Сохранить"))}</button>
         <span class="muted exam-msg" aria-live="polite"></span>
-        ${it.id.startsWith("own_")
-        ? `<button type="button" class="btn danger" data-exam-act="rm" title="${esc(I18n.t("set.exam.rm_item_tip", "удалить пункт"))}">${esc(I18n.t("set.exam.rm_item", "Удалить пункт"))}</button>`
-        : it.own
-            ? `<button type="button" class="btn" data-exam-act="reset" title="${esc(I18n.t("set.exam.reset_tip", "вернуть встроенный набор"))}">${esc(I18n.t("set.exam.reset", "Сбросить правки"))}</button>`
-            : ""}
-      </div>
+        ${it.own && !it.id.startsWith("own_")
+        ? `<button type="button" class="btn" data-exam-act="reset" title="${esc(I18n.t("set.exam.reset_tip", "вернуть встроенный набор"))}">${esc(I18n.t("set.exam.reset", "Сбросить правки"))}</button>`
+        : ""}
+      </div>`;
+}
+function itemFold(it, open) {
+    const lines = Exams.flatSigns(it);
+    const n = lines.filter(l => l.id !== "note").length;
+    const status = n ? `${n} ${linesPlural(n)}` : I18n.t("set.exam.no_signs", "нет признаков");
+    const preview = isPreviewOnly(it);
+    const on = Exams.isEnabled(it);
+    const enLbl = I18n.t("set.prov.enabled", "Включён");
+    const art = Exams.itemArticleHref(it);
+    const title = art
+        ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.exam.article_tip", "как осматривать — статья на сайте"))}">${esc(it.name)}</a>`
+        : esc(it.name);
+    return `<details class="fold exam-item${on ? "" : " exam-off"}"${open ? " open" : ""} data-exam="${esc(it.id)}" data-exam-name="${esc(it.name)}"${preview ? ' data-check-only="1"' : ""}>
+    <summary><span class="fold-title">${title}</span>
+      <span class="fold-status">${esc(status)}${it.own ? " · " + I18n.t("set.exam.own", "своё") : ""}</span>
+      <span class="fold-trail">${Settings.switchHtml("enabled", on, enLbl)}</span>
+      <span class="fold-chev" aria-hidden="true"></span></summary>
+    <div class="fold-body exam-body">
+      ${foldBodyHtml(it, lines)}
     </div>
   </details>`;
 }
@@ -169,25 +284,11 @@ function readEntries(body) {
         return [];
     const out = [];
     for (const child of Array.from(list.children)) {
-        if (child.matches("[data-line]")) {
-            const line = readLineCard(child);
-            if (line)
-                out.push(line);
+        if (!child.matches("[data-line]"))
             continue;
-        }
-        if (child.matches("[data-nest]")) {
-            const id = child.dataset.nest || Exams.newNestId();
-            const name = child.querySelector("[name=nname]")?.value.trim() || "";
-            if (!name)
-                continue;
-            const lines = [];
-            child.querySelectorAll("[data-nest-lines] [data-line]").forEach(card => {
-                const line = readLineCard(card);
-                if (line)
-                    lines.push(line);
-            });
-            out.push({ kind: "group", id, name, lines });
-        }
+        const line = readLineCard(child);
+        if (line)
+            out.push(line);
     }
     return out;
 }
@@ -284,9 +385,6 @@ function openDescEditor(card, persist) {
     ta.focus();
 }
 function bindLineActs(scope, persist) {
-    scope.querySelectorAll("[data-exam-act=rm-line]").forEach(btn => {
-        btn.onclick = () => btn.closest("[data-line]")?.remove();
-    });
     scope.querySelectorAll("[data-exam-act=edit-desc]").forEach(btn => {
         btn.onclick = () => {
             const card = btn.closest("[data-line]");
@@ -302,30 +400,6 @@ function bindLineActs(scope, persist) {
         };
     });
 }
-function bindNestActs(nestEl, persist) {
-    nestEl.querySelector("[data-exam-act=rm-nest]").onclick = ev => {
-        ev.preventDefault();
-        ev.stopPropagation();
-        if (!confirm(I18n.t("set.exam.rm_nest_confirm", "Удалить группу и все её признаки?")))
-            return;
-        nestEl.remove();
-    };
-    const nameInp = nestEl.querySelector("[name=nname]");
-    if (nameInp) {
-        nameInp.addEventListener("click", ev => ev.stopPropagation());
-        nameInp.addEventListener("keydown", ev => ev.stopPropagation());
-    }
-    nestEl.querySelector("[data-exam-act=add-line-nest]").onclick = () => {
-        const list = nestEl.querySelector("[data-nest-lines]");
-        const examId = nestEl.closest("[data-exam]")?.dataset.exam;
-        const line = { id: Exams.newLineId(), label: "", reply: "scale" };
-        list.insertAdjacentHTML("beforeend", lineCard(line, examId));
-        const card = list.querySelector(`[data-line="${line.id}"]`);
-        card?.querySelector("[name=llabel]")?.focus();
-        bindLineActs(card, persist);
-    };
-    bindLineActs(nestEl, persist);
-}
 function drawGroup(main, group, focusId) {
     syncOwn();
     const list = Exams.inGroup(group.id);
@@ -334,68 +408,47 @@ function drawGroup(main, group, focusId) {
     main.innerHTML = `<div class="set-head">
       <h2><a class="muted" href="#/settings/exam">${esc(I18n.t("set.head.exam", "Осмотр"))}</a> · ${esc(gTitle)}</h2>
       <span class="muted">${list.length} ${plural(list.length)}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.group_lead", "{desc}. Признаки, вложенные группы; описание правится здесь.", { desc: gDesc }))}</p>
+    <p class="muted dx-lead">${esc(I18n.t("set.exam.group_lead", "{desc}. Признаки; описание правится здесь.", { desc: gDesc }))}</p>
     <div class="dx-acc exam-list">${list.map(it => itemFold(it, focusId === it.id)).join("")
-        || `<p class="muted">${esc(I18n.t("set.exam.empty", "В этой группе пока пусто."))}</p>`}</div>
-    <div class="card exam-add">
-      <b>${esc(I18n.t("set.exam.add_title", "+ Добавить осмотр в «{name}»", { name: gTitle }))}</b>
-      <label class="exam-field"><span>${esc(I18n.t("set.exam.name", "Название"))}</span><input type="text" name="newname" maxlength="120" placeholder="${esc(I18n.t("set.exam.name_ph", "например: Симптом Пастернацкого"))}"></label>
-      <div class="exam-actions">
-        <button type="button" class="btn primary" data-exam-act="add">${esc(I18n.t("set.exam.add", "Добавить"))}</button>
-        <span class="muted exam-add-msg" aria-live="polite"></span>
-      </div>
-    </div>
-    <p class="muted"><a href="#/settings/exam">${esc(I18n.t("set.exam.back", "← Все группы"))}</a></p>`;
+        || `<p class="muted">${esc(I18n.t("set.exam.empty", "В этой группе пока пусто."))}</p>`}</div>`;
     main.querySelectorAll("[data-exam]").forEach(fold => {
         const id = fold.dataset.exam;
+        const enSw = fold.querySelector(".fold-trail [name=enabled]");
+        fold.querySelector(".fold-trail")?.addEventListener("click", ev => ev.stopPropagation());
+        fold.querySelector(".fold-title a.art-link")?.addEventListener("click", ev => ev.stopPropagation());
+        if (enSw) {
+            enSw.addEventListener("change", () => {
+                const cur = Exams.get(id);
+                putOwn(id, {
+                    name: cur?.name || fold.dataset.examName || id,
+                    group: group.id,
+                    entries: cur ? Exams.copyEntries(cur.entries) : [],
+                    enabled: enSw.checked,
+                });
+                fold.classList.toggle("exam-off", !enSw.checked);
+            });
+        }
+        if (fold.dataset.checkOnly)
+            return;
         const body = fold.querySelector(".exam-body");
         const msg = body.querySelector(".exam-msg");
-        const listEl = body.querySelector("[data-entries]");
         const persistItem = () => {
-            const name = body.querySelector("[name=name]").value.trim();
+            const name = (fold.dataset.examName || Exams.get(id)?.name || "").trim();
             if (!name)
                 return;
             const entries = readEntries(body);
-            putOwn(id, { name, entries, group: group.id });
+            putOwn(id, { name, entries, group: group.id, enabled: enSw ? enSw.checked : true });
             const st = fold.querySelector(".fold-status");
             const n = Exams.flatSigns({ id, name, group: group.id, entries }).length;
             if (st)
                 st.textContent = (n ? `${n} ${linesPlural(n)}` : I18n.t("set.exam.no_signs", "нет признаков")) + " · " + I18n.t("set.exam.own", "своё");
         };
         bindLineActs(body, persistItem);
-        body.querySelectorAll("[data-nest]").forEach(n => bindNestActs(n, persistItem));
-        body.querySelector("[data-exam-act=add-line]").onclick = () => {
-            const line = { id: Exams.newLineId(), label: "", reply: "scale" };
-            listEl.insertAdjacentHTML("beforeend", lineCard(line, id));
-            const card = listEl.querySelector(`[data-line="${line.id}"]`);
-            card?.querySelector("[name=llabel]")?.focus();
-            bindLineActs(card, persistItem);
-        };
-        body.querySelector("[data-exam-act=add-nest]").onclick = () => {
-            const nest = { kind: "group", id: Exams.newNestId(), name: I18n.t("set.exam.new_nest", "Новая группа"), lines: [] };
-            listEl.insertAdjacentHTML("beforeend", nestFold(nest, id));
-            const el = listEl.querySelector(`[data-nest="${nest.id}"]`);
-            bindNestActs(el, persistItem);
-            el.querySelector("[name=nname]")?.focus();
-        };
         body.querySelector("[data-exam-act=save]").onclick = () => {
-            const name = body.querySelector("[name=name]").value.trim();
-            if (!name) {
-                msg.textContent = I18n.t("set.exam.need_name", "нужно название");
-                return;
-            }
             persistItem();
             msg.textContent = I18n.t("set.exam.saved", "Сохранено");
             setTimeout(() => { msg.textContent = ""; }, 1500);
         };
-        const rm = body.querySelector("[data-exam-act=rm]");
-        if (rm)
-            rm.onclick = () => {
-                if (!confirm(I18n.t("set.exam.rm_confirm", "Удалить пункт «{name}»?", { name: Exams.get(id)?.name || id })))
-                    return;
-                putOwn(id, null);
-                drawGroup(main, group);
-            };
         const reset = body.querySelector("[data-exam-act=reset]");
         if (reset)
             reset.onclick = () => {
@@ -403,18 +456,6 @@ function drawGroup(main, group, focusId) {
                 drawGroup(main, group, id);
             };
     });
-    const addBox = main.querySelector(".exam-add");
-    addBox.querySelector("[data-exam-act=add]").onclick = () => {
-        const name = addBox.querySelector("[name=newname]").value.trim();
-        const amsg = addBox.querySelector(".exam-add-msg");
-        if (!name) {
-            amsg.textContent = I18n.t("set.exam.need_name_add", "укажите название");
-            return;
-        }
-        const nid = Exams.newOwnId();
-        putOwn(nid, { id: nid, name, group: group.id, entries: [] });
-        drawGroup(main, group, nid);
-    };
 }
 export function draw(main) {
     syncOwn();
@@ -426,7 +467,7 @@ export function draw(main) {
             return drawGroup(main, group);
         const total = Exams.all().length;
         main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.exam", "Осмотр"))}</h2><span class="muted">${esc(I18n.t("set.exam.count", "{n} {word} в {groups} группах", { n: total, word: plural(total), groups: Exams.GROUPS.length }))}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.lead", "Конфигурация осмотров по системам. Пока только здесь в настройках — в карточку клиента не подключено. У пункта — признаки и вложенные группы (например ШКГ)."))}</p>
+    <p class="muted dx-lead">${esc(I18n.t("set.exam.lead", "Конфигурация осмотров по системам. Пока только здесь в настройках — в карточку клиента не подключено. У пункта — список признаков."))}</p>
     <div class="dx-grid">${Exams.GROUPS.map(g => {
             const n = Exams.inGroup(g.id).length;
             return `<a class="dx-card" href="#/settings/exam/${esc(g.id)}"><span class="dx-name">${esc(groupTitle(g))}</span><span class="dx-desc">${esc(groupDesc(g))}</span><span class="dx-count">${n} ${plural(n)}</span></a>`;

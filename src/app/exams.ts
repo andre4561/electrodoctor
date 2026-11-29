@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Электродоктор — справочник пунктов осмотра (группы по системам).
+// Электродоктор — справочник пунктов осмотра (группы по системам, плоский список признаков).
 // Пока только Настройки → Осмотр (конфигурация); в карточку клиента не подключено.
 // Тела описаний — docs/data/exam-descs.json (без ссылок на статьи сайта).
 import type { Field } from "./types.js";
@@ -10,8 +10,8 @@ export interface ExamGroup {
   desc: string;
 }
 
-/** Тип ответа признака в карточке: шкала, число или свободный текст. */
-export type ExamReply = "scale" | "number" | "text";
+/** Тип ответа признака: шкала, число, текст, галочка или радио. */
+export type ExamReply = "scale" | "number" | "text" | "check" | "radio";
 
 /** Устарело: 1 = ползунок; теперь reply: "scale". */
 export type ExamScale = 1;
@@ -31,6 +31,8 @@ export interface ExamLine {
   /** Края шкалы (если не вынесены в первую строку desc). */
   from?: string;
   to?: string;
+  /** Варианты для reply: "radio" — [значение, подпись]. */
+  options?: [string, string][];
 }
 
 /** Вложенная группа признаков внутри пункта (аккордеон). */
@@ -53,10 +55,14 @@ export interface ExamItem {
   name: string;
   group: string;
   help?: string;
+  /** Имя статьи в docs/articles/exams/ без .md — ссылка в заголовке пункта. */
+  article?: string;
   entries: ExamEntry[];
   lines?: ExamLine[];
   tags?: string[];
   own?: boolean;
+  /** Выключен в настройках — в карточку клиента не пойдёт (когда подключим). По умолчанию включён. */
+  enabled?: boolean;
 }
 
 export const LINE_SEP = "__";
@@ -72,7 +78,7 @@ export function parseLineCode(code: string): { examId: string; lineId: string } 
 }
 
 export const GROUPS: ExamGroup[] = [
-  { id: "general", title: "Общий вид и жизненные показатели", desc: "Состояние, сознание, телосложение, базовые замеры" },
+  { id: "general", title: "Общий вид и жизненные показатели", desc: "Состояние, сознание, базовые замеры" },
   { id: "skin", title: "Кожа и слизистые", desc: "Цвет, влажность, сыпь, желтуха, цианоз" },
   { id: "lymph", title: "Лимфоузлы", desc: "Увеличение, болезненность, локализация" },
   { id: "head", title: "Голова, ЛОР, глаза, шея", desc: "Зев, миндалины, глаза, щитовидная железа" },
@@ -112,14 +118,20 @@ export function scaleEnds(line: ExamLine): { from: string; to: string } | null {
 }
 
 export function replyOf(line: ExamLine): ExamReply {
-  if (line.reply === "number" || line.reply === "text" || line.reply === "scale") return line.reply;
+  if (line.reply === "number" || line.reply === "text" || line.reply === "scale" || line.reply === "check" || line.reply === "radio") {
+    return line.reply;
+  }
   if (line.scale === 1 || (line.from && line.to)) return "scale";
   return "scale";
 }
 
 export function replyLabel(line: ExamLine): string {
   const r = replyOf(line);
-  return r === "number" ? "поле" : r === "text" ? "текст" : "шкала";
+  return r === "number" ? "поле"
+    : r === "text" ? "текст"
+      : r === "check" ? "галочка"
+        : r === "radio" ? "радио"
+          : "шкала";
 }
 
 export function usesSlider(line: ExamLine): boolean {
@@ -132,6 +144,14 @@ export function usesNumber(line: ExamLine): boolean {
 
 export function usesText(line: ExamLine): boolean {
   return replyOf(line) === "text";
+}
+
+export function usesCheck(line: ExamLine): boolean {
+  return replyOf(line) === "check";
+}
+
+export function usesRadio(line: ExamLine): boolean {
+  return replyOf(line) === "radio";
 }
 
 export function editorDesc(line: ExamLine): string {
@@ -156,9 +176,16 @@ export function resolvedDesc(examId: string, line: ExamLine): string {
   return body;
 }
 
-/** Больше не ведём на статьи сайта — осмотр в настройках автономен. */
+/** Ссылка на статью признака (устарело для строк; у пункта — itemArticleHref). */
 export function articleHref(_line: ExamLine): string | undefined {
   return undefined;
+}
+
+/** Статья пункта осмотра: docs/articles/exams/<имя>.html */
+export function itemArticleHref(it: ExamItem): string | undefined {
+  const name = (it.article || "").trim();
+  if (!name) return undefined;
+  return "../articles/exams/" + encodeURIComponent(name) + ".html";
 }
 
 export const DESCS_URL = "../data/exam-descs.json";
@@ -206,36 +233,46 @@ function L(
   to?: string,
 ): ExamLine {
   const r: ExamReply = reply === 1 || reply === "scale" ? "scale"
-    : reply === "number" ? "number" : reply === "text" ? "text" : "scale";
+    : reply === "number" ? "number"
+      : reply === "text" ? "text"
+        : reply === "check" ? "check"
+          : reply === "radio" ? "radio"
+            : "scale";
   const line: ExamLine = { id, label, reply: r, article };
   if (from && to) { line.from = from; line.to = to; }
   return line;
 }
 
-function G(id: string, name: string, lines: ExamLine[]): ExamNest {
-  return { kind: "group", id, name, lines };
+/** Радиокнопки: варианты [значение, подпись]. */
+function R(id: string, label: string, article: string, options: [string, string][]): ExamLine {
+  return { id, label, reply: "radio", article, options: options.map(([v, t]) => [v, t]) };
 }
 
-function E(id: string, group: string, name: string, entries: ExamEntry[] = []): ExamItem {
-  return { id, group, name, entries };
+function E(id: string, group: string, name: string, entries: ExamEntry[] = [], article?: string): ExamItem {
+  const it: ExamItem = { id, group, name, entries };
+  if (article) it.article = article;
+  return it;
 }
 
-export function copyEntries(entries: ExamEntry[]): ExamEntry[] {
-  return entries.map(e => isNest(e)
-    ? { kind: "group" as const, id: e.id, name: e.name, lines: e.lines.map(l => ({ ...l })) }
-    : { ...e });
-}
-
-export function flatSigns(it: ExamItem): ExamLine[] {
+/** Сплющить устаревшие вложенные группы в плоский список признаков. */
+export function flattenEntries(entries: ExamEntry[]): ExamLine[] {
   const out: ExamLine[] = [];
-  for (const e of it.entries || []) {
-    if (isNest(e)) out.push(...e.lines);
-    else out.push(e);
+  for (const e of entries || []) {
+    if (isNest(e)) out.push(...e.lines.map(l => ({ ...l })));
+    else out.push({ ...e });
   }
   return out;
 }
 
-/** Встроенный набор. Тела описаний — docs/data/exam-descs.json. */
+export function copyEntries(entries: ExamEntry[]): ExamEntry[] {
+  return flattenEntries(entries);
+}
+
+export function flatSigns(it: ExamItem): ExamLine[] {
+  return flattenEntries(it.entries || []);
+}
+
+/** Встроенный набор. Фиксированные бланки — см. exam-sliders.md. */
 export const BUILTIN: ExamItem[] = [
   E("gen_state", "general", "Общее состояние", [
     L("severity", "Тяжесть состояния", "scale", "Тяжесть состояния", "здоров", "срочно в больницу"),
@@ -243,142 +280,341 @@ export const BUILTIN: ExamItem[] = [
     L("contact", "Контактность", "scale", "Контактность", "полный контакт", "нет контакта"),
     L("face", "Выражение лица", "scale", "Выражение лица", "спокойное", "крайне тяжёлое"),
     L("weakness", "Слабость", "scale", "Слабость", "нет слабости", "полная адинамия"),
-  ]),
+    L("note", "Комментарий", "text", "Тяжесть состояния"),
+  ], "Тяжесть состояния"),
   E("gen_consciousness", "general", "Сознание", [
-    L("level", "Уровень сознания", "scale", "Уровень сознания", "ясное", "кома"),
-    L("orientation", "Ориентация", "scale", "Ориентация", "ориентирован полностью", "дезориентирован"),
-    L("to_voice", "Реакция на обращение", "scale", "Реакция на обращение", "сразу отвечает", "не реагирует на речь"),
-    L("to_pain", "Реакция на боль", "scale", "Реакция на боль", "целенаправленная", "нет реакции"),
-    G("gcs", "ШКГ", [
-      L("gcs_eye", "Открывание глаз", "scale", "Открывание глаз", "сам открывает", "не открывает"),
-      L("gcs_verbal", "Речевой ответ", "scale", "Речевой ответ", "ориентирован", "нет звуков"),
-      L("gcs_motor", "Двигательный ответ", "scale", "Двигательный ответ", "выполняет команду", "нет движений"),
+    R("level", "Уровень сознания", "Уровень сознания", [
+      ["clear", "ясное"], ["obtunded", "оглушение"], ["sopor", "сопор"], ["coma", "кома"],
     ]),
-  ]),
-  E("gen_build", "general", "Телосложение и питание", [
-    L("note", "Телосложение и питание", "text", "Телосложение и питание"),
-  ]),
-  E("gen_rr", "general", "Частота дыхания", [
+    R("orientation", "Ориентация", "Ориентация", [
+      ["full", "полностью"], ["partial", "частично"], ["none", "дезориентирован"],
+    ]),
+    R("to_voice", "Реакция на обращение", "Реакция на обращение", [
+      ["prompt", "сразу"], ["slow", "замедленно"], ["none", "не реагирует"],
+    ]),
+    R("to_pain", "Реакция на боль", "Реакция на боль", [
+      ["purposeful", "целенаправленная"], ["withdraw", "отдёргивание"], ["none", "нет реакции"],
+    ]),
+    R("gcs_eye", "Открывание глаз", "Открывание глаз", [
+      ["e4", "сам"], ["e3", "на голос"], ["e2", "на боль"], ["e1", "нет"],
+    ]),
+    R("gcs_verbal", "Речевой ответ", "Речевой ответ", [
+      ["v5", "ориентирован"], ["v4", "спутанная речь"], ["v3", "слова"], ["v2", "звуки"], ["v1", "нет"],
+    ]),
+    R("gcs_motor", "Двигательный ответ", "Двигательный ответ", [
+      ["m6", "команда"], ["m5", "локализует"], ["m4", "отдёргивает"],
+      ["m3", "сгибание"], ["m2", "разгибание"], ["m1", "нет"],
+    ]),
+    L("note", "Комментарий", "text", "Уровень сознания"),
+  ], "Уровень сознания"),
+  E("gen_rr", "general", "Чистота дыхания", [
+    L("clear", "Дыхание чистое", "check", "Чистота дыхания"),
+    L("dry", "Сухие хрипы", "check", "Чистота дыхания"),
+    L("wet", "Влажные хрипы", "check", "Чистота дыхания"),
+    L("crepitus", "Крепитация", "check", "Чистота дыхания"),
+    L("diminished", "Ослабление дыхания", "check", "Чистота дыхания"),
+    L("harsh", "Усиление дыхания", "check", "Чистота дыхания"),
+    L("bronchial", "Бронхиальное дыхание", "check", "Чистота дыхания"),
+    L("pleural", "Шум трения плевры", "check", "Чистота дыхания"),
+    L("stridor", "Стридор", "check", "Чистота дыхания"),
+    L("where_insp", "Вдох", "check", "Чистота дыхания"),
+    L("where_exp", "Выдох", "check", "Чистота дыхания"),
+    L("where_left", "Слева", "check", "Чистота дыхания"),
+    L("where_right", "Справа", "check", "Чистота дыхания"),
+    L("where_upper", "Сверху", "check", "Чистота дыхания"),
+    L("where_lower", "Снизу", "check", "Чистота дыхания"),
+    L("note", "Комментарий", "text", "Чистота дыхания"),
+  ], "Аускультация лёгких"),
+  E("gen_resp_rate", "general", "Частота дыхания", [
     L("rate", "ЧДД", "number", "ЧДД"),
-  ]),
+    L("note", "Комментарий", "text", "ЧДД"),
+  ], "ЧДД"),
+
   E("skin_color", "skin", "Цвет кожи", [
-    L("note", "Цвет кожи", "text", "Цвет кожи"),
-  ]),
+    R("tone", "Цвет", "Цвет кожи", [
+      ["normal", "обычный"], ["pale", "бледный"], ["flushed", "гиперемия"],
+      ["sallow", "землистый"], ["other", "другой"],
+    ]),
+    L("note", "Комментарий", "text", "Цвет кожи"),
+  ], "Цвет кожи"),
   E("skin_moisture", "skin", "Влажность кожи", [
-    L("level", "Влажность кожи", "scale", "Влажность кожи", "сухая", "резко влажная"),
-  ]),
+    R("level", "Влажность", "Влажность кожи", [
+      ["dry", "сухая"], ["normal", "обычная"], ["moist", "влажная"], ["sweaty", "резко влажная"],
+    ]),
+    L("note", "Комментарий", "text", "Влажность кожи"),
+  ], "Влажность кожи"),
   E("skin_rash", "skin", "Сыпь", [
-    L("note", "Сыпь", "text", "Сыпь"),
-  ]),
+    L("none", "Нет сыпи", "check", "Сыпь"),
+    L("macular", "Пятна / папулы", "check", "Сыпь"),
+    L("petechiae", "Петехии", "check", "Сыпь"),
+    L("vesicles", "Везикулы / пузыри", "check", "Сыпь"),
+    L("urticaria", "Крапивница", "check", "Сыпь"),
+    L("where_face", "Лицо", "check", "Сыпь"),
+    L("where_trunk", "Туловище", "check", "Сыпь"),
+    L("where_limbs", "Конечности", "check", "Сыпь"),
+    L("note", "Комментарий", "text", "Сыпь"),
+  ], "Сыпь"),
   E("skin_jaundice", "skin", "Желтуха", [
-    L("level", "Желтуха", "scale", "Желтуха", "нет", "резко выраженная"),
-  ]),
+    R("level", "Желтуха", "Желтуха", [
+      ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резко выраженная"],
+    ]),
+    L("note", "Комментарий", "text", "Желтуха"),
+  ], "Желтуха"),
   E("skin_cyanosis", "skin", "Цианоз", [
-    L("level", "Цианоз", "scale", "Цианоз", "нет", "резко выраженный"),
-  ]),
+    R("level", "Цианоз", "Цианоз", [
+      ["none", "нет"], ["lips", "губы"], ["acro", "акроцианоз"], ["diffuse", "распространённый"],
+    ]),
+    L("note", "Комментарий", "text", "Цианоз"),
+  ], "Цианоз"),
+
   E("lymph_enlarged", "lymph", "Увеличение лимфоузлов", [
-    L("note", "Увеличение лимфоузлов", "text", "Увеличение лимфоузлов"),
-  ]),
+    L("cervical", "Шейные", "check", "Увеличение лимфоузлов"),
+    L("axillary", "Подмышечные", "check", "Увеличение лимфоузлов"),
+    L("inguinal", "Паховые", "check", "Увеличение лимфоузлов"),
+    L("other_reg", "Другие регионы", "check", "Увеличение лимфоузлов"),
+    R("pain", "Болезненность", "Увеличение лимфоузлов", [
+      ["none", "безболезненные"], ["tender", "болезненные"],
+    ]),
+    L("note", "Комментарий", "text", "Увеличение лимфоузлов"),
+  ], "Увеличение лимфоузлов"),
   E("lymph_note", "lymph", "Лимфоузлы: описание", [
-    L("note", "Лимфоузлы: описание", "text", "Лимфоузлы — описание"),
-  ]),
+    R("feel", "Консистенция", "Лимфоузлы — описание", [
+      ["soft", "мягкие"], ["firm", "плотные"], ["matted", "спаянные"],
+    ]),
+    R("mobile", "Подвижность", "Лимфоузлы — описание", [
+      ["yes", "подвижные"], ["no", "неподвижные"],
+    ]),
+    L("note", "Комментарий", "text", "Лимфоузлы — описание"),
+  ], "Лимфоузлы — описание"),
+
   E("head_pharynx", "head", "Зев и миндалины", [
-    L("note", "Зев и миндалины", "text", "Зев и миндалины"),
-  ]),
+    L("hyperemia", "Гиперемия", "check", "Зев и миндалины"),
+    L("plaque", "Налёт", "check", "Зев и миндалины"),
+    L("hypertrophy", "Гипертрофия миндалин", "check", "Зев и миндалины"),
+    L("asymm", "Асимметрия", "check", "Зев и миндалины"),
+    L("note", "Комментарий", "text", "Зев и миндалины"),
+  ], "Зев и миндалины"),
   E("head_eyes", "head", "Глаза и склеры", [
-    L("note", "Глаза и склеры", "text", "Глаза и склеры"),
-  ]),
+    L("injection", "Инъекция конъюнктивы", "check", "Глаза и склеры"),
+    L("icterus", "Иктеричность склер", "check", "Глаза и склеры"),
+    L("discharge", "Отделяемое", "check", "Глаза и склеры"),
+    L("edema_lid", "Отёк век", "check", "Глаза и склеры"),
+    L("note", "Комментарий", "text", "Глаза и склеры"),
+  ], "Глаза и склеры"),
   E("head_thyroid", "head", "Щитовидная железа", [
-    L("note", "Щитовидная железа", "text", "Щитовидная железа"),
-  ]),
+    R("size", "Размер", "Щитовидная железа", [
+      ["normal", "не увеличена"], ["enlarged", "увеличена"], ["node", "узел / узлы"],
+    ]),
+    L("note", "Комментарий", "text", "Щитовидная железа"),
+  ], "Щитовидная железа"),
+
   E("resp_dyspnea", "resp", "Одышка в покое", [
-    L("level", "Одышка в покое", "scale", "Одышка в покое", "нет", "резко выраженная"),
-  ]),
+    R("level", "Одышка", "Одышка в покое", [
+      ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резко выраженная"],
+    ]),
+    L("note", "Комментарий", "text", "Одышка в покое"),
+  ], "Одышка в покое"),
   E("resp_auscultation", "resp", "Аускультация лёгких", [
-    L("note", "Аускультация лёгких", "text", "Аускультация лёгких"),
-  ]),
+    L("clear", "Дыхание чистое", "check", "Аускультация лёгких"),
+    L("diminished", "Ослабление", "check", "Аускультация лёгких"),
+    L("harsh", "Жёсткое / усиление", "check", "Аускультация лёгких"),
+    L("bronchial", "Бронхиальное", "check", "Аускультация лёгких"),
+    L("pleural", "Шум трения плевры", "check", "Аускультация лёгких"),
+    L("where_left", "Слева", "check", "Аускультация лёгких"),
+    L("where_right", "Справа", "check", "Аускультация лёгких"),
+    L("note", "Комментарий", "text", "Аускультация лёгких"),
+  ], "Аускультация лёгких"),
   E("resp_rales", "resp", "Хрипы", [
-    L("note", "Хрипы", "text", "Хрипы"),
-  ]),
+    L("dry", "Сухие", "check", "Хрипы"),
+    L("wet", "Влажные", "check", "Хрипы"),
+    L("crepitus", "Крепитация", "check", "Хрипы"),
+    L("wheeze", "Свистящие", "check", "Хрипы"),
+    L("where_insp", "Вдох", "check", "Хрипы"),
+    L("where_exp", "Выдох", "check", "Хрипы"),
+    L("where_left", "Слева", "check", "Хрипы"),
+    L("where_right", "Справа", "check", "Хрипы"),
+    L("note", "Комментарий", "text", "Хрипы"),
+  ], "Хрипы"),
   E("resp_percussion", "resp", "Перкуссия грудной клетки", [
-    L("note", "Перкуссия грудной клетки", "text", "Перкуссия грудной клетки"),
-  ]),
+    R("sound", "Звук", "Перкуссия грудной клетки", [
+      ["clear", "ясный"], ["dull", "притупление"], ["tympanic", "тимпанит"],
+    ]),
+    L("where_left", "Слева", "check", "Перкуссия грудной клетки"),
+    L("where_right", "Справа", "check", "Перкуссия грудной клетки"),
+    L("note", "Комментарий", "text", "Перкуссия грудной клетки"),
+  ], "Перкуссия грудной клетки"),
+
   E("cardio_sounds", "cardio", "Тоны сердца", [
-    L("note", "Тоны сердца", "text", "Тоны сердца"),
-  ]),
+    R("tones", "Тоны", "Тоны сердца", [
+      ["clear", "ясные"], ["muffled", "приглушены"], ["loud", "усилены"], ["split", "расщепление"],
+    ]),
+    L("note", "Комментарий", "text", "Тоны сердца"),
+  ], "Тоны сердца"),
   E("cardio_murmur", "cardio", "Шумы сердца", [
-    L("note", "Шумы сердца", "text", "Шумы сердца"),
-  ]),
+    R("murmur", "Шум", "Шумы сердца", [
+      ["none", "нет"], ["sys", "систолический"], ["dia", "диастолический"], ["both", "систоло-диастолический"],
+    ]),
+    L("note", "Комментарий", "text", "Шумы сердца"),
+  ], "Шумы сердца"),
   E("cardio_rhythm", "cardio", "Ритм", [
-    L("note", "Ритм", "text", "Ритм"),
-  ]),
+    R("rhythm", "Ритм", "Ритм", [
+      ["regular", "правильный"], ["irregular", "неправильный"], ["extrasyst", "перебои"],
+    ]),
+    L("note", "Комментарий", "text", "Ритм"),
+  ], "Ритм"),
   E("cardio_edema_legs", "cardio", "Отёки ног", [
-    L("level", "Отёки ног", "scale", "Отёки ног", "нет", "резко выраженные"),
-  ]),
+    R("level", "Отёки", "Отёки ног", [
+      ["none", "нет"], ["mild", "лёгкие"], ["mod", "умеренные"], ["severe", "резко выраженные"],
+    ]),
+    L("note", "Комментарий", "text", "Отёки ног"),
+  ], "Отёки ног"),
   E("cardio_peripheral", "cardio", "Пульс на периферии", [
-    L("level", "Пульс на периферии", "scale", "Пульс на периферии", "хорошее наполнение", "нитевидный / нет"),
-  ]),
+    R("fill", "Наполнение", "Пульс на периферии", [
+      ["good", "хорошее"], ["weak", "слабое"], ["thready", "нитевидный"], ["absent", "нет"],
+    ]),
+    L("note", "Комментарий", "text", "Пульс на периферии"),
+  ], "Пульс на периферии"),
+
   E("abd_soft", "abdomen", "Живот", [
-    L("level", "Живот", "scale", "Живот", "мягкий", "доскообразный"),
-  ]),
+    R("wall", "Живот", "Живот", [
+      ["soft", "мягкий"], ["tense", "напряжён"], ["board", "доскообразный"],
+    ]),
+    L("note", "Комментарий", "text", "Живот"),
+  ], "Живот"),
   E("abd_tenderness", "abdomen", "Болезненность живота", [
-    L("level", "Болезненность живота", "scale", "Болезненность живота", "нет", "резкая"),
-  ]),
+    R("level", "Болезненность", "Болезненность живота", [
+      ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резкая"],
+    ]),
+    L("where_upper", "Верх", "check", "Болезненность живота"),
+    L("where_lower", "Низ", "check", "Болезненность живота"),
+    L("where_left", "Слева", "check", "Болезненность живота"),
+    L("where_right", "Справа", "check", "Болезненность живота"),
+    L("note", "Комментарий", "text", "Болезненность живота"),
+  ], "Болезненность живота"),
   E("abd_liver", "abdomen", "Печень", [
-    L("note", "Печень", "text", "Печень"),
-  ]),
+    R("edge", "Край", "Печень", [
+      ["not_felt", "не пальпируется"], ["edge", "у края рёбер"], ["enlarged", "увеличена"],
+    ]),
+    L("note", "Комментарий", "text", "Печень"),
+  ], "Печень"),
   E("abd_spleen", "abdomen", "Селезёнка", [
-    L("note", "Селезёнка", "text", "Селезёнка"),
-  ]),
+    R("size", "Селезёнка", "Селезёнка", [
+      ["not_felt", "не пальпируется"], ["enlarged", "увеличена"],
+    ]),
+    L("note", "Комментарий", "text", "Селезёнка"),
+  ], "Селезёнка"),
   E("abd_bowel", "abdomen", "Перистальтика", [
-    L("note", "Перистальтика", "text", "Перистальтика"),
-  ]),
+    R("sounds", "Перистальтика", "Перистальтика", [
+      ["normal", "обычная"], ["hyper", "усилена"], ["hypo", "ослаблена"], ["absent", "нет"],
+    ]),
+    L("note", "Комментарий", "text", "Перистальтика"),
+  ], "Перистальтика"),
+
   E("urine_tapping", "urine", "Поколачивание по пояснице", [
-    L("level", "Поколачивание по пояснице", "scale", "Поколачивание по пояснице", "безболезненно", "резко положительно"),
-  ]),
+    R("tap", "Симптом", "Поколачивание по пояснице", [
+      ["neg", "отрицательный"], ["left", "слева +"], ["right", "справа +"], ["both", "с обеих сторон"],
+    ]),
+    L("note", "Комментарий", "text", "Поколачивание по пояснице"),
+  ], "Поколачивание по пояснице"),
   E("urine_face_edema", "urine", "Отёки лица", [
-    L("level", "Отёки лица", "scale", "Отёки лица", "нет", "резко выраженные"),
-  ]),
+    R("level", "Отёки", "Отёки лица", [
+      ["none", "нет"], ["mild", "лёгкие"], ["mod", "умеренные"], ["severe", "резко выраженные"],
+    ]),
+    L("note", "Комментарий", "text", "Отёки лица"),
+  ], "Отёки лица"),
+
   E("neuro_meningeal", "neuro", "Менингеальные знаки", [
-    L("level", "Менингеальные знаки", "scale", "Менингеальные знаки", "нет", "резко положительные"),
-  ]),
+    R("level", "Знаки", "Менингеальные знаки", [
+      ["none", "нет"], ["doubt", "сомнительные"], ["pos", "положительные"], ["severe", "резко положительные"],
+    ]),
+    L("note", "Комментарий", "text", "Менингеальные знаки"),
+  ], "Менингеальные знаки"),
   E("neuro_strength", "neuro", "Сила в конечностях", [
-    L("note", "Сила в конечностях", "text", "Сила в конечностях"),
-  ]),
+    R("power", "Сила", "Сила в конечностях", [
+      ["equal", "симметрична"], ["weak_l", "слабее слева"], ["weak_r", "слабее справа"], ["para", "нижний парапарез"],
+    ]),
+    L("note", "Комментарий", "text", "Сила в конечностях"),
+  ], "Сила в конечностях"),
   E("neuro_romberg", "neuro", "Проба Ромберга", [
-    L("note", "Проба Ромберга", "text", "Проба Ромберга"),
-  ]),
+    R("result", "Результат", "Проба Ромберга", [
+      ["stable", "устойчив"], ["sway", "покачивание"], ["fall", "падает"],
+    ]),
+    L("note", "Комментарий", "text", "Проба Ромберга"),
+  ], "Проба Ромберга"),
   E("neuro_pupils", "neuro", "Зрачки", [
-    L("note", "Зрачки", "text", "Зрачки"),
-  ]),
+    R("pupils", "Зрачки", "Зрачки", [
+      ["equal", "равные, реакция есть"], ["unequal", "анизокория"], ["pin", "узкие"], ["wide", "широкие"],
+    ]),
+    L("note", "Комментарий", "text", "Зрачки"),
+  ], "Зрачки"),
+
   E("msk_joints", "msk", "Суставы", [
-    L("note", "Суставы", "text", "Суставы"),
-  ]),
+    L("swelling", "Отёк / припухлость", "check", "Суставы"),
+    L("redness", "Гиперемия", "check", "Суставы"),
+    L("pain", "Болезненность", "check", "Суставы"),
+    L("heat", "Местная гипертермия", "check", "Суставы"),
+    L("note", "Комментарий", "text", "Суставы"),
+  ], "Суставы"),
   E("msk_rom", "msk", "Объём движений", [
-    L("level", "Объём движений", "scale", "Объём движений", "полный", "резко ограничен"),
-  ]),
+    R("rom", "Объём", "Объём движений", [
+      ["full", "полный"], ["mild", "слегка ограничен"], ["mod", "умеренно ограничен"], ["severe", "резко ограничен"],
+    ]),
+    L("note", "Комментарий", "text", "Объём движений"),
+  ], "Объём движений"),
   E("msk_deformity", "msk", "Деформация / осанка", [
-    L("note", "Деформация / осанка", "text", "Деформация — осанка"),
-  ]),
+    R("shape", "Осанка / форма", "Деформация — осанка", [
+      ["normal", "без особенностей"], ["kyphosis", "кифоз"], ["scoliosis", "сколиоз"], ["other", "другое"],
+    ]),
+    L("note", "Комментарий", "text", "Деформация — осанка"),
+  ], "Деформация — осанка"),
+
   E("other_local", "other", "Локальный статус", [
-    L("note", "Локальный статус", "text", "Локальный статус"),
-  ]),
+    R("findings", "Находки", "Локальный статус", [
+      ["none", "без особенностей"], ["yes", "есть находки"],
+    ]),
+    L("note", "Комментарий", "text", "Локальный статус"),
+  ], "Локальный статус"),
   E("other_note", "other", "Прочие находки осмотра", [
-    L("note", "Прочие находки осмотра", "text", "Прочие находки осмотра"),
-  ]),
+    R("findings", "Находки", "Прочие находки осмотра", [
+      ["none", "нет"], ["yes", "есть"],
+    ]),
+    L("note", "Комментарий", "text", "Прочие находки осмотра"),
+  ], "Прочие находки осмотра"),
 ];
 
 const byId = new Map(BUILTIN.map(x => [x.id, x]));
 
+/** Все встроенные пункты — фиксированный бланк; свои entries не подменяют каталог. */
+export function isLockedExam(id: string): boolean {
+  return byId.has(id);
+}
+
+/** Совместимость: то же, что isLockedExam. */
+export const LOCKED_SIGNS = {
+  has(id: string): boolean { return isLockedExam(id); },
+};
+
 let own: Record<string, Partial<ExamItem> & { id: string }> = {};
 
-export function applyOwn(src?: Record<string, Partial<ExamItem> & { id?: string }> | null): void {
+/** Встроенный пункт ещё есть в каталоге (не «своё» own_…). */
+export function isBuiltin(id: string): boolean {
+  return byId.has(id);
+}
+
+/**
+ * Свои правки поверх каталога. Правки к удалённым встроенным id (не own_*) отбрасываем —
+ * иначе после удаления пункта из BUILTIN он продолжает торчать из localStorage.
+ * Возвращает очищенную карту (или null, если правок не было).
+ */
+export function applyOwn(src?: Record<string, Partial<ExamItem> & { id?: string }> | null): Record<string, Partial<ExamItem> & { id: string }> | null {
   own = {};
-  if (!src) return;
+  if (!src) return null;
   for (const [id, raw] of Object.entries(src)) {
     if (!raw || typeof raw !== "object") continue;
+    if (!id.startsWith("own_") && !byId.has(id)) continue;
     own[id] = { ...raw, id: raw.id || id };
   }
+  return Object.keys(own).length ? { ...own } : null;
 }
 
 function normLine(r: Record<string, unknown>): ExamLine | null {
@@ -395,9 +631,20 @@ function normLine(r: Record<string, unknown>): ExamLine | null {
   if (from && to) { line.from = from; line.to = to; }
   if (desc) line.desc = desc;
   if (article) line.article = article;
-  if (replyRaw === "number" || replyRaw === "text" || replyRaw === "scale") line.reply = replyRaw;
-  else if (scaleRaw === 1 || (from && to)) line.reply = "scale";
+  if (replyRaw === "number" || replyRaw === "text" || replyRaw === "scale" || replyRaw === "check" || replyRaw === "radio") {
+    line.reply = replyRaw;
+  } else if (scaleRaw === 1 || (from && to)) line.reply = "scale";
   else line.reply = "scale";
+  if (Array.isArray(r.options)) {
+    const opts: [string, string][] = [];
+    for (const row of r.options) {
+      if (!Array.isArray(row) || row.length < 2) continue;
+      const v = String(row[0] ?? "").trim();
+      const t = String(row[1] ?? "").trim();
+      if (v && t) opts.push([v, t]);
+    }
+    if (opts.length) line.options = opts;
+  }
   return line;
 }
 
@@ -414,15 +661,12 @@ function normLines(raw: unknown, fallback: ExamLine[]): ExamLine[] {
 
 function normEntries(raw: unknown, fallback: ExamEntry[]): ExamEntry[] {
   if (!Array.isArray(raw)) return copyEntries(fallback);
-  const out: ExamEntry[] = [];
+  const out: ExamLine[] = [];
   for (const row of raw) {
     if (!row || typeof row !== "object") continue;
     const r = row as Record<string, unknown>;
     if (r.kind === "group") {
-      const id = String(r.id || "").trim();
-      const name = String(r.name || "").trim();
-      if (!id || !name) continue;
-      out.push({ kind: "group", id, name, lines: normLines(r.lines, []) });
+      out.push(...normLines(r.lines, []));
       continue;
     }
     if (r.label != null && r.kind !== "group") {
@@ -454,7 +698,17 @@ function lineToField(examId: string, line: ExamLine): Field {
   if (usesText(line)) {
     return { code, label: line.label, type: "textarea", hint };
   }
+  if (usesCheck(line)) {
+    return { code, label: line.label, type: "yesno", hint };
+  }
+  if (usesRadio(line)) {
+    return { code, label: line.label, type: "select", options: (line.options || []).map(([v, t]) => [v, t] as [string, string]), hint };
+  }
   return { code, label: line.label, type: "text", hint };
+}
+
+export function isEnabled(it: ExamItem): boolean {
+  return it.enabled !== false;
 }
 
 function mergeOne(id: string, base: ExamItem | undefined, o: Partial<ExamItem> & { id: string; deleted?: boolean }): ExamItem | null {
@@ -462,7 +716,10 @@ function mergeOne(id: string, base: ExamItem | undefined, o: Partial<ExamItem> &
   if (!base && !o.name) return null;
   const name = (o.name != null && String(o.name).trim()) ? String(o.name).trim() : (base ? base.name : id);
   const group = (o.group != null && String(o.group)) || (base ? base.group : "other");
-  const entries = entriesOf(o, base ? base.entries : []);
+  // У фиксированных пунктов признаки только из каталога (свои правки entries не берём)
+  const entries = base && isLockedExam(id)
+    ? copyEntries(base.entries)
+    : entriesOf(o, base ? base.entries : []);
   const item: ExamItem = {
     id,
     name,
@@ -470,6 +727,11 @@ function mergeOne(id: string, base: ExamItem | undefined, o: Partial<ExamItem> &
     entries,
     own: true,
   };
+  const art = (o.article != null ? String(o.article).trim() : "") || (base?.article || "").trim();
+  if (art) item.article = art;
+  if ("enabled" in o) item.enabled = o.enabled !== false;
+  else if (base && base.enabled === false) item.enabled = false;
+  else item.enabled = true;
   if (o.tags || (base && base.tags)) item.tags = o.tags || base!.tags;
   return item;
 }
@@ -481,10 +743,12 @@ export function all(): ExamItem[] {
     const base = byId.get(id);
     const o = own[id];
     if (o) {
+      // Свои only own_*; правки без base к бывшему встроенному — мусор, не показываем
+      if (!base && !id.startsWith("own_")) continue;
       const m = mergeOne(id, base, o);
       if (m) out.push(m);
     } else if (base) {
-      out.push({ ...base, entries: copyEntries(base.entries), own: false });
+      out.push({ ...base, entries: copyEntries(base.entries), own: false, enabled: base.enabled !== false });
     }
   }
   return out.sort((a, b) => a.name.localeCompare(b.name, "ru"));

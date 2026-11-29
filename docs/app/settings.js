@@ -429,15 +429,38 @@ export function load() {
             endo.examMap = def.examMap;
     }
     publishArticlesCss(s.articlesCss || "");
-    Exams.applyOwn(s.exams);
+    // Устаревшие правки к удалённым встроенным пунктам осмотра (не own_*) — выкинуть из настроек
+    {
+        const raw = s.exams;
+        const cleaned = Exams.applyOwn(raw);
+        const rawN = raw ? Object.keys(raw).length : 0;
+        const cleanN = cleaned ? Object.keys(cleaned).length : 0;
+        if (raw && rawN !== cleanN) {
+            if (cleaned)
+                s.exams = cleaned;
+            else
+                delete s.exams;
+            Store.setData(dataFromSettings(s));
+        }
+    }
     I18n.applyOwn(s.i18n);
     return s;
 }
 export function save(s) {
     s.articlesCss = (s.articlesCss || "").trim() ? s.articlesCss : "";
+    const cleaned = Exams.applyOwn(s.exams);
+    if (s.exams) {
+        const rawN = Object.keys(s.exams).length;
+        const cleanN = cleaned ? Object.keys(cleaned).length : 0;
+        if (rawN !== cleanN) {
+            if (cleaned)
+                s.exams = cleaned;
+            else
+                delete s.exams;
+        }
+    }
     Store.setData(dataFromSettings(s));
     publishArticlesCss(s.articlesCss || "");
-    Exams.applyOwn(s.exams);
     I18n.applyOwn(s.i18n);
 }
 // Чем распознаются анализы по фото: свой провайдер распознавания или общий провайдер агентов

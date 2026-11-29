@@ -16,6 +16,8 @@ import * as Dx from "./diagnoses.js";
 import * as Sg from "./signs.js";
 import * as Labs from "./labs.js";
 import * as LabPick from "./labpick.js";
+import * as ExamPick from "./exampick.js";
+import * as Exams from "./exams.js";
 import { secOfLab } from "./setlabs.js";
 import * as Cmp from "./complaints.js";
 import * as Talk from "./talk.js";
@@ -1389,6 +1391,7 @@ function renderClient(id, stepId) {
     }
     if (params) {
         bindParams();
+        bindExam();
         bindTalk("params");
     }
     if (studies)
@@ -1725,22 +1728,28 @@ function renderClient(id, stepId) {
         for (const f of Talk.talkFields(STEPS)) {
             const v = c.values[f.code];
             const s = v === undefined || v === null || v === "" ? "" : String(v);
-            const el = form.querySelector(`[data-code="${f.code}"]`);
-            if (el && el.value !== s) {
-                if (f.type === "slider") {
-                    const range = el;
-                    const empty = s === "";
-                    range.value = empty ? String(range.min || "0") : s;
-                    if (empty)
-                        range.setAttribute("data-empty", "1");
+            const radios = form.querySelectorAll(`input[type=radio][data-code="${f.code}"]`);
+            if (radios.length) {
+                radios.forEach(r => { r.checked = r.value === s; });
+            }
+            else {
+                const el = form.querySelector(`[data-code="${f.code}"]`);
+                if (el && el.value !== s) {
+                    if (f.type === "slider") {
+                        const range = el;
+                        const empty = s === "";
+                        range.value = empty ? String(range.min || "0") : s;
+                        if (empty)
+                            range.setAttribute("data-empty", "1");
+                        else
+                            range.removeAttribute("data-empty");
+                        const val = form.querySelector(`[data-slider-val="${f.code}"]`);
+                        if (val)
+                            val.textContent = empty ? "" : s;
+                    }
                     else
-                        range.removeAttribute("data-empty");
-                    const val = form.querySelector(`[data-slider-val="${f.code}"]`);
-                    if (val)
-                        val.textContent = empty ? "" : s;
+                        el.value = s;
                 }
-                else
-                    el.value = s;
             }
             const seg = form.querySelector(`[data-choice="${f.code}"]`);
             if (seg) {
@@ -1967,6 +1976,36 @@ function renderClient(id, stepId) {
             labFlash = "";
         }
     }
+    function bindExam() {
+        const box = document.getElementById("examsec");
+        if (!box)
+            return;
+        box.querySelector("#exam-add")?.addEventListener("click", () => {
+            ExamPick.openExamPicker({
+                onSaved: (fill) => {
+                    (c.examFills = c.examFills || []).push(fill);
+                    clearTimeout(timer);
+                    save();
+                    renderClient(id, step.id);
+                },
+            });
+        });
+        box.addEventListener("click", ev => {
+            const rm = ev.target.closest("[data-ef-rm]");
+            if (!rm)
+                return;
+            const fid = rm.dataset.efRm;
+            const fill = (c.examFills || []).find(x => x.id === fid);
+            if (!fill)
+                return;
+            if (!confirm(I18n.t("params.exam.rm_confirm", "Убрать осмотр «{name}»?", { name: fill.name })))
+                return;
+            c.examFills = (c.examFills || []).filter(x => x.id !== fid);
+            clearTimeout(timer);
+            save();
+            renderClient(id, step.id);
+        });
+    }
     function bindParams() {
         paramState();
         const sc = document.getElementById("pdscroll");
@@ -2177,7 +2216,9 @@ function renderClient(id, stepId) {
             box.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b && v !== ""));
             if (box.classList.contains("seg") && v === "")
                 b.classList.add("on");
-            // SEX — строки M/F; yesno/scale — числа
+            if (v === "")
+                box.querySelectorAll("input[type=radio]").forEach(r => { r.checked = false; });
+            // SEX — строки M/F; yesno/scale — числа; BUILD — slim/normal/stocky
             const val = v === "" ? "" : (box.classList.contains("sex-seg") || !/^-?\d+(\.\d+)?$/.test(v) ? v : Number(v));
             set(box.dataset.choice, val);
             return;
@@ -2716,8 +2757,22 @@ function sectionHtml(step, sec, c) {
       <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button></div>${note}${fields}</div>`;
     }
     if (step.id === "params" && sec.title === "Осмотр") {
-        return `<div class="sec"><h2>${esc(secTitle(step, sec))}</h2>
-      <p class="muted">${esc(I18n.t("params.exam.todo", "Здесь нужно сделать добавление осмотра."))}</p></div>`;
+        Exams.applyOwn(Settings.load().exams);
+        const fills = c.examFills || [];
+        const list = fills.length
+            ? `<div class="exam-fill-list">${fills.map(f => {
+                const when = f.savedAt ? new Date(f.savedAt).toLocaleString(I18n.getLocale() === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+                return `<div class="exam-fill-card" data-ef="${esc(f.id)}">
+            <div class="exam-fill-card-h"><b>${esc(f.name)}</b>
+              <span class="muted">${esc(when)}</span>
+              <button type="button" class="btn danger" data-ef-rm="${esc(f.id)}" title="${esc(I18n.t("params.exam.rm", "убрать"))}" aria-label="${esc(I18n.t("params.exam.rm", "убрать"))}">×</button></div>
+            <div class="exam-fill-card-b">${esc(ExamPick.fillSummary(f))}</div>
+          </div>`;
+            }).join("")}</div>`
+            : `<p class="muted exam-fill-empty">${esc(I18n.t("params.exam.empty", "Осмотров пока нет — нажмите «Добавить»."))}</p>`;
+        return `<div class="sec" id="examsec"><div class="sec-head"><h2>${esc(secTitle(step, sec))}</h2>
+      <button type="button" class="btn primary" id="exam-add">${esc(I18n.t("params.exam.add", "Добавить"))}</button></div>
+      ${list}</div>`;
     }
     return `<div class="sec">${sec.title ? `<h2>${esc(secTitle(step, sec))}</h2>` : ""}${note}${fields}</div>`;
 }
@@ -2767,6 +2822,10 @@ function fieldHtml(f, v, own) {
                 // М / Ж — как сегментные переключатели, без слова «Пол» в подписи поля
                 ctl = `<span class="seg sex-seg" data-choice="${f.code}" role="group" aria-label="${esc(flabel)}">${(f.options || []).map(([val, t]) => `<button type="button" data-v="${esc(val)}" class="${s === val ? "on" : ""}">${esc(fieldOpt(f.code, val, t))}</button>`).join("")}</span>`;
                 return `<div class="field sex-field"><div class="ctl">${ctl}</div></div>`;
+            }
+            if (f.code === "BUILD") {
+                ctl = `<span class="choice-radios" data-choice="${f.code}" role="radiogroup" aria-label="${esc(flabel)}">${(f.options || []).map(([val, t]) => `<label class="choice-radio"><input type="radio" name="${id}" data-code="${f.code}" value="${esc(val)}"${s === val ? " checked" : ""}> ${esc(fieldOpt(f.code, val, t))}</label>`).join("")}<button type="button" class="btn choice-clear" data-v="" title="${esc(I18n.t("field.clear", "очистить"))}" aria-label="${esc(I18n.t("field.clear", "очистить"))}">—</button></span>`;
+                break;
             }
             ctl = `<select id="${id}" data-code="${f.code}"><option value="">—</option>${(f.options || []).map(([val, t]) => `<option value="${esc(val)}"${v === val ? " selected" : ""}>${esc(fieldOpt(f.code, val, t))}</option>`).join("")}</select>`;
             break;

@@ -58,7 +58,16 @@ export interface Client {
   params?: ParamSet[];           // замеры тела и жизненные показатели по датам
   paramSel?: string;             // какой снимок открыт на вкладке «Параметры»; "" — новый
   paramMeta?: { date: string; time?: string };
+  examFills?: ExamFill[];        // заполненные осмотры на вкладке Параметры → Осмотр
   studies?: Study[];             // инструментальные и прочие исследования (УЗИ, МРТ, ЭКГ…)
+}
+/** Один заполненный осмотр (галочки / поля из Настройки → Осмотр). */
+export interface ExamFill {
+  id: string;
+  examId: string;
+  name: string;
+  savedAt: string;
+  values: Record<string, string | number>;
 }
 // Анализы одной сдачи: дата, время и значения полей вкладки «Анализы»
 export interface LabSet { id: string; date: string; time?: string; values: Record<string, Value>; savedAt: string }

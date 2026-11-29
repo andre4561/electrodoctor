@@ -20,6 +20,9 @@ export const STEPS = [
                     { code: "HEIGHT", label: "Рост", type: "number", unit: "см", min: 50, max: 250, step: 1, row: "hw" },
                     { code: "WEIGHT", label: "Вес", type: "number", unit: "кг", min: 2, max: 400, step: 0.1, row: "hw" },
                     { code: "BMI", label: "ИМТ", type: "number", unit: "кг/м²", computed: "bmi", row: "hw" },
+                    { code: "BUILD", label: "Телосложение", type: "select", options: [
+                            ["slim", "худощавый"], ["normal", "обычный"], ["stocky", "плотный"]
+                        ] },
                     { code: "WAIST", label: "Окружность талии", type: "number", unit: "см", min: 30, max: 250, step: 1 }
                 ] },
             { title: "Жизненные показатели", fields: [

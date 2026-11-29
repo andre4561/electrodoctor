@@ -496,15 +496,34 @@ export function load(): Settings {
     if (endo && def && !(endo.examMap || "").trim() && def.examMap) endo.examMap = def.examMap;
   }
   publishArticlesCss(s.articlesCss || "");
-  Exams.applyOwn(s.exams);
+  // Устаревшие правки к удалённым встроенным пунктам осмотра (не own_*) — выкинуть из настроек
+  {
+    const raw = s.exams as Record<string, unknown> | undefined;
+    const cleaned = Exams.applyOwn(raw as Record<string, Partial<Exams.ExamItem> & { id?: string }> | undefined);
+    const rawN = raw ? Object.keys(raw).length : 0;
+    const cleanN = cleaned ? Object.keys(cleaned).length : 0;
+    if (raw && rawN !== cleanN) {
+      if (cleaned) s.exams = cleaned as Settings["exams"];
+      else delete s.exams;
+      Store.setData(dataFromSettings(s));
+    }
+  }
   I18n.applyOwn(s.i18n);
   return s;
 }
 export function save(s: Settings): void {
   s.articlesCss = (s.articlesCss || "").trim() ? s.articlesCss! : "";
+  const cleaned = Exams.applyOwn(s.exams as Record<string, Partial<Exams.ExamItem> & { id?: string }> | undefined);
+  if (s.exams) {
+    const rawN = Object.keys(s.exams).length;
+    const cleanN = cleaned ? Object.keys(cleaned).length : 0;
+    if (rawN !== cleanN) {
+      if (cleaned) s.exams = cleaned as Settings["exams"];
+      else delete s.exams;
+    }
+  }
   Store.setData(dataFromSettings(s));
   publishArticlesCss(s.articlesCss || "");
-  Exams.applyOwn(s.exams);
   I18n.applyOwn(s.i18n);
 }
 // Чем распознаются анализы по фото: свой провайдер распознавания или общий провайдер агентов
