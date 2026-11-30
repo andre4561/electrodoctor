@@ -58,6 +58,85 @@ function groupTitle(g) {
 function groupDesc(g) {
     return I18n.t("set.exam.g." + g.id + ".desc", g.desc);
 }
+const ICON_COPY = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16V4a2 2 0 0 1 2-2h10"/></svg>`;
+/** Короткий указатель для агента: что открыть/править (без лишнего — код он смотрит сам). */
+function examCopyBrief(kind, id) {
+    if (kind === "group") {
+        const g = Exams.GROUPS.find(x => x.id === id);
+        if (!g)
+            return null;
+        const ids = Exams.inGroup(g.id).map(it => it.id).join(", ") || "—";
+        return `осмотр · группа ${g.id} — ${groupTitle(g)}\n#/settings/exam/${g.id}\nпункты: ${ids}`;
+    }
+    const it = Exams.get(id);
+    if (!it)
+        return null;
+    const art = (it.article || "").trim();
+    return [
+        `осмотр · слайдер ${it.id} — ${it.name}`,
+        `группа ${it.group} · #/settings/exam/${it.group}`,
+        art ? `статья: docs/articles/exams/${art}.md` : null,
+    ].filter(Boolean).join("\n");
+}
+function examCopyBtnHtml(kind, id) {
+    const tip = kind === "group"
+        ? I18n.t("set.exam.group_copy_tip", "Скопировать для агента")
+        : I18n.t("set.exam.item_copy_tip", "Скопировать для агента");
+    return `<button type="button" class="dx-card-copy" data-exam-copy="${kind}:${esc(id)}" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON_COPY}</button>`;
+}
+async function copyText(text) {
+    try {
+        if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+        }
+    }
+    catch { /* fallback ниже */ }
+    try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return ok;
+    }
+    catch {
+        return false;
+    }
+}
+/** Одна привязка для кнопок группы и слайдера (`data-exam-copy="group:id"|"item:id"`). */
+function bindExamCopyButtons(root) {
+    root.querySelectorAll("[data-exam-copy]").forEach(btn => {
+        const raw = btn.dataset.examCopy || "";
+        const i = raw.indexOf(":");
+        if (i <= 0)
+            return;
+        const kind = raw.slice(0, i);
+        const id = raw.slice(i + 1);
+        if (kind !== "group" && kind !== "item")
+            return;
+        btn.onclick = async (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            const text = examCopyBrief(kind, id);
+            const ok = !!(text && await copyText(text));
+            btn.querySelector(".dx-copy-flash")?.remove();
+            const flash = document.createElement("span");
+            flash.className = "dx-copy-flash" + (ok ? "" : " bad");
+            flash.setAttribute("role", "status");
+            flash.textContent = ok
+                ? I18n.t("set.exam.group_copy_ok", "Скопировано в буфер")
+                : I18n.t("set.exam.group_copy_fail", "Не удалось скопировать");
+            btn.appendChild(flash);
+            btn.classList.toggle("on", ok);
+            window.setTimeout(() => { flash.remove(); btn.classList.remove("on"); }, 1600);
+        };
+    });
+}
 function replyLabelUi(reply) {
     return reply === "number"
         ? I18n.t("set.exam.reply.number_short", "поле")
@@ -178,12 +257,74 @@ function scaleRowHtml(line, disabled) {
     </div>
   </div>`;
 }
-function numberRowHtml(line, disabled) {
-    return `<div class="exam-sign-row" data-line="${esc(line.id)}">
+function numberRowHtml(line, disabled, unit) {
+    return `<div class="exam-sign-row exam-num-row" data-line="${esc(line.id)}">
     <b>${esc(line.label)}</b>
-    <label class="exam-num-preview">
-      <input type="number" inputmode="numeric" step="any"${disabled ? " disabled" : ""} aria-label="${esc(line.label)}">
-    </label>
+    <input type="number" inputmode="numeric" step="any"${disabled ? " disabled" : ""} aria-label="${esc(line.label)}">
+    ${unit ? `<span class="muted exam-num-unit">${esc(unit)}</span>` : ""}
+  </div>`;
+}
+/** Рост + вес + ИМТ (авто) в одной строке. */
+function bodyRowHtml(disabled) {
+    const hA = I18n.t("fld.HEIGHT", "Рост");
+    const hU = I18n.t("fld.HEIGHT.unit", "см");
+    const wA = I18n.t("fld.WEIGHT", "Вес");
+    const wU = I18n.t("fld.WEIGHT.unit", "кг");
+    const bA = I18n.t("fld.BMI", "ИМТ");
+    const bU = I18n.t("fld.BMI.unit", "кг/м²");
+    const dis = disabled ? " disabled" : "";
+    return `<div class="exam-sign-row exam-vitals-row">
+    <span class="exam-vitals-group">
+      <b>${esc(hA)}</b>
+      <input type="number" inputmode="numeric" step="1" min="0" aria-label="${esc(hA)}"${dis} data-line="height" name="el-num">
+      <span class="muted exam-num-unit">${esc(hU)}</span>
+    </span>
+    <span class="exam-vitals-group">
+      <b>${esc(wA)}</b>
+      <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(wA)}"${dis} data-line="weight" name="el-num">
+      <span class="muted exam-num-unit">${esc(wU)}</span>
+    </span>
+    <span class="exam-vitals-group">
+      <b>${esc(bA)}</b>
+      <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(bA)}"${dis} data-line="bmi" name="el-num" readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}">
+      <span class="muted exam-num-unit">${esc(bU)} · ${esc(I18n.t("field.auto", "авто"))}</span>
+    </span>
+  </div>`;
+}
+/** АД + пульс + t° + SpO₂ в одной строке. */
+function vitalsRowHtml(disabled) {
+    const bpU = I18n.t("fld.BP_SYS.unit", "мм рт. ст.");
+    const sysA = I18n.t("fld.BP_SYS", "Систолическое");
+    const diaA = I18n.t("fld.BP_DIA", "Диастолическое");
+    const pulseA = I18n.t("fld.PULSE", "Пульс");
+    const pulseU = I18n.t("fld.PULSE.unit", "уд/мин");
+    const tempA = "t°";
+    const tempU = I18n.t("fld.TEMP.unit", "°C");
+    const spo2A = "SpO₂";
+    const spo2U = I18n.t("fld.SPO2.unit", "%");
+    const dis = disabled ? " disabled" : "";
+    return `<div class="exam-sign-row exam-vitals-row">
+    <span class="exam-vitals-group">
+      <span class="muted exam-bp-unit">${esc(bpU)}</span>
+      <input type="number" inputmode="numeric" step="1" min="0" placeholder="↑" aria-label="${esc(sysA)}"${dis} data-line="sys" name="el-num">
+      <span class="exam-bp-slash" aria-hidden="true">/</span>
+      <input type="number" inputmode="numeric" step="1" min="0" placeholder="↓" aria-label="${esc(diaA)}"${dis} data-line="dia" name="el-num">
+    </span>
+    <span class="exam-vitals-group">
+      <b>${esc(pulseA)}</b>
+      <input type="number" inputmode="numeric" step="1" min="0" aria-label="${esc(pulseA)}"${dis} data-line="pulse" name="el-num">
+      <span class="muted exam-num-unit">${esc(pulseU)}</span>
+    </span>
+    <span class="exam-vitals-group">
+      <b>${esc(tempA)}</b>
+      <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(I18n.t("fld.TEMP", "Температура"))}"${dis} data-line="temp" name="el-num">
+      <span class="muted exam-num-unit">${esc(tempU)}</span>
+    </span>
+    <span class="exam-vitals-group">
+      <b>${esc(spo2A)}</b>
+      <input type="number" inputmode="numeric" step="1" min="0" max="100" aria-label="${esc(spo2A)}"${dis} data-line="spo2" name="el-num">
+      <span class="muted exam-num-unit">${esc(spo2U)}</span>
+    </span>
   </div>`;
 }
 function checkRowHtml(line, disabled) {
@@ -198,22 +339,36 @@ function signsLayoutHtml(it, disabled) {
     const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
     const rest = body.filter(l => !Exams.usesCheck(l));
     const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
-    const rows = rest.map(l => {
-        if (Exams.usesRadio(l))
-            return radioRowHtml(l, disabled);
-        if (Exams.usesSlider(l))
-            return scaleRowHtml(l, disabled);
-        if (Exams.usesNumber(l))
-            return numberRowHtml(l, disabled);
-        if (Exams.usesText(l)) {
-            return `<div class="exam-sign-row"><b>${esc(l.label)}</b>
-        <textarea rows="2"${disabled ? " disabled" : ""} placeholder="${esc(l.label)}"></textarea></div>`;
+    const rows = [];
+    for (const l of rest) {
+        if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi")) {
+            if (l.id === "height")
+                rows.push(bodyRowHtml(disabled));
+            continue;
         }
-        return radioRowHtml(l, disabled);
-    }).join("");
+        if (it.id === "params_bp" && (l.id === "sys" || l.id === "dia" || l.id === "pulse" || l.id === "temp" || l.id === "spo2")) {
+            if (l.id === "sys")
+                rows.push(vitalsRowHtml(disabled));
+            continue;
+        }
+        if (Exams.usesRadio(l))
+            rows.push(radioRowHtml(l, disabled));
+        else if (Exams.usesSlider(l))
+            rows.push(scaleRowHtml(l, disabled));
+        else if (Exams.usesNumber(l)) {
+            const unit = it.id === "params_size" && l.id === "waist" ? I18n.t("fld.WAIST.unit", "см") : undefined;
+            rows.push(numberRowHtml(l, disabled, unit));
+        }
+        else if (Exams.usesText(l)) {
+            rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
+        <textarea rows="2"${disabled ? " disabled" : ""} placeholder="${esc(l.label)}"></textarea></div>`);
+        }
+        else
+            rows.push(radioRowHtml(l, disabled));
+    }
     return `<div class="exam-signs-preview">
     ${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled)).join("")}</div>` : ""}
-    ${rows}
+    ${rows.join("")}
     ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true)}` : ""}
     <hr class="exam-sep" aria-hidden="true">
     <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
@@ -255,7 +410,10 @@ function itemFold(it, open) {
     return `<details class="fold exam-item${on ? "" : " exam-off"}"${open ? " open" : ""} data-exam="${esc(it.id)}" data-exam-name="${esc(it.name)}"${preview ? ' data-check-only="1"' : ""}>
     <summary><span class="fold-title">${title}</span>
       <span class="fold-status">${esc(status)}${it.own ? " · " + I18n.t("set.exam.own", "своё") : ""}</span>
-      <span class="fold-trail">${Settings.switchHtml("enabled", on, enLbl)}</span>
+      <span class="fold-trail">
+        ${examCopyBtnHtml("item", it.id)}
+        ${Settings.switchHtml("enabled", on, enLbl)}
+      </span>
       <span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body exam-body">
       ${foldBodyHtml(it, lines)}
@@ -404,11 +562,9 @@ function drawGroup(main, group, focusId) {
     syncOwn();
     const list = Exams.inGroup(group.id);
     const gTitle = groupTitle(group);
-    const gDesc = groupDesc(group);
     main.innerHTML = `<div class="set-head">
       <h2><a class="muted" href="#/settings/exam">${esc(I18n.t("set.head.exam", "Осмотр"))}</a> · ${esc(gTitle)}</h2>
       <span class="muted">${list.length} ${plural(list.length)}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.group_lead", "{desc}. Признаки; описание правится здесь.", { desc: gDesc }))}</p>
     <div class="dx-acc exam-list">${list.map(it => itemFold(it, focusId === it.id)).join("")
         || `<p class="muted">${esc(I18n.t("set.exam.empty", "В этой группе пока пусто."))}</p>`}</div>`;
     main.querySelectorAll("[data-exam]").forEach(fold => {
@@ -456,6 +612,7 @@ function drawGroup(main, group, focusId) {
                 drawGroup(main, group, id);
             };
     });
+    bindExamCopyButtons(main);
 }
 export function draw(main) {
     syncOwn();
@@ -467,11 +624,20 @@ export function draw(main) {
             return drawGroup(main, group);
         const total = Exams.all().length;
         main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.exam", "Осмотр"))}</h2><span class="muted">${esc(I18n.t("set.exam.count", "{n} {word} в {groups} группах", { n: total, word: plural(total), groups: Exams.GROUPS.length }))}</span></div>
-    <p class="muted dx-lead">${esc(I18n.t("set.exam.lead", "Конфигурация осмотров по системам. Пока только здесь в настройках — в карточку клиента не подключено. У пункта — список признаков."))}</p>
     <div class="dx-grid">${Exams.GROUPS.map(g => {
             const n = Exams.inGroup(g.id).length;
-            return `<a class="dx-card" href="#/settings/exam/${esc(g.id)}"><span class="dx-name">${esc(groupTitle(g))}</span><span class="dx-desc">${esc(groupDesc(g))}</span><span class="dx-count">${n} ${plural(n)}</span></a>`;
+            return `<div class="dx-card" data-exam-group="${esc(g.id)}">
+        <a class="dx-card-link" href="#/settings/exam/${esc(g.id)}">
+          <span class="dx-name">${esc(groupTitle(g))}</span>
+          <span class="dx-desc">${esc(groupDesc(g))}</span>
+        </a>
+        <div class="dx-card-foot">
+          <a class="dx-count" href="#/settings/exam/${esc(g.id)}">${n} ${plural(n)}</a>
+          ${examCopyBtnHtml("group", g.id)}
+        </div>
+      </div>`;
         }).join("")}</div>`;
+        bindExamCopyButtons(main);
     };
     // тела описаний из exam-descs.json — только для редактора настроек, не ссылки на сайт
     if (!Exams.descsLoaded()) {

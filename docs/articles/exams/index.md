@@ -4,7 +4,7 @@ title: Осмотры — Электродоктор
 
 <div class="ed-head">
   <h1>Осмотры</h1>
-  <p class="ed-lead">49 статей</p>
+  <p class="ed-lead">51 статья</p>
 </div>
 
 <style>
@@ -45,6 +45,7 @@ title: Осмотры — Электродоктор
 <div class="ed-list" id="ed-list">
 <div class="ed-group"><h3 id="l-%D0%90">А</h3>
 <ul>
+<li data-k="АД, пульс, t°, SpO₂"><a href="%D0%90%D0%94%2C%20%D0%BF%D1%83%D0%BB%D1%8C%D1%81%2C%20t%C2%B0%2C%20SpO%E2%82%82.html">АД, пульс, t°, SpO₂</a></li>
 <li data-k="Аускультация лёгких"><a href="%D0%90%D1%83%D1%81%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D1%85.html">Аускультация лёгких</a></li>
 </ul></div>
 <div class="ed-group"><h3 id="l-%D0%91">Б</h3>
@@ -114,6 +115,7 @@ title: Осмотры — Электродоктор
 <li data-k="Реакция на обращение"><a href="%D0%A0%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5.html">Реакция на обращение</a></li>
 <li data-k="Речевой ответ"><a href="%D0%A0%D0%B5%D1%87%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82.html">Речевой ответ</a></li>
 <li data-k="Ритм"><a href="%D0%A0%D0%B8%D1%82%D0%BC.html">Ритм</a></li>
+<li data-k="Рост, вес, тело"><a href="%D0%A0%D0%BE%D1%81%D1%82%2C%20%D0%B2%D0%B5%D1%81%2C%20%D1%82%D0%B5%D0%BB%D0%BE.html">Рост, вес, тело</a></li>
 </ul></div>
 <div class="ed-group"><h3 id="l-%D0%A1">С</h3>
 <ul>

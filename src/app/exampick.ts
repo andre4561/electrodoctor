@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Электродоктор — добавить осмотр в карточку клиента (выбор включённого пункта → заполнение).
+// Электродоктор — добавить осмотр в карточку клиента (выбор включённого пункта → бланк в карточке).
 import * as Exams from "./exams.js";
 import * as Settings from "./settings.js";
 import * as I18n from "./i18n.js";
@@ -13,25 +13,47 @@ function enabledExams(): Exams.ExamItem[] {
   return Exams.all().filter(Exams.isEnabled);
 }
 
-function checkBoxes(lines: Exams.ExamLine[], cols2: boolean): string {
+function checkBoxes(lines: Exams.ExamLine[], cols2: boolean, values?: Record<string, string | number>): string {
   if (!lines.length) return "";
   return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l =>
-    `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"> <span>${esc(l.label)}</span></label>`
+    `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"${values && values[l.id] ? " checked" : ""}> <span>${esc(l.label)}</span></label>`
   ).join("")}</div>`;
 }
 
-function radioFillHtml(line: Exams.ExamLine): string {
+function radioFillHtml(line: Exams.ExamLine, fillId: string, values?: Record<string, string | number>): string {
   const opts = line.options || [];
-  const name = "el-r-" + line.id;
+  const name = "el-r-" + fillId + "-" + line.id;
+  const cur = values && values[line.id] != null ? String(values[line.id]) : "";
   return `<div class="exam-sign-row" data-line="${esc(line.id)}">
     <b>${esc(line.label)}</b>
     <div class="exam-sign-radios" role="radiogroup" aria-label="${esc(line.label)}">${opts.map(([val, t]) =>
-      `<label class="choice-radio"><input type="radio" name="${esc(name)}" data-line="${esc(line.id)}" value="${esc(val)}"> ${esc(t)}</label>`
+      `<label class="choice-radio"><input type="radio" name="${esc(name)}" data-line="${esc(line.id)}" value="${esc(val)}"${cur === val ? " checked" : ""}> ${esc(t)}</label>`
     ).join("")}</div>
   </div>`;
 }
 
-function fillFormHtml(it: Exams.ExamItem): string {
+function numVal(values: Record<string, string | number> | undefined, id: string): string {
+  if (!values || values[id] === undefined || values[id] === "") return "";
+  return String(values[id]);
+}
+
+export function calcBmi(heightCm: number, weightKg: number): number | null {
+  if (!(heightCm > 0 && weightKg > 0)) return null;
+  return Math.round(weightKg / ((heightCm / 100) ** 2) * 10) / 10;
+}
+
+/** Обновить поле ИМТ в бланке «Рост, вес, тело» по росту и весу. */
+export function syncBodyBmi(root: HTMLElement): void {
+  const hEl = root.querySelector<HTMLInputElement>('input[data-line="height"]');
+  const wEl = root.querySelector<HTMLInputElement>('input[data-line="weight"]');
+  const bEl = root.querySelector<HTMLInputElement>('input[data-line="bmi"]');
+  if (!hEl || !wEl || !bEl) return;
+  const b = calcBmi(Number(hEl.value), Number(wEl.value));
+  bEl.value = b == null ? "" : String(b);
+}
+
+/** Бланк осмотра для заполнения в карточке (или в превью). */
+export function fillFormHtml(it: Exams.ExamItem, fillId = "x", values?: Record<string, string | number>): string {
   const lines = Exams.flatSigns(it);
   const note = lines.find(l => l.id === "note" || (Exams.usesText(l) && l === lines[lines.length - 1]));
   const body = lines.filter(l => l !== note);
@@ -41,12 +63,13 @@ function fillFormHtml(it: Exams.ExamItem): string {
   const rest = body.filter(l => !Exams.usesCheck(l));
   const onlyChecks = body.length > 0 && body.every(l => Exams.usesCheck(l));
   const onlyNumber = rest.length === 1 && Exams.usesNumber(rest[0]) && !checks.length && !where.length;
+  const noteVal = note ? (values && values[note.id] != null ? String(values[note.id]) : "") : "";
 
   if (onlyChecks) {
-    return `${checkBoxes(checks, true)}
-      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true)}` : ""}
+    return `${checkBoxes(checks, true, values)}
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
       ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
-        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}"></textarea></label>` : ""}`;
+        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
   }
 
   if (onlyNumber) {
@@ -55,40 +78,115 @@ function fillFormHtml(it: Exams.ExamItem): string {
       ? I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту")
       : "";
     return `<label class="exam-num-preview">
-        <input type="number" name="el-num" data-line="${esc(num.id)}" inputmode="numeric" step="1" min="0" aria-label="${esc(hint || num.label)}">
+        <input type="number" name="el-num" data-line="${esc(num.id)}" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, num.id))}" aria-label="${esc(hint || num.label)}">
         ${hint ? `<span class="muted">— ${esc(hint)}</span>` : `<span class="muted">${esc(num.label)}</span>`}
       </label>
       ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
-        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}"></textarea></label>` : ""}`;
+        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
   }
 
-  const rows = rest.map(l => {
-    if (Exams.usesRadio(l)) return radioFillHtml(l);
-    if (Exams.usesNumber(l)) {
-      return `<div class="exam-sign-row"><b>${esc(l.label)}</b>
-        <input type="number" name="el-num" data-line="${esc(l.id)}" step="any"></div>`;
+  const rows: string[] = [];
+  for (const l of rest) {
+    if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi")) {
+      if (l.id === "height") {
+        const hA = I18n.t("fld.HEIGHT", "Рост");
+        const hU = I18n.t("fld.HEIGHT.unit", "см");
+        const wA = I18n.t("fld.WEIGHT", "Вес");
+        const wU = I18n.t("fld.WEIGHT.unit", "кг");
+        const bA = I18n.t("fld.BMI", "ИМТ");
+        const bU = I18n.t("fld.BMI.unit", "кг/м²");
+        const hN = Number(numVal(values, "height")), wN = Number(numVal(values, "weight"));
+        const bmi = calcBmi(hN, wN);
+        const bmiVal = bmi != null ? String(bmi) : numVal(values, "bmi");
+        rows.push(`<div class="exam-sign-row exam-vitals-row">
+          <span class="exam-vitals-group">
+            <b>${esc(hA)}</b>
+            <input type="number" name="el-num" data-line="height" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "height"))}" aria-label="${esc(hA)}">
+            <span class="muted exam-num-unit">${esc(hU)}</span>
+          </span>
+          <span class="exam-vitals-group">
+            <b>${esc(wA)}</b>
+            <input type="number" name="el-num" data-line="weight" inputmode="decimal" step="0.1" min="0" value="${esc(numVal(values, "weight"))}" aria-label="${esc(wA)}">
+            <span class="muted exam-num-unit">${esc(wU)}</span>
+          </span>
+          <span class="exam-vitals-group">
+            <b>${esc(bA)}</b>
+            <input type="number" name="el-num" data-line="bmi" inputmode="decimal" step="0.1" min="0" value="${esc(bmiVal)}" aria-label="${esc(bA)}" readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}">
+            <span class="muted exam-num-unit">${esc(bU)} · ${esc(I18n.t("field.auto", "авто"))}</span>
+          </span>
+        </div>`);
+      }
+      continue;
     }
-    if (Exams.usesSlider(l)) {
+    if (it.id === "params_bp" && (l.id === "sys" || l.id === "dia" || l.id === "pulse" || l.id === "temp" || l.id === "spo2")) {
+      if (l.id === "sys") {
+        const bpU = I18n.t("fld.BP_SYS.unit", "мм рт. ст.");
+        const sysA = I18n.t("fld.BP_SYS", "Систолическое");
+        const diaA = I18n.t("fld.BP_DIA", "Диастолическое");
+        const pulseA = I18n.t("fld.PULSE", "Пульс");
+        const pulseU = I18n.t("fld.PULSE.unit", "уд/мин");
+        const tempA = "t°";
+        const tempU = I18n.t("fld.TEMP.unit", "°C");
+        const spo2A = "SpO₂";
+        const spo2U = I18n.t("fld.SPO2.unit", "%");
+        rows.push(`<div class="exam-sign-row exam-vitals-row">
+          <span class="exam-vitals-group">
+            <span class="muted exam-bp-unit">${esc(bpU)}</span>
+            <input type="number" name="el-num" data-line="sys" inputmode="numeric" step="1" min="0" placeholder="↑" value="${esc(numVal(values, "sys"))}" aria-label="${esc(sysA)}">
+            <span class="exam-bp-slash" aria-hidden="true">/</span>
+            <input type="number" name="el-num" data-line="dia" inputmode="numeric" step="1" min="0" placeholder="↓" value="${esc(numVal(values, "dia"))}" aria-label="${esc(diaA)}">
+          </span>
+          <span class="exam-vitals-group">
+            <b>${esc(pulseA)}</b>
+            <input type="number" name="el-num" data-line="pulse" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "pulse"))}" aria-label="${esc(pulseA)}">
+            <span class="muted exam-num-unit">${esc(pulseU)}</span>
+          </span>
+          <span class="exam-vitals-group">
+            <b>${esc(tempA)}</b>
+            <input type="number" name="el-num" data-line="temp" inputmode="decimal" step="0.1" min="0" value="${esc(numVal(values, "temp"))}" aria-label="${esc(I18n.t("fld.TEMP", "Температура"))}">
+            <span class="muted exam-num-unit">${esc(tempU)}</span>
+          </span>
+          <span class="exam-vitals-group">
+            <b>${esc(spo2A)}</b>
+            <input type="number" name="el-num" data-line="spo2" inputmode="numeric" step="1" min="0" max="100" value="${esc(numVal(values, "spo2"))}" aria-label="${esc(spo2A)}">
+            <span class="muted exam-num-unit">${esc(spo2U)}</span>
+          </span>
+        </div>`);
+      }
+      continue;
+    }
+    if (Exams.usesRadio(l)) rows.push(radioFillHtml(l, fillId, values));
+    else if (Exams.usesNumber(l)) {
+      const unit = it.id === "params_size" && l.id === "waist" ? I18n.t("fld.WAIST.unit", "см") : "";
+      rows.push(`<div class="exam-sign-row exam-num-row"><b>${esc(l.label)}</b>
+        <input type="number" name="el-num" data-line="${esc(l.id)}" step="any" value="${esc(numVal(values, l.id))}" aria-label="${esc(l.label)}">
+        ${unit ? `<span class="muted exam-num-unit">${esc(unit)}</span>` : ""}</div>`);
+    } else if (Exams.usesSlider(l)) {
       const ends = Exams.scaleEnds(l) || { from: "0", to: "100" };
-      return `<div class="exam-sign-row"><b>${esc(l.label)}</b>
+      const has = !!(values && values[l.id] != null && values[l.id] !== "");
+      const v = has ? Number(values![l.id]) : 50;
+      rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
         <div class="exam-sign-scale"><span class="muted">${esc(ends.from)}</span>
-          <input type="range" name="el-sl" data-line="${esc(l.id)}" min="0" max="100" value="50">
-          <span class="muted">${esc(ends.to)}</span></div></div>`;
+          <input type="range" name="el-sl" data-line="${esc(l.id)}" min="0" max="100" value="${v}"${has ? ' data-touched="1"' : ""}>
+          <span class="muted">${esc(ends.to)}</span></div></div>`);
+    } else {
+      const t = values && values[l.id] != null ? String(values[l.id]) : "";
+      rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
+        <textarea name="el-text" data-line="${esc(l.id)}" rows="2">${esc(t)}</textarea></div>`);
     }
-    return `<div class="exam-sign-row"><b>${esc(l.label)}</b>
-      <textarea name="el-text" data-line="${esc(l.id)}" rows="2"></textarea></div>`;
-  }).join("");
+  }
 
   return `<div class="exam-signs-preview">
-    ${checks.length ? checkBoxes(checks, true) : ""}
-    ${rows}
-    ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true)}` : ""}
+    ${checks.length ? checkBoxes(checks, true, values) : ""}
+    ${rows.join("")}
+    ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
     ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
-      <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}"></textarea></label>` : ""}
+      <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}
   </div>`;
 }
 
-function readFill(body: HTMLElement, it: Exams.ExamItem): Record<string, string | number> {
+export function readFill(body: HTMLElement, it: Exams.ExamItem): Record<string, string | number> {
+  if (it.id === "params_size") syncBodyBmi(body);
   const values: Record<string, string | number> = {};
   for (const l of Exams.flatSigns(it)) {
     if (Exams.usesCheck(l)) {
@@ -108,25 +206,26 @@ function readFill(body: HTMLElement, it: Exams.ExamItem): Record<string, string 
     }
     if (Exams.usesSlider(l)) {
       const el = [...body.querySelectorAll<HTMLInputElement>("input[name=el-sl]")].find(i => i.dataset.line === l.id);
-      if (el) values[l.id] = Number(el.value);
+      if (el && el.dataset.touched === "1") values[l.id] = Number(el.value);
       continue;
     }
     const ta = [...body.querySelectorAll<HTMLTextAreaElement>("textarea[data-line]")].find(i => i.dataset.line === l.id);
     const t = (ta?.value || "").trim();
     if (t) values[l.id] = t;
   }
+  if (it.id === "params_size") {
+    const b = calcBmi(Number(values.height), Number(values.weight));
+    if (b != null) values.bmi = b;
+    else delete values.bmi;
+  }
   return values;
-}
-
-function hasAny(values: Record<string, string | number>): boolean {
-  return Object.keys(values).length > 0;
 }
 
 export interface ExamPickOpts {
   onSaved: (fill: ExamFill) => void;
 }
 
-/** Окно: список включённых осмотров → форма → сохранить. */
+/** Окно: выбрать включённый осмотр → сразу добавить пустой бланк в карточку. */
 export function openExamPicker(opts: ExamPickOpts): void {
   const list = enabledExams();
   const ov = document.createElement("div");
@@ -142,7 +241,6 @@ export function openExamPicker(opts: ExamPickOpts): void {
   const body = ov.querySelector<HTMLElement>("#exampick-body")!;
   const titleEl = ov.querySelector<HTMLElement>("#exampick-title")!;
   let groupId: string | null = null;
-  let picked: Exams.ExamItem | null = null;
 
   const byGroup = new Map<string, Exams.ExamItem[]>();
   for (const it of list) {
@@ -165,17 +263,27 @@ export function openExamPicker(opts: ExamPickOpts): void {
   };
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== "Escape") return;
-    if (picked && groupId) { picked = null; drawGroup(groupId); }
-    else if (groupId) { groupId = null; drawHome(); }
+    if (groupId) { groupId = null; drawHome(); }
     else close();
   };
   document.addEventListener("keydown", onKey);
   ov.addEventListener("click", e => { if (e.target === ov) close(); });
   ov.querySelector("[data-close]")!.addEventListener("click", close);
 
+  const addExam = (it: Exams.ExamItem) => {
+    const fill: ExamFill = {
+      id: "ef_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      examId: it.id,
+      name: it.name,
+      savedAt: new Date().toISOString(),
+      values: {},
+    };
+    opts.onSaved(fill);
+    close();
+  };
+
   const drawHome = () => {
     groupId = null;
-    picked = null;
     titleEl.textContent = I18n.t("params.exam.pick_title", "Добавить осмотр");
     if (!list.length) {
       body.innerHTML = `<p class="muted">${esc(I18n.t("params.exam.none_on", "Нет включённых осмотров. Включите пункты в Настройки → Осмотр."))}</p>
@@ -199,11 +307,10 @@ export function openExamPicker(opts: ExamPickOpts): void {
 
   const drawGroup = (gid: string) => {
     groupId = gid;
-    picked = null;
     const g = Exams.GROUPS.find(x => x.id === gid);
     const items = byGroup.get(gid) || [];
     titleEl.textContent = g ? I18n.t("set.exam.g." + g.id, g.title) : gid;
-    body.innerHTML = `<p class="muted exampick-lead">${esc(I18n.t("params.exam.pick_lead", "Выберите осмотр — откроется бланк для заполнения."))}</p>
+    body.innerHTML = `<p class="muted exampick-lead">${esc(I18n.t("params.exam.pick_lead", "Выберите осмотр — он появится в карточке, заполнять можно там."))}</p>
       <div class="exampick-list">${items.map(it =>
         `<button type="button" class="btn exampick-item" data-exam="${esc(it.id)}">${esc(it.name)}</button>`
       ).join("")}</div>
@@ -214,64 +321,51 @@ export function openExamPicker(opts: ExamPickOpts): void {
     body.querySelectorAll<HTMLButtonElement>("[data-exam]").forEach(btn => {
       btn.onclick = () => {
         const it = items.find(x => x.id === btn.dataset.exam);
-        if (it) drawFill(it);
+        if (it) addExam(it);
       };
     });
-  };
-
-  const drawFill = (it: Exams.ExamItem) => {
-    picked = it;
-    titleEl.textContent = it.name;
-    body.innerHTML = `${fillFormHtml(it)}
-      <div class="exam-actions" style="margin-top:14px">
-        <button type="button" class="btn" data-back>${esc(I18n.t("params.exam.back", "← К списку"))}</button>
-        <span class="grow"></span>
-        <button type="button" class="btn primary" data-save>${esc(I18n.t("common.save", "Сохранить"))}</button>
-      </div>
-      <p class="muted exam-fill-msg" aria-live="polite"></p>`;
-    body.querySelector<HTMLButtonElement>("[data-back]")!.onclick = () => {
-      if (groupId) drawGroup(groupId);
-      else drawHome();
-    };
-    body.querySelector<HTMLButtonElement>("[data-save]")!.onclick = () => {
-      const values = readFill(body, it);
-      const msg = body.querySelector(".exam-fill-msg")!;
-      if (!hasAny(values)) {
-        msg.textContent = I18n.t("params.exam.need_any", "Отметьте хотя бы один пункт или напишите комментарий.");
-        return;
-      }
-      const fill: ExamFill = {
-        id: "ef_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
-        examId: it.id,
-        name: it.name,
-        savedAt: new Date().toISOString(),
-        values,
-      };
-      opts.onSaved(fill);
-      close();
-    };
   };
 
   drawHome();
 }
 
-/** Краткая выписка результата для списка под «Осмотр». */
+/** Краткая выписка результата для списка (если бланк свёрнут). */
 export function fillSummary(fill: ExamFill): string {
   Exams.applyOwn(Settings.load().exams as Record<string, Partial<Exams.ExamItem> & { id?: string }> | undefined);
   const it = Exams.get(fill.examId);
   const parts: string[] = [];
   const noteParts: string[] = [];
   if (it) {
+    if (it.id === "params_bp") {
+      const sys = fill.values.sys, dia = fill.values.dia;
+      if ((sys !== undefined && sys !== "") || (dia !== undefined && dia !== "")) {
+        parts.push(`${sys !== undefined && sys !== "" ? sys : "—"}/${dia !== undefined && dia !== "" ? dia : "—"}`);
+      }
+      const pulse = fill.values.pulse, temp = fill.values.temp, spo2 = fill.values.spo2;
+      if (pulse !== undefined && pulse !== "") parts.push(`${pulse} ${I18n.t("fld.PULSE.unit", "уд/мин")}`);
+      if (temp !== undefined && temp !== "") parts.push(`${temp}${I18n.t("fld.TEMP.unit", "°C")}`);
+      if (spo2 !== undefined && spo2 !== "") parts.push(`SpO₂ ${spo2}`);
+    }
+    if (it.id === "params_size") {
+      const h = fill.values.height, w = fill.values.weight, bmi = fill.values.bmi;
+      if (h !== undefined && h !== "") parts.push(`${h} ${I18n.t("fld.HEIGHT.unit", "см")}`);
+      if (w !== undefined && w !== "") parts.push(`${w} ${I18n.t("fld.WEIGHT.unit", "кг")}`);
+      if (bmi !== undefined && bmi !== "") parts.push(`${I18n.t("fld.BMI", "ИМТ")} ${bmi}`);
+    }
     for (const l of Exams.flatSigns(it)) {
+      if (it.id === "params_bp" && (l.id === "sys" || l.id === "dia" || l.id === "pulse" || l.id === "temp" || l.id === "spo2")) continue;
+      if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi")) continue;
       const v = fill.values[l.id];
       if (v === undefined || v === "" || v === 0) continue;
       if (Exams.usesCheck(l) && v) parts.push(l.label);
       else if (Exams.usesText(l)) noteParts.push(String(v));
       else if (Exams.usesRadio(l)) {
         const lab = (l.options || []).find(o => o[0] === String(v))?.[1] || String(v);
-        parts.push(`${l.label}: ${lab}`);
-      } else if (Exams.usesNumber(l) || Exams.usesSlider(l)) parts.push(`${l.label}: ${v}`);
-      else parts.push(`${l.label}: ${v}`);
+        parts.push(lab);
+      } else if (Exams.usesNumber(l) || Exams.usesSlider(l)) {
+        if (it.id === "params_size" && l.id === "waist") parts.push(`${v} ${I18n.t("fld.WAIST.unit", "см")}`);
+        else parts.push(`${l.label}: ${v}`);
+      } else parts.push(`${l.label}: ${v}`);
     }
   } else {
     for (const [k, v] of Object.entries(fill.values)) {

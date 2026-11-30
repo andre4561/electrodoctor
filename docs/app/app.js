@@ -201,6 +201,7 @@ const ICON_BOOK = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="
 const ICON_SLIDERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>`;
 const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
 const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
+const ICON_TRASH = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
 function renderNav() {
     const h = location.hash || "";
     const n = (href, label, on, opts) => {
@@ -1020,9 +1021,10 @@ function labSaveHtml(c) {
   </div>`;
 }
 // ---------- параметры тела по датам ----------
-// В историю входят меняющиеся поля; рост и генетика всегда в c.values без дат.
+// В историю входят меняющиеся поля; остальное (заметки и т.п.) — в c.values без дат.
 const PARAM_STEP = STEPS.find(s => s.id === "params");
-const PARAM_BASE_HIST = new Set(["WEIGHT", "WAIST", "BMI", "BP_SYS", "BP_DIA", "PULSE", "TEMP", "SPO2"]);
+const PARAM_BASE_HIST = new Set();
+const hasParamHist = () => PARAM_BASE_HIST.size > 0;
 const isParamHistCode = (code) => PARAM_BASE_HIST.has(code);
 function paramHistFields() {
     return PARAM_STEP ? PARAM_STEP.sections.flatMap(s => s.fields).filter(f => PARAM_BASE_HIST.has(f.code)) : [];
@@ -1083,7 +1085,7 @@ function paramDatesHtml(c) {
     }).join("");
     const cap = sel
         ? `${esc(I18n.t("params.cap.from", "Замеры от"))} <b>${esc(paramDateLabel(c, sel))}${sel.time ? " " + esc(sel.time) : ""}</b>`
-        : `<b>${esc(I18n.t("params.cap.new", "Новые замеры"))}</b> — ${esc(I18n.t("params.cap.new_hint", "вес, давление и остальное по дате; рост и генетика без дат"))}`;
+        : `<b>${esc(I18n.t("params.cap.new", "Новые замеры"))}</b> — ${esc(I18n.t("params.cap.new_hint", "замеры по дате; осмотр — в слайдерах"))}`;
     return `<div class="lab-dates"><button type="button" class="ld-new${sel ? "" : " on"}" data-pd="" title="${esc(I18n.t("params.new_title", "новый бланк замеров"))}">${esc(I18n.t("params.new_btn", "+ Новые"))}</button>
     <div class="ld-scroll" id="pdscroll">${chips || `<span class="muted ld-none">${esc(I18n.t("params.none_saved", "сохранённых замеров пока нет"))}</span>`}</div></div>
     <p class="ld-cap">${cap} <span class="ld-state" id="pdstate"></span></p>`;
@@ -1238,10 +1240,10 @@ function renderClient(id, stepId) {
         return `<a class="step${i === si ? " on" : ""}${full && i !== si ? " full" : ""}" role="tab" aria-selected="${i === si}" href="#/client/${esc(id)}/${s.id}"${full ? ` title="${esc(I18n.t("step.full", "всё заполнено"))}"` : ""}>${esc(stepTitle(s))}</a>`;
     }).join("")}</div>
     ${labs ? `<div class="card lab-top" id="labtop">${labDatesHtml(c)}</div>` : ""}
-    ${params ? `<div class="card lab-top" id="paramtop">${paramDatesHtml(c)}</div>` : ""}
+    ${params && hasParamHist() ? `<div class="card lab-top" id="paramtop">${paramDatesHtml(c)}</div>` : ""}
     <div class="card" id="form">${labs ? labSheetHtml(c) + labSaveHtml(c)
         : studies ? studiesHtml(c)
-            : step.sections.length ? step.sections.map(sec => sectionHtml(step, sec, c)).join("")
+            : step.sections.length ? (params ? paramsExamTopHtml(c) : "") + step.sections.map(sec => sectionHtml(step, sec, c)).join("")
                 : step.id === "diagnoses" ? `<div id="dxtab"><p class="muted">${esc(I18n.t("client.dx.loading", "Считаю вероятности диагнозов…"))}</p></div>`
                     : step.id === "other" ? `<div class="other-tab">
           <h2>${esc(I18n.t("client.other.title", "Прочее"))}</h2>
@@ -1252,7 +1254,7 @@ function renderClient(id, stepId) {
           </div>
         </div>`
                         : `<div class="empty">${esc(I18n.t("step.empty", "Этап «{title}»: поля пока не заданы.", { title: stepTitle(step) }))}<br><small>${esc(I18n.t("step.empty_hint"))}</small></div>`}
-      ${params ? paramSaveHtml(c) : ""}
+      ${params && hasParamHist() ? paramSaveHtml(c) : ""}
     </div>
     <div class="nav2">
       ${si > 0 ? `<a class="btn" href="#/client/${esc(id)}/${STEPS[si - 1].id}">← ${esc(stepName(si - 1))}</a>` : "<span></span>"}
@@ -1390,7 +1392,8 @@ function renderClient(id, stepId) {
         bindExtra();
     }
     if (params) {
-        bindParams();
+        if (hasParamHist())
+            bindParams();
         bindExam();
         bindTalk("params");
     }
@@ -1977,10 +1980,7 @@ function renderClient(id, stepId) {
         }
     }
     function bindExam() {
-        const box = document.getElementById("examsec");
-        if (!box)
-            return;
-        box.querySelector("#exam-add")?.addEventListener("click", () => {
+        const openPick = () => {
             ExamPick.openExamPicker({
                 onSaved: (fill) => {
                     (c.examFills = c.examFills || []).push(fill);
@@ -1989,21 +1989,70 @@ function renderClient(id, stepId) {
                     renderClient(id, step.id);
                 },
             });
+        };
+        document.querySelectorAll("[data-exam-add]").forEach(btn => {
+            btn.addEventListener("click", openPick);
         });
-        box.addEventListener("click", ev => {
-            const rm = ev.target.closest("[data-ef-rm]");
-            if (!rm)
-                return;
-            const fid = rm.dataset.efRm;
+        const box = document.getElementById("examsec");
+        if (!box)
+            return;
+        const persistCard = (card) => {
+            const fid = card.dataset.ef;
             const fill = (c.examFills || []).find(x => x.id === fid);
             if (!fill)
                 return;
-            if (!confirm(I18n.t("params.exam.rm_confirm", "Убрать осмотр «{name}»?", { name: fill.name })))
+            Exams.applyOwn(Settings.load().exams);
+            const it = Exams.get(fill.examId);
+            if (!it)
                 return;
-            c.examFills = (c.examFills || []).filter(x => x.id !== fid);
+            fill.values = ExamPick.readFill(card, it);
+            fill.savedAt = new Date().toISOString();
+            const st = card.querySelector(".fold-status");
+            if (st) {
+                const summary = ExamPick.fillSummary(fill);
+                st.textContent = summary === "—" ? I18n.t("params.exam.not_filled", "не заполнено") : summary;
+            }
             clearTimeout(timer);
-            save();
-            renderClient(id, step.id);
+            timer = setTimeout(save, 250);
+        };
+        box.querySelectorAll(".fold-trail").forEach(el => {
+            el.addEventListener("click", ev => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                const rm = ev.target.closest("[data-ef-rm]");
+                if (!rm || !el.contains(rm))
+                    return;
+                const fid = rm.dataset.efRm;
+                const fill = (c.examFills || []).find(x => x.id === fid);
+                if (!fill)
+                    return;
+                Exams.applyOwn(Settings.load().exams);
+                const nm = Exams.get(fill.examId)?.name || fill.name;
+                if (!confirm(I18n.t("params.exam.rm_confirm", "Убрать осмотр «{name}»?", { name: nm })))
+                    return;
+                c.examFills = (c.examFills || []).filter(x => x.id !== fid);
+                clearTimeout(timer);
+                save();
+                renderClient(id, step.id);
+            });
+        });
+        box.addEventListener("input", ev => {
+            const t = ev.target;
+            if (t instanceof HTMLInputElement && t.type === "range")
+                t.dataset.touched = "1";
+            const card = t.closest("[data-ef]");
+            if (!card)
+                return;
+            if (t instanceof HTMLInputElement && (t.dataset.line === "height" || t.dataset.line === "weight")) {
+                ExamPick.syncBodyBmi(card);
+            }
+            persistCard(card);
+        });
+        box.addEventListener("change", ev => {
+            const card = ev.target.closest("[data-ef]");
+            if (!card)
+                return;
+            persistCard(card);
         });
     }
     function bindParams() {
@@ -2102,7 +2151,7 @@ function renderClient(id, stepId) {
             meta();
             if (!Object.keys(paramBufValues(c)).length) {
                 msg.className = "ls-msg err";
-                msg.textContent = I18n.t("params.msg.empty", "Нечего сохранять — заполните вес, давление или другие показатели.");
+                msg.textContent = I18n.t("params.msg.empty", "Нечего сохранять — нет показателей для замера по дате.");
                 return;
             }
             const sel = selParamSet(c);
@@ -2734,6 +2783,39 @@ function fieldsLayoutHtml(fields, c) {
     }
     return parts.join("");
 }
+function examFillsListHtml(c) {
+    const fills = c.examFills || [];
+    if (!fills.length) {
+        return `<p class="muted exam-fill-empty">${esc(I18n.t("params.exam.empty", "Осмотров пока нет — нажмите «Добавить»."))}</p>`;
+    }
+    Exams.applyOwn(Settings.load().exams);
+    return `<div class="exam-fill-list dx-acc">${fills.map((f, i) => {
+        const it = Exams.get(f.examId);
+        if (it && f.name !== it.name)
+            f.name = it.name;
+        const title = it?.name || f.name;
+        const form = it
+            ? ExamPick.fillFormHtml(it, f.id, f.values)
+            : `<p class="muted">${esc(ExamPick.fillSummary(f))}</p>`;
+        const summary = ExamPick.fillSummary(f);
+        const status = summary === "—"
+            ? I18n.t("params.exam.not_filled", "не заполнено")
+            : summary;
+        const open = i === fills.length - 1 ? " open" : "";
+        const rm = I18n.t("params.exam.rm", "убрать");
+        return `<details class="fold exam-item"${open} data-ef="${esc(f.id)}">
+      <summary>
+        <span class="fold-title">${esc(title)}</span>
+        <span class="fold-status">${esc(status)}</span>
+        <span class="fold-trail">
+          <button type="button" class="btn n-icon danger" data-ef-rm="${esc(f.id)}" title="${esc(rm)}" aria-label="${esc(rm)}">${ICON_TRASH}</button>
+        </span>
+        <span class="fold-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body exam-body exam-fill-card-b">${form}</div>
+    </details>`;
+    }).join("")}</div>`;
+}
 function sectionHtml(step, sec, c) {
     // над колонкой норм — заголовок «Норма» (если в разделе есть показатели с нормой)
     const head = sec.fields.some(f => f.type === "number" && Norms.hasNorm(f.code))
@@ -2752,29 +2834,17 @@ function sectionHtml(step, sec, c) {
         return `<div class="sec"><div class="sec-head">
       <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button></div>${note}${fields}</div>`;
     }
-    if (step.id === "params" && sec.title === "Тело") {
-        return `<div class="sec"><div class="sec-head"><h2>${esc(secTitle(step, sec))}</h2>
-      <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button></div>${note}${fields}</div>`;
-    }
-    if (step.id === "params" && sec.title === "Осмотр") {
-        Exams.applyOwn(Settings.load().exams);
-        const fills = c.examFills || [];
-        const list = fills.length
-            ? `<div class="exam-fill-list">${fills.map(f => {
-                const when = f.savedAt ? new Date(f.savedAt).toLocaleString(I18n.getLocale() === "en" ? "en-GB" : "ru-RU", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-                return `<div class="exam-fill-card" data-ef="${esc(f.id)}">
-            <div class="exam-fill-card-h"><b>${esc(f.name)}</b>
-              <span class="muted">${esc(when)}</span>
-              <button type="button" class="btn danger" data-ef-rm="${esc(f.id)}" title="${esc(I18n.t("params.exam.rm", "убрать"))}" aria-label="${esc(I18n.t("params.exam.rm", "убрать"))}">×</button></div>
-            <div class="exam-fill-card-b">${esc(ExamPick.fillSummary(f))}</div>
-          </div>`;
-            }).join("")}</div>`
-            : `<p class="muted exam-fill-empty">${esc(I18n.t("params.exam.empty", "Осмотров пока нет — нажмите «Добавить»."))}</p>`;
-        return `<div class="sec" id="examsec"><div class="sec-head"><h2>${esc(secTitle(step, sec))}</h2>
-      <button type="button" class="btn primary" id="exam-add">${esc(I18n.t("params.exam.add", "Добавить"))}</button></div>
-      ${list}</div>`;
-    }
     return `<div class="sec">${sec.title ? `<h2>${esc(secTitle(step, sec))}</h2>` : ""}${note}${fields}</div>`;
+}
+function paramsExamTopHtml(c) {
+    Exams.applyOwn(Settings.load().exams);
+    return `<div class="sec" id="examsec">
+    <div class="params-exam-top">
+      <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button>
+      <button type="button" class="btn primary" data-exam-add>${esc(I18n.t("params.exam.add", "Добавить"))}</button>
+    </div>
+    ${examFillsListHtml(c)}
+  </div>`;
 }
 function filesListHtml(refs) {
     if (!refs.length)
