@@ -14,12 +14,12 @@ function checkBoxes(lines, cols2, values) {
         return "";
     return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"${values && values[l.id] ? " checked" : ""}> <span>${esc(l.label)}</span></label>`).join("")}</div>`;
 }
-function radioFillHtml(line, fillId, values) {
+function radioFillHtml(line, fillId, values, leadIco = "") {
     const opts = line.options || [];
     const name = "el-r-" + fillId + "-" + line.id;
     const cur = values && values[line.id] != null ? String(values[line.id]) : "";
-    return `<div class="exam-sign-row" data-line="${esc(line.id)}">
-    <b>${esc(line.label)}</b>
+    return `<div class="exam-sign-row exam-radio-row" data-line="${esc(line.id)}">
+    ${leadIco}<b>${esc(line.label)}</b>
     <div class="exam-sign-radios" role="radiogroup" aria-label="${esc(line.label)}">${opts.map(([val, t]) => `<label class="choice-radio"><input type="radio" name="${esc(name)}" data-line="${esc(line.id)}" value="${esc(val)}"${cur === val ? " checked" : ""}> ${esc(t)}</label>`).join("")}</div>
   </div>`;
 }
@@ -33,6 +33,11 @@ export function calcBmi(heightCm, weightKg) {
         return null;
     return Math.round(weightKg / ((heightCm / 100) ** 2) * 10) / 10;
 }
+export function calcWhr(waistCm, hipsCm) {
+    if (!(waistCm > 0 && hipsCm > 0))
+        return null;
+    return Math.round((waistCm / hipsCm) * 100) / 100;
+}
 /** Обновить поле ИМТ в бланке «Рост, вес, тело» по росту и весу. */
 export function syncBodyBmi(root) {
     const hEl = root.querySelector('input[data-line="height"]');
@@ -43,37 +48,48 @@ export function syncBodyBmi(root) {
     const b = calcBmi(Number(hEl.value), Number(wEl.value));
     bEl.value = b == null ? "" : String(b);
 }
-/** Бланк осмотра для заполнения в карточке (или в превью). */
-export function fillFormHtml(it, fillId = "x", values) {
-    const lines = Exams.flatSigns(it);
-    const note = lines.find(l => l.id === "note" || (Exams.usesText(l) && l === lines[lines.length - 1]));
-    const body = lines.filter(l => l !== note);
-    const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
-    const where = body.filter(l => l.id.startsWith("where_"));
-    const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
-    const rest = body.filter(l => !Exams.usesCheck(l));
-    const onlyChecks = body.length > 0 && body.every(l => Exams.usesCheck(l));
-    const onlyNumber = rest.length === 1 && Exams.usesNumber(rest[0]) && !checks.length && !where.length;
-    const noteVal = note ? (values && values[note.id] != null ? String(values[note.id]) : "") : "";
-    if (onlyChecks) {
-        return `${checkBoxes(checks, true, values)}
-      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
-      ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
-        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
+/** Талия/бёдра (WHR) — авто из окружностей. */
+export function syncBodyWhr(root) {
+    const wEl = root.querySelector('input[data-line="waist"]');
+    const hEl = root.querySelector('input[data-line="hips"]');
+    const rEl = root.querySelector('input[data-line="whr"]');
+    if (!wEl || !hEl || !rEl)
+        return;
+    const r = calcWhr(Number(wEl.value), Number(hEl.value));
+    rEl.value = r == null ? "" : String(r);
+}
+function unitFor(it, line) {
+    if (line.unit)
+        return line.unit;
+    if (it.id === "params_size") {
+        if (line.id === "weight")
+            return I18n.t("fld.WEIGHT.unit", "кг");
+        if (line.id === "whr")
+            return "";
+        if (["height", "waist", "hips", "chest", "neck", "arm", "forearm", "wrist", "thigh", "calf", "arm_span", "sit_height", "shoulder_w", "pelvis_w"].includes(line.id)) {
+            return I18n.t("fld.HEIGHT.unit", "см");
+        }
     }
-    if (onlyNumber) {
-        const num = rest[0];
-        const hint = it.id === "gen_resp_rate"
-            ? I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту")
-            : "";
-        return `<label class="exam-num-preview">
-        <input type="number" name="el-num" data-line="${esc(num.id)}" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, num.id))}" aria-label="${esc(hint || num.label)}">
-        ${hint ? `<span class="muted">— ${esc(hint)}</span>` : `<span class="muted">${esc(num.label)}</span>`}
-      </label>
-      ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
-        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
+    if (it.id === "params_skinfolds" && line.id === "sf_fat_pct")
+        return "%";
+    if (it.id === "params_bodycomp") {
+        if (line.id === "bc_fat_pct" || line.id === "bc_water")
+            return "%";
+        if (line.id === "bc_lean" || line.id === "bc_muscle")
+            return "кг";
     }
+    return "";
+}
+function linesFillBlock(it, rest, fillId, values) {
     const rows = [];
+    const scaleRows = [];
+    const radioRows = [];
+    const numRows = [];
+    const scaleN = rest.filter(Exams.usesSlider).length;
+    const radioN = rest.filter(Exams.usesRadio).length;
+    const numN = rest.filter(l => Exams.usesNumber(l) && !(it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi"))).length;
+    let scaleLeadDone = false;
+    let mmLeadDone = false;
     for (const l of rest) {
         if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi")) {
             if (l.id === "height") {
@@ -87,6 +103,7 @@ export function fillFormHtml(it, fillId = "x", values) {
                 const bmi = calcBmi(hN, wN);
                 const bmiVal = bmi != null ? String(bmi) : numVal(values, "bmi");
                 rows.push(`<div class="exam-sign-row exam-vitals-row">
+          ${Exams.ICON_RULER}
           <span class="exam-vitals-group">
             <b>${esc(hA)}</b>
             <input type="number" name="el-num" data-line="height" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "height"))}" aria-label="${esc(hA)}">
@@ -117,7 +134,8 @@ export function fillFormHtml(it, fillId = "x", values) {
                 const tempU = I18n.t("fld.TEMP.unit", "°C");
                 const spo2A = "SpO₂";
                 const spo2U = I18n.t("fld.SPO2.unit", "%");
-                rows.push(`<div class="exam-sign-row exam-vitals-row">
+                rows.push(`<div class="exam-sign-row exam-vitals-row exam-vitals-nowrap">
+          ${Exams.ICON_STETHOSCOPE}
           <span class="exam-vitals-group">
             <span class="muted exam-bp-unit">${esc(bpU)}</span>
             <input type="number" name="el-num" data-line="sys" inputmode="numeric" step="1" min="0" placeholder="↑" value="${esc(numVal(values, "sys"))}" aria-label="${esc(sysA)}">
@@ -143,22 +161,45 @@ export function fillFormHtml(it, fillId = "x", values) {
             }
             continue;
         }
-        if (Exams.usesRadio(l))
-            rows.push(radioFillHtml(l, fillId, values));
+        if (Exams.usesRadio(l)) {
+            const lead = it.id === "params_bp" && l.id === "rhythm" ? Exams.ICON_STOPWATCH : "";
+            (radioN >= 2 ? radioRows : rows).push(radioFillHtml(l, fillId, values, lead));
+        }
         else if (Exams.usesNumber(l)) {
-            const unit = it.id === "params_size" && l.id === "waist" ? I18n.t("fld.WAIST.unit", "см") : "";
-            rows.push(`<div class="exam-sign-row exam-num-row"><b>${esc(l.label)}</b>
-        <input type="number" name="el-num" data-line="${esc(l.id)}" step="any" value="${esc(numVal(values, l.id))}" aria-label="${esc(l.label)}">
-        ${unit ? `<span class="muted exam-num-unit">${esc(unit)}</span>` : ""}</div>`);
+            if (it.id === "gen_rr" && l.id === "rate") {
+                const hint = I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту");
+                rows.push(`<label class="exam-num-preview" data-line="rate">
+          <b>${esc(l.label)}</b>
+          <input type="number" name="el-num" data-line="rate" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "rate"))}" aria-label="${esc(hint)}">
+          <span class="muted">— ${esc(hint)}</span>
+        </label>`);
+                continue;
+            }
+            const unit = unitFor(it, l);
+            const auto = l.id === "whr";
+            const mmLead = (l.unit || "").toLowerCase() === "мм" && !mmLeadDone ? Exams.ICON_RULER : "";
+            if (mmLead)
+                mmLeadDone = true;
+            const whrVal = auto
+                ? (() => { const r = calcWhr(Number(numVal(values, "waist")), Number(numVal(values, "hips"))); return r != null ? String(r) : numVal(values, "whr"); })()
+                : numVal(values, l.id);
+            const html = `<div class="exam-sign-row exam-num-row">${mmLead}<b>${esc(l.label)}</b>
+        <input type="number" name="el-num" data-line="${esc(l.id)}" step="any" value="${esc(whrVal)}" aria-label="${esc(l.label)}"${auto ? ` readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}"` : ""}>
+        ${unit || auto ? `<span class="muted exam-num-unit">${esc(unit)}${auto ? ` · ${esc(I18n.t("field.auto", "авто"))}` : ""}</span>` : ""}</div>`;
+            (numN >= 2 ? numRows : rows).push(html);
         }
         else if (Exams.usesSlider(l)) {
             const ends = Exams.scaleEnds(l) || { from: "0", to: "100" };
             const has = !!(values && values[l.id] != null && values[l.id] !== "");
             const v = has ? Number(values[l.id]) : 50;
-            rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
+            const lead = it.id === "gen_state" && !scaleLeadDone ? Exams.ICON_SCALES : "";
+            if (lead)
+                scaleLeadDone = true;
+            const html = `<div class="exam-sign-row exam-scale-row">${lead}<b>${esc(l.label)}</b>
         <div class="exam-sign-scale"><span class="muted">${esc(ends.from)}</span>
           <input type="range" name="el-sl" data-line="${esc(l.id)}" min="0" max="100" value="${v}"${has ? ' data-touched="1"' : ""}>
-          <span class="muted">${esc(ends.to)}</span></div></div>`);
+          <span class="muted">${esc(ends.to)}</span></div></div>`;
+            (scaleN >= 2 ? scaleRows : rows).push(html);
         }
         else {
             const t = values && values[l.id] != null ? String(values[l.id]) : "";
@@ -166,17 +207,90 @@ export function fillFormHtml(it, fillId = "x", values) {
         <textarea name="el-text" data-line="${esc(l.id)}" rows="2">${esc(t)}</textarea></div>`);
         }
     }
+    const grid = (xs) => xs.length ? `<div class="exam-param-grid">${xs.join("")}</div>` : "";
+    return rows.join("") + grid(scaleRows) + grid(radioRows) + grid(numRows);
+}
+/** Бланк осмотра для заполнения в карточке (или в превью). */
+export function fillFormHtml(it, fillId = "x", values) {
+    const lines = Exams.flatSigns(it);
+    const note = lines.find(l => l.id === "note");
+    const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
+    const noteVal = note ? (values && values[note.id] != null ? String(values[note.id]) : "") : "";
+    const nests = (it.entries || []).filter(Exams.isNest);
+    const flatBody = lines.filter(l => l !== note);
+    const onlyChecks = flatBody.length > 0 && flatBody.every(l => Exams.usesCheck(l));
+    const restFlat = flatBody.filter(l => !Exams.usesCheck(l));
+    const onlyNumber = !nests.length && restFlat.length === 1 && Exams.usesNumber(restFlat[0])
+        && !flatBody.some(l => Exams.usesCheck(l));
+    if (onlyChecks) {
+        const where = flatBody.filter(l => l.id.startsWith("where_"));
+        const checks = flatBody.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
+        return `${checkBoxes(checks, true, values)}
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
+      ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
+        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
+    }
+    if (onlyNumber) {
+        const num = restFlat[0];
+        const hint = (num.id === "rate" && it.id === "gen_rr")
+            ? I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту")
+            : "";
+        return `<label class="exam-num-preview">
+        <input type="number" name="el-num" data-line="${esc(num.id)}" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, num.id))}" aria-label="${esc(hint || num.label)}">
+        ${hint ? `<span class="muted">— ${esc(hint)}</span>` : `<span class="muted">${esc(num.label)}</span>`}
+      </label>
+      ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
+        <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
+    }
+    let mid = "";
+    if (nests.length) {
+        const nestHtml = (n) => {
+            const body = n.lines.filter(l => l.id !== "note");
+            const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
+            const where = body.filter(l => l.id.startsWith("where_"));
+            const rest = body.filter(l => !Exams.usesCheck(l));
+            return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
+        <h4 class="exam-sec-h">${esc(n.name)}</h4>
+        ${checks.length ? checkBoxes(checks, true, values) : ""}
+        ${linesFillBlock(it, rest, fillId, values)}
+        ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
+      </section>`;
+        };
+        if (it.id === "gen_rr") {
+            const rate = nests.filter(n => n.id === "rate");
+            const listen = nests.filter(n => n.id !== "rate");
+            const title = I18n.t("set.exam.rr.listen", "Выслушивание");
+            const lead = I18n.t("set.exam.rr.listen_lead", "одно прослушивание: характер дыхания, хрипы и где их слышно");
+            mid = rate.map(nestHtml).join("") +
+                `<div class="exam-sec-group" data-exam-pack="listen">
+          <h3 class="exam-sec-group-h">${esc(title)}</h3>
+          <p class="muted exam-sec-group-lead">${esc(lead)}</p>
+          ${listen.map(nestHtml).join("")}
+        </div>`;
+        }
+        else {
+            mid = nests.map(nestHtml).join("");
+        }
+    }
+    else {
+        const where = flatBody.filter(l => l.id.startsWith("where_"));
+        const checks = flatBody.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
+        const rest = flatBody.filter(l => !Exams.usesCheck(l));
+        mid = `${checks.length ? checkBoxes(checks, true, values) : ""}
+      ${linesFillBlock(it, rest, fillId, values)}
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}`;
+    }
     return `<div class="exam-signs-preview">
-    ${checks.length ? checkBoxes(checks, true, values) : ""}
-    ${rows.join("")}
-    ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
+    ${mid}
     ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
       <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}
   </div>`;
 }
 export function readFill(body, it) {
-    if (it.id === "params_size")
+    if (it.id === "params_size") {
         syncBodyBmi(body);
+        syncBodyWhr(body);
+    }
     const values = {};
     for (const l of Exams.flatSigns(it)) {
         if (Exams.usesCheck(l)) {
@@ -322,6 +436,54 @@ export function openExamPicker(opts) {
     };
     drawHome();
 }
+const RR_LEGACY_IDS = new Set(["gen_resp_rate", "resp_auscultation", "resp_rales"]);
+/**
+ * Старые слайдеры ЧДД / аускультации / хрипов → «Параметры дыхания» (`gen_rr`).
+ * Несколько бланков сливает в первый `gen_rr`. Возвращает true, если что-то менялось.
+ */
+export function migrateExamFills(fills) {
+    let changed = false;
+    const rrName = () => Exams.get("gen_rr")?.name || "Параметры дыхания";
+    for (const f of fills) {
+        if (RR_LEGACY_IDS.has(f.examId)) {
+            f.examId = "gen_rr";
+            f.name = rrName();
+            changed = true;
+        }
+        else if (f.examId === "gen_rr" && (f.name === "Чистота дыхания" || f.name === "Частота дыхания")) {
+            f.name = rrName();
+            changed = true;
+        }
+    }
+    const keep = fills.findIndex(f => f.examId === "gen_rr");
+    if (keep < 0)
+        return changed;
+    for (let i = fills.length - 1; i > keep; i--) {
+        if (fills[i].examId !== "gen_rr")
+            continue;
+        const src = fills[i];
+        const dst = fills[keep];
+        for (const [k, v] of Object.entries(src.values)) {
+            if (v === undefined || v === "")
+                continue;
+            if (k === "note") {
+                const a = dst.values.note != null && dst.values.note !== "" ? String(dst.values.note) : "";
+                const b = String(v);
+                if (!a)
+                    dst.values.note = b;
+                else if (a !== b)
+                    dst.values.note = a + "\n" + b;
+                continue;
+            }
+            if (k === "rate" || dst.values[k] === undefined || dst.values[k] === "") {
+                dst.values[k] = v;
+            }
+        }
+        fills.splice(i, 1);
+        changed = true;
+    }
+    return changed;
+}
 /** Краткая выписка результата для списка (если бланк свёрнут). */
 export function fillSummary(fill) {
     Exams.applyOwn(Settings.load().exams);
@@ -354,7 +516,7 @@ export function fillSummary(fill) {
         for (const l of Exams.flatSigns(it)) {
             if (it.id === "params_bp" && (l.id === "sys" || l.id === "dia" || l.id === "pulse" || l.id === "temp" || l.id === "spo2"))
                 continue;
-            if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi"))
+            if (it.id === "params_size" && (l.id === "height" || l.id === "weight" || l.id === "bmi" || l.id === "whr"))
                 continue;
             const v = fill.values[l.id];
             if (v === undefined || v === "" || v === 0)

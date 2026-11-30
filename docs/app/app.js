@@ -1215,6 +1215,8 @@ function renderClient(id, stepId) {
         migrated = true;
     if (migrateParams(c))
         migrated = true;
+    if (c.examFills?.length && ExamPick.migrateExamFills(c.examFills))
+        migrated = true;
     if (migrated && getClient(id)) {
         const data = loadAll();
         data.clients[id] = c;
@@ -2046,6 +2048,9 @@ function renderClient(id, stepId) {
             if (t instanceof HTMLInputElement && (t.dataset.line === "height" || t.dataset.line === "weight")) {
                 ExamPick.syncBodyBmi(card);
             }
+            if (t instanceof HTMLInputElement && (t.dataset.line === "waist" || t.dataset.line === "hips")) {
+                ExamPick.syncBodyWhr(card);
+            }
             persistCard(card);
         });
         box.addEventListener("change", ev => {
@@ -2803,9 +2808,13 @@ function examFillsListHtml(c) {
             : summary;
         const open = i === fills.length - 1 ? " open" : "";
         const rm = I18n.t("params.exam.rm", "убрать");
+        const ico = it ? Exams.examTitleIcons(it.id) : "";
+        const titleHtml = ico
+            ? `<span class="fold-title exam-title-with-ico">${ico}${esc(title)}</span>`
+            : `<span class="fold-title">${esc(title)}</span>`;
         return `<details class="fold exam-item"${open} data-ef="${esc(f.id)}">
       <summary>
-        <span class="fold-title">${esc(title)}</span>
+        ${titleHtml}
         <span class="fold-status">${esc(status)}</span>
         <span class="fold-trail">
           <button type="button" class="btn n-icon danger" data-ef-rm="${esc(f.id)}" title="${esc(rm)}" aria-label="${esc(rm)}">${ICON_TRASH}</button>

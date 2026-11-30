@@ -69,7 +69,11 @@ def front(text):
         inline = re.search(r"^sections:\s*\[([^\]]*)\]", fm, re.M)
         if inline:
             secs = [x.strip().strip("\"'") for x in inline.group(1).split(",") if x.strip().strip("\"'") in SECTION_IDS]
-    return (title.group(1).strip() if title else ""), tags, secs
+    # YAML допускает Title: "…" — кавычки с краёв снимаем, иначе они попадают в кабинет
+    raw = title.group(1).strip() if title else ""
+    if len(raw) >= 2 and raw[0] == raw[-1] and raw[0] in "\"'":
+        raw = raw[1:-1].strip()
+    return raw, tags, secs
 
 
 def main():

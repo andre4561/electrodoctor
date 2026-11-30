@@ -20,7 +20,8 @@ import * as Labs from "./labs.js";
 
 export type Dir = "up" | "down" | "any";
 export interface LabSign { code: string; dir: Dir; w: number; normal?: "none" | "lower"; kind?: "sign" | "risk"; src?: "article" | "knowledge"; why?: string }
-export interface TextSign { name: string; w?: number; note?: string }
+/** Текстовый признак осмотра/инструменталки; examId — пункт каталога осмотра (Настройки → Осмотр). */
+export interface TextSign { name: string; w?: number; note?: string; examId?: string }
 export interface NoList { name: string; dir?: Dir; w?: number; why?: string; code?: string }   // нужный анализ, которого нет в бланке; code — код справочника
 export interface Signs { prior?: number; labs: LabSign[]; exam?: TextSign[]; instr?: TextSign[]; nolist?: NoList[] }
 export type Method = "crit" | "dev";

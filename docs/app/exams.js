@@ -1,3 +1,8 @@
+/** Стетоскоп — АД; секундомер — пульс; линейка — см/мм; весы — общее состояние. */
+export const ICON_STETHOSCOPE = `<svg class="exam-ico-steth" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>`;
+export const ICON_STOPWATCH = `<svg class="exam-ico-timer" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 14v-4"/><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14.9"/><path d="M12 14 16 16"/></svg>`;
+export const ICON_RULER = `<svg class="exam-ico-ruler" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>`;
+export const ICON_SCALES = `<svg class="exam-ico-scales" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>`;
 export function isNest(e) {
     return !!e && typeof e === "object" && e.kind === "group";
 }
@@ -12,7 +17,7 @@ export function parseLineCode(code) {
     return { examId: code.slice(0, i), lineId: code.slice(i + LINE_SEP.length) };
 }
 export const GROUPS = [
-    { id: "params", title: "Параметры", desc: "Рост, вес, тело; АД, пульс, t°, SpO₂" },
+    { id: "params", title: "Параметры", desc: "Антропометрия, складки, состав тела; АД, пульс, t°, SpO₂" },
     { id: "general", title: "Общий вид и жизненные показатели", desc: "Состояние, сознание, базовые замеры" },
     { id: "skin", title: "Кожа и слизистые", desc: "Цвет, влажность, сыпь, желтуха, цианоз" },
     { id: "lymph", title: "Лимфоузлы", desc: "Увеличение, болезненность, локализация" },
@@ -162,6 +167,10 @@ function L(id, label, reply, article, from, to) {
     }
     return line;
 }
+/** Числовой признак в миллиметрах — в заголовке слайдера будет линейка. */
+function Lmm(id, label, article) {
+    return { ...L(id, label, "number", article), unit: "мм" };
+}
 /** Радиокнопки: варианты [значение, подпись]. */
 function R(id, label, article, options) {
     return { id, label, reply: "radio", article, options: options.map(([v, t]) => [v, t]) };
@@ -171,6 +180,10 @@ function E(id, group, name, entries = [], article) {
     if (article)
         it.article = article;
     return it;
+}
+/** Раздел внутри слайдера (заголовок + признаки). */
+function G(id, name, lines) {
+    return { kind: "group", id, name, lines };
 }
 /** Сплющить устаревшие вложенные группы в плоский список признаков. */
 export function flattenEntries(entries) {
@@ -183,8 +196,13 @@ export function flattenEntries(entries) {
     }
     return out;
 }
+/** Копия entries с сохранением разделов (для фиксированных бланков). */
 export function copyEntries(entries) {
-    return flattenEntries(entries);
+    return (entries || []).map(e => {
+        if (isNest(e))
+            return { kind: "group", id: e.id, name: e.name, lines: e.lines.map(l => ({ ...l })) };
+        return { ...e };
+    });
 }
 export function flatSigns(it) {
     return flattenEntries(it.entries || []);
@@ -192,15 +210,68 @@ export function flatSigns(it) {
 /** Встроенный набор. Фиксированные бланки — см. exam-sliders.md. */
 export const BUILTIN = [
     E("params_size", "params", "Рост, вес, тело", [
-        L("height", "Рост", "number", "Рост, вес, тело"),
-        L("weight", "Вес", "number", "Рост, вес, тело"),
-        L("bmi", "ИМТ", "number", "Рост, вес, тело"),
-        R("build", "Телосложение", "Рост, вес, тело", [
-            ["slim", "худощавый"], ["normal", "обычный"], ["stocky", "плотный"],
+        G("base", "База", [
+            L("height", "Рост", "number", "Рост, вес, тело"),
+            L("weight", "Вес", "number", "Рост, вес, тело"),
+            L("bmi", "ИМТ", "number", "Рост, вес, тело"),
+            R("build", "Телосложение", "Рост, вес, тело", [
+                ["slim", "худощавый"], ["normal", "обычный"], ["stocky", "плотный"],
+            ]),
         ]),
-        L("waist", "Окружность талии", "number", "Рост, вес, тело"),
+        G("trunk", "Окружности туловища", [
+            L("waist", "Талия", "number", "Рост, вес, тело"),
+            L("hips", "Бёдра", "number", "Рост, вес, тело"),
+            L("chest", "Грудь", "number", "Рост, вес, тело"),
+            L("neck", "Шея", "number", "Рост, вес, тело"),
+            L("whr", "Талия/бёдра", "number", "Рост, вес, тело"),
+        ]),
+        G("limbs", "Окружности конечностей", [
+            L("arm", "Плечо", "number", "Рост, вес, тело"),
+            L("forearm", "Предплечье", "number", "Рост, вес, тело"),
+            L("wrist", "Запястье", "number", "Рост, вес, тело"),
+            L("thigh", "Бедро", "number", "Рост, вес, тело"),
+            L("calf", "Голень", "number", "Рост, вес, тело"),
+        ]),
+        G("skeleton", "Костно-мышечные ориентиры", [
+            L("arm_span", "Размах рук", "number", "Рост, вес, тело"),
+            L("sit_height", "Рост сидя", "number", "Рост, вес, тело"),
+            L("shoulder_w", "Ширина плеч", "number", "Рост, вес, тело"),
+            L("pelvis_w", "Ширина таза", "number", "Рост, вес, тело"),
+        ]),
         L("note", "Комментарий", "text", "Рост, вес, тело"),
     ], "Рост, вес, тело"),
+    E("params_skinfolds", "params", "Жировые складки", [
+        G("folds", "Складки калипером", [
+            Lmm("sf_triceps", "Трицепс", "Жировые складки"),
+            Lmm("sf_biceps", "Бицепс", "Жировые складки"),
+            Lmm("sf_subscap", "Под лопаткой", "Жировые складки"),
+            Lmm("sf_suprailiac", "Надвздошная", "Жировые складки"),
+            Lmm("sf_abdomen", "Живот", "Жировые складки"),
+            Lmm("sf_thigh", "Бедро", "Жировые складки"),
+            Lmm("sf_calf", "Голень", "Жировые складки"),
+            Lmm("sf_chest", "Грудь", "Жировые складки"),
+        ]),
+        G("sum", "Итог", [
+            Lmm("sf_sum", "Сумма складок", "Жировые складки"),
+            L("sf_fat_pct", "% жира (оценка)", "number", "Жировые складки"),
+        ]),
+        L("note", "Комментарий", "text", "Жировые складки"),
+    ], "Жировые складки"),
+    E("params_bodycomp", "params", "Состав тела (приборы)", [
+        G("comp", "Показатели", [
+            L("bc_fat_pct", "% жира", "number", "Состав тела (приборы)"),
+            L("bc_lean", "Тощая масса", "number", "Состав тела (приборы)"),
+            L("bc_muscle", "Мышечная масса", "number", "Состав тела (приборы)"),
+            L("bc_visceral", "Висцеральный жир", "number", "Состав тела (приборы)"),
+            L("bc_water", "% воды", "number", "Состав тела (приборы)"),
+        ]),
+        G("method", "Метод", [
+            R("bc_method", "Прибор / метод", "Состав тела (приборы)", [
+                ["bia", "биоимпеданс"], ["dxa", "DXA"], ["adp", "воздушная плетизмография"], ["other", "другое"],
+            ]),
+        ]),
+        L("note", "Комментарий", "text", "Состав тела (приборы)"),
+    ], "Состав тела (приборы)"),
     E("params_bp", "params", "АД, пульс, t°, SpO₂", [
         L("sys", "Систолическое", "number", "АД, пульс, t°, SpO₂"),
         L("dia", "Диастолическое", "number", "АД, пульс, t°, SpO₂"),
@@ -222,11 +293,11 @@ export const BUILTIN = [
         L("note", "Комментарий", "text", "АД, пульс, t°, SpO₂"),
     ], "АД, пульс, t°, SpO₂"),
     E("gen_state", "general", "Общее состояние", [
-        L("severity", "Тяжесть состояния", "scale", "Тяжесть состояния", "здоров", "срочно в больницу"),
-        L("position", "Положение", "scale", "Положение", "сам активен", "не двигается"),
-        L("contact", "Контактность", "scale", "Контактность", "полный контакт", "нет контакта"),
-        L("face", "Выражение лица", "scale", "Выражение лица", "спокойное", "крайне тяжёлое"),
-        L("weakness", "Слабость", "scale", "Слабость", "нет слабости", "полная адинамия"),
+        L("severity", "Тяжесть", "scale", "Тяжесть состояния", "здоров", "срочно"),
+        L("position", "Положение", "scale", "Положение", "активен", "нет"),
+        L("contact", "Контакт", "scale", "Контактность", "полный", "нет"),
+        L("face", "Лицо", "scale", "Выражение лица", "спокойное", "тяжёлое"),
+        L("weakness", "Слабость", "scale", "Слабость", "нет", "адинамия"),
         L("note", "Комментарий", "text", "Тяжесть состояния"),
     ], "Тяжесть состояния"),
     E("gen_consciousness", "general", "Сознание", [
@@ -254,28 +325,34 @@ export const BUILTIN = [
         ]),
         L("note", "Комментарий", "text", "Уровень сознания"),
     ], "Уровень сознания"),
-    E("gen_rr", "general", "Чистота дыхания", [
-        L("clear", "Дыхание чистое", "check", "Чистота дыхания"),
-        L("dry", "Сухие хрипы", "check", "Чистота дыхания"),
-        L("wet", "Влажные хрипы", "check", "Чистота дыхания"),
-        L("crepitus", "Крепитация", "check", "Чистота дыхания"),
-        L("diminished", "Ослабление дыхания", "check", "Чистота дыхания"),
-        L("harsh", "Усиление дыхания", "check", "Чистота дыхания"),
-        L("bronchial", "Бронхиальное дыхание", "check", "Чистота дыхания"),
-        L("pleural", "Шум трения плевры", "check", "Чистота дыхания"),
-        L("stridor", "Стридор", "check", "Чистота дыхания"),
-        L("where_insp", "Вдох", "check", "Чистота дыхания"),
-        L("where_exp", "Выдох", "check", "Чистота дыхания"),
-        L("where_left", "Слева", "check", "Чистота дыхания"),
-        L("where_right", "Справа", "check", "Чистота дыхания"),
-        L("where_upper", "Сверху", "check", "Чистота дыхания"),
-        L("where_lower", "Снизу", "check", "Чистота дыхания"),
-        L("note", "Комментарий", "text", "Чистота дыхания"),
-    ], "Аускультация лёгких"),
-    E("gen_resp_rate", "general", "Частота дыхания", [
-        L("rate", "ЧДД", "number", "ЧДД"),
-        L("note", "Комментарий", "text", "ЧДД"),
-    ], "ЧДД"),
+    E("gen_rr", "resp", "Параметры дыхания", [
+        G("rate", "Частота", [
+            L("rate", "ЧДД", "number", "Параметры дыхания"),
+        ]),
+        G("auscultation", "Характер", [
+            L("clear", "Дыхание чистое", "check", "Параметры дыхания"),
+            L("diminished", "Ослабление дыхания", "check", "Параметры дыхания"),
+            L("harsh", "Усиление дыхания", "check", "Параметры дыхания"),
+            L("bronchial", "Бронхиальное дыхание", "check", "Параметры дыхания"),
+            L("pleural", "Шум трения плевры", "check", "Параметры дыхания"),
+            L("stridor", "Стридор", "check", "Параметры дыхания"),
+        ]),
+        G("rales", "Хрипы", [
+            L("dry", "Сухие", "check", "Параметры дыхания"),
+            L("wet", "Влажные", "check", "Параметры дыхания"),
+            L("crepitus", "Крепитация", "check", "Параметры дыхания"),
+            L("wheeze", "Свистящие", "check", "Параметры дыхания"),
+        ]),
+        G("where", "Где слышно", [
+            L("where_insp", "Вдох", "check", "Параметры дыхания"),
+            L("where_exp", "Выдох", "check", "Параметры дыхания"),
+            L("where_left", "Слева", "check", "Параметры дыхания"),
+            L("where_right", "Справа", "check", "Параметры дыхания"),
+            L("where_upper", "Сверху", "check", "Параметры дыхания"),
+            L("where_lower", "Снизу", "check", "Параметры дыхания"),
+        ]),
+        L("note", "Комментарий", "text", "Параметры дыхания"),
+    ], "Параметры дыхания"),
     E("skin_color", "skin", "Цвет кожи", [
         R("tone", "Цвет", "Цвет кожи", [
             ["normal", "обычный"], ["pale", "бледный"], ["flushed", "гиперемия"],
@@ -357,35 +434,14 @@ export const BUILTIN = [
         ]),
         L("note", "Комментарий", "text", "Одышка в покое"),
     ], "Одышка в покое"),
-    E("resp_auscultation", "resp", "Аускультация лёгких", [
-        L("clear", "Дыхание чистое", "check", "Аускультация лёгких"),
-        L("diminished", "Ослабление", "check", "Аускультация лёгких"),
-        L("harsh", "Жёсткое / усиление", "check", "Аускультация лёгких"),
-        L("bronchial", "Бронхиальное", "check", "Аускультация лёгких"),
-        L("pleural", "Шум трения плевры", "check", "Аускультация лёгких"),
-        L("where_left", "Слева", "check", "Аускультация лёгких"),
-        L("where_right", "Справа", "check", "Аускультация лёгких"),
-        L("note", "Комментарий", "text", "Аускультация лёгких"),
-    ], "Аускультация лёгких"),
-    E("resp_rales", "resp", "Хрипы", [
-        L("dry", "Сухие", "check", "Хрипы"),
-        L("wet", "Влажные", "check", "Хрипы"),
-        L("crepitus", "Крепитация", "check", "Хрипы"),
-        L("wheeze", "Свистящие", "check", "Хрипы"),
-        L("where_insp", "Вдох", "check", "Хрипы"),
-        L("where_exp", "Выдох", "check", "Хрипы"),
-        L("where_left", "Слева", "check", "Хрипы"),
-        L("where_right", "Справа", "check", "Хрипы"),
-        L("note", "Комментарий", "text", "Хрипы"),
-    ], "Хрипы"),
-    E("resp_percussion", "resp", "Перкуссия грудной клетки", [
-        R("sound", "Звук", "Перкуссия грудной клетки", [
+    E("resp_percussion", "resp", "Постукивание грудной клетки", [
+        R("sound", "Звук", "Постукивание грудной клетки", [
             ["clear", "ясный"], ["dull", "притупление"], ["tympanic", "тимпанит"],
         ]),
-        L("where_left", "Слева", "check", "Перкуссия грудной клетки"),
-        L("where_right", "Справа", "check", "Перкуссия грудной клетки"),
-        L("note", "Комментарий", "text", "Перкуссия грудной клетки"),
-    ], "Перкуссия грудной клетки"),
+        L("where_left", "Слева", "check", "Постукивание грудной клетки"),
+        L("where_right", "Справа", "check", "Постукивание грудной клетки"),
+        L("note", "Комментарий", "text", "Постукивание грудной клетки"),
+    ], "Постукивание грудной клетки"),
     E("cardio_sounds", "cardio", "Тоны сердца", [
         R("tones", "Тоны", "Тоны сердца", [
             ["clear", "ясные"], ["muffled", "приглушены"], ["loud", "усилены"], ["split", "расщепление"],
@@ -519,6 +575,26 @@ export const BUILTIN = [
     ], "Прочие находки осмотра"),
 ];
 const byId = new Map(BUILTIN.map(x => [x.id, x]));
+/** Есть ли у пункта измерения в мм (поле unit: "мм"). */
+export function examHasMm(examId) {
+    const it = byId.get(examId) || get(examId);
+    if (!it)
+        return false;
+    return flatSigns(it).some(l => (l.unit || "").toLowerCase() === "мм");
+}
+/** Иконки инструментов в заголовке слайдера. */
+export function examTitleIcons(examId) {
+    const parts = [];
+    if (examId === "params_bp")
+        parts.push(ICON_STETHOSCOPE, ICON_STOPWATCH);
+    if (examId === "params_size")
+        parts.push(ICON_RULER);
+    if (examId === "gen_state")
+        parts.push(ICON_SCALES);
+    if (examHasMm(examId) && !parts.includes(ICON_RULER))
+        parts.push(ICON_RULER);
+    return parts.join("");
+}
 /** Все встроенные пункты — фиксированный бланк; свои entries не подменяют каталог. */
 export function isLockedExam(id) {
     return byId.has(id);
@@ -541,6 +617,14 @@ export function applyOwn(src) {
     own = {};
     if (!src)
         return null;
+    // удалённый gen_resp_rate: если его не выключали, а gen_rr выключили — включить gen_rr
+    const legacyRr = src.gen_resp_rate;
+    if (legacyRr && typeof legacyRr === "object" && legacyRr.enabled !== false) {
+        const cur = src.gen_rr;
+        if (cur && typeof cur === "object" && cur.enabled === false) {
+            src = { ...src, gen_rr: { ...cur, enabled: true } };
+        }
+    }
     for (const [id, raw] of Object.entries(src)) {
         if (!raw || typeof raw !== "object")
             continue;
@@ -570,6 +654,9 @@ function normLine(r) {
         line.desc = desc;
     if (article)
         line.article = article;
+    const unit = r.unit != null ? String(r.unit).trim() : "";
+    if (unit)
+        line.unit = unit;
     if (replyRaw === "number" || replyRaw === "text" || replyRaw === "scale" || replyRaw === "check" || replyRaw === "radio") {
         line.reply = replyRaw;
     }
