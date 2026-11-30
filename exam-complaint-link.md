@@ -2,12 +2,13 @@
 
 Как проставлять `examId` у строк «Осмотр и жалобы» в `docs/data/signs.json`, чтобы в Настройки → Диагнозы название стало ссылкой на слайдер (Настройки → Осмотр).
 
-Сделано:
+Сделано (все диагнозы в `signs.json`):
 
-- prior **> 10%** — журнал `tools/out/exam_complaint_link_progress.json`
-- prior **5–10%** — журнал `tools/out/exam_complaint_link_progress_5_10.json`
+- prior **> 10%** — `tools/out/exam_complaint_link_progress.json`
+- prior **5–10%** — `tools/out/exam_complaint_link_progress_5_10.json`
+- prior **&lt; 5%** и **без `prior`** — `tools/out/exam_complaint_link_progress_lt5.json`
 
-**Дальше:** диагнозы с prior **&lt; 5%** (и без `prior`, если считать как дефолт 2%) — тем же пайплайном.
+Дальше по этому пайплайну — только если появятся **новые** диагнозы/строки `exam[]` без `examId`.
 
 ## Правила
 
