@@ -439,17 +439,29 @@ function signsLayoutHtml(it: Exams.ExamItem, disabled: boolean): string {
         ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true)}` : ""}
       </section>`;
     };
-    if (it.id === "gen_rr") {
-      const rate = nests.filter(n => n.id === "rate");
-      const listen = nests.filter(n => n.id !== "rate");
-      const title = I18n.t("set.exam.rr.listen", "Выслушивание");
-      const lead = I18n.t("set.exam.rr.listen_lead", "одно прослушивание: характер дыхания, хрипы и где их слышно");
-      mid = rate.map(nestHtml).join("") +
-        `<div class="exam-sec-group" data-exam-pack="listen">
-          <h3 class="exam-sec-group-h">${esc(title)}</h3>
-          <p class="muted exam-sec-group-lead">${esc(lead)}</p>
-          ${listen.map(nestHtml).join("")}
+    const pack = (ids: Set<string>, titleKey: string, titleFb: string, leadKey: string, leadFb: string) => {
+      const inside = nests.filter(n => ids.has(n.id));
+      if (!inside.length) return "";
+      return `<div class="exam-sec-group">
+          <h3 class="exam-sec-group-h">${esc(I18n.t(titleKey, titleFb))}</h3>
+          <p class="muted exam-sec-group-lead">${esc(I18n.t(leadKey, leadFb))}</p>
+          ${inside.map(nestHtml).join("")}
         </div>`;
+    };
+    if (it.id === "gen_rr") {
+      const listenIds = new Set(["auscultation", "rales", "where"]);
+      mid = nests.filter(n => n.id === "rate" || n.id === "dyspnea").map(nestHtml).join("") +
+        pack(listenIds, "set.exam.rr.listen", "Выслушивание", "set.exam.rr.listen_lead", "одно прослушивание: характер дыхания, хрипы и где их слышно") +
+        nests.filter(n => n.id === "percussion").map(nestHtml).join("");
+    } else if (it.id === "skin_exam") {
+      mid = pack(new Set(["color", "jaundice", "cyanosis"]), "set.exam.skin.tint", "Окраска", "set.exam.skin.tint_lead", "один осмотр: общий тон, желтуха и цианоз") +
+        nests.filter(n => !["color", "jaundice", "cyanosis"].includes(n.id)).map(nestHtml).join("");
+    } else if (it.id === "cardio_exam") {
+      mid = pack(new Set(["tones", "murmur", "rhythm"]), "set.exam.cardio.listen", "Аускультация", "set.exam.cardio.listen_lead", "одно выслушивание: тоны, шумы и ритм") +
+        nests.filter(n => !["tones", "murmur", "rhythm"].includes(n.id)).map(nestHtml).join("");
+    } else if (it.id === "gen_exam") {
+      mid = nests.filter(n => n.id === "state").map(nestHtml).join("") +
+        pack(new Set(["consciousness"]), "set.exam.gen.cons", "Сознание", "set.exam.gen.cons_lead", "уровень, ориентация, реакции и компоненты ШКГ");
     } else {
       mid = nests.map(nestHtml).join("");
     }

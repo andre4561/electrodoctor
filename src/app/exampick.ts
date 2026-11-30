@@ -259,17 +259,29 @@ export function fillFormHtml(it: Exams.ExamItem, fillId = "x", values?: Record<s
         ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
       </section>`;
     };
-    if (it.id === "gen_rr") {
-      const rate = nests.filter(n => n.id === "rate");
-      const listen = nests.filter(n => n.id !== "rate");
-      const title = I18n.t("set.exam.rr.listen", "Выслушивание");
-      const lead = I18n.t("set.exam.rr.listen_lead", "одно прослушивание: характер дыхания, хрипы и где их слышно");
-      mid = rate.map(nestHtml).join("") +
-        `<div class="exam-sec-group" data-exam-pack="listen">
-          <h3 class="exam-sec-group-h">${esc(title)}</h3>
-          <p class="muted exam-sec-group-lead">${esc(lead)}</p>
-          ${listen.map(nestHtml).join("")}
+    const pack = (ids: Set<string>, titleKey: string, titleFb: string, leadKey: string, leadFb: string) => {
+      const inside = nests.filter(n => ids.has(n.id));
+      if (!inside.length) return "";
+      return `<div class="exam-sec-group">
+          <h3 class="exam-sec-group-h">${esc(I18n.t(titleKey, titleFb))}</h3>
+          <p class="muted exam-sec-group-lead">${esc(I18n.t(leadKey, leadFb))}</p>
+          ${inside.map(nestHtml).join("")}
         </div>`;
+    };
+    if (it.id === "gen_rr") {
+      const listenIds = new Set(["auscultation", "rales", "where"]);
+      mid = nests.filter(n => n.id === "rate" || n.id === "dyspnea").map(nestHtml).join("") +
+        pack(listenIds, "set.exam.rr.listen", "Выслушивание", "set.exam.rr.listen_lead", "одно прослушивание: характер дыхания, хрипы и где их слышно") +
+        nests.filter(n => n.id === "percussion").map(nestHtml).join("");
+    } else if (it.id === "skin_exam") {
+      mid = pack(new Set(["color", "jaundice", "cyanosis"]), "set.exam.skin.tint", "Окраска", "set.exam.skin.tint_lead", "один осмотр: общий тон, желтуха и цианоз") +
+        nests.filter(n => !["color", "jaundice", "cyanosis"].includes(n.id)).map(nestHtml).join("");
+    } else if (it.id === "cardio_exam") {
+      mid = pack(new Set(["tones", "murmur", "rhythm"]), "set.exam.cardio.listen", "Аускультация", "set.exam.cardio.listen_lead", "одно выслушивание: тоны, шумы и ритм") +
+        nests.filter(n => !["tones", "murmur", "rhythm"].includes(n.id)).map(nestHtml).join("");
+    } else if (it.id === "gen_exam") {
+      mid = nests.filter(n => n.id === "state").map(nestHtml).join("") +
+        pack(new Set(["consciousness"]), "set.exam.gen.cons", "Сознание", "set.exam.gen.cons_lead", "уровень, ориентация, реакции и компоненты ШКГ");
     } else {
       mid = nests.map(nestHtml).join("");
     }
@@ -433,46 +445,105 @@ export function openExamPicker(opts: ExamPickOpts): void {
   drawHome();
 }
 
-const RR_LEGACY_IDS = new Set(["gen_resp_rate", "resp_auscultation", "resp_rales"]);
+/** Старый examId → новый; remap полей при конфликте имён (часто `level`). */
+const EXAM_MERGE: Record<string, { target: string; remap?: Record<string, string> }> = {
+  gen_resp_rate: { target: "gen_rr" },
+  resp_auscultation: { target: "gen_rr" },
+  resp_rales: { target: "gen_rr" },
+  resp_dyspnea: { target: "gen_rr", remap: { level: "dyspnea" } },
+  resp_percussion: { target: "gen_rr", remap: { sound: "perc_sound", where_left: "perc_left", where_right: "perc_right" } },
+  skin_color: { target: "skin_exam" },
+  skin_moisture: { target: "skin_exam", remap: { level: "moisture" } },
+  skin_rash: { target: "skin_exam" },
+  skin_jaundice: { target: "skin_exam", remap: { level: "jaundice" } },
+  skin_cyanosis: { target: "skin_exam", remap: { level: "cyanosis" } },
+  gen_state: { target: "gen_exam" },
+  gen_consciousness: { target: "gen_exam" },
+  lymph_enlarged: { target: "lymph_exam" },
+  lymph_note: { target: "lymph_exam" },
+  head_pharynx: { target: "head_exam" },
+  head_eyes: { target: "head_exam" },
+  head_thyroid: { target: "head_exam", remap: { size: "thyroid_size" } },
+  cardio_sounds: { target: "cardio_exam" },
+  cardio_murmur: { target: "cardio_exam" },
+  cardio_rhythm: { target: "cardio_exam" },
+  cardio_edema_legs: { target: "cardio_exam", remap: { level: "edema_legs" } },
+  cardio_peripheral: { target: "cardio_exam" },
+  abd_soft: { target: "abd_exam" },
+  abd_tenderness: { target: "abd_exam", remap: { level: "tenderness" } },
+  abd_liver: { target: "abd_exam", remap: { edge: "liver" } },
+  abd_spleen: { target: "abd_exam", remap: { size: "spleen" } },
+  abd_bowel: { target: "abd_exam" },
+  urine_tapping: { target: "urine_exam" },
+  urine_face_edema: { target: "urine_exam", remap: { level: "face_edema" } },
+  neuro_meningeal: { target: "neuro_exam", remap: { level: "meningeal" } },
+  neuro_strength: { target: "neuro_exam" },
+  neuro_romberg: { target: "neuro_exam", remap: { result: "romberg" } },
+  neuro_pupils: { target: "neuro_exam" },
+  msk_joints: { target: "msk_exam" },
+  msk_rom: { target: "msk_exam" },
+  msk_deformity: { target: "msk_exam" },
+  other_local: { target: "other_exam", remap: { findings: "local_findings" } },
+  other_note: { target: "other_exam", remap: { findings: "other_findings" } },
+};
 
-/**
- * Старые слайдеры ЧДД / аускультации / хрипов → «Параметры дыхания» (`gen_rr`).
- * Несколько бланков сливает в первый `gen_rr`. Возвращает true, если что-то менялось.
- */
+function remapValues(values: Record<string, string | number>, remap?: Record<string, string>): Record<string, string | number> {
+  if (!remap) return { ...values };
+  const out: Record<string, string | number> = { ...values };
+  for (const [from, to] of Object.entries(remap)) {
+    if (out[from] === undefined || out[from] === "") continue;
+    if (out[to] === undefined || out[to] === "") out[to] = out[from];
+    delete out[from];
+  }
+  return out;
+}
+
+function mergeFillValues(dst: ExamFill, src: ExamFill): void {
+  for (const [k, v] of Object.entries(src.values)) {
+    if (v === undefined || v === "") continue;
+    if (k === "note") {
+      const a = dst.values.note != null && dst.values.note !== "" ? String(dst.values.note) : "";
+      const b = String(v);
+      if (!a) dst.values.note = b;
+      else if (a !== b) dst.values.note = a + "\n" + b;
+      continue;
+    }
+    if (dst.values[k] === undefined || dst.values[k] === "") dst.values[k] = v;
+  }
+}
+
+function collapseExamId(fills: ExamFill[], examId: string): boolean {
+  const keep = fills.findIndex(f => f.examId === examId);
+  if (keep < 0) return false;
+  let changed = false;
+  for (let i = fills.length - 1; i > keep; i--) {
+    if (fills[i].examId !== examId) continue;
+    mergeFillValues(fills[keep], fills[i]);
+    fills.splice(i, 1);
+    changed = true;
+  }
+  return changed;
+}
+
+/** Сливает устаревшие id слайдеров осмотра в актуальные бланки. */
 export function migrateExamFills(fills: ExamFill[]): boolean {
   let changed = false;
-  const rrName = () => Exams.get("gen_rr")?.name || "Параметры дыхания";
+  const targets = new Set<string>();
   for (const f of fills) {
-    if (RR_LEGACY_IDS.has(f.examId)) {
-      f.examId = "gen_rr";
-      f.name = rrName();
+    const m = EXAM_MERGE[f.examId];
+    if (m) {
+      f.values = remapValues(f.values, m.remap);
+      f.examId = m.target;
+      f.name = Exams.get(m.target)?.name || f.name;
+      targets.add(m.target);
       changed = true;
     } else if (f.examId === "gen_rr" && (f.name === "Чистота дыхания" || f.name === "Частота дыхания")) {
-      f.name = rrName();
+      f.name = Exams.get("gen_rr")?.name || "Параметры дыхания";
       changed = true;
     }
   }
-  const keep = fills.findIndex(f => f.examId === "gen_rr");
-  if (keep < 0) return changed;
-  for (let i = fills.length - 1; i > keep; i--) {
-    if (fills[i].examId !== "gen_rr") continue;
-    const src = fills[i];
-    const dst = fills[keep];
-    for (const [k, v] of Object.entries(src.values)) {
-      if (v === undefined || v === "") continue;
-      if (k === "note") {
-        const a = dst.values.note != null && dst.values.note !== "" ? String(dst.values.note) : "";
-        const b = String(v);
-        if (!a) dst.values.note = b;
-        else if (a !== b) dst.values.note = a + "\n" + b;
-        continue;
-      }
-      if (k === "rate" || dst.values[k] === undefined || dst.values[k] === "") {
-        dst.values[k] = v;
-      }
-    }
-    fills.splice(i, 1);
-    changed = true;
+  for (const id of targets) {
+    if (collapseExamId(fills, id)) changed = true;
   }
   return changed;
 }
