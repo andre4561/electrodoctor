@@ -47,6 +47,26 @@ python tools/exam_complaint_link_batch.py dump-batch N --progress PATH.json
 
 Ссылка в UI: поле `examId` у `TextSign` → `examNameHtml` в `src/app/diagnoses.ts`.
 
+## Повторная сверка ссылок
+
+Уверенные промахи (жалоба на слайдере осмотра / осмотр на жалобе / неверная система):
+
+```bash
+python tools/audit_exam_links.py           # отчёт → tools/out/exam_link_audit.json
+python tools/audit_exam_links.py --apply   # правка docs/data/signs.json
+```
+
+Скрипт **консервативный**: смешанные строки («желтуха + асцит»), отрицания («отсутствие…»), лихорадку на `params_bp` не трогает. Остальное — глазами или допиской правил.
+
+Смешанные названия (куски ведут на **разные** слайдеры) — разнести на отдельные строки:
+
+```bash
+python tools/split_mixed_exam.py           # отчёт → tools/out/exam_split_mixed.json
+python tools/split_mixed_exam.py --apply   # правка signs.json
+```
+
+Куски на один и тот же слайдер («тошнота и рвота» → оба `comp_abd`) не трогает.
+
 ## Orphans (типичное)
 
 Оставлять без слайдера: чистый анамнез («семейный анамнез…»), возраст/пол как «признак», обучение/логопедия без осмотра, психометрика/опросники, лабораторные формулировки, отрицания «отсутствие X» без бланка — пока не решите отдельно.

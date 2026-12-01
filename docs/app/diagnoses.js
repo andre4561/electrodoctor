@@ -232,7 +232,7 @@ export function draw(main) {
     const focusDx = decodeURIComponent(parts[3] || "");
     const sec = data.sections.find(s => s.id === sub);
     if (sec)
-        return drawSection(main, data, sec, focusDx || undefined);
+        return drawSection(main, sec, focusDx || undefined);
     // Один проход по диагнозам: счётчики разделов + индекс поиска (без тысяч Settings.load()).
     const overlay = dxSectionsOwn();
     const items = itemsAll();
@@ -1143,7 +1143,7 @@ function openDoctorsDialog(name, onSaved) {
         close();
     });
 }
-function drawSection(main, d, sec, focusDx) {
+function drawSection(main, sec, focusDx) {
     const raw = Object.entries(itemsAll()).filter(([name, it]) => sectionsOf(name, it).includes(sec.id));
     const list = sortSecList(raw);
     main.innerHTML = `<div class="dx-secbar">

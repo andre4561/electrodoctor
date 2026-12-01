@@ -1004,7 +1004,7 @@ function drawAgents(main, steps) {
                 title.textContent = agentDisplayName(a);
             const status = d?.querySelector(".fold-status");
             if (status)
-                status.innerHTML = agentStatus(a, provs, st);
+                status.innerHTML = agentStatus(a, st);
             d?.classList.toggle("agent-off", !a.enabled);
             savedFlash(box.querySelector(".set-saved"));
             const cnt = main.querySelector("#agentcount");
@@ -1073,7 +1073,7 @@ const agentDisplayName = (a) => I18n.t("set.agent.name." + a.id, a.name);
 const sharedProvLabel = (dp) => dp
     ? I18n.t("set.agents.shared_of", "Общий — {name}", { name: provName(dp) })
     : I18n.t("set.agents.shared_none", "Общий — не выбран");
-function agentStatus(a, provs, s) {
+function agentStatus(a, s) {
     const r = agentRuntime(s, a);
     if (!r.preset)
         return `<span class="err">${esc(r.shared ? I18n.t("set.agents.err.shared_unset", "общий провайдер не выбран") : I18n.t("set.agents.err.unset", "провайдер не выбран"))}</span>`;
@@ -1131,36 +1131,6 @@ function recognizerDialogForm(s, provs) {
     <div class="set-row"><span>${esc(I18n.t("set.agents.model", "Модель"))}<small>${esc(modelSmall)}</small></span><span>${M.pickerHtml("model", r.model, rt.conf ? rt.conf.models : undefined, rt.model || I18n.t("set.agents.rec.model_ph", "модель с поддержкой изображений"))}${warn}</span></div>
     <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
-}
-function openSettingsOverlay(title, render, onClose) {
-    const ov = document.createElement("div");
-    ov.className = "cv-overlay";
-    ov.innerHTML = `<div class="cv-dialog set-agent-dlg" role="dialog" aria-modal="true" aria-labelledby="set-agent-dlg-title">
-    <div class="cv-head"><b id="set-agent-dlg-title">${esc(title)}</b>
-      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("cmp.close", "закрыть"))}">✕</button></div>
-    <div data-dlgbody></div>
-  </div>`;
-    document.body.appendChild(ov);
-    lockScroll();
-    const dlg = q(ov, ".cv-dialog");
-    const body = q(ov, "[data-dlgbody]");
-    const close = () => {
-        document.removeEventListener("keydown", onKey);
-        ov.remove();
-        unlockScroll();
-        onClose();
-    };
-    const onKey = (e) => { if (e.key === "Escape")
-        close(); };
-    document.addEventListener("keydown", onKey);
-    ov.addEventListener("click", e => { if (e.target === ov)
-        close(); });
-    ov.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
-    const paint = () => {
-        render(body);
-    };
-    dlg._repaint = paint;
-    paint();
 }
 function bindSharedPanel(main, redraw) {
     const sh = main.querySelector("[data-shared]");
@@ -1304,7 +1274,7 @@ function agentBlock(a, provs, s, steps) {
     </span></div>
     <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
-    return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, provs, s), body, {
+    return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, s), body, {
         trail: switchHtml("enabled", a.enabled, enabledAria),
     });
 }
@@ -1632,7 +1602,6 @@ function drawLang(main) {
       </div>`;
         const ta = q(main, "[data-i18n-ta]");
         const errEl = q(main, "[data-i18n-err]");
-        const flash = q(main, "[data-i18n-flash]");
         const showErr = (msg) => {
             if (!errEl)
                 return;
@@ -1951,14 +1920,6 @@ function bindStorageControls(main, redraw) {
 // Все числовые показатели анализов (качественные «обнаружено / не обнаружено» не считаются).
 // Норма — значение по умолчанию для всех клиентов (у клиента её можно изменить в анкете).
 // Кривая критичности — отклонение от нормы в % → 0–100; безопасный диапазон считается по ней.
-function weightsOwnCounts() {
-    const st = load();
-    const nn = Object.keys(st.norms || {}).filter(k => NORMS[k]).length;
-    const nc = Object.keys(st.curves || {}).filter(k => NORMS[k]).length;
-    return nn || nc
-        ? I18n.t("set.weights.changed", "изменено норм: {nn}, кривых: {nc}", { nn, nc })
-        : I18n.t("set.weights.all_default", "всё исходное");
-}
 function bindWeightsFiles(main) {
     const download = (name, text) => {
         const a = document.createElement("a");

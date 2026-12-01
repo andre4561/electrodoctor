@@ -10,7 +10,6 @@ import * as AI from "./aiimport.js";
 import * as AIStudy from "./aistudy.js";
 import * as Settings from "./settings.js";
 import * as Call from "./aicall.js";
-import * as Models from "./models.js";
 import * as Norms from "./norms.js";
 import * as Curve from "./curve.js";
 import * as Dx from "./diagnoses.js";
@@ -28,7 +27,6 @@ import type { Client, ExamFill, Field, FileRef, LabSet, ParamSet, Section, Step,
 
 const KEY = "electrodoctor.clients.v1";
 const $ = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector(s) as T;
-const btn = (s: string) => $<HTMLButtonElement>(s);
 const esc = (s: unknown) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" } as Record<string, string>)[c]);
 const view = $("#view");
 
@@ -133,9 +131,6 @@ const fmtDate = (iso?: string) => iso ? new Date(iso).toLocaleString("ru-RU", { 
 
 // ---------- маршруты ----------
 const drafts: Record<string, Client> = {};
-const memSession: Record<string, string | null> = {};
-function sessionGet(k: string): string | null { try { return sessionStorage.getItem(k); } catch (e) { return memSession[k] ?? null; } }
-function sessionSet(k: string, v: string | null): void { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { memSession[k] = v; } }
 const stepTitle = (s: { id: string; title: string }) => I18n.t("step." + s.id, s.title);
 const stepName = (i: number) => {
   const raw = STEPS[i].title;

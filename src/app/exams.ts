@@ -577,7 +577,7 @@ export const BUILTIN: ExamItem[] = [
       R("tenderness", "Болезненность", "Осмотр живота", [
         ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резкая"],
       ]),
-      L("where_upper", "Верх", "check", "Осмотр живота"),
+      L("where_upper", "Эпигастрий / верх", "check", "Осмотр живота"),
       L("where_lower", "Низ", "check", "Осмотр живота"),
       L("where_left", "Слева", "check", "Осмотр живота"),
       L("where_right", "Справа", "check", "Осмотр живота"),

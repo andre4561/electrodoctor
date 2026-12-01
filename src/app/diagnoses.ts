@@ -221,7 +221,7 @@ export function draw(main: HTMLElement): void {
   const sub = decodeURIComponent(parts[2] || "");
   const focusDx = decodeURIComponent(parts[3] || "");
   const sec = data.sections.find(s => s.id === sub);
-  if (sec) return drawSection(main, data, sec, focusDx || undefined);
+  if (sec) return drawSection(main, sec, focusDx || undefined);
   // Один проход по диагнозам: счётчики разделов + индекс поиска (без тысяч Settings.load()).
   const overlay = dxSectionsOwn();
   const items = itemsAll();
@@ -1043,7 +1043,7 @@ function openDoctorsDialog(name: string, onSaved: (secs: string[]) => void): voi
   });
 }
 
-function drawSection(main: HTMLElement, d: DxData, sec: DxSection, focusDx?: string): void {
+function drawSection(main: HTMLElement, sec: DxSection, focusDx?: string): void {
   const raw = Object.entries(itemsAll()).filter(([name, it]) => sectionsOf(name, it).includes(sec.id));
   const list = sortSecList(raw);
   main.innerHTML = `<div class="dx-secbar">

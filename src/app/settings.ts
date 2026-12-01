@@ -17,8 +17,7 @@ import * as FS from "./folder.js";
 import * as Exams from "./exams.js";
 import * as Labs from "./labs.js";
 import * as Sg from "./signs.js";
-import { NORMS, defaultNorm, parseNum, fmtNum } from "./norms.js";
-import { STEPS } from "./fields.js";
+import { NORMS, defaultNorm, fmtNum } from "./norms.js";
 import { openEditor, safeText, sameCurve, defaultCurve, SAFE_MAX, type Curve, type ValueKind } from "./curve.js";
 import { curveFor, baseCurve, normsRaw, normsError } from "./norms.js";
 import * as I18n from "./i18n.js";
@@ -978,7 +977,7 @@ function drawAgents(main: HTMLElement, steps: StepInfo[]): void {
       save(st);
       const d = box.closest("details");
       const title = d?.querySelector(".fold-title"); if (title) title.textContent = agentDisplayName(a);
-      const status = d?.querySelector(".fold-status"); if (status) status.innerHTML = agentStatus(a, provs, st);
+      const status = d?.querySelector(".fold-status"); if (status) status.innerHTML = agentStatus(a, st);
       d?.classList.toggle("agent-off", !a.enabled);
       savedFlash(box.querySelector(".set-saved"));
       const cnt = main.querySelector("#agentcount");
@@ -1042,7 +1041,7 @@ const sharedProvLabel = (dp?: ProviderPreset) => dp
   ? I18n.t("set.agents.shared_of", "Общий — {name}", { name: provName(dp) })
   : I18n.t("set.agents.shared_none", "Общий — не выбран");
 
-function agentStatus(a: Agent, provs: ProviderPreset[], s: Settings): string {
+function agentStatus(a: Agent, s: Settings): string {
   const r = agentRuntime(s, a);
   if (!r.preset) return `<span class="err">${esc(r.shared ? I18n.t("set.agents.err.shared_unset", "общий провайдер не выбран") : I18n.t("set.agents.err.unset", "провайдер не выбран"))}</span>`;
   const nm = provName(r.preset);
@@ -1099,35 +1098,6 @@ function recognizerDialogForm(s: Settings, provs: ProviderPreset[]): string {
     <div class="set-row"><span>${esc(I18n.t("set.agents.model", "Модель"))}<small>${esc(modelSmall)}</small></span><span>${M.pickerHtml("model", r.model, rt.conf ? rt.conf.models : undefined, rt.model || I18n.t("set.agents.rec.model_ph", "модель с поддержкой изображений"))}${warn}</span></div>
     <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
-}
-
-function openSettingsOverlay(title: string, render: (dialog: HTMLElement) => void, onClose: () => void): void {
-  const ov = document.createElement("div");
-  ov.className = "cv-overlay";
-  ov.innerHTML = `<div class="cv-dialog set-agent-dlg" role="dialog" aria-modal="true" aria-labelledby="set-agent-dlg-title">
-    <div class="cv-head"><b id="set-agent-dlg-title">${esc(title)}</b>
-      <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("cmp.close", "закрыть"))}">✕</button></div>
-    <div data-dlgbody></div>
-  </div>`;
-  document.body.appendChild(ov);
-  lockScroll();
-  const dlg = q<HTMLElement>(ov, ".cv-dialog");
-  const body = q<HTMLElement>(ov, "[data-dlgbody]");
-  const close = () => {
-    document.removeEventListener("keydown", onKey);
-    ov.remove();
-    unlockScroll();
-    onClose();
-  };
-  const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
-  document.addEventListener("keydown", onKey);
-  ov.addEventListener("click", e => { if (e.target === ov) close(); });
-  ov.querySelectorAll("[data-close]").forEach(b => b.addEventListener("click", close));
-  const paint = () => {
-    render(body);
-  };
-  (dlg as any)._repaint = paint;
-  paint();
 }
 
 function bindSharedPanel(main: HTMLElement, redraw: () => void): void {
@@ -1261,7 +1231,7 @@ function agentBlock(a: Agent, provs: ProviderPreset[], s: Settings, steps: StepI
     </span></div>
     <div class="set-foot"><span class="set-saved ok"></span></div>
   </div>`;
-  return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, provs, s), body, {
+  return fold("agent-" + a.id, agentDisplayName(a), agentStatus(a, s), body, {
     trail: switchHtml("enabled", a.enabled, enabledAria),
   });
 }
@@ -1573,7 +1543,6 @@ function drawLang(main: HTMLElement): void {
 
     const ta = q<HTMLTextAreaElement>(main, "[data-i18n-ta]");
     const errEl = q(main, "[data-i18n-err]");
-    const flash = q(main, "[data-i18n-flash]");
     const showErr = (msg: string) => {
       if (!errEl) return;
       if (!msg) { errEl.hidden = true; errEl.textContent = ""; return; }
@@ -1834,15 +1803,6 @@ function bindStorageControls(main: HTMLElement, redraw: () => void): void {
 // Все числовые показатели анализов (качественные «обнаружено / не обнаружено» не считаются).
 // Норма — значение по умолчанию для всех клиентов (у клиента её можно изменить в анкете).
 // Кривая критичности — отклонение от нормы в % → 0–100; безопасный диапазон считается по ней.
-function weightsOwnCounts(): string {
-  const st = load();
-  const nn = Object.keys(st.norms || {}).filter(k => NORMS[k]).length;
-  const nc = Object.keys(st.curves || {}).filter(k => NORMS[k]).length;
-  return nn || nc
-    ? I18n.t("set.weights.changed", "изменено норм: {nn}, кривых: {nc}", { nn, nc })
-    : I18n.t("set.weights.all_default", "всё исходное");
-}
-
 function bindWeightsFiles(main: HTMLElement): void {
   const download = (name: string, text: string) => {
     const a = document.createElement("a");

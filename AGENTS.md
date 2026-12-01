@@ -68,8 +68,9 @@
 Что запускать при работе с кодом (не инструкция для пользователя сайта):
 
 ```bash
-npm run build    # src/*.ts → docs/*.js  (кабинет и прочий фронт)
-npm test         # сборка + тесты в tests/
+npm run build       # src/*.ts → docs/*.js  (кабинет и прочий фронт)
+npm run typecheck   # то же без записи + хвосты: noUnusedLocals / noUnusedParameters
+npm test            # сборка + тесты в tests/
 python tools/preview.py   # сайт → http://localhost:8000/
 ```
 

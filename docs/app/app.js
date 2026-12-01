@@ -25,7 +25,6 @@ import * as I18n from "./i18n.js";
 import { articleUrl } from "./articles.js";
 const KEY = "electrodoctor.clients.v1";
 const $ = (s) => document.querySelector(s);
-const btn = (s) => $(s);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const view = $("#view");
 // ---------- хранилище в браузере ----------
@@ -147,19 +146,6 @@ const displayName = (c) => String(c.values.NAME || "").trim() || I18n.t("client.
 const fmtDate = (iso) => iso ? new Date(iso).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
 // ---------- маршруты ----------
 const drafts = {};
-const memSession = {};
-function sessionGet(k) { try {
-    return sessionStorage.getItem(k);
-}
-catch (e) {
-    return memSession[k] ?? null;
-} }
-function sessionSet(k, v) { try {
-    v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v);
-}
-catch (e) {
-    memSession[k] = v;
-} }
 const stepTitle = (s) => I18n.t("step." + s.id, s.title);
 const stepName = (i) => {
     const raw = STEPS[i].title;
