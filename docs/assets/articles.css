@@ -1,9 +1,30 @@
 /* SPDX-License-Identifier: AGPL-3.0-or-later */
 /* Стили статей. Исходник по умолчанию — Настройки → Прочее. */
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("fonts/lato/Lato-Light.woff2") format("woff2");
+}
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/lato/Lato-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: Lato;
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/lato/Lato-Bold.woff2") format("woff2");
+}
 :root { color-scheme: light dark; }
 body {
   margin: 0;
-  font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font: 300 16px/1.6 Lato, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #24292e;
   background: #fff;
 }
@@ -31,7 +52,7 @@ hr { border: 0; border-top: 1px solid #eaecef; margin: 24px 0; }
   --n-bg: #fff; --n-ink: #1b1f24; --n-line: #e2e5ea; --n-acc: #2563c9; --n-soft: #e6eefb;
   position: sticky; top: 0; z-index: 200;
   background: var(--n-bg); border-bottom: 1px solid var(--n-line);
-  font: 15px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font: 300 15px/1.5 Lato, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 #ed-sitenav.dark {
   --n-bg: #1b2028; --n-ink: #e8ebef; --n-line: #2c333d; --n-acc: #6aa0ff; --n-soft: #1d2a40;

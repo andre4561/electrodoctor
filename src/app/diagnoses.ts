@@ -180,20 +180,25 @@ function putSections(name: string, secs: string[] | null): void {
   st.dxSections = own;
   Settings.save(st);
 }
-/** Подпись кнопки разделов в карточке: названия через запятую или «Разделы», если пусто. */
-function sectionsBtnLabel(name: string, item: DxItem): string {
-  const secs = sectionsOf(name, item);
-  if (!secs.length) return I18n.t("set.dx.doctors", "Разделы");
-  return secs.map(s => sectionTitle(s)).join(", ");
-}
-function sectionsBtnHtml(name: string, item: DxItem): string {
-  const tip = I18n.t("set.dx.doctors_tip", "Добавить или убрать разделы диагноза");
-  return `<button type="button" class="btn dx-secs-btn" data-dx-act="doctors" title="${esc(tip)}">${esc(sectionsBtnLabel(name, item))}</button>`;
-}
-/** Краткие метки разделов в строке списка: «кар», «пси»… */
+/** Краткие метки разделов: «кар», «пси»… */
 function secAbbr(title: string): string {
   const letters = [...title].filter(c => /\p{L}/u.test(c));
   return letters.slice(0, 3).join("").toLocaleLowerCase("ru");
+}
+/** Кнопка разделов: аббревиатуры как в шапке слайдера; title у каждой — полное имя. */
+function sectionsBtnHtml(name: string, item: DxItem): string {
+  const tip = I18n.t("set.dx.doctors_tip", "Добавить или убрать разделы диагноза");
+  const secs = sectionsOf(name, item);
+  if (!secs.length) {
+    const empty = I18n.t("set.dx.doctors", "Разделы");
+    return `<button type="button" class="btn dx-secs-btn" data-dx-act="doctors" title="${esc(tip)}" aria-label="${esc(empty)}">${esc(empty)}</button>`;
+  }
+  const full = secs.map(id => sectionTitle(id)).join(", ");
+  const inner = secs.map(id => {
+    const t = sectionTitle(id);
+    return `<span class="dx-sec-abbr" title="${esc(t)}">${esc(secAbbr(t))}</span>`;
+  }).join("");
+  return `<button type="button" class="btn dx-secs-btn" data-dx-act="doctors" title="${esc(tip)}" aria-label="${esc(full)}">${inner}</button>`;
 }
 export function sectionsShortHtml(name: string, item: DxItem): string {
   const secs = sectionsOf(name, item);
@@ -499,24 +504,37 @@ const LAB_GROUPS = (() => {
 })();
 const LAB_NAME: Record<string, string> = {}, LAB_UNIT: Record<string, string> = {};
 for (const g of LAB_GROUPS) for (const f of g.fields) { LAB_NAME[f.code] = f.label; LAB_UNIT[f.code] = f.unit || ""; }
-const DIRS = (): [Sg.Dir, string][] => [["up", I18n.t("set.dx.dir.up", "↑ выше нормы")], ["down", I18n.t("set.dx.dir.down", "↓ ниже нормы")], ["any", I18n.t("set.dx.dir.any", "↕ любое отклонение")]];
-function dirLabel(d: Sg.Dir): string {
-  for (const [v, l] of DIRS()) if (v === d) return l;
-  return d;
+function dirTip(d: Sg.Dir): string {
+  if (d === "down") return I18n.t("set.dx.dir.down", "↓ ниже нормы");
+  if (d === "any") return I18n.t("set.dx.dir.any", "↕ любое отклонение");
+  return I18n.t("set.dx.dir.up", "↑ выше нормы");
 }
-/** Строка таблицы анализов — только просмотр (правка через JSON). */
-function labRow(sg: Sg.LabSign): string {
+/** Направление: ↑ красная / ↓ жёлтая / ↕ обе (экономия места). */
+function dirMark(d: Sg.Dir): string {
+  const tip = dirTip(d);
+  if (d === "down") return `<span class="dx-dir" title="${esc(tip)}"><span class="dx-dir-down" aria-label="${esc(tip)}">↓</span></span>`;
+  if (d === "any") return `<span class="dx-dir" title="${esc(tip)}"><span class="dx-dir-any" aria-label="${esc(tip)}"><span class="dx-dir-up">↑</span><span class="dx-dir-down">↓</span></span></span>`;
+  return `<span class="dx-dir" title="${esc(tip)}"><span class="dx-dir-up" aria-label="${esc(tip)}">↑</span></span>`;
+}
+/** Одна ячейка сетки анализов: важность · стрелка · шарик lower · название. */
+function labItem(sg: Sg.LabSign): string {
   const known = !!LAB_NAME[sg.code];
   const note = (sg.why || sg.kind === "risk" || sg.src === "knowledge")
     ? `<small class="dx-why">${sg.kind === "risk" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.risk", "фактор риска"))}</span> ` : ""}${sg.src === "knowledge" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.knowledge", "не из статьи"))}</span> ` : ""}${esc(sg.why || "")}</small>`
     : "";
-  const normal = sg.normal === "lower"
-    ? I18n.t("set.dx.normal.lower", "снижает вероятность")
-    : I18n.t("set.dx.normal.none", "не влияет");
-  return `<tr><td class="dx-w">${esc(String(sg.w))}</td>
-    <td><span class="dx-lab-name">${esc(labName(sg.code))}${known ? "" : ` <small class="muted">${esc(I18n.t("set.dx.not_in_form", "(нет в анкете)"))}</small>`}</span>${note}</td>
-    <td>${esc(dirLabel(sg.dir))}</td>
-    <td>${esc(normal)}</td></tr>`;
+  const lowerTip = I18n.t("set.dx.normal.lower_tip", "В норме снижает вероятность этого диагноза");
+  const lower = sg.normal === "lower"
+    ? `<span class="dx-norm-dot" title="${esc(lowerTip)}" aria-label="${esc(lowerTip)}"></span>`
+    : "";
+  return `<div class="dx-lab">
+    <span class="dx-w" title="${esc(I18n.t("set.dx.th.w", "Важность"))}">${esc(String(sg.w))}</span>
+    ${dirMark(sg.dir)}
+    <span class="dx-norm">${lower}</span>
+    <span class="dx-lab-body"><span class="dx-lab-name">${esc(labName(sg.code))}${known ? "" : ` <small class="muted">${esc(I18n.t("set.dx.not_in_form", "(нет в анкете)"))}</small>`}</span>${note}</span>
+  </div>`;
+}
+function labsGrid(labs: Sg.LabSign[]): string {
+  return `<div class="dx-labs-grid">${labs.map(labItem).join("")}</div>`;
 }
 /** Подсказка полей в выгрузке JSON (стандартный JSON не умеет // комментарии). Кабинет и сборка игнорируют. */
 const SIGNS_ONE_DOC = {
@@ -770,8 +788,7 @@ function dxBody(name: string): string {
   const priorText = String(Math.trunc(s.prior ?? Sg.DEFAULT_PRIOR));
   const labs = s.labs || [];
   const labsTbl = labs.length
-    ? `<div class="tblwrap"><table class="dx-signs dx-signs-ro"><thead><tr><th class="dx-w" title="${esc(I18n.t("set.dx.th.w", "Важность"))}"><span class="sr-only">${esc(I18n.t("set.dx.th.w", "Важность"))}</span>${ICON_BANG}</th><th>${esc(I18n.t("set.dx.th.code", "Показатель"))}</th><th>${esc(I18n.t("set.dx.th.dir", "Направление"))}</th><th>${esc(I18n.t("set.dx.th.normal", "Если в норме"))}</th></tr></thead>
-      <tbody>${labs.map(labRow).join("")}</tbody></table></div>`
+    ? labsGrid(labs)
     : `<p class="muted dx-later">${esc(I18n.t("set.dx.labs_empty", "Пока нет анализов в признаках — добавьте через JSON."))}</p>`;
   return `<div class="dx-form" data-dxform="${esc(name)}">
     <div class="dx-meta">
@@ -926,7 +943,7 @@ function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
         const det = form.closest("details")!;
         const item = itemOf(name) || { title: name, sections: secs };
         const btn = form.querySelector<HTMLElement>("[data-dx-act=doctors]");
-        if (btn) btn.textContent = sectionsBtnLabel(name, item);
+        if (btn) btn.outerHTML = sectionsBtnHtml(name, item);
         const abbr = det.querySelector<HTMLElement>("[data-dx-secs]");
         const short = sectionsShortHtml(name, item);
         if (abbr) {

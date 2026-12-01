@@ -4,7 +4,7 @@
 import * as Exams from "./exams.js";
 import * as Settings from "./settings.js";
 import * as I18n from "./i18n.js";
-import { lockScroll, unlockScroll } from "./ui.js";
+import { bindExamSignDescClicks, lockScroll, unlockScroll } from "./ui.js";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function syncOwn() {
     const st = Settings.load();
@@ -205,10 +205,16 @@ function lineCard(line, examId) {
     <input type="hidden" name="larticle" value="${esc(line.article || "")}">
   </div>`;
 }
-function checkBoxesHtml(lines, cols2) {
+function signLabelHtml(examId, line) {
+    const desc = Exams.resolvedDesc(examId, line).trim();
+    if (!desc)
+        return `<span>${esc(line.label)}</span>`;
+    return `<button type="button" class="exam-sign-link" data-exam-sign-desc="${esc(line.id)}" data-exam-id="${esc(examId)}" title="${esc(I18n.t("set.exam.sign_desc_tip", "как понять этот признак"))}">${esc(line.label)}</button>`;
+}
+function checkBoxesHtml(lines, cols2, examId) {
     if (!lines.length)
         return "";
-    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" disabled> <span>${esc(l.label)}</span></label>`).join("")}</div>`;
+    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" disabled> ${signLabelHtml(examId, l)}</label>`).join("")}</div>`;
 }
 function checkLayoutHtml(it) {
     const lines = Exams.flatSigns(it);
@@ -216,9 +222,9 @@ function checkLayoutHtml(it) {
     const where = lines.filter(l => l.id.startsWith("where_"));
     const note = lines.find(l => Exams.usesText(l) || l.id === "note");
     const notePh = note?.label || I18n.t("set.exam.comment_ph", "Комментарий");
-    return `${checkBoxesHtml(findings, true)}
+    return `${checkBoxesHtml(findings, true, it.id)}
     <hr class="exam-sep" aria-hidden="true">
-    ${checkBoxesHtml(where, true)}
+    ${checkBoxesHtml(where, true, it.id)}
     <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
       <textarea name="exam-comment" rows="3" disabled placeholder="${esc(notePh)}"></textarea></label>`;
 }
@@ -238,18 +244,18 @@ function numberLayoutHtml(it) {
     <label class="exam-comment"><span class="muted">${esc(notePh)}</span>
       <textarea name="exam-comment" rows="3" disabled placeholder="${esc(notePh)}"></textarea></label>` : ""}`;
 }
-function radioRowHtml(line, disabled, leadIco = "") {
+function radioRowHtml(examId, line, disabled, leadIco = "") {
     const opts = line.options || [];
     const name = "exam-r-" + line.id;
     return `<div class="exam-sign-row exam-radio-row" data-line="${esc(line.id)}">
-    ${leadIco}<b>${esc(line.label)}</b>
+    ${leadIco}${signLabelHtml(examId, line)}
     <div class="exam-sign-radios" role="radiogroup" aria-label="${esc(line.label)}">${opts.map(([val, t]) => `<label class="choice-radio"><input type="radio" name="${esc(name)}" value="${esc(val)}"${disabled ? " disabled" : ""}> ${esc(t)}</label>`).join("")}</div>
   </div>`;
 }
-function scaleRowHtml(line, disabled, leadIco = "") {
+function scaleRowHtml(examId, line, disabled, leadIco = "") {
     const ends = Exams.scaleEnds(line) || { from: "0", to: "100" };
     return `<div class="exam-sign-row exam-scale-row" data-line="${esc(line.id)}">
-    ${leadIco}<b>${esc(line.label)}</b>
+    ${leadIco}${signLabelHtml(examId, line)}
     <div class="exam-sign-scale">
       <span class="muted">${esc(ends.from)}</span>
       <input type="range" min="0" max="100" value="50"${disabled ? " disabled" : ""} aria-label="${esc(line.label)}">
@@ -257,11 +263,11 @@ function scaleRowHtml(line, disabled, leadIco = "") {
     </div>
   </div>`;
 }
-function numberRowHtml(line, disabled, unit, auto = false, leadIco = "") {
+function numberRowHtml(examId, line, disabled, unit, auto = false, leadIco = "") {
     const ro = auto ? ` readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}"` : "";
     const u = unit ? `<span class="muted exam-num-unit">${esc(unit)}${auto ? ` · ${esc(I18n.t("field.auto", "авто"))}` : ""}</span>` : "";
     return `<div class="exam-sign-row exam-num-row" data-line="${esc(line.id)}">
-    ${leadIco}<b>${esc(line.label)}</b>
+    ${leadIco}${signLabelHtml(examId, line)}
     <input type="number" inputmode="numeric" step="any" name="el-num" data-line="${esc(line.id)}"${disabled ? " disabled" : ""}${ro} aria-label="${esc(line.label)}">
     ${u}
   </div>`;
@@ -314,13 +320,13 @@ function linesBlockHtml(it, rest, disabled) {
         }
         if (Exams.usesRadio(l)) {
             const lead = it.id === "params_bp" && l.id === "rhythm" ? Exams.ICON_STOPWATCH : "";
-            (radioN >= 2 ? radioRows : rows).push(radioRowHtml(l, disabled, lead));
+            (radioN >= 2 ? radioRows : rows).push(radioRowHtml(it.id, l, disabled, lead));
         }
         else if (Exams.usesSlider(l)) {
             const lead = it.id === "gen_state" && !scaleLeadDone ? Exams.ICON_SCALES : "";
             if (lead)
                 scaleLeadDone = true;
-            (scaleN >= 2 ? scaleRows : rows).push(scaleRowHtml(l, disabled, lead));
+            (scaleN >= 2 ? scaleRows : rows).push(scaleRowHtml(it.id, l, disabled, lead));
         }
         else if (Exams.usesNumber(l)) {
             const auto = l.id === "whr" || l.id === "bmi";
@@ -330,27 +336,36 @@ function linesBlockHtml(it, rest, disabled) {
             if (it.id === "gen_rr" && l.id === "rate") {
                 const hint = I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту");
                 rows.push(`<label class="exam-num-preview" data-line="rate">
-          <b>${esc(l.label)}</b>
+          ${signLabelHtml(it.id, l)}
           <input type="number" inputmode="numeric" step="1" min="0" name="el-num" data-line="rate"${disabled ? " disabled" : ""} aria-label="${esc(hint)}">
           <span class="muted">— ${esc(hint)}</span>
         </label>`);
                 continue;
             }
-            const html = numberRowHtml(l, disabled, unitFor(it, l), auto, mmLead);
+            const html = numberRowHtml(it.id, l, disabled, unitFor(it, l), auto, mmLead);
             (numN >= 2 ? numRows : rows).push(html);
         }
         else if (Exams.usesText(l)) {
-            rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
+            rows.push(`<div class="exam-sign-row">${signLabelHtml(it.id, l)}
         <textarea rows="2"${disabled ? " disabled" : ""} placeholder="${esc(l.label)}"></textarea></div>`);
         }
         else
-            rows.push(radioRowHtml(l, disabled));
+            rows.push(radioRowHtml(it.id, l, disabled));
     }
     const grid = (xs) => xs.length ? `<div class="exam-param-grid">${xs.join("")}</div>` : "";
     return rows.join("") + grid(scaleRows) + grid(radioRows) + grid(numRows);
 }
+function lineOf(examId, lineId) {
+    const it = Exams.get(examId);
+    return it ? Exams.flatSigns(it).find(l => l.id === lineId) : undefined;
+}
+function vitalLabel(examId, lineId, fallback) {
+    const line = lineOf(examId, lineId);
+    return line ? signLabelHtml(examId, line) : `<b>${esc(fallback)}</b>`;
+}
 /** Рост + вес + ИМТ (авто) в одной строке. */
 function bodyRowHtml(disabled) {
+    const eid = "params_size";
     const hA = I18n.t("fld.HEIGHT", "Рост");
     const hU = I18n.t("fld.HEIGHT.unit", "см");
     const wA = I18n.t("fld.WEIGHT", "Вес");
@@ -361,17 +376,17 @@ function bodyRowHtml(disabled) {
     return `<div class="exam-sign-row exam-vitals-row">
     ${Exams.ICON_RULER}
     <span class="exam-vitals-group">
-      <b>${esc(hA)}</b>
+      ${vitalLabel(eid, "height", hA)}
       <input type="number" inputmode="numeric" step="1" min="0" aria-label="${esc(hA)}"${dis} data-line="height" name="el-num">
       <span class="muted exam-num-unit">${esc(hU)}</span>
     </span>
     <span class="exam-vitals-group">
-      <b>${esc(wA)}</b>
+      ${vitalLabel(eid, "weight", wA)}
       <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(wA)}"${dis} data-line="weight" name="el-num">
       <span class="muted exam-num-unit">${esc(wU)}</span>
     </span>
     <span class="exam-vitals-group">
-      <b>${esc(bA)}</b>
+      ${vitalLabel(eid, "bmi", bA)}
       <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(bA)}"${dis} data-line="bmi" name="el-num" readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}">
       <span class="muted exam-num-unit">${esc(bU)} · ${esc(I18n.t("field.auto", "авто"))}</span>
     </span>
@@ -379,6 +394,7 @@ function bodyRowHtml(disabled) {
 }
 /** АД + пульс + t° + SpO₂ в одной строке. */
 function vitalsRowHtml(disabled) {
+    const eid = "params_bp";
     const bpU = I18n.t("fld.BP_SYS.unit", "мм рт. ст.");
     const sysA = I18n.t("fld.BP_SYS", "Систолическое");
     const diaA = I18n.t("fld.BP_DIA", "Диастолическое");
@@ -398,24 +414,24 @@ function vitalsRowHtml(disabled) {
       <input type="number" inputmode="numeric" step="1" min="0" placeholder="↓" aria-label="${esc(diaA)}"${dis} data-line="dia" name="el-num">
     </span>
     <span class="exam-vitals-group">
-      <b>${esc(pulseA)}</b>
+      ${vitalLabel(eid, "pulse", pulseA)}
       <input type="number" inputmode="numeric" step="1" min="0" aria-label="${esc(pulseA)}"${dis} data-line="pulse" name="el-num">
       <span class="muted exam-num-unit">${esc(pulseU)}</span>
     </span>
     <span class="exam-vitals-group">
-      <b>${esc(tempA)}</b>
+      ${vitalLabel(eid, "temp", tempA)}
       <input type="number" inputmode="decimal" step="0.1" min="0" aria-label="${esc(I18n.t("fld.TEMP", "Температура"))}"${dis} data-line="temp" name="el-num">
       <span class="muted exam-num-unit">${esc(tempU)}</span>
     </span>
     <span class="exam-vitals-group">
-      <b>${esc(spo2A)}</b>
+      ${vitalLabel(eid, "spo2", spo2A)}
       <input type="number" inputmode="numeric" step="1" min="0" max="100" aria-label="${esc(spo2A)}"${dis} data-line="spo2" name="el-num">
       <span class="muted exam-num-unit">${esc(spo2U)}</span>
     </span>
   </div>`;
 }
-function checkRowHtml(line, disabled) {
-    return `<label class="exam-check exam-sign-check"><input type="checkbox"${disabled ? " disabled" : ""}> <span>${esc(line.label)}</span></label>`;
+function checkRowHtml(line, disabled, examId) {
+    return `<label class="exam-check exam-sign-check"><input type="checkbox"${disabled ? " disabled" : ""}> ${signLabelHtml(examId, line)}</label>`;
 }
 /** Раскладка признаков: разделы (если есть) + радио / шкала / поле / галочки + комментарий. */
 function signsLayoutHtml(it, disabled) {
@@ -432,9 +448,9 @@ function signsLayoutHtml(it, disabled) {
             const rest = body.filter(l => !Exams.usesCheck(l));
             return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
         <h4 class="exam-sec-h">${esc(n.name)}</h4>
-        ${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled)).join("")}</div>` : ""}
+        ${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled, it.id)).join("")}</div>` : ""}
         ${linesBlockHtml(it, rest, disabled)}
-        ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true)}` : ""}
+        ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true, it.id)}` : ""}
       </section>`;
         };
         const pack = (ids, titleKey, titleFb, leadKey, leadFb) => {
@@ -474,9 +490,9 @@ function signsLayoutHtml(it, disabled) {
         const where = body.filter(l => l.id.startsWith("where_"));
         const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
         const rest = body.filter(l => !Exams.usesCheck(l));
-        mid = `${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled)).join("")}</div>` : ""}
+        mid = `${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled, it.id)).join("")}</div>` : ""}
       ${linesBlockHtml(it, rest, disabled)}
-      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true)}` : ""}`;
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true, it.id)}` : ""}`;
     }
     return `<div class="exam-signs-preview">
     ${mid}
@@ -686,6 +702,16 @@ function drawGroup(main, group, focusId) {
         const enSw = fold.querySelector(".fold-trail [name=enabled]");
         fold.querySelector(".fold-trail")?.addEventListener("click", ev => ev.stopPropagation());
         fold.querySelector(".fold-title a.art-link")?.addEventListener("click", ev => ev.stopPropagation());
+        bindExamSignDescClicks(fold, (examId, lineId) => {
+            const it = Exams.get(examId);
+            const line = it && Exams.flatSigns(it).find(l => l.id === lineId);
+            if (!it || !line)
+                return null;
+            const body = Exams.resolvedDesc(examId, line).trim();
+            if (!body)
+                return null;
+            return { title: line.label, body, articleHref: Exams.itemArticleHref(it) };
+        });
         if (enSw) {
             enSw.addEventListener("change", () => {
                 const cur = Exams.get(id);

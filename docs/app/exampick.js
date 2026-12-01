@@ -3,23 +3,42 @@
 import * as Exams from "./exams.js";
 import * as Settings from "./settings.js";
 import * as I18n from "./i18n.js";
-import { lockScroll, unlockScroll } from "./ui.js";
+import { bindExamSignDescClicks, lockScroll, unlockScroll } from "./ui.js";
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function enabledExams() {
     Exams.applyOwn(Settings.load().exams);
     return Exams.all().filter(Exams.isEnabled);
 }
-function checkBoxes(lines, cols2, values) {
+function signLabelHtml(examId, line) {
+    const desc = Exams.resolvedDesc(examId, line).trim();
+    if (!desc)
+        return `<span>${esc(line.label)}</span>`;
+    return `<button type="button" class="exam-sign-link" data-exam-sign-desc="${esc(line.id)}" data-exam-id="${esc(examId)}" title="${esc(I18n.t("set.exam.sign_desc_tip", "как понять этот признак"))}">${esc(line.label)}</button>`;
+}
+function checkBoxes(examId, lines, cols2, values) {
     if (!lines.length)
         return "";
-    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"${values && values[l.id] ? " checked" : ""}> <span>${esc(l.label)}</span></label>`).join("")}</div>`;
+    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"${values && values[l.id] ? " checked" : ""}> ${signLabelHtml(examId, l)}</label>`).join("")}</div>`;
 }
-function radioFillHtml(line, fillId, values, leadIco = "") {
+/** Клик по подписи признака → оверлей с фрагментом статьи. */
+export function bindFillSignDescs(scope) {
+    bindExamSignDescClicks(scope, (examId, lineId) => {
+        const it = Exams.get(examId);
+        const line = it && Exams.flatSigns(it).find(l => l.id === lineId);
+        if (!it || !line)
+            return null;
+        const body = Exams.resolvedDesc(examId, line).trim();
+        if (!body)
+            return null;
+        return { title: line.label, body, articleHref: Exams.itemArticleHref(it) };
+    });
+}
+function radioFillHtml(examId, line, fillId, values, leadIco = "") {
     const opts = line.options || [];
     const name = "el-r-" + fillId + "-" + line.id;
     const cur = values && values[line.id] != null ? String(values[line.id]) : "";
     return `<div class="exam-sign-row exam-radio-row" data-line="${esc(line.id)}">
-    ${leadIco}<b>${esc(line.label)}</b>
+    ${leadIco}${signLabelHtml(examId, line)}
     <div class="exam-sign-radios" role="radiogroup" aria-label="${esc(line.label)}">${opts.map(([val, t]) => `<label class="choice-radio"><input type="radio" name="${esc(name)}" data-line="${esc(line.id)}" value="${esc(val)}"${cur === val ? " checked" : ""}> ${esc(t)}</label>`).join("")}</div>
   </div>`;
 }
@@ -81,6 +100,7 @@ function unitFor(it, line) {
     return "";
 }
 function linesFillBlock(it, rest, fillId, values) {
+    const eid = it.id;
     const rows = [];
     const scaleRows = [];
     const radioRows = [];
@@ -102,20 +122,24 @@ function linesFillBlock(it, rest, fillId, values) {
                 const hN = Number(numVal(values, "height")), wN = Number(numVal(values, "weight"));
                 const bmi = calcBmi(hN, wN);
                 const bmiVal = bmi != null ? String(bmi) : numVal(values, "bmi");
+                const Lbl = (id, fb) => {
+                    const line = Exams.flatSigns(it).find(x => x.id === id);
+                    return line ? signLabelHtml(it.id, line) : `<b>${esc(fb)}</b>`;
+                };
                 rows.push(`<div class="exam-sign-row exam-vitals-row">
           ${Exams.ICON_RULER}
           <span class="exam-vitals-group">
-            <b>${esc(hA)}</b>
+            ${Lbl("height", hA)}
             <input type="number" name="el-num" data-line="height" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "height"))}" aria-label="${esc(hA)}">
             <span class="muted exam-num-unit">${esc(hU)}</span>
           </span>
           <span class="exam-vitals-group">
-            <b>${esc(wA)}</b>
+            ${Lbl("weight", wA)}
             <input type="number" name="el-num" data-line="weight" inputmode="decimal" step="0.1" min="0" value="${esc(numVal(values, "weight"))}" aria-label="${esc(wA)}">
             <span class="muted exam-num-unit">${esc(wU)}</span>
           </span>
           <span class="exam-vitals-group">
-            <b>${esc(bA)}</b>
+            ${Lbl("bmi", bA)}
             <input type="number" name="el-num" data-line="bmi" inputmode="decimal" step="0.1" min="0" value="${esc(bmiVal)}" aria-label="${esc(bA)}" readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}">
             <span class="muted exam-num-unit">${esc(bU)} · ${esc(I18n.t("field.auto", "авто"))}</span>
           </span>
@@ -134,6 +158,10 @@ function linesFillBlock(it, rest, fillId, values) {
                 const tempU = I18n.t("fld.TEMP.unit", "°C");
                 const spo2A = "SpO₂";
                 const spo2U = I18n.t("fld.SPO2.unit", "%");
+                const Lbl = (id, fb) => {
+                    const line = Exams.flatSigns(it).find(x => x.id === id);
+                    return line ? signLabelHtml(it.id, line) : `<b>${esc(fb)}</b>`;
+                };
                 rows.push(`<div class="exam-sign-row exam-vitals-row exam-vitals-nowrap">
           ${Exams.ICON_STETHOSCOPE}
           <span class="exam-vitals-group">
@@ -143,17 +171,17 @@ function linesFillBlock(it, rest, fillId, values) {
             <input type="number" name="el-num" data-line="dia" inputmode="numeric" step="1" min="0" placeholder="↓" value="${esc(numVal(values, "dia"))}" aria-label="${esc(diaA)}">
           </span>
           <span class="exam-vitals-group">
-            <b>${esc(pulseA)}</b>
+            ${Lbl("pulse", pulseA)}
             <input type="number" name="el-num" data-line="pulse" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "pulse"))}" aria-label="${esc(pulseA)}">
             <span class="muted exam-num-unit">${esc(pulseU)}</span>
           </span>
           <span class="exam-vitals-group">
-            <b>${esc(tempA)}</b>
+            ${Lbl("temp", tempA)}
             <input type="number" name="el-num" data-line="temp" inputmode="decimal" step="0.1" min="0" value="${esc(numVal(values, "temp"))}" aria-label="${esc(I18n.t("fld.TEMP", "Температура"))}">
             <span class="muted exam-num-unit">${esc(tempU)}</span>
           </span>
           <span class="exam-vitals-group">
-            <b>${esc(spo2A)}</b>
+            ${Lbl("spo2", spo2A)}
             <input type="number" name="el-num" data-line="spo2" inputmode="numeric" step="1" min="0" max="100" value="${esc(numVal(values, "spo2"))}" aria-label="${esc(spo2A)}">
             <span class="muted exam-num-unit">${esc(spo2U)}</span>
           </span>
@@ -163,13 +191,13 @@ function linesFillBlock(it, rest, fillId, values) {
         }
         if (Exams.usesRadio(l)) {
             const lead = it.id === "params_bp" && l.id === "rhythm" ? Exams.ICON_STOPWATCH : "";
-            (radioN >= 2 ? radioRows : rows).push(radioFillHtml(l, fillId, values, lead));
+            (radioN >= 2 ? radioRows : rows).push(radioFillHtml(eid, l, fillId, values, lead));
         }
         else if (Exams.usesNumber(l)) {
             if (it.id === "gen_rr" && l.id === "rate") {
                 const hint = I18n.t("set.exam.rr_hint", "сколько дыхательных движений в минуту");
                 rows.push(`<label class="exam-num-preview" data-line="rate">
-          <b>${esc(l.label)}</b>
+          ${signLabelHtml(eid, l)}
           <input type="number" name="el-num" data-line="rate" inputmode="numeric" step="1" min="0" value="${esc(numVal(values, "rate"))}" aria-label="${esc(hint)}">
           <span class="muted">— ${esc(hint)}</span>
         </label>`);
@@ -183,7 +211,7 @@ function linesFillBlock(it, rest, fillId, values) {
             const whrVal = auto
                 ? (() => { const r = calcWhr(Number(numVal(values, "waist")), Number(numVal(values, "hips"))); return r != null ? String(r) : numVal(values, "whr"); })()
                 : numVal(values, l.id);
-            const html = `<div class="exam-sign-row exam-num-row">${mmLead}<b>${esc(l.label)}</b>
+            const html = `<div class="exam-sign-row exam-num-row">${mmLead}${signLabelHtml(eid, l)}
         <input type="number" name="el-num" data-line="${esc(l.id)}" step="any" value="${esc(whrVal)}" aria-label="${esc(l.label)}"${auto ? ` readonly tabindex="-1" title="${esc(I18n.t("field.computed", "считается автоматически"))}"` : ""}>
         ${unit || auto ? `<span class="muted exam-num-unit">${esc(unit)}${auto ? ` · ${esc(I18n.t("field.auto", "авто"))}` : ""}</span>` : ""}</div>`;
             (numN >= 2 ? numRows : rows).push(html);
@@ -195,7 +223,7 @@ function linesFillBlock(it, rest, fillId, values) {
             const lead = it.id === "gen_state" && !scaleLeadDone ? Exams.ICON_SCALES : "";
             if (lead)
                 scaleLeadDone = true;
-            const html = `<div class="exam-sign-row exam-scale-row">${lead}<b>${esc(l.label)}</b>
+            const html = `<div class="exam-sign-row exam-scale-row">${lead}${signLabelHtml(eid, l)}
         <div class="exam-sign-scale"><span class="muted">${esc(ends.from)}</span>
           <input type="range" name="el-sl" data-line="${esc(l.id)}" min="0" max="100" value="${v}"${has ? ' data-touched="1"' : ""}>
           <span class="muted">${esc(ends.to)}</span></div></div>`;
@@ -203,7 +231,7 @@ function linesFillBlock(it, rest, fillId, values) {
         }
         else {
             const t = values && values[l.id] != null ? String(values[l.id]) : "";
-            rows.push(`<div class="exam-sign-row"><b>${esc(l.label)}</b>
+            rows.push(`<div class="exam-sign-row">${signLabelHtml(eid, l)}
         <textarea name="el-text" data-line="${esc(l.id)}" rows="2">${esc(t)}</textarea></div>`);
         }
     }
@@ -225,8 +253,8 @@ export function fillFormHtml(it, fillId = "x", values) {
     if (onlyChecks) {
         const where = flatBody.filter(l => l.id.startsWith("where_"));
         const checks = flatBody.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
-        return `${checkBoxes(checks, true, values)}
-      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
+        return `${checkBoxes(it.id, checks, true, values)}
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(it.id, where, true, values)}` : ""}
       ${note ? `<hr class="exam-sep" aria-hidden="true"><label class="exam-comment"><span class="muted">${esc(notePh)}</span>
         <textarea name="el-note" data-line="${esc(note.id)}" rows="3" placeholder="${esc(notePh)}">${esc(noteVal)}</textarea></label>` : ""}`;
     }
@@ -251,9 +279,9 @@ export function fillFormHtml(it, fillId = "x", values) {
             const rest = body.filter(l => !Exams.usesCheck(l));
             return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
         <h4 class="exam-sec-h">${esc(n.name)}</h4>
-        ${checks.length ? checkBoxes(checks, true, values) : ""}
+        ${checks.length ? checkBoxes(it.id, checks, true, values) : ""}
         ${linesFillBlock(it, rest, fillId, values)}
-        ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}
+        ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(it.id, where, true, values)}` : ""}
       </section>`;
         };
         const pack = (ids, titleKey, titleFb, leadKey, leadFb) => {
@@ -292,9 +320,9 @@ export function fillFormHtml(it, fillId = "x", values) {
         const where = flatBody.filter(l => l.id.startsWith("where_"));
         const checks = flatBody.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
         const rest = flatBody.filter(l => !Exams.usesCheck(l));
-        mid = `${checks.length ? checkBoxes(checks, true, values) : ""}
+        mid = `${checks.length ? checkBoxes(it.id, checks, true, values) : ""}
       ${linesFillBlock(it, rest, fillId, values)}
-      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(where, true, values)}` : ""}`;
+      ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(it.id, where, true, values)}` : ""}`;
     }
     return `<div class="exam-signs-preview">
     ${mid}

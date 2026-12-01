@@ -1984,6 +1984,10 @@ function renderClient(id, stepId) {
         const box = document.getElementById("examsec");
         if (!box)
             return;
+        ExamPick.bindFillSignDescs(box);
+        box.querySelectorAll("a.art-link").forEach(a => {
+            a.addEventListener("click", ev => ev.stopPropagation());
+        });
         const persistCard = (card) => {
             const fid = card.dataset.ef;
             const fill = (c.examFills || []).find(x => x.id === fid);
@@ -2795,10 +2799,14 @@ function examFillsListHtml(c) {
         const open = i === fills.length - 1 ? " open" : "";
         const rm = I18n.t("params.exam.rm", "убрать");
         const ico = it ? Exams.examTitleIcons(it.id) : "";
+        const art = it ? Exams.itemArticleHref(it) : undefined;
+        const nameHtml = art
+            ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.exam.article_tip", "как осматривать — статья на сайте"))}">${esc(title)}</a>`
+            : esc(title);
         const titleHtml = ico
-            ? `<span class="fold-title exam-title-with-ico">${ico}${esc(title)}</span>`
-            : `<span class="fold-title">${esc(title)}</span>`;
-        return `<details class="fold exam-item"${open} data-ef="${esc(f.id)}">
+            ? `<span class="fold-title exam-title-with-ico">${ico}${nameHtml}</span>`
+            : `<span class="fold-title">${nameHtml}</span>`;
+        return `<details class="fold exam-item"${open} data-ef="${esc(f.id)}"${it ? ` data-exam="${esc(it.id)}"` : ""}>
       <summary>
         ${titleHtml}
         <span class="fold-status">${esc(status)}</span>
