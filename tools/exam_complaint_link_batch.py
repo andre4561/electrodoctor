@@ -21,8 +21,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROGRESS = ROOT / "tools" / "out" / "exam_complaint_link_progress.json"
-SIGNS = ROOT / "docs" / "data" / "signs.json"
 EXAMS_TS = ROOT / "src" / "app" / "exams.ts"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from signs_io import load_items, save_items  # noqa: E402
 _progress_path = PROGRESS
 
 
@@ -83,16 +84,16 @@ def resolve_row(name: str, p: dict) -> tuple[str, str | None, str | None]:
 
 def cmd_apply(p: dict, dry: bool) -> None:
     ids = catalog_ids()
-    signs = json.loads(SIGNS.read_text(encoding="utf-8"))
+    items = load_items()
     changed_dx = 0
     linked = 0
     orphaned = 0
     unset = 0
     bad_id = 0
     for d in p["diagnoses"]:
-        s = signs["items"].get(d["dx"])
+        s = items.get(d["dx"])
         if not s:
-            print("MISSING dx in signs.json:", d["dx"])
+            print("MISSING dx in signs:", d["dx"])
             continue
         exam = s.get("exam") or []
         dx_changed = False
@@ -129,19 +130,19 @@ def cmd_apply(p: dict, dry: bool) -> None:
             changed_dx += 1
     print(f"linked={linked} orphaned={orphaned} unset={unset} bad_id={bad_id} dx_changed={changed_dx}")
     if not dry:
-        SIGNS.write_text(json.dumps(signs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        save_items(items)
         save_progress(p)
-        print("wrote signs.json + progress")
+        print("wrote signs/ + signs.json + progress")
     else:
         print("dry-run, not written")
 
 
 def cmd_validate(p: dict) -> None:
     ids = catalog_ids()
-    signs = json.loads(SIGNS.read_text(encoding="utf-8"))
+    items = load_items()
     errors = 0
     for d in p["diagnoses"]:
-        s = signs["items"].get(d["dx"])
+        s = items.get(d["dx"])
         if not s:
             print("missing", d["dx"])
             errors += 1

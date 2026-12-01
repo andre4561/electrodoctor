@@ -180,10 +180,15 @@ function putSections(name: string, secs: string[] | null): void {
   st.dxSections = own;
   Settings.save(st);
 }
-function sectionsHtml(name: string, item: DxItem): string {
+/** Подпись кнопки разделов в карточке: названия через запятую или «Разделы», если пусто. */
+function sectionsBtnLabel(name: string, item: DxItem): string {
   const secs = sectionsOf(name, item);
-  if (!secs.length) return `<span class="muted">${esc(I18n.t("set.dx.no_sec", "без специальности"))}</span>`;
-  return secs.map(s => `<a href="#/settings/diagnoses/${esc(s)}">${esc(sectionTitle(s))}</a>`).join(", ");
+  if (!secs.length) return I18n.t("set.dx.doctors", "Разделы");
+  return secs.map(s => sectionTitle(s)).join(", ");
+}
+function sectionsBtnHtml(name: string, item: DxItem): string {
+  const tip = I18n.t("set.dx.doctors_tip", "Добавить или убрать разделы диагноза");
+  return `<button type="button" class="btn dx-secs-btn" data-dx-act="doctors" title="${esc(tip)}">${esc(sectionsBtnLabel(name, item))}</button>`;
 }
 /** Краткие метки разделов в строке списка: «кар», «пси»… */
 function secAbbr(title: string): string {
@@ -495,22 +500,38 @@ const LAB_GROUPS = (() => {
 const LAB_NAME: Record<string, string> = {}, LAB_UNIT: Record<string, string> = {};
 for (const g of LAB_GROUPS) for (const f of g.fields) { LAB_NAME[f.code] = f.label; LAB_UNIT[f.code] = f.unit || ""; }
 const DIRS = (): [Sg.Dir, string][] => [["up", I18n.t("set.dx.dir.up", "↑ выше нормы")], ["down", I18n.t("set.dx.dir.down", "↓ ниже нормы")], ["any", I18n.t("set.dx.dir.any", "↕ любое отклонение")]];
-function labRow(sg?: Sg.LabSign): string {
-  const code = sg ? sg.code : "";
-  const known = !code || LAB_NAME[code];
-  const meta = sg ? ` data-why="${esc(sg.why || "")}" data-kind="${esc(sg.kind || "")}" data-src="${esc(sg.src || "")}"` : "";
-  const note = sg && (sg.why || sg.kind === "risk" || sg.src === "knowledge") ? `<small class="dx-why">${sg.kind === "risk" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.risk", "фактор риска"))}</span> ` : ""}${sg.src === "knowledge" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.knowledge", "не из статьи"))}</span> ` : ""}${esc(sg.why || "")}</small>` : "";
-  // Показатель не меняют в строке: только надпись (+ скрытый code). Выбор — лишь у пустой строки «+ анализ».
-  const codeCell = code
-    ? `<span class="dx-lab-name">${esc(labName(code))}${known ? "" : ` <small class="muted">${esc(I18n.t("set.dx.not_in_form", "(нет в анкете)"))}</small>`}</span><input type="hidden" name="code" value="${esc(code)}">${note}`
-    : `<select name="code" aria-label="${esc(I18n.t("set.dx.aria.code", "Показатель"))}"><option value="">${esc(I18n.t("set.dx.pick_lab", "— выберите анализ —"))}</option>${LAB_GROUPS.map(g =>
-      `<optgroup label="${esc(g.title)}">${g.fields.map(f => `<option value="${esc(f.code)}">${esc(f.label)}</option>`).join("")}</optgroup>`).join("")}</select>${note}`;
-  return `<tr data-sign${meta}><td>${codeCell}</td>
-    <td><select name="dir" aria-label="${esc(I18n.t("set.dx.aria.dir", "Направление"))}">${DIRS().map(([v, l]) => `<option value="${v}"${(sg ? sg.dir : "up") === v ? " selected" : ""}>${l}</option>`).join("")}</select></td>
-    <td><input type="number" name="w" min="0" max="10" step="1" value="${sg ? esc(sg.w) : 5}" aria-label="${esc(I18n.t("set.dx.aria.w", "Важность 0–10"))}"></td>
-    <td><select name="normal" aria-label="${esc(I18n.t("set.dx.aria.normal", "Если в норме"))}"><option value="none"${!sg || sg.normal !== "lower" ? " selected" : ""}>${esc(I18n.t("set.dx.normal.none", "не влияет"))}</option><option value="lower"${sg && sg.normal === "lower" ? " selected" : ""}>${esc(I18n.t("set.dx.normal.lower", "снижает вероятность"))}</option></select></td>
-    <td><button type="button" class="btn danger" data-dx-act="rm" title="${esc(I18n.t("set.dx.rm_sign", "убрать признак"))}" aria-label="${esc(I18n.t("set.dx.rm_sign", "убрать признак"))}">×</button></td></tr>`;
+function dirLabel(d: Sg.Dir): string {
+  for (const [v, l] of DIRS()) if (v === d) return l;
+  return d;
 }
+/** Строка таблицы анализов — только просмотр (правка через JSON). */
+function labRow(sg: Sg.LabSign): string {
+  const known = !!LAB_NAME[sg.code];
+  const note = (sg.why || sg.kind === "risk" || sg.src === "knowledge")
+    ? `<small class="dx-why">${sg.kind === "risk" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.risk", "фактор риска"))}</span> ` : ""}${sg.src === "knowledge" ? `<span class="dx-tag">${esc(I18n.t("set.dx.tag.knowledge", "не из статьи"))}</span> ` : ""}${esc(sg.why || "")}</small>`
+    : "";
+  const normal = sg.normal === "lower"
+    ? I18n.t("set.dx.normal.lower", "снижает вероятность")
+    : I18n.t("set.dx.normal.none", "не влияет");
+  return `<tr><td class="dx-w">${esc(String(sg.w))}</td>
+    <td><span class="dx-lab-name">${esc(labName(sg.code))}${known ? "" : ` <small class="muted">${esc(I18n.t("set.dx.not_in_form", "(нет в анкете)"))}</small>`}</span>${note}</td>
+    <td>${esc(dirLabel(sg.dir))}</td>
+    <td>${esc(normal)}</td></tr>`;
+}
+/** Подсказка полей в выгрузке JSON (стандартный JSON не умеет // комментарии). Кабинет и сборка игнорируют. */
+const SIGNS_ONE_DOC = {
+  about: "Подсказка полей. Не участвует в расчёте; можно удалить. Правьте признаки в этом файле, затем «Загрузить» в карточке или положите в docs/data/signs/ и python tools/signs_build.py.",
+  prior: "распространённость в процентах, 0.01…99 (не доли)",
+  "labs[].code": "код показателя из каталога / бланка",
+  "labs[].dir": "up | down | any",
+  "labs[].w": "важность 0…10",
+  "labs[].normal": "опционально: lower — в норме снижает вероятность",
+  "labs[].kind": "опционально: risk",
+  "labs[].src": "опционально: knowledge (не из статьи)",
+  "labs[].why": "опционально: пояснение",
+  "exam[] / instr[]": "{ name, w?, note?, examId? }; examId — id слайдера Настройки → Осмотр",
+  "nolist[]": "{ name, code?, dir?, w?, why? } — анализ не из бланка; с code участвует в расчёте",
+};
 /** Ссылка на слайдер осмотра в настройках (новая вкладка, сразу раскрытый пункт). */
 function examSettingsHref(examId: string): string | null {
   Exams.applyOwn(Settings.load().exams as Record<string, Partial<Exams.ExamItem> & { id?: string }> | undefined);
@@ -530,116 +551,250 @@ const textList = (xs: Sg.TextSign[] | undefined, empty: string, linkExam = false
   : `<p class="muted dx-later">${empty}</p>`;
 const signCountOf = (s: Sg.Signs) =>
   (s.labs || []).length + (s.exam || []).length + (s.instr || []).length;
-const dirLabel = (d: Sg.Dir) =>
-  d === "down" ? I18n.t("set.dx.dir.down", "↓ ниже нормы")
-    : d === "any" ? I18n.t("set.dx.dir.any", "↕ любое отклонение")
-      : I18n.t("set.dx.dir.up", "↑ выше нормы");
-function signsMd(name: string, s: Sg.Signs): string {
-  const item = itemOf(name);
-  const title = (item && item.title) || name;
-  const secs = sectionsOf(name, item);
-  const lines: string[] = [`# ${title}`, ""];
-  if (s.prior != null) lines.push(`${I18n.t("set.dx.prior", "Распространённость")}: ${String(s.prior).replace(".", ",")} %`, "");
-  if (secs.length) {
-    lines.push(`## ${I18n.t("set.dx.doctors", "Разделы")}`, ...secs.map(id => `- ${sectionTitle(id)}`), "");
-  }
-  lines.push(`## ${I18n.t("set.dx.labs_h", "Анализы")}`);
-  if (s.labs && s.labs.length) {
-    lines.push("| " + [I18n.t("set.dx.th.code", "Показатель"), "Код", I18n.t("set.dx.th.dir", "Направление"), I18n.t("set.dx.th.w", "Важность"), I18n.t("set.dx.th.normal", "Если в норме")].join(" | ") + " |");
-    lines.push("| --- | --- | --- | --- | --- |");
-    for (const l of s.labs) {
-      const normal = l.normal === "lower"
-        ? I18n.t("set.dx.normal.lower", "снижает вероятность")
-        : I18n.t("set.dx.normal.none", "не влияет");
-      const extra = [l.kind === "risk" ? I18n.t("set.dx.tag.risk", "фактор риска") : "", l.why || ""].filter(Boolean).join("; ");
-      lines.push(`| ${labName(l.code)}${extra ? ` (${extra})` : ""} | ${l.code} | ${dirLabel(l.dir)} | ${l.w} | ${normal} |`);
-    }
-  } else lines.push("_—_");
-  lines.push("");
-  if (s.nolist && s.nolist.length) {
-    lines.push(`## ${I18n.t("set.dx.nolist", "Нужны анализы, которых нет в анкете:")}`);
-    for (const x of s.nolist) {
-      const bits = [x.name, x.w != null ? `важность ${x.w}` : "", x.dir ? dirLabel(x.dir) : "", x.code || "", x.why || ""].filter(Boolean);
-      lines.push(`- ${bits.join(" — ")}`);
-    }
-    lines.push("");
-  }
-  lines.push(`## ${I18n.t("set.dx.exam_h", "Осмотр и жалобы")}`);
-  if (s.exam && s.exam.length) {
-    for (const x of s.exam) {
-      lines.push(`- ${x.name}${x.w != null ? ` (важность ${x.w})` : ""}${x.note ? ` — ${x.note}` : ""}`);
-    }
-  } else lines.push("_—_");
-  lines.push("");
-  lines.push(`## ${I18n.t("set.dx.instr_h", "Инструментальные исследования")}`);
-  if (s.instr && s.instr.length) {
-    for (const x of s.instr) {
-      lines.push(`- ${x.name}${x.w != null ? ` (важность ${x.w})` : ""}${x.note ? ` — ${x.note}` : ""}`);
-    }
-  } else lines.push("_—_");
-  lines.push("");
-  return lines.join("\n");
+/** «пр. N» в заголовке слайдера (после названия). */
+function signCountLabel(n: number): string {
+  return I18n.t("set.dx.pr_short", "пр. {n}", { n });
 }
-function downloadSignsMd(name: string, form: HTMLElement): void {
-  const s = collect(form, name);
-  const title = (itemOf(name) && itemOf(name)!.title) || name;
-  const md = signsMd(name, s);
-  const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+function signCountHtml(name: string): string {
+  const n = signCountOf(signsFor(name) || { labs: [] });
+  const tip = I18n.t("set.dx.status_n", "признаков: {n}", { n });
+  return `<span class="dx-pr-n" data-dx-signcount title="${esc(tip)}">${esc(signCountLabel(n))}</span>`;
+}
+function refreshSignCount(det: HTMLElement, name: string): void {
+  const el = det.querySelector<HTMLElement>("[data-dx-signcount]");
+  if (!el) return;
+  const n = signCountOf(signsFor(name) || { labs: [] });
+  el.textContent = signCountLabel(n);
+  el.title = I18n.t("set.dx.status_n", "признаков: {n}", { n });
+}
+/** Один диагноз — круговой JSON для выгрузки/загрузки в карточке. */
+export const SIGNS_ONE_FORMAT = "electrodoctor-signs-one";
+
+function clampW(n: unknown): number {
+  const v = Math.round(Number(n));
+  return Math.min(10, Math.max(0, isFinite(v) ? v : 0));
+}
+function clampPrior(n: unknown): number | undefined {
+  if (n === "" || n == null) return undefined;
+  const v = Number(n);
+  if (!isFinite(v)) return undefined;
+  return Math.min(99, Math.max(0.01, v));
+}
+function parseDir(d: unknown): Sg.Dir {
+  return d === "down" || d === "any" ? d : "up";
+}
+function parseTextSign(x: unknown): Sg.TextSign | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const name = String(o.name || "").trim();
+  if (!name) return null;
+  const out: Sg.TextSign = { name };
+  if (o.w != null && o.w !== "") out.w = clampW(o.w);
+  if (typeof o.note === "string" && o.note.trim()) out.note = o.note.trim();
+  if (typeof o.examId === "string" && o.examId.trim()) out.examId = o.examId.trim();
+  return out;
+}
+function parseLabSign(x: unknown): Sg.LabSign | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const code = String(o.code || "").trim();
+  if (!code) return null;
+  const out: Sg.LabSign = { code, dir: parseDir(o.dir), w: clampW(o.w ?? 5) };
+  if (o.normal === "lower") out.normal = "lower";
+  if (o.kind === "risk") out.kind = "risk";
+  if (o.src === "knowledge") out.src = "knowledge";
+  if (typeof o.why === "string" && o.why.trim()) out.why = o.why.trim();
+  return out;
+}
+function parseNoList(x: unknown): Sg.NoList | null {
+  if (!x || typeof x !== "object") return null;
+  const o = x as Record<string, unknown>;
+  const name = String(o.name || "").trim();
+  if (!name) return null;
+  const out: Sg.NoList = { name };
+  if (o.dir === "up" || o.dir === "down" || o.dir === "any") out.dir = o.dir;
+  if (o.w != null && o.w !== "") out.w = clampW(o.w);
+  if (typeof o.why === "string" && o.why.trim()) out.why = o.why.trim();
+  if (typeof o.code === "string" && o.code.trim()) out.code = o.code.trim();
+  return out;
+}
+
+/** Собрать JSON одного диагноза (признаки формулы, без разделов/статьи). */
+export function signsOnePayload(name: string, s: Sg.Signs): Record<string, unknown> {
+  const out: Record<string, unknown> = {
+    format: SIGNS_ONE_FORMAT,
+    name,
+    labs: (s.labs || []).map(l => {
+      const row: Record<string, unknown> = { code: l.code, dir: l.dir, w: l.w };
+      if (l.normal === "lower") row.normal = "lower";
+      if (l.kind === "risk") row.kind = "risk";
+      if (l.src === "knowledge") row.src = "knowledge";
+      if (l.why) row.why = l.why;
+      return row;
+    }),
+    // всегда пишем блоки — чтобы в файле было видно «нужны анализы не из анкеты» (nolist)
+    exam: (s.exam || []).map(x => {
+      const row: Record<string, unknown> = { name: x.name };
+      if (x.w != null) row.w = x.w;
+      if (x.note) row.note = x.note;
+      if (x.examId) row.examId = x.examId;
+      return row;
+    }),
+    instr: (s.instr || []).map(x => {
+      const row: Record<string, unknown> = { name: x.name };
+      if (x.w != null) row.w = x.w;
+      if (x.note) row.note = x.note;
+      return row;
+    }),
+    nolist: (s.nolist || []).map(x => {
+      const row: Record<string, unknown> = { name: x.name };
+      if (x.dir) row.dir = x.dir;
+      if (x.w != null) row.w = x.w;
+      if (x.why) row.why = x.why;
+      if (x.code) row.code = x.code;
+      return row;
+    }),
+  };
+  if (s.prior != null) out.prior = s.prior;
+  out._doc = SIGNS_ONE_DOC;
+  return out;
+}
+
+/** Разобрать JSON одного диагноза или «голый» кусок из signs.json items[имя]. */
+export function parseSignsOne(raw: unknown): { name?: string; signs: Sg.Signs } {
+  if (raw == null || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error(I18n.t("set.dx.import_bad", "Нужен JSON-объект с признаками диагноза."));
+  }
+  const o = raw as Record<string, unknown>;
+  if (o.format === "electrodoctor-signs" && o.items && typeof o.items === "object") {
+    throw new Error(I18n.t("set.dx.import_whole", "Это весь signs.json. Нужен файл одного диагноза (format: electrodoctor-signs-one)."));
+  }
+  if (o.format != null && o.format !== SIGNS_ONE_FORMAT) {
+    throw new Error(I18n.t("set.dx.import_fmt", "Неизвестный format: ожидается {fmt}.", { fmt: SIGNS_ONE_FORMAT }));
+  }
+  const labsIn = Array.isArray(o.labs) ? o.labs : null;
+  if (!labsIn) {
+    throw new Error(I18n.t("set.dx.import_labs", "В файле нет массива labs."));
+  }
+  const labs: Sg.LabSign[] = [];
+  for (const row of labsIn) {
+    const l = parseLabSign(row);
+    if (l) labs.push(l);
+  }
+  const signs: Sg.Signs = { labs };
+  const prior = clampPrior(o.prior);
+  if (prior != null) signs.prior = prior;
+  if (Array.isArray(o.exam)) {
+    const exam: Sg.TextSign[] = [];
+    for (const row of o.exam) {
+      const x = parseTextSign(row);
+      if (x) exam.push(x);
+    }
+    if (exam.length) signs.exam = exam;
+  }
+  if (Array.isArray(o.instr)) {
+    const instr: Sg.TextSign[] = [];
+    for (const row of o.instr) {
+      const x = parseTextSign(row);
+      if (x) instr.push(x);
+    }
+    if (instr.length) signs.instr = instr;
+  }
+  if (Array.isArray(o.nolist)) {
+    const nolist: Sg.NoList[] = [];
+    for (const row of o.nolist) {
+      const x = parseNoList(row);
+      if (x) nolist.push(x);
+    }
+    if (nolist.length) signs.nolist = nolist;
+  }
+  const name = typeof o.name === "string" && o.name.trim() ? o.name.trim() : undefined;
+  return { name, signs };
+}
+
+function downloadSignsJson(name: string): void {
+  const s = signsFor(name) || { labs: [] };
+  const payload = signsOnePayload(name, s);
+  const text = JSON.stringify(payload, null, 2) + "\n";
   const a = document.createElement("a");
+  const title = (itemOf(name) && itemOf(name)!.title) || name;
   const safe = title.replace(/[\\/:*?"<>|]+/g, " ").trim().slice(0, 120) || name;
-  a.href = URL.createObjectURL(blob);
-  a.download = safe + ".md";
+  a.href = URL.createObjectURL(new Blob([text], { type: "application/json;charset=utf-8" }));
+  a.download = safe + ".signs.json";
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+function importSignsJson(name: string, form: HTMLElement): void {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = "application/json,.json";
+  input.style.display = "none";
+  document.body.appendChild(input);
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0];
+    input.remove();
+    if (!file) return;
+    let parsed: { name?: string; signs: Sg.Signs };
+    try {
+      const text = await file.text();
+      parsed = parseSignsOne(JSON.parse(text));
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : String(e);
+      alert(I18n.t("set.dx.import_fail", "Не удалось загрузить: {err}", { err: msg }));
+      return;
+    }
+    const title = (itemOf(name) && itemOf(name)!.title) || name;
+    let ask = I18n.t("set.dx.import_confirm", "Заменить признаки диагноза «{title}» данными из файла? Сохранится в настройках поверх исходных.", { title });
+    if (parsed.name && parsed.name !== name) {
+      ask += "\n\n" + I18n.t("set.dx.import_name_mismatch", "В файле имя «{file}», карточка — «{card}». Всё равно применить к этой карточке?", { file: parsed.name, card: name });
+    }
+    if (!confirm(ask)) return;
+    putOwn(name, parsed.signs);
+    const body = form.parentElement!;
+    const det = body.closest("details")!;
+    body.innerHTML = dxBody(name);
+    det.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
+    det.dataset.prior = String(priorOf(name));
+    const badge = det.querySelector(".dx-prior");
+    if (badge) badge.outerHTML = priorBadge(name);
+    refreshSignCount(det, name);
+    const sv = body.querySelector<HTMLElement>("[data-dxsaved]");
+    if (sv) { sv.textContent = I18n.t("set.dx.imported", "Загружено"); setTimeout(() => { sv.textContent = ""; }, 2000); }
+  });
+  input.click();
 }
 function dxBody(name: string): string {
   const s = signsFor(name) || { labs: [] }, own = !!ownSigns()[name];
   const item = itemOf(name) || { title: name, sections: [] };
-  const n = signCountOf(s);
+  const priorText = String(Math.trunc(s.prior ?? Sg.DEFAULT_PRIOR));
+  const labs = s.labs || [];
+  const labsTbl = labs.length
+    ? `<div class="tblwrap"><table class="dx-signs dx-signs-ro"><thead><tr><th class="dx-w" title="${esc(I18n.t("set.dx.th.w", "Важность"))}"><span class="sr-only">${esc(I18n.t("set.dx.th.w", "Важность"))}</span>${ICON_BANG}</th><th>${esc(I18n.t("set.dx.th.code", "Показатель"))}</th><th>${esc(I18n.t("set.dx.th.dir", "Направление"))}</th><th>${esc(I18n.t("set.dx.th.normal", "Если в норме"))}</th></tr></thead>
+      <tbody>${labs.map(labRow).join("")}</tbody></table></div>`
+    : `<p class="muted dx-later">${esc(I18n.t("set.dx.labs_empty", "Пока нет анализов в признаках — добавьте через JSON."))}</p>`;
   return `<div class="dx-form" data-dxform="${esc(name)}">
     <div class="dx-meta">
-      <label>${esc(I18n.t("set.dx.prior", "Распространённость"))} <input type="number" name="prior" min="0.01" max="99" step="0.1" value="${esc(s.prior ?? "")}" placeholder="${Sg.DEFAULT_PRIOR}"> %</label>
-      <span class="dx-meta-secs"><button type="button" class="btn" data-dx-act="doctors">${esc(I18n.t("set.dx.doctors", "Разделы"))}</button><small class="muted dx-also">${sectionsHtml(name, item)}</small></span>
+      <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> %</p>
+      <span class="dx-meta-secs">${sectionsBtnHtml(name, item)}</span>
+      <span class="dx-meta-json">
+        <button type="button" class="btn n-icon" data-dx-act="export" title="${esc(I18n.t("set.dx.export_tip", "Скачать признаки этого диагноза в JSON"))}" aria-label="${esc(I18n.t("set.dx.export", "Выгрузить"))}">${ICON_UP}</button>
+        <button type="button" class="btn n-icon" data-dx-act="import" title="${esc(I18n.t("set.dx.import_tip", "Загрузить JSON и перезаписать признаки"))}" aria-label="${esc(I18n.t("set.dx.import", "Загрузить"))}">${ICON_DOWN}</button>
+      </span>
     </div>
-    <div class="dx-signs-bar">
-      <span class="muted" data-dx-signcount>${esc(I18n.t("set.dx.status_n", "признаков: {n}", { n }))}</span>
-      <button type="button" class="btn" data-dx-act="export">${esc(I18n.t("set.dx.export", "Выгрузить"))}</button>
-      <button type="button" class="btn" data-dx-act="import" disabled title="${esc(I18n.t("set.dx.import_soon", "Скоро"))}">${esc(I18n.t("set.dx.import", "Загрузить"))}</button>
-    </div>
-    <h4>${esc(I18n.t("set.dx.labs_h", "Анализы"))} <small class="muted">${esc(I18n.t("set.dx.labs_hint", "важность 0–10: насколько отклонение указывает на этот диагноз"))}</small></h4>
-    <div class="tblwrap"><table class="dx-signs"><thead><tr><th>${esc(I18n.t("set.dx.th.code", "Показатель"))}</th><th>${esc(I18n.t("set.dx.th.dir", "Направление"))}</th><th>${esc(I18n.t("set.dx.th.w", "Важность"))}</th><th>${esc(I18n.t("set.dx.th.normal", "Если в норме"))}</th><th></th></tr></thead>
-      <tbody>${(s.labs || []).map(labRow).join("")}</tbody></table></div>
-    <button type="button" class="btn" data-dx-act="add">${esc(I18n.t("set.dx.add_lab", "+ анализ"))}</button>
+    <h4>${esc(I18n.t("set.dx.labs_h", "Анализы"))} <small class="muted dx-labs-leg">(${ICON_BANG} ${esc(I18n.t("set.dx.labs_leg", "важность — показатель"))})</small></h4>
+    ${labsTbl}
     ${s.nolist && s.nolist.length ? `<p class="dx-nolist"><b>${esc(I18n.t("set.dx.nolist", "Нужны анализы, которых нет в анкете:"))}</b> ${s.nolist.map(x => `<span title="${esc(x.why || "")}">${esc(x.name)}${x.w != null ? ` (${esc(x.w)})` : ""}</span>`).join(", ")}</p>` : ""}
     <h4>${esc(I18n.t("set.dx.exam_h", "Осмотр и жалобы"))}</h4>${textList(s.exam, I18n.t("set.dx.exam_empty", "Появится следующим шагом: давление, пульс, отёки, жалобы — с той же важностью 0–10."), true)}
     <h4>${esc(I18n.t("set.dx.instr_h", "Инструментальные исследования"))} <small class="muted">${esc(I18n.t("set.dx.instr_hint", "ЭКГ, УЗИ, МРТ, рентген…"))}</small></h4>${textList(s.instr, I18n.t("set.dx.instr_empty", "Пока без значений: в карточке клиента ещё нет полей для таких исследований."))}
     <div class="dx-foot"><span class="set-saved ok" data-dxsaved></span>${own ? `<button type="button" class="btn" data-dx-act="reset">${Sg.FILE_SIGNS[name] ? I18n.t("set.dx.reset_file", "Вернуть исходные признаки") : I18n.t("set.dx.reset_clear", "Очистить признаки")}</button>` : ""}</div>
   </div>`;
 }
-/** В строке списка — только метка «своё»; число признаков смотрят внутри раскрытия. */
+/** В строке списка — только метка «своё»; число признаков — «пр. N» у названия. */
 function dxStatus(name: string): string {
   return (!!ownSigns()[name] || isOwnDx(name))
     ? `<span class="dx-tag own">${esc(I18n.t("set.dx.own", "своё"))}</span>`
     : "";
-}
-function collect(form: HTMLElement, name: string): Sg.Signs {
-  const base = signsFor(name) || { labs: [] };
-  const labs: Sg.LabSign[] = [];
-  form.querySelectorAll<HTMLElement>("tr[data-sign]").forEach(tr => {
-    const code = tr.querySelector<HTMLInputElement | HTMLSelectElement>("[name=code]")!.value; if (!code) return;
-    const w = Math.min(10, Math.max(0, Math.round(Number(tr.querySelector<HTMLInputElement>("[name=w]")!.value) || 0)));
-    const dir = tr.querySelector<HTMLSelectElement>("[name=dir]")!.value as Sg.Dir;
-    const normal = tr.querySelector<HTMLSelectElement>("[name=normal]")!.value === "lower" ? "lower" as const : undefined;
-    const d = tr.dataset;   // пояснения ИИ сохраняем вместе со строкой
-    labs.push({ code, dir, w, ...(normal ? { normal } : {}), ...(d.kind === "risk" ? { kind: "risk" as const } : {}), ...(d.src === "knowledge" ? { src: "knowledge" as const } : {}), ...(d.why ? { why: d.why } : {}) });
-  });
-  const pr = Number(form.querySelector<HTMLInputElement>("[name=prior]")!.value);
-  const out: Sg.Signs = { labs };
-  if (form.querySelector<HTMLInputElement>("[name=prior]")!.value !== "" && isFinite(pr)) out.prior = Math.min(99, Math.max(0.01, pr));
-  if (base.exam) out.exam = base.exam;
-  if (base.instr) out.instr = base.instr;
-  if (base.nolist) out.nolist = base.nolist;
-  return out;
 }
 
 type SecSort = "alpha" | "prior";
@@ -657,6 +812,10 @@ function sortSecList(list: [string, DxItem][]): [string, DxItem][] {
 }
 
 const ICON_COPY = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16V4a2 2 0 0 1 2-2h10"/></svg>`;
+/** Как у клиентов: выгрузка ↑ / загрузка ↓. */
+const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
+const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
+const ICON_BANG = `<svg class="dx-ico-bang" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`;
 
 /** Короткий указатель диагноза для агента. */
 function dxCopyBrief(name: string, it: DxItem): string {
@@ -700,13 +859,13 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-/** Одна строка списка диагноза: ★ · % · название · статус · копировать · краткие разделы · шеврон. */
+/** Одна строка списка диагноза: ★ · % · название · пр.N · статус · копировать · краткие разделы · шеврон. */
 function dxItemRowHtml(name: string, it: DxItem): string {
   const title = data && data.items[name]
     ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
     : `<span class="fold-title">${esc(it.title)}</span>`;
   return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
-    <summary>${favBtn(name, isFavorite(name))}${priorBadge(name)}<span class="dx-title">${title}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <summary>${favBtn(name, isFavorite(name))}${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body" data-dxbody></div></details>`;
 }
 
@@ -758,31 +917,6 @@ function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
     const body = d.querySelector<HTMLElement>("[data-dxbody]")!;
     if (!body.firstChild) body.innerHTML = dxBody(d.dataset.dx!);
   }, true);
-  const store = (form: HTMLElement) => {
-    const name = form.dataset.dxform!;
-    const s = collect(form, name);
-    putOwn(name, s);
-    const d = form.closest("details")!;
-    d.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
-    const cnt = form.querySelector<HTMLElement>("[data-dx-signcount]");
-    if (cnt) cnt.textContent = I18n.t("set.dx.status_n", "признаков: {n}", { n: signCountOf(s) });
-    const foot = form.querySelector<HTMLElement>(".dx-foot");
-    if (foot && !foot.querySelector("[data-dx-act=reset]")) {
-      foot.insertAdjacentHTML("beforeend", `<button type="button" class="btn" data-dx-act="reset">${Sg.FILE_SIGNS[name] ? I18n.t("set.dx.reset_file", "Вернуть исходные признаки") : I18n.t("set.dx.reset_clear", "Очистить признаки")}</button>`);
-    }
-    const sv = form.querySelector<HTMLElement>("[data-dxsaved]");
-    if (sv) { sv.textContent = I18n.t("set.dx.saved", "Сохранено"); setTimeout(() => { sv.textContent = ""; }, 1500); }
-  };
-  acc.addEventListener("change", ev => {
-    const el = ev.target as HTMLElement;
-    if (el.matches("[name=code]")) {
-      const tr = el.closest<HTMLElement>("tr")!;
-      delete tr.dataset.why; delete tr.dataset.kind; delete tr.dataset.src;
-      tr.querySelector(".dx-why")?.remove();
-    }
-    const f = el.closest<HTMLElement>("[data-dxform]");
-    if (f) store(f);
-  });
   acc.addEventListener("click", ev => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>("[data-dx-act]");
     if (!b) return;
@@ -791,8 +925,8 @@ function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
       openDoctorsDialog(name, secs => {
         const det = form.closest("details")!;
         const item = itemOf(name) || { title: name, sections: secs };
-        const also = form.querySelector<HTMLElement>(".dx-also");
-        if (also) also.innerHTML = sectionsHtml(name, item);
+        const btn = form.querySelector<HTMLElement>("[data-dx-act=doctors]");
+        if (btn) btn.textContent = sectionsBtnLabel(name, item);
         const abbr = det.querySelector<HTMLElement>("[data-dx-secs]");
         const short = sectionsShortHtml(name, item);
         if (abbr) {
@@ -811,20 +945,16 @@ function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
       });
       return;
     }
-    if (b.dataset.dxAct === "export") { downloadSignsMd(name, form); return; }
-    if (b.dataset.dxAct === "import") return;
-    if (b.dataset.dxAct === "add") {
-      form.querySelector("tbody")!.insertAdjacentHTML("beforeend", labRow());
-      form.querySelector<HTMLSelectElement>("tr[data-sign]:last-child [name=code]")!.focus();
-    } else if (b.dataset.dxAct === "rm") {
-      b.closest("tr")!.remove();
-      store(form);
-    } else if (b.dataset.dxAct === "reset") {
+    if (b.dataset.dxAct === "export") { downloadSignsJson(name); return; }
+    if (b.dataset.dxAct === "import") { importSignsJson(name, form); return; }
+    if (b.dataset.dxAct === "reset") {
       if (!confirm(I18n.t("set.dx.reset_confirm", "Убрать свои правки признаков у этого диагноза?"))) return;
       putOwn(name, null);
       const body = form.parentElement!;
+      const det = body.closest("details")!;
       body.innerHTML = dxBody(name);
-      body.closest("details")!.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
+      det.querySelector("[data-dxstatus]")!.innerHTML = dxStatus(name);
+      refreshSignCount(det, name);
     }
   });
 }
@@ -912,12 +1042,9 @@ function openAddDxDialog(): void {
   ov.innerHTML = `<div class="cv-dialog dx-doc-dlg" role="dialog" aria-modal="true" aria-labelledby="dx-add-title">
     <div class="cv-head"><b id="dx-add-title">${esc(I18n.t("set.dx.add_title", "Новый диагноз"))}</b>
       <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close_aria", "закрыть"))}">✕</button></div>
-    <p class="muted">${esc(I18n.t("set.dx.add_lead", "Диагноз сохранится в ваших настройках (не в каталоге сайта). После создания откроется редактор признаков."))}</p>
+    <p class="muted">${esc(I18n.t("set.dx.add_lead", "Диагноз сохранится в ваших настройках (не в каталоге сайта). После создания откройте карточку и загрузите JSON с признаками."))}</p>
     <label class="dx-add-field">${esc(I18n.t("set.dx.add_name", "Название"))}
       <input type="text" id="dx-add-name" maxlength="200" placeholder="${esc(I18n.t("set.dx.add_name_ph", "например, Метаболический синдром"))}" autocomplete="off">
-    </label>
-    <label class="dx-add-field">${esc(I18n.t("set.dx.prior", "Распространённость"))}
-      <span class="dx-add-prior"><input type="number" id="dx-add-prior" min="0.01" max="99" step="0.1" placeholder="${Sg.DEFAULT_PRIOR}"> %</span>
     </label>
     <div id="dx-add-secs" class="dx-doc-list"></div>
     <div class="dx-doc-add">
@@ -959,17 +1086,10 @@ function openAddDxDialog(): void {
     if (!picked.length) { err.hidden = false; err.textContent = I18n.t("set.dx.doc_need", "Нужен хотя бы один раздел."); return; }
     const key = title;
     if (itemOf(key)) { err.hidden = false; err.textContent = I18n.t("set.dx.add_exists", "Такой диагноз уже есть."); return; }
-    const priorRaw = ov.querySelector<HTMLInputElement>("#dx-add-prior")!.value.trim();
-    const prior = priorRaw === "" ? undefined : Number(priorRaw);
-    if (priorRaw !== "" && (!isFinite(prior!) || prior! < 0.01 || prior! > 99)) {
-      err.hidden = false; err.textContent = I18n.t("set.dx.add_bad_prior", "Распространённость — число от 0,01 до 99."); return;
-    }
     const st = Settings.load();
     st.ownDiagnoses = { ...(st.ownDiagnoses || {}), [key]: { title, sections: picked.slice() } };
     const signs = { ...(st.signs || {}) } as Record<string, Sg.Signs>;
-    const sg: Sg.Signs = { labs: [] };
-    if (prior != null) sg.prior = Math.min(99, Math.max(0.01, prior));
-    signs[key] = sg;
+    signs[key] = { labs: [] };
     st.signs = signs;
     Settings.save(st);
     close();

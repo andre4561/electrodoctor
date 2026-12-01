@@ -1,0 +1,87 @@
+{
+ "format": "electrodoctor-signs-one",
+ "name": "ХОБЛ",
+ "labs": [
+  {
+   "code": "EOS_PCT",
+   "dir": "up",
+   "w": 4
+  }
+ ],
+ "exam": [
+  {
+   "name": "Hronicheckiy kashel s mokrotou",
+   "w": 7,
+   "note": "osnovnoj simptom HOBL",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Odyshka pri fizicheskoj nagruzke mMRC 2 ili vyshe",
+   "w": 8,
+   "note": "progressirujushchaja odyshka harakterna dlya HOBL",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Ispolzovanie vspomogatelnyh dykhatelnyh mysht",
+   "w": 6,
+   "note": "pokaazatel tjazhesti obstrukcii",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Bochkoobraznaja grudnaia kletka",
+   "w": 5,
+   "note": "harakterno pri dlitelnoj emfizemye",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Cianoz gub i yazyka pri nagruzke",
+   "w": 5,
+   "note": "svidetelstvo o gipoksemii",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Pokhudenie i potera muskuljnoj massy",
+   "w": 4,
+   "note": "prognosticheskij priznak",
+   "examId": "gen_rr"
+  },
+  {
+   "name": "Oteki nizhnih koncnostej i nabuhshie shejnye veni",
+   "w": 3,
+   "note": "mojet ukazyvat na pravozheludochnuiu nedostatochnost",
+   "examId": "gen_rr"
+  }
+ ],
+ "instr": [
+  {
+   "name": "Spirometria s bronkholiticheskoj proboj FEV1FVC menshe 0.7",
+   "w": 9,
+   "note": "kljuchnoj diagnosticheskij kriterij HOBL"
+  },
+  {
+   "name": "Rentgenografija grudnoj kletki",
+   "w": 3,
+   "note": "iskljuchaet drugie patologi i mozhet pokazat priznaki emfizemyi"
+  },
+  {
+   "name": "EKG",
+   "w": 2,
+   "note": "vyjavlenie soputstvujushej serdcej patologie"
+  },
+  {
+   "name": "KT grudnoj kletki vklyuchaja nizkodozovuju",
+   "w": 2,
+   "note": "otsenka emfizemyi bronhoektazov i skrinning raka legkogo"
+  }
+ ],
+ "nolist": [
+  {
+   "name": "Alpha-1-antitrypsin",
+   "dir": "any",
+   "w": 2,
+   "why": "iskljuchenie nasledstvennogo deficita u pacientov molodogo vozrasta",
+   "code": "A1AT_LEVEL"
+  }
+ ],
+ "prior": 7
+}

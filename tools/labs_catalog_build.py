@@ -72,10 +72,10 @@ def main():
     for c, a in re.findall(r'^\s+(\w+): "([^"]+)",', at, re.M):
         if c in items: items[c]["article"] = a
     # разбор ИИ
-    signs_path = os.path.join(ROOT, "docs", "data", "signs.json")
-    signs = json.load(open(signs_path, encoding="utf-8"))
+    from signs_io import load_items, save_items
+    signs_items = load_items()
     mentions, where = collections.Counter(), collections.defaultdict(set)
-    for dx, v in signs["items"].items():
+    for dx, v in signs_items.items():
         for x in v.get("nolist", []):
             k = x["name"].strip().rstrip(".")[:120]; mentions[k] += 1; where[k].add(dx)
     src2code, not_lab, agg = {}, collections.Counter(), {}
@@ -145,12 +145,11 @@ def main():
         hit = [a for a, ks in arts.items() if keys & ks]
         if len(hit) == 1: it["article"] = hit[0]
     # нет в анкете → код справочника
-    for v in signs["items"].values():
+    for v in signs_items.values():
         for x in v.get("nolist", []):
             c = src2code.get(x["name"].strip().rstrip(".")[:120])
             if c: x["code"] = c
-    with open(signs_path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(signs, fh, ensure_ascii=False, indent=1); fh.write("\n")
+    save_items(signs_items)
     from lab_names import NAMES   # исправленные названия; старое — в синонимы
     for code, nm in NAMES.items():
         it = items.get(code)

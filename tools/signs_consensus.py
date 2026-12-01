@@ -7,16 +7,22 @@
 #   осмотр, исследования и «нет в анкете» — как были.
 # По умолчанию пишет кандидат в tools/out/signs_cmp/signs_candidate.json; --apply — в docs/data/signs.json.
 # Запуск:  python tools/signs_consensus.py [--apply]
-import argparse, json, os
+import argparse
+import json
+import os
+import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 CMP = os.path.join(ROOT, "tools", "out", "signs_cmp")
-SIGNS = os.path.join(ROOT, "docs", "data", "signs.json")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from signs_io import load_items, save_items  # noqa: E402
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
-    data = json.load(open(SIGNS, encoding="utf-8"))
+    items = load_items()
     auto = json.load(open(os.path.join(CMP, "auto.json"), encoding="utf-8"))
     review = json.load(open(os.path.join(CMP, "review.json"), encoding="utf-8"))
     cl = json.load(open(os.path.join(CMP, "claude_review.json"), encoding="utf-8"))
@@ -30,7 +36,7 @@ def main():
                 w = min(w, 3)
             soft.setdefault(r["dx"], {})[r["code"]] = {"code": r["code"], "dir": d, "w": w}
     before = after = changed = 0
-    for dx, it in data["items"].items():
+    for dx, it in items.items():
         before += len(it.get("labs", []))
         if dx not in auto:            # Яндекс не смог обработать — оставляем как было
             after += len(it.get("labs", []))
@@ -53,11 +59,16 @@ def main():
         it.pop("source", None)
         it.pop("checked", None)
         after += len(new)
-    path = SIGNS if a.apply else os.path.join(CMP, "signs_candidate.json")
-    with open(path, "w", encoding="utf-8", newline="\n") as fh:
-        json.dump(data, fh, ensure_ascii=False, indent=1); fh.write("\n")
-    zero = sum(1 for it in data["items"].values() if not it.get("labs"))
-    print(f"диагнозов {len(data['items'])}, изменено {changed}; признаков-анализов было {before}, стало {after}; без анализов {zero}; записано: {os.path.relpath(path, ROOT)}")
+    if a.apply:
+        save_items(items)
+        path = os.path.join(ROOT, "docs", "data", "signs.json")
+    else:
+        path = os.path.join(CMP, "signs_candidate.json")
+        data = {"format": "electrodoctor-signs", "version": 1, "items": dict(sorted(items.items()))}
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            json.dump(data, fh, ensure_ascii=False, indent=1); fh.write("\n")
+    zero = sum(1 for it in items.values() if not it.get("labs"))
+    print(f"диагнозов {len(items)}, изменено {changed}; признаков-анализов было {before}, стало {after}; без анализов {zero}; записано: {os.path.relpath(path, ROOT)}")
 
 
 if __name__ == "__main__":

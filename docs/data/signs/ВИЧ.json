@@ -1,0 +1,172 @@
+{
+ "format": "electrodoctor-signs-one",
+ "name": "ВИЧ",
+ "labs": [
+  {
+   "code": "LYMPH_PCT",
+   "dir": "down",
+   "w": 7
+  },
+  {
+   "code": "ESR",
+   "dir": "up",
+   "w": 4
+  }
+ ],
+ "exam": [
+  {
+   "name": "Generalized lymphadenopathy",
+   "w": 9,
+   "note": "часто при острой и хронической ВИЧ",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Oral thrush (candidiasis)",
+   "w": 8,
+   "note": "молочница в полости рта",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Kaposi sarcoma lesions",
+   "w": 9,
+   "note": "фиолетовые пятна на коже/слизистых",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Seborrheic dermatitis",
+   "w": 5,
+   "note": "кожное проявление у ВИЧ‑инфицированных",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Unexplained weight loss",
+   "w": 7,
+   "note": "незначительная потеря веса без причины",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Fever / night sweats",
+   "w": 6,
+   "note": "повторяющаяся лихорадка и потливость",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Chronic diarrhea",
+   "w": 6,
+   "note": "длительная диарея без очевидной причины",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Persistent rash",
+   "w": 5,
+   "note": "сыпь в первые недели после заражения",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Neurologic signs (headache, confusion)",
+   "w": 5,
+   "note": "могут указывать на оппортунистические инфекции ЦМВ, токсоплазмоз",
+   "examId": "other_exam"
+  },
+  {
+   "name": "Oral hairy leukoplakia",
+   "w": 7,
+   "note": "белые пятна на языке, характерные для ВИЧ",
+   "examId": "other_exam"
+  }
+ ],
+ "instr": [
+  {
+   "name": "Chest X-ray",
+   "w": 8,
+   "note": "для выявления пневмоцистной пневмонии и других легочных поражений"
+  },
+  {
+   "name": "High-resolution CT chest",
+   "w": 7,
+   "note": "детальная оценка легочной ткани при подозрении на PCP"
+  },
+  {
+   "name": "MRI brain",
+   "w": 7,
+   "note": "для диагностики токсоплазмоза, ЦМВ-менингита и других ОИ"
+  },
+  {
+   "name": "Abdominal ultrasound",
+   "w": 4,
+   "note": "оценка печени, селезёнки и лимфаденопатии"
+  },
+  {
+   "name": "Colonoscopy",
+   "w": 3,
+   "note": "скрининг колоректального рака и поражений при ВИЧ"
+  },
+  {
+   "name": "Ophthalmoscopy",
+   "w": 8,
+   "note": "для выявления ЦМВ-ретинита"
+  },
+  {
+   "name": "Chest CT with contrast",
+   "w": 6,
+   "note": "для уточнения лимфоузлов и опухолей"
+  },
+  {
+   "name": "Pulmonary function tests",
+   "w": 3,
+   "note": "оценка легочной функции при хронической инфекции"
+  }
+ ],
+ "nolist": [
+  {
+   "name": "CD4 count",
+   "dir": "down",
+   "w": 9,
+   "why": "ключевой показатель иммунного статуса при ВИЧ",
+   "code": "CD4_COUNT"
+  },
+  {
+   "name": "HIV RNA viral load",
+   "dir": "up",
+   "w": 9,
+   "why": "определяет уровень вируса и эффективность терапии",
+   "code": "HIV_RNA_VL"
+  },
+  {
+   "name": "HIV 4th generation antigen/antibody test",
+   "dir": "up",
+   "w": 9,
+   "why": "скрининговый тест, подтверждающий инфекцию",
+   "code": "HIV_4TH_GEN"
+  },
+  {
+   "name": "HLA-B*5701",
+   "dir": "any",
+   "w": 2,
+   "why": "определяет риск гиперчувствительности к абакавиру",
+   "code": "HLA_B5701"
+  },
+  {
+   "name": "Cryptococcal antigen",
+   "dir": "up",
+   "w": 7,
+   "why": "показатель оппортунистической инфекции при низком CD4",
+   "code": "CRYPTOC_OCC_ANTIGEN"
+  },
+  {
+   "name": "Toxoplasma IgG antibodies",
+   "dir": "up",
+   "w": 6,
+   "why": "индикатор риска реактивации при ВИЧ",
+   "code": "TOXO_IGG"
+  },
+  {
+   "name": "Genotype resistance test",
+   "dir": "any",
+   "w": 8,
+   "why": "определяет наличие резистентных мутаций перед началом АРТ",
+   "code": "HIV_RESISTANCE_GENOTYPE"
+  }
+ ],
+ "prior": 0
+}

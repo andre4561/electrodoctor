@@ -13,8 +13,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SIGNS = ROOT / "docs" / "data" / "signs.json"
 OUT = ROOT / "tools" / "out" / "exam_link_audit.json"
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+from signs_io import load_items, save_items  # noqa: E402
 
 COMP = {
   "comp_general", "comp_lifestyle", "comp_resp", "comp_cardio", "comp_abd",
@@ -153,8 +155,7 @@ def main() -> None:
   ap.add_argument("--apply", action="store_true")
   args = ap.parse_args()
 
-  data = json.loads(SIGNS.read_text(encoding="utf-8"))
-  items = data["items"]
+  items = load_items()
 
   by_reason: Counter[str] = Counter()
   by_pair: Counter[tuple[str, str]] = Counter()
@@ -189,7 +190,7 @@ def main() -> None:
   OUT.parent.mkdir(parents=True, exist_ok=True)
   OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
   if args.apply:
-    SIGNS.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save_items(items)
 
   print(f"scanned={scanned} would_fix={sum(by_pair.values())} changed={changed if args.apply else 0}")
   print("by_reason:", dict(by_reason))

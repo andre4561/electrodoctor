@@ -13,8 +13,10 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SIGNS = ROOT / "docs" / "data" / "signs.json"
 OUT = ROOT / "tools" / "out" / "exam_split_mixed.json"
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+from signs_io import load_items, save_items  # noqa: E402
 
 # порядок: осмотр раньше жалоб при пересечении
 FRAG_RULES: list[tuple[re.Pattern[str], str]] = []
@@ -139,8 +141,7 @@ def main() -> None:
   ap.add_argument("--apply", action="store_true")
   args = ap.parse_args()
 
-  data = json.loads(SIGNS.read_text(encoding="utf-8"))
-  items = data["items"]
+  items = load_items()
 
   examples = []
   dx_touched = 0
@@ -216,7 +217,7 @@ def main() -> None:
   OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
   if args.apply:
-    SIGNS.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    save_items(items)
 
   print(f"диагнозов затронуто: {dx_touched}")
   print(f"смешанных строк разнесено: {rows_in} → {rows_out} (прирост {rows_out - rows_in})")

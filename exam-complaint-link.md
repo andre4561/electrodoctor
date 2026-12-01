@@ -53,7 +53,7 @@ python tools/exam_complaint_link_batch.py dump-batch N --progress PATH.json
 
 ```bash
 python tools/audit_exam_links.py           # отчёт → tools/out/exam_link_audit.json
-python tools/audit_exam_links.py --apply   # правка docs/data/signs.json
+python tools/audit_exam_links.py --apply   # правка docs/data/signs/ + сборка
 ```
 
 Скрипт **консервативный**: смешанные строки («желтуха + асцит»), отрицания («отсутствие…»), лихорадку на `params_bp` не трогает. Остальное — глазами или допиской правил.
@@ -62,8 +62,11 @@ python tools/audit_exam_links.py --apply   # правка docs/data/signs.json
 
 ```bash
 python tools/split_mixed_exam.py           # отчёт → tools/out/exam_split_mixed.json
-python tools/split_mixed_exam.py --apply   # правка signs.json
+python tools/split_mixed_exam.py --apply   # правка docs/data/signs/ + сборка
 ```
+
+Исходники признаков — `docs/data/signs/<диагноз>.json`; после ручных правок файлов:
+`python tools/signs_build.py`.
 
 Куски на один и тот же слайдер («тошнота и рвота» → оба `comp_abd`) не трогает.
 
