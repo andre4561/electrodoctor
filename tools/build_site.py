@@ -18,6 +18,8 @@ from pathlib import Path
 
 import markdown
 
+import article_seo
+
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = ROOT / "tools" / "out" / "site"
@@ -34,27 +36,28 @@ FM = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n", re.S)
 def front_matter(text: str):
     m = FM.match(text)
     if not m:
-        return {}, text
+        return {}, "", text
     meta = {}
     for line in m.group(1).splitlines():
         mm = re.match(r"^([^\s:][^:]*):\s*(.*)$", line)
         if mm:
             meta[mm.group(1).strip()] = mm.group(2).strip().strip('"')
-    return meta, text[m.end():]
+    return meta, m.group(1), text[m.end():]
 
 
 def render_md(path: Path) -> bytes:
-    meta, body = front_matter(path.read_text(encoding="utf-8"))
+    meta, fm_block, body = front_matter(path.read_text(encoding="utf-8"))
     content = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     title = meta.get("title") or meta.get("Title") or path.stem
     exam = (meta.get("exam") or "").strip()
     exam_meta = f'\n<meta name="ed-exam" content="{html.escape(exam, quote=True)}">' if exam else ""
+    seo_meta = article_seo.head_tags(meta, fm_block, body, title)
     page = f"""<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{html.escape(title)}</title>{exam_meta}
+<title>{html.escape(title)}</title>{exam_meta}{seo_meta}
 <script src="/assets/theme.js"></script>
 <script src="/assets/locale.js"></script>
 <link rel="stylesheet" href="/assets/articles.css" id="ed-articles-css-link">

@@ -209,17 +209,51 @@ export function sectionsShortHtml(name: string, item: DxItem): string {
   }).join("")}</span>`;
 }
 
+/** Индекс код анализа → диагнозы (один проход по признакам; для цифр в «Нормы и веса»). */
+let labDxIndex: Map<string, { file: string; title: string; section: string }[]> | null = null;
+
+export function invalidateLabDxIndex(): void {
+  labDxIndex = null;
+}
+
+function buildLabDxIndex(): Map<string, { file: string; title: string; section: string }[]> {
+  const map = new Map<string, { file: string; title: string; section: string }[]>();
+  if (!data) return map;
+  const own = signsOwn();
+  for (const [file, item] of Object.entries(itemsAll())) {
+    const s = own[file] || Sg.FILE_SIGNS[file];
+    if (!s) continue;
+    const section = sectionsOf(file, item)[0] || "";
+    const title = item.title;
+    const seen = new Set<string>();
+    for (const l of Sg.labSigns(s)) {
+      const code = l.code;
+      if (!code || seen.has(code)) continue;
+      seen.add(code);
+      let arr = map.get(code);
+      if (!arr) { arr = []; map.set(code, arr); }
+      arr.push({ file, title, section });
+    }
+  }
+  for (const arr of map.values()) arr.sort((a, b) => a.title.localeCompare(b.title, "ru"));
+  return map;
+}
+
+function labDxIndexReady(): Map<string, { file: string; title: string; section: string }[]> {
+  if (!labDxIndex) labDxIndex = buildLabDxIndex();
+  return labDxIndex;
+}
+
 /** Диагнозы, в признаках которых есть анализ с этим кодом (файл статьи → заголовок → раздел). */
 export function diagnosesUsingLab(code: string): { file: string; title: string; section: string }[] {
   if (!data || !code) return [];
-  const own = signsOwn();
-  const out: { file: string; title: string; section: string }[] = [];
-  for (const [file, item] of Object.entries(itemsAll())) {
-    const s = own[file] || Sg.FILE_SIGNS[file];
-    if (!s || !Sg.labSigns(s).some(l => l.code === code)) continue;
-    out.push({ file, title: item.title, section: sectionsOf(file, item)[0] || "" });
-  }
-  return out.sort((a, b) => a.title.localeCompare(b.title, "ru"));
+  return labDxIndexReady().get(code) || [];
+}
+
+/** Сколько диагнозов используют код (O(1) после построения индекса). */
+export function diagnosesUsingLabCount(code: string): number {
+  if (!data || !code) return 0;
+  return labDxIndexReady().get(code)?.length || 0;
 }
 
 // Настройки → Диагнозы: карточки разделов; #/settings/diagnoses/<раздел> — список;
@@ -546,6 +580,7 @@ function putOwn(name: string, s: Sg.Signs | null): void {
   const st = Settings.load(); const own = { ...(st.signs || {}) };
   if (s) own[name] = s; else delete own[name];
   st.signs = own; Settings.save(st);
+  invalidateLabDxIndex();
 }
 // Анализы для выбора — числовые поля вкладки «Анализы», по группам
 const LAB_GROUPS = (() => {
@@ -1186,6 +1221,7 @@ function openAddDxDialog(): void {
     signs[key] = { labs: [] };
     st.signs = signs;
     Settings.save(st);
+    invalidateLabDxIndex();
     close();
     location.hash = `#/settings/diagnoses/${encodeURIComponent(picked[0])}/${encodeURIComponent(key)}`;
   });

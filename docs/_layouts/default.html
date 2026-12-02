@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }}{% else %}Электродоктор{% endif %}</title>
 {% if page.exam %}<meta name="ed-exam" content="{{ page.exam }}">{% endif %}
+{% if page.description %}
+<meta name="description" content="{{ page.description | escape }}">
+{% else %}
+<meta name="description" content="{{ content | strip_html | strip_newlines | truncate: 160 | escape }}">
+{% endif %}
+{% if page.keywords %}
+<meta name="keywords" content="{{ page.keywords | escape }}">
+{% elsif page.tags %}
+<meta name="keywords" content="{{ page.tags | slice: 0, 3 | join: ', ' | escape }}">
+{% endif %}
 <script src="{{ '/assets/theme.js' | relative_url }}"></script>
 <script src="{{ '/assets/locale.js' | relative_url }}"></script>
 <link rel="stylesheet" href="{{ '/assets/articles.css' | relative_url }}" id="ed-articles-css-link">

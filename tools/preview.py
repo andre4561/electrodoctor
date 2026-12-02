@@ -15,6 +15,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import markdown
 
+import article_seo
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "docs"))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
@@ -24,22 +26,23 @@ PASS_HEADERS = {"authorization", "content-type", "openai-project", "x-folder-id"
 def front_matter(text):
     m = re.match(r"﻿?---\r?\n(.*?)\r?\n---\r?\n", text, re.S)
     if not m:
-        return {}, text
+        return {}, "", text
     meta = {}
     for line in m.group(1).splitlines():
         mm = re.match(r"^([^\s:][^:]*):\s*(.*)$", line)
         if mm:
             meta[mm.group(1).strip()] = mm.group(2).strip().strip('"')
-    return meta, text[m.end():]
+    return meta, m.group(1), text[m.end():]
 
 def render(path):
-    meta, body = front_matter(open(path, encoding="utf-8").read())
+    meta, fm_block, body = front_matter(open(path, encoding="utf-8").read())
     content = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     title = meta.get("title") or meta.get("Title") or os.path.splitext(os.path.basename(path))[0]
     exam = (meta.get("exam") or "").strip()
     exam_meta = f'\n<meta name="ed-exam" content="{html.escape(exam, quote=True)}">' if exam else ""
+    seo_meta = article_seo.head_tags(meta, fm_block, body, title)
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>{exam_meta}
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>{exam_meta}{seo_meta}
 <script src="/assets/theme.js"></script>
 <script src="/assets/locale.js"></script>
 <link rel="stylesheet" href="/assets/articles.css" id="ed-articles-css-link">

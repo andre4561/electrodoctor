@@ -1942,6 +1942,14 @@ function weightKindLabel(code: string): string {
       : I18n.t("set.weights.kind.norm", "норма");
 }
 
+function weightSearchKey(f: WeightField): string {
+  return ((Labs.LABS[f.code]?.aliases || []).join(" ") + " " + f.label + " " + f.code).toLowerCase();
+}
+
+/** Признаки для цифр «в диагнозах» уже загружены и проиндексированы. */
+let weightsDxReady = false;
+let weightsDxLoading: Promise<void> | null = null;
+
 function weightRowHtml(f: WeightField): string {
   const own = load().norms || {}, curves = load().curves || {};
   const kind = valueKindOf(f.code);
@@ -1951,11 +1959,8 @@ function weightRowHtml(f: WeightField): string {
     ? `<a class="lab-name-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.weights.article", "статья об анализе"))}"><b>${esc(f.label)}</b></a>`
     : `<b>${esc(f.label)}</b>`;
   const unit = f.unit ? `<span class="lab-unit">${esc(f.unit)}</span>` : "";
-  const dxN = Dx.diagnosesUsingLab(f.code).length;
-  const refsBtn = dxN
-    ? `<button type="button" class="lab-refs" data-refs="${esc(f.code)}" title="${esc(I18n.t("set.weights.refs_tip", "в скольких диагнозах используется"))}">${dxN}</button>`
-    : `<span class="lab-refs zero" title="${esc(I18n.t("set.weights.refs0", "нет в признаках диагнозов"))}">0</span>`;
-  const search = ((Labs.LABS[f.code]?.aliases || []).join(" ") + " " + f.label + " " + f.code).toLowerCase();
+  const refsBtn = weightRefsHtml(f.code);
+  const search = weightSearchKey(f);
   let mid: string;
   if (kind !== "norm" || !n) {
     mid = `<span class="muted">${esc(weightKindLabel(f.code))}</span>`;
@@ -2114,15 +2119,11 @@ function drawWeightsSection(main: HTMLElement, sec: SetLabs.LabSec, focusCode = 
   };
   bindWeightsTable(main, fields, undefined, true);
   main.querySelector<HTMLInputElement>("#wq")?.addEventListener("input", applyFilter);
-  main.querySelectorAll<HTMLButtonElement>("[data-refs]").forEach(b => {
-    b.onclick = ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      const code = b.dataset.refs!;
-      const f = fields.find(x => x.code === code);
-      openDxRefsPopup(code, (f && f.label) || code);
-    };
-  });
+  bindWeightRefButtons(main, fields);
+  // Цифры «в диагнозах» — в фоне; без полной перерисовки (не сбиваем открытый редактор кривой).
+  if (!weightsDxReady) {
+    ensureWeightsDx().then(() => refreshWeightRefBadges(main, fields));
+  }
   // переход из кабинета: #/settings/weights/<раздел>/<КОД> — прокрутить к строке, подсветить и открыть редактор
   if (focusCode) {
     const tr = main.querySelector<HTMLTableRowElement>(`tr[data-w="${CSS.escape(focusCode)}"]`);
@@ -2142,7 +2143,57 @@ function drawWeightsSection(main: HTMLElement, sec: SetLabs.LabSec, focusCode = 
   }
 }
 
-let weightsDxReady = false;
+/** Признаки/разделы для цифр «в диагнозах» — в фоне, UI Норм не блокируем. */
+function ensureWeightsDx(): Promise<void> {
+  if (weightsDxReady) return Promise.resolve();
+  if (weightsDxLoading) return weightsDxLoading;
+  weightsDxLoading = Promise.all([Sg.loadSigns(), Dx.loadDiagnoses()])
+    .then(() => {
+      Dx.invalidateLabDxIndex();
+      weightsDxReady = true;
+      weightsDxLoading = null;
+    })
+    .catch(() => { weightsDxLoading = null; });
+  return weightsDxLoading;
+}
+
+function weightRefsHtml(code: string): string {
+  if (!weightsDxReady) {
+    return `<span class="lab-refs muted" title="${esc(I18n.t("set.weights.refs_loading", "считаю по признакам…"))}">…</span>`;
+  }
+  const dxN = Dx.diagnosesUsingLabCount(code);
+  return dxN
+    ? `<button type="button" class="lab-refs" data-refs="${esc(code)}" title="${esc(I18n.t("set.weights.refs_tip", "в скольких диагнозах используется"))}">${dxN}</button>`
+    : `<span class="lab-refs zero" title="${esc(I18n.t("set.weights.refs0", "нет в признаках диагнозов"))}">0</span>`;
+}
+
+function bindWeightRefButtons(main: HTMLElement, fields: WeightField[]): void {
+  main.querySelectorAll<HTMLButtonElement>("[data-refs]").forEach(b => {
+    b.onclick = ev => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const code = b.dataset.refs!;
+      const f = fields.find(x => x.code === code);
+      const open = () => openDxRefsPopup(code, (f && f.label) || code);
+      if (weightsDxReady) open();
+      else ensureWeightsDx().then(open);
+    };
+  });
+}
+
+/** Подставить цифры диагнозов в уже нарисованную таблицу (после фоновой загрузки signs). */
+function refreshWeightRefBadges(main: HTMLElement, fields: WeightField[]): void {
+  if (!weightsDxReady) return;
+  main.querySelectorAll<HTMLElement>("tr[data-w]").forEach(tr => {
+    const code = tr.dataset.w || "";
+    const name = tr.querySelector(".lab-name");
+    if (!code || !name) return;
+    const old = name.querySelector(".lab-refs");
+    if (!old) return;
+    old.outerHTML = weightRefsHtml(code);
+  });
+  bindWeightRefButtons(main, fields);
+}
 
 function drawWeights(main: HTMLElement): void {
   if (!Object.keys(Labs.LABS).length) {
@@ -2151,17 +2202,13 @@ function drawWeights(main: HTMLElement): void {
     return;
   }
   Labs.applyOwn(load().labs as Record<string, Labs.Lab> | undefined);
-  if (!weightsDxReady) {
-    main.innerHTML = `<p class="muted">${esc(I18n.t("set.weights.loading_signs", "Загружаю признаки диагнозов…"))}</p>`;
-    Promise.all([Sg.loadSigns(), Dx.loadDiagnoses()]).then(() => { weightsDxReady = true; drawWeights(main); });
-    return;
-  }
   const parts = location.hash.replace(/^#\/?/, "").split("/");
   const sub = decodeURIComponent(parts[2] || "");
   const focusCode = decodeURIComponent(parts[3] || "");
   const sec = SetLabs.SECS.find(s => s.id === sub);
   if (sec) { drawWeightsSection(main, sec, focusCode); return; }
 
+  // Главный экран: только карточки разделов. Таблицу поиска строим по запросу, signs — в фоне.
   const all = weightFields();
   const counts = SetLabs.SECS.map(s => ({ s, n: weightFieldsIn(s).length }));
   const totalLabel = I18n.t("set.weights.count", "{n} {word}", { n: all.length, word: pluralPok(all.length) });
@@ -2185,25 +2232,26 @@ function drawWeights(main: HTMLElement): void {
     <div class="card tblwrap w-card" id="wsearchhits" hidden>
       <table class="w-table">
         <thead><tr><th>${esc(I18n.t("set.weights.col.marker", "Показатель"))}</th><th>${esc(I18n.t("set.weights.col.norm", "Норма / тип"))}</th><th></th></tr></thead>
-        <tbody>${all.map(weightRowHtml).join("")}</tbody>
+        <tbody id="wsearchbody"></tbody>
       </table>
       <p class="muted empty" id="wempty" hidden>${esc(I18n.t("set.weights.none_found", "Ничего не найдено"))}</p>
     </div>`;
   bindWeightsFiles(main);
-  bindWeightsTable(main, all, undefined, true);
-  main.querySelectorAll<HTMLButtonElement>("[data-refs]").forEach(b => {
-    b.onclick = ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      const code = b.dataset.refs!;
-      const f = all.find(x => x.code === code);
-      openDxRefsPopup(code, (f && f.label) || code);
-    };
-  });
   const grid = main.querySelector<HTMLElement>("#wgrid");
   const hits = main.querySelector<HTMLElement>("#wsearchhits");
+  const body = main.querySelector<HTMLElement>("#wsearchbody");
   const empty = main.querySelector<HTMLElement>("#wempty");
   const wc = main.querySelector("#wcount");
+  let painted: WeightField[] = [];
+  const paintHits = (list: WeightField[]) => {
+    painted = list;
+    if (body) body.innerHTML = list.map(weightRowHtml).join("");
+    bindWeightsTable(main, list, undefined, true);
+    bindWeightRefButtons(main, list);
+  };
+  ensureWeightsDx().then(() => {
+    if (painted.length) refreshWeightRefBadges(main, painted);
+  });
   const applySearch = () => {
     const s = (main.querySelector<HTMLInputElement>("#wq")?.value || "").trim().toLowerCase();
     const searching = !!s;
@@ -2211,18 +2259,16 @@ function drawWeights(main: HTMLElement): void {
     if (hits) hits.hidden = !searching;
     if (!searching) {
       if (wc) wc.textContent = totalLabel;
+      if (body) body.innerHTML = "";
+      painted = [];
       return;
     }
-    let n = 0;
-    main.querySelectorAll<HTMLElement>("tr[data-w]").forEach(tr => {
-      const ok = (tr.dataset.k || "").includes(s);
-      tr.hidden = !ok;
-      if (ok) n++;
-    });
-    if (empty) empty.hidden = n > 0;
+    const list = all.filter(f => weightSearchKey(f).includes(s));
+    paintHits(list);
+    if (empty) empty.hidden = list.length > 0;
     if (wc) {
       wc.textContent = I18n.t("set.weights.count_of", "{n} {word} из {total}", {
-        n, word: pluralPok(n), total: all.length,
+        n: list.length, word: pluralPok(list.length), total: all.length,
       });
     }
   };

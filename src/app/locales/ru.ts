@@ -230,6 +230,7 @@ export const ru: Record<string, string> = {
   "set.weights.err.code_exists": "Код {code} уже есть в справочнике.",
   "set.weights.loading_labs": "Загружаю каталог анализов…",
   "set.weights.loading_signs": "Загружаю признаки диагнозов…",
+  "set.weights.refs_loading": "считаю по признакам…",
   "set.weights.back": "← Все разделы",
   "set.weights.add": "+ Добавить анализ",
   "set.weights.search_ph": "Поиск по названию, коду, синониму",
