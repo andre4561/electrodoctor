@@ -32,7 +32,6 @@ export const en = {
     "set.tab.storage": "Storage",
     "set.tab.misc": "Other",
     "home.title": "Electrodoctor",
-    "home.lead": "Path to health",
     "home.enter": "Enter",
     "home.note": "Research project, not a medical device. Not for self-diagnosis.",
     "home.github": "GitHub repository",

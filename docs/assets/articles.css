@@ -32,6 +32,17 @@ body {
 a { color: #0366d6; }
 h1, h2 { border-bottom: 1px solid #eaecef; padding-bottom: .3em; }
 h1 { font-size: 2em; margin: .67em 0; }
+/* Стрелка со статьи диагноза → слайдер в Настройки → Диагнозы */
+.dx-settings-link {
+  display: inline-block;
+  margin-left: .15em;
+  font-weight: 400;
+  font-size: .7em;
+  vertical-align: .15em;
+  text-decoration: none;
+  line-height: 1;
+}
+.dx-settings-link:hover { text-decoration: none; opacity: .85; }
 h2 { font-size: 1.5em; margin: 1.2em 0 .6em; }
 h3 { font-size: 1.2em; margin: 1em 0 .5em; }
 p, ul, ol { margin: 0 0 1em; }

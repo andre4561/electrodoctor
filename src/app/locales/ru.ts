@@ -36,7 +36,6 @@ export const ru: Record<string, string> = {
   "set.tab.misc": "Прочее",
 
   "home.title": "Электродоктор",
-  "home.lead": "Путь к здоровью",
   "home.enter": "Вход",
   "home.note": "Исследовательский проект, не медицинское изделие. Не для самодиагностики.",
   "home.github": "Репозиторий на GitHub",

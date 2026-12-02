@@ -27,7 +27,6 @@
       "nav.help_aria": "Помощь",
       "nav.sections": "Разделы сайта",
       "home.title": "Электродоктор",
-      "home.lead": "Путь к здоровью",
       "home.enter": "Вход",
       "home.note": "Исследовательский проект, не медицинское изделие. Не для самодиагностики.",
       "home.github": "Репозиторий на GitHub",
@@ -58,7 +57,9 @@
       "articles.sec.practices": "Философия",
       "articles.sec.practices.desc": "Дыхание, питание, энергия",
       "articles.sec.education": "Образование",
-      "articles.sec.education.desc": "Обзоры групп заболеваний"
+      "articles.sec.education.desc": "Обзоры групп заболеваний",
+      "articles.dx_settings": "признаки в настройках",
+      "articles.exam_settings": "осмотр в настройках"
     },
     en: {
       "nav.brand": "Electrodoctor",
@@ -77,7 +78,6 @@
       "nav.help_aria": "Help",
       "nav.sections": "Site sections",
       "home.title": "Electrodoctor",
-      "home.lead": "Path to health",
       "home.enter": "Enter",
       "home.note": "Research project, not a medical device. Not for self-diagnosis.",
       "home.github": "GitHub repository",

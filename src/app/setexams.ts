@@ -753,10 +753,19 @@ export function draw(main: HTMLElement): void {
   const parts = location.hash.replace(/^#\/?/, "").split("/");
   const sub = decodeURIComponent(parts[2] || "");
   const focusId = decodeURIComponent(parts[3] || "");
-  const group = Exams.GROUPS.find(g => g.id === sub);
+  // `#/settings/exam/<группа>/<id>` или коротко `#/settings/exam/<id пункта>` (со статьи осмотра)
+  let group = Exams.GROUPS.find(g => g.id === sub);
+  let openId = focusId;
+  if (!group && sub) {
+    const it = Exams.get(sub);
+    if (it) {
+      group = Exams.groupOf(it.group);
+      openId = it.id;
+    }
+  }
 
   const paint = () => {
-    if (group) return drawGroup(main, group, focusId || undefined);
+    if (group) return drawGroup(main, group, openId || undefined);
     const total = Exams.all().length;
     main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.exam", "Осмотр"))}</h2><span class="muted">${esc(I18n.t("set.exam.count", "{n} {word} в {groups} группах", { n: total, word: plural(total), groups: Exams.GROUPS.length }))}</span></div>
     <div class="dx-grid">${Exams.GROUPS.map(g => {
