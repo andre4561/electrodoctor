@@ -188,6 +188,7 @@ const ICON_SLIDERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidde
 const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
 const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
 const ICON_TRASH = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
+const ICON_PLUS = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>`;
 function renderNav() {
     const h = location.hash || "";
     const n = (href, label, on, opts) => {
@@ -389,18 +390,16 @@ function openOverlayDialog(title, bodyHtml, dlgClass = "") {
     const x = ov.querySelector("[data-close]");
     x.addEventListener("click", close);
     x.focus();
+    return { ov, close };
 }
 function openDxNote() {
-    openOverlayDialog(I18n.t("dx.about_title", "О расчёте"), `<p class="dxt-note">${I18n.t("dx.note.body", "Это подсказка расчёта по анализам, а не диагноз. Сверху — самые вероятные. Учитываются только анализы; осмотр, жалобы и исследования пока не входят в расчёт. Признаки диагнозов — черновик ИИ, их можно поправить в <a href=\"#/settings/diagnoses\">Настройки → Диагнозы</a>.")}</p>`, "dxt-note-dlg");
+    openOverlayDialog(I18n.t("dx.about_title", "О расчёте"), `<p class="dxt-note">${I18n.t("dx.note.body", "Это подсказка расчёта, а не диагноз. У каждого диагноза две независимые цифры: по анализам и по осмотру/жалобам (без слияния в один %). Инструментальные исследования в расчёт пока не входят. Признаки — черновик ИИ; смотреть и править через JSON — в <a href=\"#/settings/diagnoses\">Настройки → Диагнозы</a>.")}</p>`, "dxt-note-dlg");
 }
 /** Короткий текст для подсказки при наведении (~2 строки). Полный — по клику. */
 function bindDxNote(box) {
     box.querySelector(".dxt-info")?.addEventListener("click", openDxNote);
 }
 let dxSort = "p";
-const sortDx = (list) => [...list].sort(dxSort === "lift"
-    ? (a, b) => (b.score.p - b.prior) - (a.score.p - a.prior) || b.score.p - a.score.p
-    : (a, b) => b.score.p - a.score.p || (b.score.p - b.prior) - (a.score.p - a.prior));
 const dxSortUi = () => `<span class="seg dxt-sort" role="group" aria-label="${esc(I18n.t("dx.sort.aria", "Сортировка"))}">
   <button type="button" data-dx-sort="p"${dxSort === "p" ? ' class="on"' : ""} title="${esc(I18n.t("dx.sort.by_pct_title", "по убыванию вероятности"))}">${esc(I18n.t("dx.sort.by_pct", "По %"))}</button>
   <button type="button" data-dx-sort="lift"${dxSort === "lift" ? ' class="on"' : ""} title="${esc(I18n.t("dx.sort.by_lift_title", "насколько анализы подняли вероятность над распространённостью"))}">${esc(I18n.t("dx.sort.by_lift", "По приросту"))}</button>
@@ -423,41 +422,104 @@ const dxMethodUi = () => {
     <button type="button" data-dx-method="dev"${m === "dev" ? ' class="on"' : ""} title="${esc(I18n.t("dx.method.dev_tip", "по проценту отклонения от нормы; лёгкие отклонения уже дают силу"))}">${esc(I18n.t("dx.method.dev", "% отклонения"))}</button>
   </span>`;
 };
-function switchDxLab(c, setId) {
-    if (setId === (c.labSel || ""))
+function labDateIso(c) {
+    return selSet(c)?.date || c.labMeta?.date || "";
+}
+/** Уникальные даты визитов: анализы и/или осмотр, по возрастанию. */
+function dxVisitDates(c) {
+    const set = new Set();
+    for (const s of c.labs || [])
+        if (s.date)
+            set.add(s.date);
+    for (const d of examDates(c))
+        set.add(d);
+    return [...set].sort();
+}
+function dxMarksOnDate(c, date) {
+    return {
+        labs: (c.labs || []).some(s => s.date === date),
+        exam: examDates(c).includes(date),
+    };
+}
+function dxMarksHtml(labs, exam) {
+    const parts = [];
+    if (exam)
+        parts.push(`<span class="dxt-mark" title="${esc(I18n.t("dx.src.mark_exam_tip", "осмотр"))}">${esc(I18n.t("dx.src.mark_exam", "О"))}</span>`);
+    if (labs)
+        parts.push(`<span class="dxt-mark" title="${esc(I18n.t("dx.src.mark_labs_tip", "анализы"))}">${esc(I18n.t("dx.src.mark_labs", "А"))}</span>`);
+    return parts.length ? `<span class="dxt-marks">${parts.join("")}</span>` : "";
+}
+function switchDxVisit(c, date) {
+    if (!date)
         return;
-    if (labDirty(c) && !confirm(I18n.t("labs.confirm_switch_date", "Анализы не сохранены. Переключить дату без сохранения? Несохранённые изменения пропадут.")))
+    const labsOn = sortedSets(c).filter(s => s.date === date);
+    const hasExam = examDates(c).includes(date);
+    const targetLab = labsOn.length ? labsOn[labsOn.length - 1] : null;
+    const labNeed = !!(targetLab && targetLab.id !== (c.labSel || ""));
+    const examNeed = hasExam && date !== (c.examSel || "");
+    if (!labNeed && !examNeed)
         return;
-    const s = (c.labs || []).find(x => x.id === setId);
-    if (!s)
-        return;
-    loadBuf(c, s.values);
-    c.labSel = s.id;
-    c.labMeta = { date: s.date, ...(s.time ? { time: s.time } : {}) };
+    if (labNeed) {
+        if (labDirty(c) && !confirm(I18n.t("labs.confirm_switch_date", "Анализы не сохранены. Переключить дату без сохранения? Несохранённые изменения пропадут.")))
+            return;
+        loadBuf(c, targetLab.values);
+        c.labSel = targetLab.id;
+        c.labMeta = { date: targetLab.date, ...(targetLab.time ? { time: targetLab.time } : {}) };
+    }
+    if (examNeed) {
+        c.examSel = date;
+        c.examMeta = { date };
+    }
     putClient(c);
     drawDxTab(c, "");
 }
 function dxSrcHtml(c) {
-    const sets = sortedSets(c), sel = selSet(c);
+    ensureExamSel(c);
+    const dates = dxVisitDates(c);
     const filled = labFieldsOf(c).filter(f => (f.type === "number" || f.type === "select") && isFilled(f, c.values[f.code])).length;
-    if (!sets.length)
-        return filled ? `<span class="muted dxt-src">${esc(I18n.t("dx.src.unsaved_blank", "по новому, ещё не сохранённому бланку анализов"))}</span>` : "";
-    const label = sel ? labDateLabel(c, sel) : I18n.t("dx.src.new_blank", "новому бланку");
-    const tip = sel
-        ? I18n.t("dx.src.tip_labs", "анализы от {date}{time}", { date: ruDate(sel.date), time: sel.time ? " " + sel.time : "" })
-        : I18n.t("dx.src.tip_open", "открытый бланк");
-    return `<span class="muted dxt-src">${esc(I18n.t("dx.src.prefix", "по анализам от"))}
-    <button type="button" class="dxt-date" id="dxdatebtn" aria-haspopup="listbox" aria-expanded="false" title="${esc(tip)}">${esc(label)} ▾</button>
-    <span class="dxt-date-menu" id="dxdatemenu" hidden role="listbox">${sets.map(s => `<button type="button" role="option" data-dx-lab="${esc(s.id)}"${s.id === c.labSel ? ' class="on" aria-selected="true"' : ""} title="${esc(I18n.t("dx.chip.metrics", "{n} показателей", { n: Object.keys(s.values).length }))}">${esc(labDateLabel(c, s))}${s.time ? " " + esc(s.time) : ""}</button>`).join("")}</span></span>`;
+    const ed = examDates(c).length ? examSelDate(c) : "";
+    const labD = labDateIso(c);
+    const selDate = (labD && dates.includes(labD)) ? labD : (ed && dates.includes(ed) ? ed : (dates[dates.length - 1] || ""));
+    const mis = !!(labD && ed && labD !== ed);
+    if (!dates.length) {
+        if (!filled)
+            return "";
+        return `<div class="dxt-srcs"><span class="muted dxt-src">${esc(I18n.t("dx.src.date", "Дата"))}: ${esc(I18n.t("dx.src.unsaved_blank", "по новому, ещё не сохранённому бланку анализов"))}</span></div>`;
+    }
+    const marks = dxMarksOnDate(c, selDate);
+    const tipParts = [];
+    if (marks.labs)
+        tipParts.push(I18n.t("dx.src.tip_labs", "анализы от {date}{time}", { date: ruDate(selDate), time: "" }));
+    if (marks.exam) {
+        const t = examTimeOnDate(c, selDate);
+        tipParts.push(I18n.t("dx.src.tip_exam", "осмотр от {date}{time}", { date: ruDate(selDate), time: t ? " " + t : "" }));
+    }
+    if (mis)
+        tipParts.push(I18n.t("dx.src.tip_mis", "сейчас даты анализов и осмотра разные — выберите одну в списке"));
+    const tip = tipParts.join(". ");
+    const menu = dates.map(d => {
+        const m = dxMarksOnDate(c, d);
+        const labsN = (c.labs || []).filter(s => s.date === d).length;
+        const title = [
+            m.labs ? I18n.t("dx.chip.metrics", "{n} показателей", { n: (c.labs || []).filter(s => s.date === d).reduce((n, s) => n + Object.keys(s.values).length, 0) }) + (labsN > 1 ? ` · ${labsN}` : "") : "",
+            m.exam ? I18n.t("dx.src.mark_exam_tip", "осмотр") : "",
+        ].filter(Boolean).join(" · ");
+        return `<button type="button" role="option" data-dx-date="${esc(d)}"${d === selDate ? ' class="on" aria-selected="true"' : ""}${title ? ` title="${esc(title)}"` : ""}><span class="dxt-opt-date">${esc(ruDateShort(d))}</span>${dxMarksHtml(m.labs, m.exam)}</button>`;
+    }).join("");
+    return `<div class="dxt-srcs"><span class="dxt-src${mis ? " dxt-src-mis" : ""}"><span class="muted">${esc(I18n.t("dx.src.date", "Дата"))}:</span>
+    <button type="button" class="dxt-date${mis ? " dxt-date-mis" : ""}" id="dxdatebtn" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(tip)}" title="${esc(tip)}">${esc(ruDateShort(selDate))} ▾</button>
+    <span class="dxt-date-menu" id="dxdatemenu" hidden role="listbox">${menu}</span></span></div>`;
 }
-function bindDxSrc(box, c) {
-    const btn = box.querySelector("#dxdatebtn");
-    const menu = box.querySelector("#dxdatemenu");
+function bindDxDateMenu(box, btnId, menuId, onPick, dataAttr) {
+    const btn = box.querySelector("#" + btnId);
+    const menu = box.querySelector("#" + menuId);
     if (!btn || !menu)
         return;
     const close = () => { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("click", onDoc); };
-    const onDoc = (e) => { if (!box.querySelector(".dxt-src")?.contains(e.target))
-        close(); };
+    const onDoc = (e) => {
+        if (!btn.contains(e.target) && !menu.contains(e.target))
+            close();
+    };
     btn.addEventListener("click", ev => {
         ev.stopPropagation();
         const open = menu.hidden;
@@ -469,12 +531,15 @@ function bindDxSrc(box, c) {
             document.removeEventListener("click", onDoc);
     });
     menu.addEventListener("click", ev => {
-        const b = ev.target.closest("[data-dx-lab]");
+        const b = ev.target.closest("[" + dataAttr + "]");
         if (!b)
             return;
         close();
-        switchDxLab(c, b.dataset.dxLab || "");
+        onPick(b.getAttribute(dataAttr) || "");
     });
+}
+function bindDxSrc(box, c) {
+    bindDxDateMenu(box, "dxdatebtn", "dxdatemenu", v => switchDxVisit(c, v), "data-dx-date");
 }
 function drawDxTab(c, err) {
     const box = document.getElementById("dxtab");
@@ -486,6 +551,9 @@ function drawDxTab(c, err) {
     }
     const values = c.values;
     const filled = labFieldsOf(c).filter(f => (f.type === "number" || f.type === "select") && isFilled(f, c.values[f.code])).length;
+    ensureExamSel(c);
+    const examFillsSel = examFillsOnDate(c, examSelDate(c));
+    const hasExamFill = (c.examFills || []).some(f => Object.keys(f.values || {}).length > 0);
     const src = dxSrcHtml(c);
     const head = (withSort) => `<div class="dxt-head"><div class="dxt-title"><h2>${esc(I18n.t("dx.title", "Вероятные диагнозы"))}</h2><button type="button" class="dxt-info" aria-label="${esc(I18n.t("dx.about_aria", "О расчёте"))}" title="${esc(I18n.t("dx.about_aria", "О расчёте"))}">!</button>${dxScopeUi()}${withSort ? dxSortUi() : ""}${filled ? dxMethodUi() : ""}</div>${src}</div>`;
     const bindScope = () => {
@@ -508,19 +576,29 @@ function drawDxTab(c, err) {
             drawDxTab(c, err);
         }));
     };
-    if (!filled) {
-        box.innerHTML = head(false) + `<div class="empty">${I18n.t("dx.empty_no_labs", "Анализов пока нет. Заполните или загрузите их на вкладке <a href=\"#/client/{id}/labs\">«Анализы»</a>.", { id: esc(c.id) })}</div>`;
+    if (!filled && !hasExamFill) {
+        box.innerHTML = head(false) + `<div class="empty">${I18n.t("dx.empty_no_labs", "Нет данных для расчёта. Заполните <a href=\"#/client/{id}/labs\">анализы</a> или осмотр на вкладке «Параметры».", { id: esc(c.id) })}</div>`;
         bindDxNote(box);
         bindDxSrc(box, c);
         bindScope();
         return;
     }
-    const all = Dx.rank(values, c);
-    const list = sortDx(all.filter(r => r.score.p >= DX_SHOW_MIN && r.score.p - r.prior >= DX_LIFT_MIN && r.score.contribs.some(x => x.c > 0)));
+    const all = Dx.rank(values, c, examFillsSel);
+    const labHit = (r) => filled > 0 && r.score.p >= DX_SHOW_MIN && r.score.p - r.prior >= DX_LIFT_MIN && r.score.contribs.some(x => x.c > 0);
+    const examHit = (r) => r.examScore.usable && r.examScore.p >= DX_SHOW_MIN && r.examScore.p - r.prior >= DX_LIFT_MIN && r.examScore.contribs.some(x => x.c > 0);
+    const effP = (r) => Math.max(labHit(r) ? r.score.p : 0, examHit(r) ? r.examScore.p : 0);
+    const list = [...all.filter(r => labHit(r) || examHit(r))].sort((a, b) => {
+        if (dxSort === "lift") {
+            const la = Math.max(labHit(a) ? a.score.p - a.prior : 0, examHit(a) ? a.examScore.p - a.prior : 0);
+            const lb = Math.max(labHit(b) ? b.score.p - b.prior : 0, examHit(b) ? b.examScore.p - b.prior : 0);
+            return lb - la || effP(b) - effP(a);
+        }
+        return effP(b) - effP(a) || (b.score.p - b.prior) - (a.score.p - a.prior);
+    });
     if (!list.length) {
         const emptyMsg = Dx.dxScope() === "fav"
             ? I18n.t("dx.empty_fav", "Среди избранных ни один диагноз заметно не вырос. Переключите на «Все» или отметьте другие диагнозы.")
-            : I18n.t("dx.empty_no_lift", "По этим анализам вероятность ни одного диагноза заметно не выросла.");
+            : I18n.t("dx.empty_no_lift", "По этим данным вероятность ни одного диагноза заметно не выросла.");
         box.innerHTML = head(false) + `<div class="empty">${esc(emptyMsg)}</div>`;
         bindDxNote(box);
         bindDxSrc(box, c);
@@ -554,17 +632,36 @@ function drawDxTab(c, err) {
         };
         const weight = (code) => (Sg.labSigns(r.signs).find(l => l.code === code) || { w: 0 }).w;
         const miss = [...new Set(r.score.missing)].filter(code => weight(code) >= 5).sort((a, b) => weight(b) - weight(a));
-        const look = [...(r.signs.exam || []), ...(r.signs.instr || [])].filter(x => (x.w ?? 0) >= 7).sort((a, b) => (b.w ?? 0) - (a.w ?? 0)).slice(0, 5);
+        const look = [...(r.signs.exam || []), ...(r.signs.instr || [])]
+            .filter(x => (x.w ?? 0) >= 7 && !x.lineId)
+            .sort((a, b) => (b.w ?? 0) - (a.w ?? 0)).slice(0, 5);
+        const exUp = r.examScore.contribs.filter(x => x.c > 0).sort((a, b) => b.c - a.c);
+        const exDown = r.examScore.contribs.filter(x => x.c < 0).sort((a, b) => a.c - b.c);
+        const exMiss = [...new Set(r.examScore.missing)];
+        const examChip = (x) => {
+            const sign = x.c > 0 ? "+" : "−";
+            const contrib = Math.abs(x.c).toFixed(1).replace(".", ",");
+            const tone = x.c > 0 ? "pro" : "con";
+            return `<span class="dxt-chip ${tone}" title="${esc(I18n.t("dx.chip.contrib", "вклад в расчёт: {sign}{value}", { sign, value: contrib }))}">${esc(Dx.examFindingLabel(x.code))}</span>`;
+        };
+        const labPct = filled ? `<span class="dxt-p ${pctCls(r.score.p)}" title="${esc(I18n.t("dx.pct.labs", "анализы"))}">${pct(r.score.p)}%<small>${esc(I18n.t("dx.pct.labs", "анализы"))}</small></span>` : "";
+        const examPct = r.examScore.usable
+            ? `<span class="dxt-p dxt-p-exam ${pctCls(r.examScore.p)}" title="${esc(I18n.t("dx.pct.exam", "осмотр"))}">${pct(r.examScore.p)}%<small>${esc(I18n.t("dx.pct.exam", "осмотр"))}</small></span>`
+            : `<span class="dxt-p dxt-p-exam dxt-p-none" title="${esc(I18n.t("dx.pct.exam_none", "нет данных"))}">—<small>${esc(I18n.t("dx.pct.exam", "осмотр"))}</small></span>`;
+        const examMeta = r.examScore.usable ? pct(r.examScore.p) + "%" : I18n.t("dx.pct.exam_none", "нет данных");
         const favOn = Dx.isFavorite(r.name);
         const fav = `<button type="button" class="dx-fav${favOn ? " on" : ""}" data-dx-fav="${esc(r.name)}" aria-pressed="${favOn ? "true" : "false"}" title="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}" aria-label="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}">★</button>`;
-        return `<details class="fold dxt-item" data-dx="${esc(r.name)}" data-secs="${esc(r.item.sections.join(" "))}" data-p="${r.score.p}" data-lift="${r.score.p - r.prior}">
-      <summary><span class="dxt-p ${pctCls(r.score.p)}">${pct(r.score.p)}%</span>${fav}<span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}</span>${Dx.sectionsShortHtml(r.name, r.item)}<button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
+        return `<details class="fold dxt-item" data-dx="${esc(r.name)}" data-secs="${esc(r.item.sections.join(" "))}" data-p="${effP(r)}" data-lift="${Math.max(r.score.p - r.prior, r.examScore.usable ? r.examScore.p - r.prior : 0)}">
+      <summary>${fav}<span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}</span>${Dx.sectionsShortHtml(r.name, r.item)}<span class="dxt-pcts">${examPct}${labPct}</span><button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
       <div class="fold-body dxt-body">
-        <div class="dxt-pros" aria-label="${esc(I18n.t("dx.lbl.for", "За"))}">${up.map(chip).join("")}</div>
+        ${up.length || down.length || miss.length ? `<div class="dxt-pros" aria-label="${esc(I18n.t("dx.lbl.for", "За"))}">${up.map(chip).join("")}</div>
         ${down.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.against", "Против"))}</span>${down.map(chip).join("")}</p>` : ""}
-        ${miss.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.order", "Досдать"))}</span>${miss.map(code => `<button type="button" class="dxt-chip miss" data-dx-add="${esc(code)}" title="${esc(I18n.t("dx.lbl.order_title", "добавить в бланк анализов и перейти к нему"))}">${esc(Dx.labName(code))}</button>`).join("")}</p>` : ""}
+        ${miss.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.order", "Досдать"))}</span>${miss.map(code => `<button type="button" class="dxt-chip miss" data-dx-add="${esc(code)}" title="${esc(I18n.t("dx.lbl.order_title", "добавить в бланк анализов и перейти к нему"))}">${esc(Dx.labName(code))}</button>`).join("")}</p>` : ""}` : ""}
+        ${exUp.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.exam_for", "За"))}</span>${exUp.map(examChip).join("")}</p>` : ""}
+        ${exDown.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.exam_against", "Против"))}</span>${exDown.map(examChip).join("")}</p>` : ""}
+        ${exMiss.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.exam_miss", "Не заполнено"))}</span><span class="dxt-look">${exMiss.map(k => esc(Dx.examFindingLabel(k))).join(" · ")}</span></p>` : ""}
         ${look.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.check", "Проверить"))}</span><span class="dxt-look">${look.map(x => esc(x.name)).join(" · ")}</span></p>` : ""}
-        <p class="muted dxt-meta">${I18n.t("dx.meta", "без анализов {prior}% → по анализам {p}% · признаков-анализов {n} · <a href=\"#/settings/diagnoses/{sec}/{name}\">признаки в настройках</a>", { prior: pct(r.prior), p: pct(r.score.p), n: Sg.labSigns(r.signs).length, sec: esc(r.item.sections[0] || ""), name: encodeURIComponent(r.name) })}</p>
+        <p class="muted dxt-meta">${I18n.t("dx.meta", "prior {prior}% → анализы {p}% · осмотр {exam} · <a href=\"#/settings/diagnoses/{sec}/{name}\">признаки в настройках</a>", { prior: pct(r.prior), p: filled ? pct(r.score.p) : "—", exam: examMeta, sec: esc(r.item.sections[0] || ""), name: encodeURIComponent(r.name) })}</p>
       </div></details>`;
     };
     const favSecs = () => new Set(Dx.favoriteSections());
@@ -888,7 +985,96 @@ function worstCls(c, values) {
         if (r.k !== undefined && r.k > k)
             k = r.k;
     }
-    return k < 0 ? "" : k <= 10 ? "k0" : k <= 35 ? "k1" : k <= 65 ? "k2" : k < 90 ? "k3" : "k4";
+    return k < 0 ? "" : kCls(k);
+}
+const kCls = (k) => k <= 10 ? "k0" : k <= 35 ? "k1" : k <= 65 ? "k2" : k < 90 ? "k3" : "k4";
+/** Радио «в норме»: по подписи/значению варианта (не всегда первый в списке). */
+function radioIsNormal(line, value) {
+    const opts = line.options || [];
+    if (!opts.length)
+        return true;
+    const normals = opts.filter(([val, lab]) => /^(normal|none|full|ok|clear|regular)$/i.test(String(val))
+        || /^(норм|обычн|нет\b|без особен|полн|ясн|правильн|достаточн|сохран)/i.test(lab || "")).map(([val]) => String(val));
+    if (normals.length)
+        return normals.includes(value);
+    return value === String(opts[0][0]);
+}
+/** Цвет чипа даты осмотра: по сработавшим ready-признакам диагнозов (иначе — эвристика бланка). */
+function examWorstCls(c, date) {
+    const fills = examFillsOnDate(c, date);
+    let hasVal = false;
+    for (const f of fills) {
+        for (const v of Object.values(f.values || {})) {
+            if (v !== undefined && v !== null && v !== "") {
+                hasVal = true;
+                break;
+            }
+        }
+        if (hasVal)
+            break;
+    }
+    if (!hasVal)
+        return "";
+    Exams.applyOwn(Settings.load().exams);
+    const idx = Dx.examFillIndex(fills);
+    const lineExists = (examId, lineId) => Exams.isExamLineCode(Exams.lineCode(examId, lineId));
+    let worst = -1;
+    if (Object.keys(Sg.FILE_SIGNS).length) {
+        const seen = new Set();
+        for (const s of Object.values(Sg.FILE_SIGNS)) {
+            for (const sg of Sg.readyExamSigns(s, lineExists)) {
+                const key = sg.examId + "\0" + sg.lineId;
+                if (seen.has(key))
+                    continue;
+                seen.add(key);
+                const it = Exams.get(sg.examId);
+                const line = it && Exams.findLine(it, sg.lineId);
+                if (!line)
+                    continue;
+                const st = Sg.examStrength(Exams.replyOf(line), idx.get(sg.examId)?.get(sg.lineId), sg.pos);
+                if (!st)
+                    continue;
+                if (st.dir === "normal") {
+                    if (worst < 0)
+                        worst = 0;
+                    continue;
+                }
+                const k = Math.min(100, (sg.w ?? 5) * 10);
+                if (k > worst)
+                    worst = k;
+            }
+        }
+        if (worst >= 0)
+            return kCls(worst);
+    }
+    // без signs.json — галочки и «не норма» у radio
+    for (const f of fills) {
+        const it = Exams.get(f.examId);
+        if (!it)
+            continue;
+        for (const line of Exams.flatSigns(it)) {
+            const v = f.values[line.id];
+            if (v === undefined || v === null || v === "")
+                continue;
+            if (Exams.usesCheck(line)) {
+                if (v === 1 || v === "1" || v === "true") {
+                    if (worst < 50)
+                        worst = 50;
+                }
+                else if (worst < 0)
+                    worst = 0;
+            }
+            else if (Exams.usesRadio(line)) {
+                if (radioIsNormal(line, String(v))) {
+                    if (worst < 0)
+                        worst = 0;
+                }
+                else if (worst < 55)
+                    worst = 55;
+            }
+        }
+    }
+    return worst < 0 ? "" : kCls(worst);
 }
 function labDatesHtml(c) {
     const sets = sortedSets(c), sel = selSet(c);
@@ -898,12 +1084,11 @@ function labDatesHtml(c) {
         const chipTitle = I18n.t("labs.chip.title", "анализы от {date}{time} · показателей: {n}", { date: ruDate(s.date), time: s.time ? " " + s.time : "", n });
         return `<button type="button" class="ld-chip ${cls}${s.id === c.labSel ? " on" : ""}" data-ld="${esc(s.id)}" title="${esc(chipTitle)}"><span class="ld-txt">${esc(label)}${s.time ? `<small>${esc(s.time)}</small>` : ""}</span></button>`;
     }).join("");
-    const cap = sel
-        ? `${esc(I18n.t("labs.cap.from", "Анализы от"))} <b>${esc(labDateLabel(c, sel))}${sel.time ? " " + esc(sel.time) : ""}</b>`
-        : `<b>${esc(I18n.t("labs.cap.new", "Новые анализы"))}</b> — ${esc(I18n.t("labs.cap.new_hint", "загрузите через ИИ или выберите из справочника, затем сохраните внизу"))}`;
-    return `<div class="lab-dates"><button type="button" class="ld-new${sel ? "" : " on"}" data-ld="" title="${esc(I18n.t("labs.new_title", "новый бланк анализов"))}">${esc(I18n.t("labs.new_btn", "+ Новые"))}</button>
-    <div class="ld-scroll" id="ldscroll">${chips || `<span class="muted ld-none">${esc(I18n.t("labs.none_saved", "сохранённых анализов пока нет"))}</span>`}</div></div>
-    <p class="ld-cap">${cap} <span class="ld-state" id="ldstate"></span></p>`;
+    const tip = I18n.t("labs.new_title", "Добавить анализы");
+    const aiLbl = I18n.t("labs.ai.btn", "Загрузить анализы через ИИ");
+    return `<div class="lab-dates"><button type="button" class="btn n-icon ld-new${sel ? "" : " on"}" data-ld="" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON_PLUS}</button>
+    <div class="ld-scroll" id="ldscroll">${chips || `<span class="muted ld-none">${esc(I18n.t("labs.none_saved", "сохранённых анализов пока нет"))}</span>`}</div>
+    <button type="button" class="btn ld-talk" id="lab-ai-open" title="${esc(aiLbl)}" aria-label="${esc(aiLbl)}">${esc(aiLbl).replace(/ /g, "<br>")}</button></div>`;
 }
 /** Показатели вне безопасной зоны — те же, что в плашке «Требуют внимания», по убыванию критичности. */
 function labAttnRows(c) {
@@ -924,10 +1109,8 @@ function labFieldsSorted(c) {
     const rest = labFieldsOf(c).filter(f => !top.has(f.code));
     return [...attn.map(r => r.f), ...rest];
 }
-/** Вкладка «Анализы»: ИИ + список уже появившихся показателей + поиск по справочнику (пустых групп бланка нет). */
+/** Вкладка «Анализы»: список уже появившихся показателей + поиск по справочнику (ИИ — кнопка у дат). */
 function labSheetHtml(c) {
-    const aiSec = LAB_STEP?.sections.find(s => s.id === "ai");
-    const ai = aiSec ? sectionHtml(LAB_STEP, aiSec, c) : "";
     const fields = labFieldsSorted(c);
     const attnCls = new Map(labAttnRows(c).map(r => [r.f.code, r.cls]));
     const head = fields.some(f => f.type === "number" && Norms.hasNorm(f.code))
@@ -938,10 +1121,13 @@ function labSheetHtml(c) {
         return `<div class="${rowCls}" data-lab-code="${esc(f.code)}">${fieldHtml(f, c.values[f.code], c)}<button type="button" class="btn lab-rm" data-rm-lab="${esc(f.code)}" title="${esc(I18n.t("common.remove", "убрать"))}" aria-label="${esc(I18n.t("common.remove", "убрать"))}">×</button></div>`;
     }).join("");
     const attn = labAttnHtml(c);
-    return `${ai}${attn ? `<div class="attn" id="attn">${attn}</div>` : `<div class="attn" id="attn" hidden></div>`}
+    const flash = aiFlash ? `<p class="ai-msg ok" role="status">${esc(aiFlash)}</p>` : "";
+    if (aiFlash)
+        aiFlash = "";
+    return `${flash}${attn ? `<div class="attn" id="attn">${attn}</div>` : `<div class="attn" id="attn" hidden></div>`}
     <div class="sec lab-extra" id="labextra">
       <h3>${esc(I18n.t("labs.indicators", "Показатели"))} <small class="muted">${fields.length ? fields.length + " · " : ""}${esc(I18n.t("labs.indicators_catalog", "справочник — {n}", { n: Object.keys(Labs.LABS).length }))} · ${esc(I18n.t("labs.indicators_new_code", "новый код — в"))} <a href="#/settings/weights">${esc(I18n.t("labs.indicators_settings", "Настройки → Нормы и веса"))}</a></small></h3>
-      ${rows ? head + `<div class="lab-extra-list">${rows}</div>` : `<p class="muted">${esc(I18n.t("labs.sheet_empty", "Пока пусто. Загрузите бланк через ИИ выше или выберите анализ из справочника — строка появится здесь."))}</p>`}
+      ${rows ? head + `<div class="lab-extra-list">${rows}</div>` : `<p class="muted">${esc(I18n.t("labs.sheet_empty", "Пока пусто. Загрузите бланк через ИИ (кнопка у дат) или выберите анализ из справочника — строка появится здесь."))}</p>`}
       <div class="lab-add"><input type="search" id="labadd" placeholder="${esc(I18n.t("labs.add_ph", "Добавить из справочника: гемоглобин, ТПО, HLA-B27…"))}" aria-label="${esc(I18n.t("labs.add_aria", "Добавить анализ из справочника"))}" autocomplete="off"><div class="lab-add-res" id="labaddres"></div>
         <button type="button" class="btn" id="labpick">${esc(I18n.t("labs.pick", "Выбрать анализ…"))}</button>
       </div>
@@ -1072,7 +1258,8 @@ function paramDatesHtml(c) {
     const cap = sel
         ? `${esc(I18n.t("params.cap.from", "Замеры от"))} <b>${esc(paramDateLabel(c, sel))}${sel.time ? " " + esc(sel.time) : ""}</b>`
         : `<b>${esc(I18n.t("params.cap.new", "Новые замеры"))}</b> — ${esc(I18n.t("params.cap.new_hint", "замеры по дате; осмотр — в слайдерах"))}`;
-    return `<div class="lab-dates"><button type="button" class="ld-new${sel ? "" : " on"}" data-pd="" title="${esc(I18n.t("params.new_title", "новый бланк замеров"))}">${esc(I18n.t("params.new_btn", "+ Новые"))}</button>
+    const tip = I18n.t("params.new_title", "Добавить параметры");
+    return `<div class="lab-dates"><button type="button" class="btn n-icon ld-new${sel ? "" : " on"}" data-pd="" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON_PLUS}</button>
     <div class="ld-scroll" id="pdscroll">${chips || `<span class="muted ld-none">${esc(I18n.t("params.none_saved", "сохранённых замеров пока нет"))}</span>`}</div></div>
     <p class="ld-cap">${cap} <span class="ld-state" id="pdstate"></span></p>`;
 }
@@ -1203,6 +1390,8 @@ function renderClient(id, stepId) {
         migrated = true;
     if (c.examFills?.length && ExamPick.migrateExamFills(c.examFills))
         migrated = true;
+    if (ensureExamSel(c))
+        migrated = true;
     if (migrated && getClient(id)) {
         const data = loadAll();
         data.clients[id] = c;
@@ -1229,6 +1418,7 @@ function renderClient(id, stepId) {
     }).join("")}</div>
     ${labs ? `<div class="card lab-top" id="labtop">${labDatesHtml(c)}</div>` : ""}
     ${params && hasParamHist() ? `<div class="card lab-top" id="paramtop">${paramDatesHtml(c)}</div>` : ""}
+    ${params ? `<div class="card lab-top" id="examtop">${examDatesHtml(c)}</div>` : ""}
     <div class="card" id="form">${labs ? labSheetHtml(c) + labSaveHtml(c)
         : studies ? studiesHtml(c)
             : step.sections.length ? (params ? paramsExamTopHtml(c) : "") + step.sections.map(sec => sectionHtml(step, sec, c)).join("")
@@ -1243,6 +1433,7 @@ function renderClient(id, stepId) {
         </div>`
                         : `<div class="empty">${esc(I18n.t("step.empty", "Этап «{title}»: поля пока не заданы.", { title: stepTitle(step) }))}<br><small>${esc(I18n.t("step.empty_hint"))}</small></div>`}
       ${params && hasParamHist() ? paramSaveHtml(c) : ""}
+      ${params ? examSaveHtml(c) : ""}
     </div>
     <div class="nav2">
       ${si > 0 ? `<a class="btn" href="#/client/${esc(id)}/${STEPS[si - 1].id}">← ${esc(stepName(si - 1))}</a>` : "<span></span>"}
@@ -1297,12 +1488,7 @@ function renderClient(id, stepId) {
     };
     // Состояние бланка анализов: сохранён или есть изменения
     const labState = () => {
-        const dirty = labDirty(c), has = Object.keys(bufValues(c)).length > 0;
-        const st = document.getElementById("ldstate");
-        if (st) {
-            st.className = "ld-state" + (dirty ? " dirty" : "");
-            st.textContent = dirty ? (selSet(c) ? I18n.t("labs.state.dirty_saved", "· есть несохранённые изменения") : has ? I18n.t("labs.state.dirty_new", "· не сохранены") : "") : selSet(c) ? I18n.t("labs.state.saved", "· сохранено") : "";
-        }
+        const dirty = labDirty(c);
         const saveBtn = document.querySelector("#labsave [data-ls=save]");
         if (saveBtn)
             saveBtn.classList.toggle("primary", dirty);
@@ -1384,6 +1570,13 @@ function renderClient(id, stepId) {
             bindParams();
         bindExam();
         bindTalk("params");
+        // цвета чипов осмотра считают ready-признаки из signs.json
+        if (!Object.keys(Sg.FILE_SIGNS).length) {
+            Sg.loadSigns().then(() => {
+                if (location.hash === `#/client/${id}/params`)
+                    renderClient(id, "params");
+            });
+        }
     }
     if (studies)
         bindStudies();
@@ -1861,6 +2054,7 @@ function renderClient(id, stepId) {
         };
         $("#labtop").addEventListener("click", ev => { const b = ev.target.closest("[data-ld]"); if (b)
             go(b.dataset.ld || ""); });
+        document.getElementById("lab-ai-open")?.addEventListener("click", () => openLabAiDialog(c, id, () => { clearTimeout(timer); save(); }));
         const bar = $("#labsave"), msg = $("#lsmsg"), ask = $("#lsask");
         const dIn = bar.querySelector("[name=lsdate]"), tIn = bar.querySelector("[name=lstime]");
         const meta = () => { c.labMeta = { date: dIn.value, ...(tIn.value ? { time: tIn.value } : {}) }; clearTimeout(timer); timer = setTimeout(save, 250); labState(); };
@@ -1968,10 +2162,30 @@ function renderClient(id, stepId) {
         }
     }
     function bindExam() {
+        const box = document.getElementById("examsec");
+        if (!box)
+            return;
+        const top = document.getElementById("examtop");
+        const sc = document.getElementById("edscroll");
+        if (sc)
+            sc.scrollLeft = sc.scrollWidth;
         const openPick = () => {
+            const date = examSelDate(c);
+            const time = c.examMeta?.time;
             ExamPick.openExamPicker({
+                date,
+                time,
                 onSaved: (fill) => {
-                    (c.examFills = c.examFills || []).push(fill);
+                    fill.date = date;
+                    if (time)
+                        fill.time = time;
+                    else
+                        delete fill.time;
+                    if (!(c.examFills || []).some(x => x.examId === fill.examId && x.date === date)) {
+                        (c.examFills = c.examFills || []).push(fill);
+                    }
+                    c.examSel = date;
+                    c.examMeta = { date, ...(time ? { time } : {}) };
                     clearTimeout(timer);
                     save();
                     renderClient(id, step.id);
@@ -1981,9 +2195,46 @@ function renderClient(id, stepId) {
         document.querySelectorAll("[data-exam-add]").forEach(btn => {
             btn.addEventListener("click", openPick);
         });
-        const box = document.getElementById("examsec");
-        if (!box)
-            return;
+        (top || box).querySelectorAll("[data-ed]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const d = btn.dataset.ed || "";
+                c.examSel = d;
+                c.examMeta = d ? examMetaFromDate(c, d) : { date: todayIso() };
+                clearTimeout(timer);
+                save();
+                renderClient(id, step.id);
+            });
+        });
+        const saveBar = document.getElementById("examsave");
+        const dIn = saveBar?.querySelector("[name=esdate]");
+        const tIn = saveBar?.querySelector("[name=estime]");
+        const applyExamMeta = () => {
+            if (!dIn)
+                return;
+            const d = dIn.value || todayIso();
+            const t = tIn?.value || "";
+            const old = examSelDate(c);
+            if (c.examSel) {
+                for (const f of c.examFills || []) {
+                    if (f.date !== old)
+                        continue;
+                    f.date = d;
+                    if (t)
+                        f.time = t;
+                    else
+                        delete f.time;
+                }
+                c.examSel = d;
+            }
+            c.examMeta = { date: d, ...(t ? { time: t } : {}) };
+            clearTimeout(timer);
+            save();
+            renderClient(id, step.id);
+        };
+        if (dIn)
+            dIn.addEventListener("change", applyExamMeta);
+        if (tIn)
+            tIn.addEventListener("change", applyExamMeta);
         ExamPick.bindFillSignDescs(box);
         box.querySelectorAll("a.art-link").forEach(a => {
             a.addEventListener("click", ev => ev.stopPropagation());
@@ -2391,213 +2642,6 @@ function renderClient(id, stepId) {
         };
         document.addEventListener("paste", onPaste);
     }
-    // ---- перенос анализов из ответа ИИ ----
-    const ai = document.querySelector("[data-ai]");
-    if (ai) {
-        const text = ai.querySelector("[data-ai-text]");
-        const msg = ai.querySelector("[data-ai-msg]");
-        const preview = ai.querySelector("[data-ai-preview]");
-        const fileInput = ai.querySelector("[data-ai-file]");
-        let parsed = null, rows = [];
-        if (aiFlash) {
-            msg.className = "ai-msg ok";
-            msg.textContent = aiFlash;
-            aiFlash = "";
-        }
-        const say = (t, ok = false) => { msg.className = "ai-msg " + (ok ? "ok" : "err"); msg.textContent = t; };
-        const run = (src) => {
-            preview.innerHTML = "";
-            say("");
-            try {
-                parsed = AI.parse(src);
-                rows = AI.match(parsed, STEPS);
-            }
-            catch (e) {
-                parsed = null;
-                say((e instanceof Error && e.message) || String(e));
-                return;
-            }
-            preview.innerHTML = aiPreviewHtml(parsed, rows, c);
-        };
-        ai.addEventListener("click", ev => {
-            const t = ev.target.closest("[data-ai-act]");
-            if (!t)
-                return;
-            const act = t.dataset.aiAct;
-            if (act === "copy") {
-                const prompt = AI.buildPrompt(STEPS);
-                (navigator.clipboard ? navigator.clipboard.writeText(prompt) : Promise.reject(new Error("нет доступа к буферу")))
-                    .then(() => say("Промпт скопирован — вставьте его в ИИ вместе с фото анализов.", true))
-                    .catch(() => { download("промпт-анализы.txt", prompt, "text/plain"); say("Скопировать не получилось — промпт скачан файлом.", true); });
-            }
-            else if (act === "download")
-                download("промпт-анализы.txt", AI.buildPrompt(STEPS), "text/plain");
-            else if (act === "parse")
-                run(text.value);
-            else if (act === "cancel") {
-                preview.innerHTML = "";
-                parsed = null;
-            }
-            else if (act === "apply" && parsed) {
-                if (!getClient(id) && !isFilled(null, c.values.NAME)) {
-                    alert("Сначала укажите имя клиента на вкладке «Общее».");
-                    return;
-                }
-                const boxes = preview.querySelectorAll("input[data-ai-row]");
-                const chosen = rows.filter((_, i) => boxes[i] && boxes[i].checked);
-                if (!chosen.length) {
-                    say("Ничего не отмечено.");
-                    return;
-                }
-                const other = Array.isArray(c.values[AI.OTHER_CODE]) ? [...c.values[AI.OTHER_CODE]].filter(r => Object.values(r).some(x => String(x).trim())) : [];
-                for (const row of chosen) {
-                    if (row.field)
-                        c.values[row.field.code] = row.value;
-                    else {
-                        const r = AI.otherRow(row, parsed.date);
-                        if (!other.some(o => o.name === r.name && o.value === r.value))
-                            other.push(r);
-                    }
-                }
-                if (other.length)
-                    c.values[AI.OTHER_CODE] = other;
-                if (parsed.date && /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) && !selSet(c))
-                    c.labMeta = { date: parsed.date }; // дата с бланка лаборатории
-                clearTimeout(timer);
-                save();
-                aiFlash = `Перенесено показателей: ${chosen.length}.` + (parsed.date ? ` Дата анализов: ${ruDate(parsed.date)}${selSet(c) ? "" : " — поставлена внизу, у кнопки «Сохранить»"}.` : "") + " Не забудьте сохранить анализы.";
-                renderClient(id, step.id);
-            }
-        });
-        fileInput.addEventListener("change", async () => {
-            const f = fileInput.files && fileInput.files[0];
-            if (!f)
-                return;
-            text.value = await f.text();
-            fileInput.value = "";
-            run(text.value);
-        });
-        preview.addEventListener("change", () => {
-            const n = preview.querySelectorAll("input[data-ai-row]:checked").length;
-            const b = preview.querySelector('[data-ai-act="apply"]');
-            if (b)
-                b.textContent = `Перенести отмеченные (${n})`;
-        });
-        const gateBox = ai.querySelector("[data-ai-gate]");
-        if (gateBox)
-            Settings.bindGate(gateBox, () => renderClient(id, step.id));
-        // вкладки
-        ai.querySelectorAll("[data-ai-tab]").forEach(b => b.addEventListener("click", () => {
-            const tab = b.dataset.aiTab;
-            lsSet(AI_TAB_KEY, tab);
-            ai.querySelectorAll("[data-ai-tab]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
-            ai.querySelectorAll("[data-ai-pane]").forEach(p => { p.hidden = p.dataset.aiPane !== tab; });
-        }));
-        // отправка фото провайдеру
-        const drop = ai.querySelector("[data-ai-drop]");
-        if (drop) {
-            const pick = drop.querySelector("[data-ai-pick]");
-            const thumbs = ai.querySelector("[data-ai-thumbs]");
-            const sendBtn = ai.querySelector('[data-ai-act="send"]');
-            const abortBtn = ai.querySelector('[data-ai-act="abort"]');
-            const wait = ai.querySelector("[data-ai-wait]");
-            const raw = ai.querySelector("[data-ai-raw]");
-            const rawText = ai.querySelector("[data-ai-rawtext]");
-            const picked = [];
-            let ctrl = null;
-            const current = recognizer;
-            const drawThumbs = () => {
-                thumbs.innerHTML = picked.map((p, i) => `<figure class="ai-thumb">${p.file.type === "application/pdf" ? `<span class="ai-pdf">PDF</span>` : `<img src="${p.url}" alt="">`}<figcaption title="${esc(p.file.name)}">${esc(p.file.name || "картинка")}</figcaption><button type="button" class="btn danger" data-ai-rm="${i}" aria-label="убрать">×</button></figure>`).join("");
-                sendBtn.disabled = !picked.length || !!ctrl;
-            };
-            const addPicked = (list) => {
-                const prov = current();
-                const bad = [];
-                for (const f of [...list]) {
-                    const pdf = f.type === "application/pdf";
-                    if (!(f.type.startsWith("image/") || pdf) || f.size > 30 * 1024 * 1024) {
-                        bad.push(f.name || "файл");
-                        continue;
-                    }
-                    if (pdf && prov && !Call.takesPdf(prov.preset)) {
-                        bad.push((f.name || "PDF") + " (этот провайдер не принимает PDF — сделайте снимок страницы)");
-                        continue;
-                    }
-                    picked.push({ file: f, url: pdf ? "" : URL.createObjectURL(f) });
-                }
-                drawThumbs();
-                if (bad.length)
-                    say("Не добавлено: " + bad.join(", ") + ".");
-                else
-                    say("");
-            };
-            pick.addEventListener("change", () => { if (pick.files)
-                addPicked(pick.files); pick.value = ""; });
-            drop.addEventListener("dragover", ev => { ev.preventDefault(); drop.classList.add("drag"); });
-            drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
-            drop.addEventListener("drop", ev => { ev.preventDefault(); drop.classList.remove("drag"); if (ev.dataTransfer)
-                addPicked(ev.dataTransfer.files); });
-            thumbs.addEventListener("click", ev => {
-                const b = ev.target.closest("[data-ai-rm]");
-                if (!b)
-                    return;
-                const [p] = picked.splice(Number(b.dataset.aiRm), 1);
-                if (p && p.url)
-                    URL.revokeObjectURL(p.url);
-                drawThumbs();
-            });
-            const onPaste = (ev) => {
-                if (!document.body.contains(drop)) {
-                    document.removeEventListener("paste", onPaste);
-                    return;
-                }
-                if (drop.closest("[data-ai-pane]").hidden)
-                    return;
-                const files = [...(ev.clipboardData?.files || [])];
-                if (files.length) {
-                    ev.preventDefault();
-                    addPicked(files);
-                }
-            };
-            document.addEventListener("paste", onPaste);
-            abortBtn.addEventListener("click", () => { if (ctrl)
-                ctrl.abort(); });
-            sendBtn.addEventListener("click", async () => {
-                const prov = current();
-                if (!prov) {
-                    say("Распознавание не настроено — Настройки → Агенты.");
-                    return;
-                }
-                ctrl = new AbortController();
-                sendBtn.disabled = true;
-                abortBtn.hidden = false;
-                preview.innerHTML = "";
-                raw.hidden = true;
-                say("");
-                wait.textContent = `Отправляю в ${prov.preset.name}… обычно это занимает 10–60 секунд.`;
-                try {
-                    const files = await Promise.all(picked.map(p => Call.prepare(p.file)));
-                    const answer = await Call.recognize({ preset: prov.preset, conf: prov.conf, model: prov.model, prompt: AI.buildPrompt(STEPS), files, signal: ctrl.signal });
-                    rawText.textContent = answer;
-                    raw.hidden = false;
-                    Settings.setCheck(prov.preset.id, true);
-                    text.value = answer; // ответ виден и на вкладке «вручную»
-                    run(answer);
-                    if (parsed)
-                        say(`Готово: ${prov.preset.name} нашёл показателей — ${rows.length}. Проверьте их ниже и перенесите отмеченные.`, true);
-                }
-                catch (e) {
-                    say((e instanceof Error && e.message) || String(e));
-                }
-                finally {
-                    ctrl = null;
-                    abortBtn.hidden = true;
-                    wait.textContent = "";
-                    drawThumbs();
-                }
-            });
-        }
-    }
     $("#export").onclick = () => openExportDialog(c);
     $("#import").onclick = () => {
         const input = $("#import-file");
@@ -2666,6 +2710,212 @@ catch (e) { /* не страшно */ } };
 function recognizer() {
     const r = Settings.recognizerRuntime();
     return r.preset && r.conf && Settings.isReady(r.preset, r.conf) && !Call.unsupportedReason(r.preset) ? { preset: r.preset, conf: r.conf, model: r.model } : null;
+}
+function openLabAiDialog(c, id, save) {
+    const title = I18n.t("labs.ai.btn", "Загрузить анализы через ИИ");
+    const { ov, close } = openOverlayDialog(title, aiImportHtml(), "ai-import-dlg");
+    const ai = ov.querySelector("[data-ai]");
+    if (ai)
+        bindAiImport(ai, c, id, save, close);
+}
+/** Привязка блока распознавания анализов (всплывающее окно). */
+function bindAiImport(ai, c, id, save, close) {
+    const text = ai.querySelector("[data-ai-text]");
+    const msg = ai.querySelector("[data-ai-msg]");
+    const preview = ai.querySelector("[data-ai-preview]");
+    const fileInput = ai.querySelector("[data-ai-file]");
+    let parsed = null, rows = [];
+    const say = (t, ok = false) => { msg.className = "ai-msg " + (ok ? "ok" : "err"); msg.textContent = t; };
+    const run = (src) => {
+        preview.innerHTML = "";
+        say("");
+        try {
+            parsed = AI.parse(src);
+            rows = AI.match(parsed, STEPS);
+        }
+        catch (e) {
+            parsed = null;
+            say((e instanceof Error && e.message) || String(e));
+            return;
+        }
+        preview.innerHTML = aiPreviewHtml(parsed, rows, c);
+    };
+    ai.addEventListener("click", ev => {
+        const t = ev.target.closest("[data-ai-act]");
+        if (!t)
+            return;
+        const act = t.dataset.aiAct;
+        if (act === "copy") {
+            const prompt = AI.buildPrompt(STEPS);
+            (navigator.clipboard ? navigator.clipboard.writeText(prompt) : Promise.reject(new Error("нет доступа к буферу")))
+                .then(() => say("Промпт скопирован — вставьте его в ИИ вместе с фото анализов.", true))
+                .catch(() => { download("промпт-анализы.txt", prompt, "text/plain"); say("Скопировать не получилось — промпт скачан файлом.", true); });
+        }
+        else if (act === "download")
+            download("промпт-анализы.txt", AI.buildPrompt(STEPS), "text/plain");
+        else if (act === "parse")
+            run(text.value);
+        else if (act === "cancel") {
+            preview.innerHTML = "";
+            parsed = null;
+        }
+        else if (act === "apply" && parsed) {
+            if (!getClient(id) && !isFilled(null, c.values.NAME)) {
+                alert("Сначала укажите имя клиента на вкладке «Общее».");
+                return;
+            }
+            const boxes = preview.querySelectorAll("input[data-ai-row]");
+            const chosen = rows.filter((_, i) => boxes[i] && boxes[i].checked);
+            if (!chosen.length) {
+                say("Ничего не отмечено.");
+                return;
+            }
+            const other = Array.isArray(c.values[AI.OTHER_CODE]) ? [...c.values[AI.OTHER_CODE]].filter(r => Object.values(r).some(x => String(x).trim())) : [];
+            for (const row of chosen) {
+                if (row.field)
+                    c.values[row.field.code] = row.value;
+                else {
+                    const r = AI.otherRow(row, parsed.date);
+                    if (!other.some(o => o.name === r.name && o.value === r.value))
+                        other.push(r);
+                }
+            }
+            if (other.length)
+                c.values[AI.OTHER_CODE] = other;
+            if (parsed.date && /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) && !selSet(c))
+                c.labMeta = { date: parsed.date };
+            save();
+            aiFlash = `Перенесено показателей: ${chosen.length}.` + (parsed.date ? ` Дата анализов: ${ruDate(parsed.date)}${selSet(c) ? "" : " — поставлена внизу, у кнопки «Сохранить»"}.` : "") + " Не забудьте сохранить анализы.";
+            close();
+            renderClient(id, "labs");
+        }
+    });
+    fileInput.addEventListener("change", async () => {
+        const f = fileInput.files && fileInput.files[0];
+        if (!f)
+            return;
+        text.value = await f.text();
+        fileInput.value = "";
+        run(text.value);
+    });
+    preview.addEventListener("change", () => {
+        const n = preview.querySelectorAll("input[data-ai-row]:checked").length;
+        const b = preview.querySelector('[data-ai-act="apply"]');
+        if (b)
+            b.textContent = `Перенести отмеченные (${n})`;
+    });
+    const gateBox = ai.querySelector("[data-ai-gate]");
+    if (gateBox)
+        Settings.bindGate(gateBox, () => { close(); renderClient(id, "labs"); });
+    ai.querySelectorAll("[data-ai-tab]").forEach(b => b.addEventListener("click", () => {
+        const tab = b.dataset.aiTab;
+        lsSet(AI_TAB_KEY, tab);
+        ai.querySelectorAll("[data-ai-tab]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-selected", String(on)); });
+        ai.querySelectorAll("[data-ai-pane]").forEach(p => { p.hidden = p.dataset.aiPane !== tab; });
+    }));
+    const drop = ai.querySelector("[data-ai-drop]");
+    if (drop) {
+        const pick = drop.querySelector("[data-ai-pick]");
+        const thumbs = ai.querySelector("[data-ai-thumbs]");
+        const sendBtn = ai.querySelector('[data-ai-act="send"]');
+        const abortBtn = ai.querySelector('[data-ai-act="abort"]');
+        const wait = ai.querySelector("[data-ai-wait]");
+        const raw = ai.querySelector("[data-ai-raw]");
+        const rawText = ai.querySelector("[data-ai-rawtext]");
+        const picked = [];
+        let ctrl = null;
+        const current = recognizer;
+        const drawThumbs = () => {
+            thumbs.innerHTML = picked.map((p, i) => `<figure class="ai-thumb">${p.file.type === "application/pdf" ? `<span class="ai-pdf">PDF</span>` : `<img src="${p.url}" alt="">`}<figcaption title="${esc(p.file.name)}">${esc(p.file.name || "картинка")}</figcaption><button type="button" class="btn danger" data-ai-rm="${i}" aria-label="убрать">×</button></figure>`).join("");
+            sendBtn.disabled = !picked.length || !!ctrl;
+        };
+        const addPicked = (list) => {
+            const prov = current();
+            const bad = [];
+            for (const f of [...list]) {
+                const pdf = f.type === "application/pdf";
+                if (!(f.type.startsWith("image/") || pdf) || f.size > 30 * 1024 * 1024) {
+                    bad.push(f.name || "файл");
+                    continue;
+                }
+                if (pdf && prov && !Call.takesPdf(prov.preset)) {
+                    bad.push((f.name || "PDF") + " (этот провайдер не принимает PDF — сделайте снимок страницы)");
+                    continue;
+                }
+                picked.push({ file: f, url: pdf ? "" : URL.createObjectURL(f) });
+            }
+            drawThumbs();
+            if (bad.length)
+                say("Не добавлено: " + bad.join(", ") + ".");
+            else
+                say("");
+        };
+        pick.addEventListener("change", () => { if (pick.files)
+            addPicked(pick.files); pick.value = ""; });
+        drop.addEventListener("dragover", ev => { ev.preventDefault(); drop.classList.add("drag"); });
+        drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+        drop.addEventListener("drop", ev => { ev.preventDefault(); drop.classList.remove("drag"); if (ev.dataTransfer)
+            addPicked(ev.dataTransfer.files); });
+        thumbs.addEventListener("click", ev => {
+            const b = ev.target.closest("[data-ai-rm]");
+            if (!b)
+                return;
+            const [p] = picked.splice(Number(b.dataset.aiRm), 1);
+            if (p && p.url)
+                URL.revokeObjectURL(p.url);
+            drawThumbs();
+        });
+        const onPaste = (ev) => {
+            if (!document.body.contains(drop)) {
+                document.removeEventListener("paste", onPaste);
+                return;
+            }
+            if (drop.closest("[data-ai-pane]").hidden)
+                return;
+            const files = [...(ev.clipboardData?.files || [])];
+            if (files.length) {
+                ev.preventDefault();
+                addPicked(files);
+            }
+        };
+        document.addEventListener("paste", onPaste);
+        abortBtn.addEventListener("click", () => { if (ctrl)
+            ctrl.abort(); });
+        sendBtn.addEventListener("click", async () => {
+            const prov = current();
+            if (!prov) {
+                say("Распознавание не настроено — Настройки → Агенты.");
+                return;
+            }
+            ctrl = new AbortController();
+            sendBtn.disabled = true;
+            abortBtn.hidden = false;
+            preview.innerHTML = "";
+            raw.hidden = true;
+            say("");
+            wait.textContent = `Отправляю в ${prov.preset.name}… обычно это занимает 10–60 секунд.`;
+            try {
+                const files = await Promise.all(picked.map(p => Call.prepare(p.file)));
+                const answer = await Call.recognize({ preset: prov.preset, conf: prov.conf, model: prov.model, prompt: AI.buildPrompt(STEPS), files, signal: ctrl.signal });
+                rawText.textContent = answer;
+                raw.hidden = false;
+                Settings.setCheck(prov.preset.id, true);
+                text.value = answer;
+                run(answer);
+                if (parsed)
+                    say(`Готово: ${prov.preset.name} нашёл показателей — ${rows.length}. Проверьте их ниже и перенесите отмеченные.`, true);
+            }
+            catch (e) {
+                say((e instanceof Error && e.message) || String(e));
+            }
+            finally {
+                ctrl = null;
+                abortBtn.hidden = true;
+                wait.textContent = "";
+                drawThumbs();
+            }
+        });
+    }
 }
 function aiImportHtml() {
     const rec = recognizer();
@@ -2778,8 +3028,73 @@ function fieldsLayoutHtml(fields, c) {
     }
     return parts.join("");
 }
+function examDates(c) {
+    return [...new Set((c.examFills || []).map(f => f.date).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+}
+function examFillsOnDate(c, date) {
+    return (c.examFills || []).filter(f => f.date === date);
+}
+function examTimeOnDate(c, date) {
+    return examFillsOnDate(c, date).find(f => f.time)?.time;
+}
+function examSelDate(c) {
+    return c.examSel || c.examMeta?.date || todayIso();
+}
+function examMetaFromDate(c, date) {
+    const t = examTimeOnDate(c, date);
+    return { date, ...(t ? { time: t } : {}) };
+}
+/** "" = «новый осмотр»; иначе последняя дата, если выбор битый/пустой. */
+function ensureExamSel(c) {
+    let changed = false;
+    if (!c.examMeta) {
+        c.examMeta = { date: todayIso() };
+        changed = true;
+    }
+    if (c.examSel === "")
+        return changed;
+    const dates = examDates(c);
+    if (c.examSel && dates.includes(c.examSel))
+        return changed;
+    if (dates.length) {
+        const last = dates[dates.length - 1];
+        c.examSel = last;
+        c.examMeta = examMetaFromDate(c, last);
+        return true;
+    }
+    if (c.examSel) {
+        c.examSel = "";
+        return true;
+    }
+    return changed;
+}
+function examDatesHtml(c) {
+    const dates = examDates(c), sel = c.examSel || "";
+    const chips = dates.map(d => {
+        const t = examTimeOnDate(c, d);
+        const cls = examWorstCls(c, d);
+        const tip = I18n.t("params.exam.chip_title", "осмотр от {date}{time} · бланков: {n}", {
+            date: ruDate(d), time: t ? " " + t : "", n: examFillsOnDate(c, d).length,
+        });
+        return `<button type="button" class="ld-chip ${cls}${d === sel ? " on" : ""}" data-ed="${esc(d)}" title="${esc(tip)}"><span class="ld-txt">${esc(ruDateShort(d))}${t ? `<small>${esc(t)}</small>` : ""}</span></button>`;
+    }).join("");
+    const tip = I18n.t("params.exam.new_title", "Добавить параметры");
+    const talkTip = I18n.t("talk.helper_tip", "помощник заполняет поля вкладки, это не врач из Настройки → Агенты");
+    const talkLbl = I18n.t("talk.helper", "Помощник по анкете");
+    return `<div class="lab-dates"><button type="button" class="btn n-icon ld-new${sel ? "" : " on"}" data-ed="" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON_PLUS}</button>
+    <div class="ld-scroll" id="edscroll">${chips || `<span class="muted ld-none">${esc(I18n.t("params.exam.none_dates", "сохранённых осмотров по датам пока нет"))}</span>`}</div>
+    <button type="button" class="btn ld-talk" id="talk-doctor" title="${esc(talkTip)}" aria-label="${esc(talkLbl)}">${esc(talkLbl).replace(/ /g, "<br>")}</button></div>`;
+}
+function examSaveHtml(c) {
+    const m = c.examMeta || { date: todayIso() };
+    return `<div class="lab-save" id="examsave">
+    <label>${esc(I18n.t("params.exam.date", "Дата"))} <input type="date" name="esdate" value="${esc(m.date || "")}" required></label>
+    <label>${esc(I18n.t("params.exam.time", "Время"))} <input type="time" name="estime" value="${esc(m.time || "")}"></label>
+  </div>`;
+}
 function examFillsListHtml(c) {
-    const fills = c.examFills || [];
+    const date = examSelDate(c);
+    const fills = examFillsOnDate(c, date);
     if (!fills.length) {
         return `<p class="muted exam-fill-empty">${esc(I18n.t("params.exam.empty", "Осмотров пока нет — нажмите «Добавить»."))}</p>`;
     }
@@ -2843,7 +3158,6 @@ function paramsExamTopHtml(c) {
     Exams.applyOwn(Settings.load().exams);
     return `<div class="sec" id="examsec">
     <div class="params-exam-top">
-      <button type="button" class="btn" id="talk-doctor" title="помощник заполняет поля вкладки, это не врач из Настройки → Агенты">${esc(I18n.t("talk.helper", "Помощник по анкете"))}</button>
       <button type="button" class="btn primary" data-exam-add>${esc(I18n.t("params.exam.add", "Добавить"))}</button>
     </div>
     ${examFillsListHtml(c)}
@@ -3043,6 +3357,19 @@ function pushCsvValue(lines, code, v, date, src) {
     const unit = (f && f.unit) || (f && f.type === "yesno" ? "да/нет" : f && f.type === "scale" ? "0–" + f.max : "");
     lines.push([code, v, unit, date, src].map(csvCell).join(","));
 }
+function examExportRows(c) {
+    const out = [];
+    for (const f of c.examFills || []) {
+        if (!f.date || !f.examId)
+            continue;
+        for (const [lineId, v] of Object.entries(f.values || {})) {
+            if (v === undefined || v === null || v === "")
+                continue;
+            out.push({ code: "EXAM:" + f.examId + ":" + lineId, value: v, date: f.date });
+        }
+    }
+    return out;
+}
 function toCSV(c, opts) {
     const scope = (opts && opts.scope) || "all";
     const lines = ["code,value,unit,date,source"];
@@ -3062,6 +3389,9 @@ function toCSV(c, opts) {
         for (const s of paramExportSets(c)) {
             for (const [code, v] of Object.entries(s.values))
                 pushCsvValue(lines, code, v, s.date, "осмотр");
+        }
+        for (const row of examExportRows(c)) {
+            lines.push([row.code, row.value, "", row.date, "осмотр"].map(csvCell).join(","));
         }
     }
     for (const s of labsForExport(c, opts)) {
@@ -3116,7 +3446,8 @@ function toMarkdown(c, opts) {
         if (step.id === "params") {
             const stable = fieldsOf(step).filter(f => !isParamHistCode(f.code) && isFilled(f, c.values[f.code]));
             const sets = paramExportSets(c);
-            if (!stable.length && !sets.length)
+            const examRows = examExportRows(c);
+            if (!stable.length && !sets.length && !examRows.length)
                 return;
             out += `\n## ${i + 1}. ${mdCell(step.title)}\n`;
             if (stable.length) {
@@ -3125,6 +3456,14 @@ function toMarkdown(c, opts) {
             for (const s of sets) {
                 out += `\n### ${s.date}${s.time ? " " + s.time : ""}\n\n`;
                 out += mdValuesTable(s.values);
+            }
+            let prev = "";
+            for (const row of examRows.sort((a, b) => a.date.localeCompare(b.date) || a.code.localeCompare(b.code))) {
+                if (row.date !== prev) {
+                    out += `\n### Осмотр ${row.date}\n\n| Поле | Код | Значение |\n|---|---|---|\n`;
+                    prev = row.date;
+                }
+                out += `| ${mdCell(row.code.replace(/^EXAM:/, ""))} | ${mdCell(row.code)} | ${mdCell(row.value)} |\n`;
             }
             return;
         }
@@ -3304,7 +3643,7 @@ function coerceImportValue(f, raw) {
     }
     return s;
 }
-function emptyImport() { return { labs: new Map(), params: new Map(), other: {} }; }
+function emptyImport() { return { labs: new Map(), params: new Map(), exams: new Map(), other: {} }; }
 function dateBucket(map, date) {
     const d = parseExportDate(date);
     let vals = map.get(d);
@@ -3316,9 +3655,32 @@ function dateBucket(map, date) {
 }
 function labBucket(data, date) { return dateBucket(data.labs, date); }
 function paramBucket(data, date) { return dateBucket(data.params, date); }
+function examBucket(data, examId, date) {
+    const d = parseExportDate(date);
+    const key = d + "\0" + examId;
+    let slot = data.exams.get(key);
+    if (!slot) {
+        slot = { examId, date: d, values: {} };
+        data.exams.set(key, slot);
+    }
+    return slot.values;
+}
 function putImported(data, code, raw, date, unit = "") {
     if (!code || code === "NAME")
         return;
+    const examM = /^EXAM:([^:]+):(.+)$/i.exec(code);
+    if (examM) {
+        const examId = examM[1].trim();
+        const lineId = examM[2].trim();
+        if (!examId || !lineId)
+            return;
+        const s = String(raw == null ? "" : raw).trim();
+        if (s === "")
+            return;
+        const n = Number(s.replace(/\s/g, "").replace(",", "."));
+        examBucket(data, examId, date)[lineId] = isFinite(n) && /^-?\d/.test(s.replace(/\s/g, "")) ? n : s;
+        return;
+    }
     if (code.startsWith("LAB:")) {
         const name = code.slice(4).trim();
         if (!name)
@@ -3442,8 +3804,10 @@ function fromMarkdown(text) {
             }
             if (mode === "labs")
                 putImported(data, code, vraw, dated);
-            else if (mode === "params")
-                putImported(data, code, vraw, isParamHistCode(code) ? dated : todayIso());
+            else if (mode === "params") {
+                const useDated = isParamHistCode(code) || /^EXAM:/i.test(code);
+                putImported(data, code, vraw, useDated ? dated : todayIso());
+            }
             else
                 putImported(data, code, vraw, todayIso());
         }
@@ -3451,7 +3815,7 @@ function fromMarkdown(text) {
     return data;
 }
 function applyImport(c, data) {
-    let nVals = 0, nLabSets = 0, nParamSets = 0;
+    let nVals = 0, nLabSets = 0, nParamSets = 0, nExamFills = 0;
     for (const [code, v] of Object.entries(data.other)) {
         c.values[code] = v;
         nVals++;
@@ -3495,13 +3859,50 @@ function applyImport(c, data) {
         c.paramMeta = { date: lastParam.date, ...(lastParam.time ? { time: lastParam.time } : {}) };
         loadParamBuf(c, lastParam.values);
     }
-    if (!nLabSets && !nParamSets && !Object.keys(data.other).length)
+    Exams.applyOwn(Settings.load().exams);
+    c.examFills = c.examFills || [];
+    let lastExamDate = "";
+    for (const slot of data.exams.values()) {
+        const keys = Object.keys(slot.values);
+        if (!keys.length)
+            continue;
+        nVals += keys.length;
+        nExamFills++;
+        const it = Exams.get(slot.examId);
+        const now = new Date().toISOString();
+        const existing = c.examFills.find(x => x.examId === slot.examId && x.date === slot.date);
+        if (existing) {
+            Object.assign(existing.values, slot.values);
+            existing.savedAt = now;
+        }
+        else {
+            c.examFills.push({
+                id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                examId: slot.examId,
+                name: it?.name || slot.examId,
+                date: slot.date,
+                savedAt: now,
+                values: { ...slot.values },
+            });
+        }
+        if (!lastExamDate || slot.date > lastExamDate)
+            lastExamDate = slot.date;
+    }
+    if (lastExamDate) {
+        c.examSel = lastExamDate;
+        c.examMeta = { date: lastExamDate };
+    }
+    if (c.examFills.length)
+        ExamPick.migrateExamFills(c.examFills);
+    if (!nLabSets && !nParamSets && !nExamFills && !Object.keys(data.other).length)
         return "";
     const parts = [];
     if (nLabSets)
         parts.push(nLabSets === 1 ? "1 сдача анализов" : nLabSets + " сдач анализов");
     if (nParamSets)
         parts.push(nParamSets === 1 ? "1 срез параметров" : nParamSets + " срезов параметров");
+    if (nExamFills)
+        parts.push(nExamFills === 1 ? "1 бланк осмотра" : nExamFills + " бланков осмотра");
     if (nVals)
         parts.push(nVals + " показателей");
     return "Загружено: " + parts.join(", ");

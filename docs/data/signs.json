@@ -1,7 +1,7 @@
 {
  "format": "electrodoctor-signs",
  "version": 1,
- "about": "Признаки диагнозов. Исходники — docs/data/signs/<имя>.json (по файлу на диагноз); этот файл собирает tools/signs_build.py. Ключ items — имя статьи в docs/articles/diagnoses/ без .md. Поля: prior %, labs[{code,dir:up|down|any,w:0..10,normal?:lower}], exam/instr[{name,w?,note?,examId?}], nolist. Служебное _doc в файлах игнорируется. Шпаргалка — docs/data/signs/README.md. Формула — src/app/signs.ts. В кабинете признаки смотрят; правка через JSON → settings.signs или файл в репо.",
+ "about": "Признаки диагнозов. Исходники — docs/data/signs/<имя>.json (по файлу на диагноз); этот файл собирает tools/signs_build.py. Ключ items — имя статьи в docs/articles/diagnoses/ без .md. Поля: prior %, labs[{code,dir:up|down|any,w:0..10,normal?:lower}], exam/instr[{name,w?,note?,examId?,lineId?,bind?,pos?}], nolist. lineId — строка бланка осмотра (расчёт); bind: ready|slider|orphan|todo. Служебное _doc в файлах игнорируется. Шпаргалка — docs/data/signs/README.md. Формула — src/app/signs.ts. В кабинете признаки смотрят; правка через JSON → settings.signs или файл в репо.",
  "items": {
   "COVID-19 (Коронавирусная инфекция 2019 года)": {
    "labs": [
@@ -53647,61 +53647,76 @@
      "name": "Внезапная сильная боль в суставе, часто ночью",
      "w": 9,
      "note": "характерный приступ",
-     "examId": "msk_exam"
+     "examId": "msk_exam",
+     "lineId": "pain"
     },
     {
      "name": "Красный, горячий, отёчный сустав",
      "w": 8,
-     "note": "воспалительный моноартрит",
-     "examId": "msk_exam"
+     "note": "воспалительный моноартрит — гиперемия",
+     "examId": "msk_exam",
+     "lineId": "redness"
     },
     {
      "name": "Односуставный моноартрит (обычно большой палец стопы)",
      "w": 9,
-     "note": "типичное локализация",
-     "examId": "msk_exam"
+     "note": "типичная локализация — пока без отдельного поля бланка",
+     "examId": "msk_exam",
+     "bind": "todo"
     },
     {
      "name": "Лихорадка (повышенная температура)",
      "w": 6,
      "note": "часто при остром приступе",
-     "examId": "comp_general"
+     "examId": "comp_general",
+     "lineId": "fever"
     },
     {
      "name": "Тофусы в ушных раковинах, локтях, пальцах",
      "w": 7,
-     "note": "хроническая форма",
-     "examId": "msk_exam"
+     "note": "хроническая форма — отдельного поля в бланке нет",
+     "examId": "msk_exam",
+     "bind": "todo"
     },
     {
      "name": "Ограничение объёма движения сустава",
      "w": 5,
      "note": "болезненный ограниченный движ",
-     "examId": "msk_exam"
+     "examId": "msk_exam",
+     "lineId": "rom",
+     "pos": [
+      "mild",
+      "mod",
+      "severe"
+     ]
     },
     {
      "name": "Боль усиливается после употребления алкоголя или богатой еды",
      "w": 6,
      "note": "провокаторы приступа",
-     "examId": "comp_lifestyle"
+     "examId": "comp_lifestyle",
+     "lineId": "alcohol"
     },
     {
      "name": "Отёк вокруг сустава",
      "w": 5,
      "note": "воспалительный отёк",
-     "examId": "msk_exam"
+     "examId": "msk_exam",
+     "lineId": "swelling"
     },
     {
      "name": "Тошнота/общая слабость при приступе",
      "w": 4,
      "note": "сопутствующие симптомы",
-     "examId": "comp_abd"
+     "examId": "comp_abd",
+     "lineId": "nausea"
     },
     {
      "name": "Боль при пальпации над суставом",
      "w": 5,
-     "note": "болезненная чувствительность",
-     "examId": "msk_exam"
+     "note": "местная гипертермия как доп. признак воспаления",
+     "examId": "msk_exam",
+     "lineId": "heat"
     }
    ],
    "instr": [
@@ -85548,66 +85563,79 @@
   },
   "Экзема": {
    "labs": [],
-   "prior": 5,
+   "prior": 8.0,
    "exam": [
     {
      "name": "зуд, усиливающийся вечером и ночью, нарушающий сон",
      "w": 9,
      "note": "Главный клинический признак тяжести",
-     "examId": "comp_skin"
+     "examId": "comp_skin",
+     "lineId": "itch"
     },
     {
      "name": "сухость кожи (xerosis) по всему телу",
      "w": 8,
      "note": "Базовый механизм нарушения барьерной функции",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "lineId": "moisture",
+     "pos": [
+      "dry"
+     ]
     },
     {
      "name": "типичное распределение поражений (лицо у младенцев, складки у детей, руки/шея/веко у взрослых)",
      "w": 8,
-     "note": "Характерно для атопического дерматита",
-     "examId": "skin_exam"
+     "note": "Характерно для атопического дерматита — пилот: лицо",
+     "examId": "skin_exam",
+     "lineId": "where_face"
     },
     {
      "name": "утолщение кожи с усиленным рисунком (лихенификация)",
      "w": 7,
      "note": "След расчёсывания и хронического воспаления",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "bind": "todo"
     },
     {
      "name": "следы расчёсывания, эксцориции, трещины",
      "w": 7,
      "note": "Указывает на зуд‑расчёсывание‑воспаление цикл",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "bind": "todo"
     },
     {
      "name": "папулы, везикулы, мокнутие, корочки",
      "w": 6,
      "note": "Острые поражения при обострении",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "lineId": "vesicles"
     },
     {
      "name": "семейный анамнез атопии (астма, аллергический ринит, пищевые аллергии)",
      "w": 6,
-     "note": "Повышает предрасположенность"
+     "note": "Повышает предрасположенность",
+     "bind": "orphan"
     },
     {
      "name": "отсутствие чётких границ, симметричность поражений",
      "w": 5,
      "note": "Помогает отличить от псориаза и инфекций",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "lineId": "macular"
     },
     {
      "name": "признаки вторичной инфекции (желтоватые корки, гной, повышение температуры)",
      "w": 6,
      "note": "Требует отдельного лечения",
-     "examId": "skin_exam"
+     "examId": "skin_exam",
+     "bind": "todo"
     },
     {
      "name": "отсутствие характерных признаков чесотки (ходы, зуд в ночное время у всех членов семьи)",
      "w": 4,
      "note": "Исключает частую ошибочную диагностику",
-     "examId": "comp_skin"
+     "examId": "comp_skin",
+     "bind": "orphan"
     }
    ],
    "instr": [
@@ -85626,17 +85654,11 @@
      "code": "SPECIFIC_IGE"
     },
     {
-     "name": "кожные пробы (пач-тест)",
-     "dir": "any",
-     "w": 4,
-     "why": "Определяют контактные аллергены, часто сопутствующие экземе"
-    },
-    {
-     "name": "генетический тест на мутации филаггрина",
-     "dir": "any",
-     "w": 5,
-     "why": "Филаггрин‑мутантность повышает риск развития атопического дерматита",
-     "code": "FILAGGRIN_MUTATION"
+     "name": "общий IgE",
+     "dir": "up",
+     "w": 3,
+     "why": "Часто повышен, но неспецифичен",
+     "code": "IGE"
     }
    ]
   },

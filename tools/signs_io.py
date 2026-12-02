@@ -24,7 +24,9 @@ ABOUT = (
   "Признаки диагнозов. Исходники — docs/data/signs/<имя>.json (по файлу на диагноз); "
   "этот файл собирает tools/signs_build.py. Ключ items — имя статьи в docs/articles/diagnoses/ "
   "без .md. Поля: prior %, labs[{code,dir:up|down|any,w:0..10,normal?:lower}], "
-  "exam/instr[{name,w?,note?,examId?}], nolist. Служебное _doc в файлах игнорируется. "
+  "exam/instr[{name,w?,note?,examId?,lineId?,bind?,pos?}], nolist. "
+  "lineId — строка бланка осмотра (расчёт); bind: ready|slider|orphan|todo. "
+  "Служебное _doc в файлах игнорируется. "
   "Шпаргалка — docs/data/signs/README.md. Формула — src/app/signs.ts. "
   "В кабинете признаки смотрят; правка через JSON → settings.signs или файл в репо."
 )

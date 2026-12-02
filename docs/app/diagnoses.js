@@ -463,25 +463,76 @@ function sexFits(item, sex) {
         return false;
     return true;
 }
-export function rank(values, ctx) {
+/** Значения осмотра из заполнений: ключ examId → lineId → value. */
+export function examFillIndex(fills) {
+    const by = new Map();
+    for (const f of fills || []) {
+        let m = by.get(f.examId);
+        if (!m) {
+            m = new Map();
+            by.set(f.examId, m);
+        }
+        for (const [lid, v] of Object.entries(f.values || {})) {
+            if (v === undefined || v === "")
+                continue;
+            m.set(lid, v);
+        }
+    }
+    return by;
+}
+function examLineMeta(examId, lineId) {
+    Exams.applyOwn(Settings.load().exams);
+    const it = Exams.get(examId);
+    const line = it && Exams.flatSigns(it).find(l => l.id === lineId);
+    if (!line)
+        return null;
+    const reply = (line.reply || "scale");
+    return { reply };
+}
+export function rank(values, ctx, fills) {
     if (!data)
         return [];
     const m = method(), out = [], sex = String(values.SEX || "");
     const catalog = itemsAll();
     const favOnly = dxScope() === "fav";
     const fav = favOnly ? favoriteSet() : null;
-    let withSigns = Object.keys(catalog).map(n => ({ n, s: signsFor(n) })).filter(x => x.s && Sg.labSigns(x.s).length);
+    let withSigns = Object.keys(catalog).map(n => ({ n, s: signsFor(n) })).filter(x => {
+        if (!x.s)
+            return false;
+        return Sg.labSigns(x.s).length > 0 || Sg.readyExamSigns(x.s, examLineExists).length > 0 || (x.s.exam || []).length > 0;
+    });
+    // для лаборатории по-прежнему нужны lab-признаки; в список попадут и диагнозы только с exam (для колонки осмотра)
     if (fav)
         withSigns = withSigns.filter(x => fav.has(x.n));
-    const spec = Sg.specificity(withSigns.map(x => x.s));
+    const withLabs = withSigns.filter(x => Sg.labSigns(x.s).length > 0);
+    const spec = Sg.specificity(withLabs.map(x => x.s));
+    const examSpec = Sg.examSpecificity(withSigns.map(x => x.s), examLineExists);
+    const idx = examFillIndex(fills);
+    const getVal = (examId, lineId) => idx.get(examId)?.get(lineId);
     for (const { n: name, s } of withSigns) {
         const base = catalog[name];
         const item = { ...base, sections: sectionsOf(name, base) };
         if (!sexFits(item, sex))
             continue;
-        out.push({ name, item, signs: s, score: Sg.evaluate(s, values, ctx, m, spec), prior: s.prior ?? Sg.DEFAULT_PRIOR });
+        const score = Sg.labSigns(s).length
+            ? Sg.evaluate(s, values, ctx, m, spec)
+            : { p: s.prior ?? Sg.DEFAULT_PRIOR, contribs: [], missing: [] };
+        const examScore = Sg.evaluateExam(s, getVal, examLineMeta, examLineExists, examSpec);
+        out.push({ name, item, signs: s, score, examScore, prior: s.prior ?? Sg.DEFAULT_PRIOR });
     }
     return out.sort((a, b) => b.score.p - a.score.p || (b.score.p - b.prior) - (a.score.p - a.prior));
+}
+/** Подпись находки осмотра по ключу examId__lineId. */
+export function examFindingLabel(key) {
+    const p = Exams.parseLineCode(key);
+    if (!p)
+        return key;
+    Exams.applyOwn(Settings.load().exams);
+    const it = Exams.get(p.examId);
+    const line = it && Exams.flatSigns(it).find(l => l.id === p.lineId);
+    if (line && it)
+        return `${it.name}: ${line.label}`;
+    return key;
 }
 const ownSigns = () => signsOwn();
 const method = () => (Settings.Store.getData()?.signMethod === "dev" ? "dev" : "crit");
@@ -590,7 +641,7 @@ const SIGNS_ONE_DOC = {
     "labs[].kind": "опционально: risk",
     "labs[].src": "опционально: knowledge (не из статьи)",
     "labs[].why": "опционально: пояснение",
-    "exam[] / instr[]": "{ name, w?, note?, examId? }; examId — id слайдера Настройки → Осмотр",
+    "exam[] / instr[]": "{ name, w?, note?, examId?, lineId?, bind?, pos? }; examId — слайдер; lineId — строка бланка (расчёт осмотра); bind: ready|slider|orphan|todo; pos — значения radio «за»",
     "nolist[]": "{ name, code?, dir?, w?, why? } — анализ не из бланка; с code участвует в расчёте",
 };
 /** Ссылка на слайдер осмотра в настройках (новая вкладка, сразу раскрытый пункт). */
@@ -602,6 +653,20 @@ function examSettingsHref(examId) {
     // Полный путь — иначе target=_blank с одним `#/...` открывает пустую вкладку
     return `${location.pathname}${location.search}#/settings/exam/${encodeURIComponent(it.group)}/${encodeURIComponent(it.id)}`;
 }
+function examLineExists(examId, lineId) {
+    Exams.applyOwn(Settings.load().exams);
+    const it = Exams.get(examId);
+    return !!(it && Exams.flatSigns(it).some(l => l.id === lineId));
+}
+function examBindBadge(x) {
+    const bind = Sg.examBindOf(x, examLineExists);
+    const tip = bind === "ready" ? I18n.t("set.dx.bind.ready", "в расчёте осмотра (examId + lineId)")
+        : bind === "slider" ? I18n.t("set.dx.bind.slider", "есть слайдер, нужен lineId")
+            : bind === "orphan" ? I18n.t("set.dx.bind.orphan", "без бланка — не в расчёте")
+                : I18n.t("set.dx.bind.todo", "нужна привязка к полю бланка");
+    const label = bind === "ready" ? "ready" : bind === "slider" ? "slider" : bind === "orphan" ? "orphan" : "todo";
+    return `<span class="dx-bind dx-bind-${esc(bind)}" title="${esc(tip)}">${esc(label)}</span>`;
+}
 function examNameHtml(x) {
     const href = x.examId ? examSettingsHref(x.examId) : null;
     if (!href)
@@ -610,7 +675,7 @@ function examNameHtml(x) {
     return `<a class="dx-exam-link" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(x.name)}</a>`;
 }
 const textList = (xs, empty, linkExam = false) => xs && xs.length
-    ? `<ul class="dx-text">${xs.map(x => `<li>${linkExam ? examNameHtml(x) : esc(x.name)}${x.w != null ? ` <small class="muted">${esc(I18n.t("set.dx.w_label", "важность {w}", { w: x.w }))}</small>` : ""}${x.note ? ` <small class="muted">— ${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>`
+    ? `<ul class="dx-text">${xs.map(x => `<li>${linkExam ? examNameHtml(x) : esc(x.name)}${linkExam ? " " + examBindBadge(x) : ""}${x.lineId ? ` <small class="muted">· ${esc(x.lineId)}</small>` : ""}${x.w != null ? ` <small class="muted">${esc(I18n.t("set.dx.w_label", "важность {w}", { w: x.w }))}</small>` : ""}${x.note ? ` <small class="muted">— ${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>`
     : `<p class="muted dx-later">${empty}</p>`;
 const signCountOf = (s) => (s.labs || []).length + (s.exam || []).length + (s.instr || []).length;
 /** «пр. N» в заголовке слайдера (после названия). */
@@ -661,6 +726,15 @@ function parseTextSign(x) {
         out.note = o.note.trim();
     if (typeof o.examId === "string" && o.examId.trim())
         out.examId = o.examId.trim();
+    if (typeof o.lineId === "string" && o.lineId.trim())
+        out.lineId = o.lineId.trim();
+    if (o.bind === "ready" || o.bind === "slider" || o.bind === "orphan" || o.bind === "todo")
+        out.bind = o.bind;
+    if (Array.isArray(o.pos)) {
+        const pos = o.pos.map(v => String(v).trim()).filter(Boolean);
+        if (pos.length)
+            out.pos = pos;
+    }
     return out;
 }
 function parseLabSign(x) {
@@ -725,6 +799,12 @@ export function signsOnePayload(name, s) {
                 row.note = x.note;
             if (x.examId)
                 row.examId = x.examId;
+            if (x.lineId)
+                row.lineId = x.lineId;
+            if (x.bind)
+                row.bind = x.bind;
+            if (x.pos && x.pos.length)
+                row.pos = x.pos.slice();
             return row;
         }),
         instr: (s.instr || []).map(x => {
@@ -733,6 +813,14 @@ export function signsOnePayload(name, s) {
                 row.w = x.w;
             if (x.note)
                 row.note = x.note;
+            if (x.examId)
+                row.examId = x.examId;
+            if (x.lineId)
+                row.lineId = x.lineId;
+            if (x.bind)
+                row.bind = x.bind;
+            if (x.pos && x.pos.length)
+                row.pos = x.pos.slice();
             return row;
         }),
         nolist: (s.nolist || []).map(x => {

@@ -431,6 +431,8 @@ export function openExamPicker(opts) {
             id: "ef_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
             examId: it.id,
             name: it.name,
+            date: (opts.date || new Date().toISOString().slice(0, 10)),
+            ...(opts.time ? { time: opts.time } : {}),
             savedAt: new Date().toISOString(),
             values: {},
         };
@@ -551,13 +553,13 @@ function mergeFillValues(dst, src) {
             dst.values[k] = v;
     }
 }
-function collapseExamId(fills, examId) {
-    const keep = fills.findIndex(f => f.examId === examId);
+function collapseExamId(fills, examId, date) {
+    const keep = fills.findIndex(f => f.examId === examId && f.date === date);
     if (keep < 0)
         return false;
     let changed = false;
     for (let i = fills.length - 1; i > keep; i--) {
-        if (fills[i].examId !== examId)
+        if (fills[i].examId !== examId || fills[i].date !== date)
             continue;
         mergeFillValues(fills[keep], fills[i]);
         fills.splice(i, 1);
@@ -565,17 +567,26 @@ function collapseExamId(fills, examId) {
     }
     return changed;
 }
-/** Сливает устаревшие id слайдеров осмотра в актуальные бланки. */
+function dayFromSavedAt(iso) {
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(iso || "");
+    return m ? m[1] : "";
+}
+/** Сливает устаревшие id слайдеров; дописывает date у старых записей. */
 export function migrateExamFills(fills) {
     let changed = false;
+    const today = new Date().toISOString().slice(0, 10);
     const targets = new Set();
     for (const f of fills) {
+        if (!f.date) {
+            f.date = dayFromSavedAt(f.savedAt) || today;
+            changed = true;
+        }
         const m = EXAM_MERGE[f.examId];
         if (m) {
             f.values = remapValues(f.values, m.remap);
             f.examId = m.target;
             f.name = Exams.get(m.target)?.name || f.name;
-            targets.add(m.target);
+            targets.add(m.target + "\0" + f.date);
             changed = true;
         }
         else if (f.examId === "gen_rr" && (f.name === "Чистота дыхания" || f.name === "Частота дыхания")) {
@@ -583,8 +594,9 @@ export function migrateExamFills(fills) {
             changed = true;
         }
     }
-    for (const id of targets) {
-        if (collapseExamId(fills, id))
+    for (const key of targets) {
+        const [id, date] = key.split("\0");
+        if (collapseExamId(fills, id, date))
             changed = true;
     }
     return changed;

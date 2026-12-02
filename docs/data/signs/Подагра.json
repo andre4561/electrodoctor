@@ -19,61 +19,72 @@
    "name": "Внезапная сильная боль в суставе, часто ночью",
    "w": 9,
    "note": "характерный приступ",
-   "examId": "msk_exam"
+   "examId": "msk_exam",
+   "lineId": "pain"
   },
   {
    "name": "Красный, горячий, отёчный сустав",
    "w": 8,
-   "note": "воспалительный моноартрит",
-   "examId": "msk_exam"
+   "note": "воспалительный моноартрит — гиперемия",
+   "examId": "msk_exam",
+   "lineId": "redness"
   },
   {
    "name": "Односуставный моноартрит (обычно большой палец стопы)",
    "w": 9,
-   "note": "типичное локализация",
-   "examId": "msk_exam"
+   "note": "типичная локализация — пока без отдельного поля бланка",
+   "examId": "msk_exam",
+   "bind": "todo"
   },
   {
    "name": "Лихорадка (повышенная температура)",
    "w": 6,
    "note": "часто при остром приступе",
-   "examId": "comp_general"
+   "examId": "comp_general",
+   "lineId": "fever"
   },
   {
    "name": "Тофусы в ушных раковинах, локтях, пальцах",
    "w": 7,
-   "note": "хроническая форма",
-   "examId": "msk_exam"
+   "note": "хроническая форма — отдельного поля в бланке нет",
+   "examId": "msk_exam",
+   "bind": "todo"
   },
   {
    "name": "Ограничение объёма движения сустава",
    "w": 5,
    "note": "болезненный ограниченный движ",
-   "examId": "msk_exam"
+   "examId": "msk_exam",
+   "lineId": "rom",
+   "pos": ["mild", "mod", "severe"]
   },
   {
    "name": "Боль усиливается после употребления алкоголя или богатой еды",
    "w": 6,
    "note": "провокаторы приступа",
-   "examId": "comp_lifestyle"
+   "examId": "comp_lifestyle",
+   "lineId": "alcohol"
   },
   {
    "name": "Отёк вокруг сустава",
    "w": 5,
    "note": "воспалительный отёк",
-   "examId": "msk_exam"
+   "examId": "msk_exam",
+   "lineId": "swelling"
   },
   {
    "name": "Тошнота/общая слабость при приступе",
    "w": 4,
    "note": "сопутствующие симптомы",
-   "examId": "comp_abd"
+   "examId": "comp_abd",
+   "lineId": "nausea"
   },
   {
    "name": "Боль при пальпации над суставом",
    "w": 5,
-   "note": "болезненная чувствительность",
-   "examId": "msk_exam"
+   "note": "местная гипертермия как доп. признак воспаления",
+   "examId": "msk_exam",
+   "lineId": "heat"
   }
  ],
  "instr": [

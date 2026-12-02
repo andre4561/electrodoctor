@@ -15,6 +15,9 @@
 //   вклад признака: отклонение в ожидаемую сторону → +важность × s × K; в обратную → −важность × s × K;
 //     в норме (критичность в безопасной зоне) и «снижает» → −важность × NORMAL_LOWER × K; не сдан — не считается.
 //   вероятность = логистическая функция( logit(распространённость) + сумма вкладов ).
+//
+// Осмотр/жалобы — отдельная считалочка (evaluateExam): только строки bind=ready (examId+lineId).
+// Анализы и осмотр в UI — две независимые цифры, без слияния.
 import * as Norms from "./norms.js";
 import { SAFE_MAX } from "./curve.js";
 import * as Labs from "./labs.js";
@@ -98,4 +101,99 @@ export function evaluate(signs, values, ctx, method, spec) {
         contribs.push({ code: sg.code, c, s: st.s, dir: st.dir });
     }
     return { p: 100 / (1 + Math.exp(-score)), contribs, missing };
+}
+/** Ключ признака осмотра в вкладе/специфичности: examId__lineId. */
+export function examKey(examId, lineId) {
+    return examId + "__" + lineId;
+}
+/** Статус привязки: orphan/todo из файла; иначе ready при валидных examId+lineId, иначе slider или todo. */
+export function examBindOf(x, lineExists) {
+    if (x.bind === "orphan" || x.bind === "todo")
+        return x.bind;
+    const eid = (x.examId || "").trim();
+    const lid = (x.lineId || "").trim();
+    if (eid && lid && lineExists(eid, lid))
+        return "ready";
+    if (eid)
+        return "slider";
+    return "todo";
+}
+export function readyExamSigns(s, lineExists) {
+    return (s.exam || []).filter(x => examBindOf(x, lineExists) === "ready");
+}
+/** Сила признака осмотра v1: check/radio; number/scale/text пока не считаем. */
+export function examStrength(reply, value, pos) {
+    if (value === undefined || value === null || value === "")
+        return null;
+    if (reply === "check") {
+        const on = value === 1 || value === "1" || value === true || value === "true" || value === "on";
+        return on ? { s: 1, dir: "up" } : null;
+    }
+    if (reply === "radio") {
+        const v = String(value);
+        const want = (pos || []).map(String);
+        if (!want.length)
+            return null;
+        return want.includes(v) ? { s: 1, dir: "up" } : { s: 1, dir: "normal" };
+    }
+    return null;
+}
+/** Специфичность по ключу осмотра examId__lineId (только ready-признаки). */
+export function examSpecificity(all, lineExists) {
+    const df = {};
+    let n = 0;
+    for (const s of all) {
+        const ready = readyExamSigns(s, lineExists);
+        if (!ready.length)
+            continue;
+        n++;
+        const seen = new Set();
+        for (const x of ready) {
+            const key = examKey(x.examId, x.lineId);
+            if (seen.has(key))
+                continue;
+            seen.add(key);
+            df[key] = (df[key] || 0) + 1;
+        }
+    }
+    const N = Math.max(n, SPEC_FULL + 1), top = Math.log(N / SPEC_FULL);
+    return key => Math.min(1, Math.max(SPEC_MIN, Math.log(N / Math.max(1, df[key] || 1)) / top));
+}
+/**
+ * Отдельная считалочка по осмотру/жалобам. Анализы не трогает.
+ * lineMeta — reply строки бланка; getValue — значение из examFills.
+ */
+export function evaluateExam(signs, getValue, lineMeta, lineExists, spec) {
+    const ready = readyExamSigns(signs, lineExists);
+    if (!ready.length) {
+        return { p: signs.prior ?? DEFAULT_PRIOR, contribs: [], missing: [], usable: false };
+    }
+    const prior = Math.min(99.9, Math.max(0.01, signs.prior ?? DEFAULT_PRIOR)) / 100;
+    let score = Math.log(prior / (1 - prior));
+    const contribs = [], missing = [];
+    for (const sg of ready) {
+        const eid = sg.examId, lid = sg.lineId;
+        const key = examKey(eid, lid);
+        const meta = lineMeta(eid, lid);
+        const w = sg.w ?? 5;
+        if (!meta) {
+            missing.push(key);
+            continue;
+        }
+        const v = getValue(eid, lid);
+        const st = examStrength(meta.reply, v, sg.pos);
+        if (!st) {
+            missing.push(key);
+            continue;
+        }
+        let c = 0;
+        if (st.dir !== "normal")
+            c = w * st.s * K;
+        if (spec)
+            c *= spec(key);
+        score += c;
+        contribs.push({ code: key, c, s: st.s, dir: st.dir });
+    }
+    const usable = contribs.length > 0;
+    return { p: 100 / (1 + Math.exp(-score)), contribs, missing, usable };
 }

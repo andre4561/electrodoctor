@@ -1,0 +1,27 @@
+code,value,unit,date,source
+SEX,M,,2026-12-02,опрос
+AGE,52,,2026-12-02,опрос
+NAME,Пример Подагра+Экзема,,2026-12-02,опрос
+UA,560,мкмоль/л,2026-10-03,анализ
+EXAM:msk_exam:pain,1,,2026-10-03,осмотр
+EXAM:msk_exam:redness,1,,2026-10-03,осмотр
+EXAM:msk_exam:swelling,1,,2026-10-03,осмотр
+EXAM:msk_exam:heat,1,,2026-10-03,осмотр
+EXAM:msk_exam:rom,severe,,2026-10-03,осмотр
+EXAM:comp_general:fever,1,,2026-10-03,осмотр
+EXAM:comp_lifestyle:alcohol,1,,2026-10-03,осмотр
+EXAM:skin_exam:moisture,dry,,2026-10-03,осмотр
+EXAM:skin_exam:vesicles,1,,2026-10-03,осмотр
+EXAM:skin_exam:where_face,1,,2026-10-03,осмотр
+EXAM:skin_exam:macular,1,,2026-10-03,осмотр
+EXAM:comp_skin:itch,1,,2026-10-03,осмотр
+UA,450,мкмоль/л,2026-11-02,анализ
+EXAM:msk_exam:pain,1,,2026-11-02,осмотр
+EXAM:msk_exam:swelling,1,,2026-11-02,осмотр
+EXAM:msk_exam:rom,mild,,2026-11-02,осмотр
+EXAM:skin_exam:moisture,dry,,2026-11-02,осмотр
+EXAM:skin_exam:macular,1,,2026-11-02,осмотр
+EXAM:comp_skin:itch,1,,2026-11-02,осмотр
+UA,300,мкмоль/л,2026-12-02,анализ
+EXAM:msk_exam:rom,full,,2026-12-02,осмотр
+EXAM:skin_exam:moisture,normal,,2026-12-02,осмотр

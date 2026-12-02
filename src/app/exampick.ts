@@ -366,6 +366,9 @@ export function readFill(body: HTMLElement, it: Exams.ExamItem): Record<string, 
 
 export interface ExamPickOpts {
   onSaved: (fill: ExamFill) => void;
+  /** Дата визита для нового бланка (ISO). */
+  date?: string;
+  time?: string;
 }
 
 /** Окно: выбрать включённый осмотр → сразу добавить пустой бланк в карточку. */
@@ -418,6 +421,8 @@ export function openExamPicker(opts: ExamPickOpts): void {
       id: "ef_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
       examId: it.id,
       name: it.name,
+      date: (opts.date || new Date().toISOString().slice(0, 10)),
+      ...(opts.time ? { time: opts.time } : {}),
       savedAt: new Date().toISOString(),
       values: {},
     };
@@ -539,12 +544,12 @@ function mergeFillValues(dst: ExamFill, src: ExamFill): void {
   }
 }
 
-function collapseExamId(fills: ExamFill[], examId: string): boolean {
-  const keep = fills.findIndex(f => f.examId === examId);
+function collapseExamId(fills: ExamFill[], examId: string, date: string): boolean {
+  const keep = fills.findIndex(f => f.examId === examId && f.date === date);
   if (keep < 0) return false;
   let changed = false;
   for (let i = fills.length - 1; i > keep; i--) {
-    if (fills[i].examId !== examId) continue;
+    if (fills[i].examId !== examId || fills[i].date !== date) continue;
     mergeFillValues(fills[keep], fills[i]);
     fills.splice(i, 1);
     changed = true;
@@ -552,25 +557,36 @@ function collapseExamId(fills: ExamFill[], examId: string): boolean {
   return changed;
 }
 
-/** Сливает устаревшие id слайдеров осмотра в актуальные бланки. */
+function dayFromSavedAt(iso: string): string {
+  const m = /^(\d{4}-\d{2}-\d{2})/.exec(iso || "");
+  return m ? m[1] : "";
+}
+
+/** Сливает устаревшие id слайдеров; дописывает date у старых записей. */
 export function migrateExamFills(fills: ExamFill[]): boolean {
   let changed = false;
+  const today = new Date().toISOString().slice(0, 10);
   const targets = new Set<string>();
   for (const f of fills) {
+    if (!f.date) {
+      f.date = dayFromSavedAt(f.savedAt) || today;
+      changed = true;
+    }
     const m = EXAM_MERGE[f.examId];
     if (m) {
       f.values = remapValues(f.values, m.remap);
       f.examId = m.target;
       f.name = Exams.get(m.target)?.name || f.name;
-      targets.add(m.target);
+      targets.add(m.target + "\0" + f.date);
       changed = true;
     } else if (f.examId === "gen_rr" && (f.name === "Чистота дыхания" || f.name === "Частота дыхания")) {
       f.name = Exams.get("gen_rr")?.name || "Параметры дыхания";
       changed = true;
     }
   }
-  for (const id of targets) {
-    if (collapseExamId(fills, id)) changed = true;
+  for (const key of targets) {
+    const [id, date] = key.split("\0");
+    if (collapseExamId(fills, id, date)) changed = true;
   }
   return changed;
 }

@@ -58,14 +58,19 @@ export interface Client {
   params?: ParamSet[];           // замеры тела и жизненные показатели по датам
   paramSel?: string;             // какой снимок открыт на вкладке «Параметры»; "" — новый
   paramMeta?: { date: string; time?: string };
-  examFills?: ExamFill[];        // заполненные осмотры на вкладке Параметры → Осмотр
+  examFills?: ExamFill[];        // заполненные осмотры на вкладке Параметры → Осмотр (с датой визита)
+  examSel?: string;              // выбранная дата осмотра (ISO YYYY-MM-DD); "" — новая дата из examMeta
+  examMeta?: { date: string; time?: string };
   studies?: Study[];             // инструментальные и прочие исследования (УЗИ, МРТ, ЭКГ…)
 }
-/** Один заполненный осмотр (галочки / поля из Настройки → Осмотр). */
+/** Один заполненный осмотр (галочки / поля из Настройки → Осмотр) на дату визита. */
 export interface ExamFill {
   id: string;
   examId: string;
   name: string;
+  /** Дата визита (как у анализов). */
+  date: string;
+  time?: string;
   savedAt: string;
   values: Record<string, string | number>;
 }
