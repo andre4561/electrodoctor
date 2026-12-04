@@ -54,7 +54,9 @@
 - `docs/index.html` — стартовая страница (написана руками, правится напрямую)
 - `docs/app/` — кабинет
 - `docs/assets/` — общие скрипты сайта: `theme.js` (светлая/тёмная тема), `totop.js`,
-  `sitenav.js` (шапка), `articles.css` / `articles-style.js` / `articles-config.js`
+  `sitenav.js` + `sitenav.css` (единая шапка), `site.css` (весь остальной CSS сайта;
+  правится в Настройки → Прочее), `site-style.js` / `articles-config.js` (override CSS
+  в браузере; ключ LS `electrodoctor.articles.css` — совместимость)
 - `docs/data/` — данные расчёта кабинета; руками не правятся, собираются из `tools/`:
     - `labs.json` — каталог анализов (коды, синонимы, `group` по материалу) для анкеты,
       распознавания и Настройки → Нормы и веса
@@ -119,9 +121,9 @@ front matter и берёт `title` оттуда, подключает свой C
 **Тема сайта** (`docs/assets/theme.js`, ключ `electrodoctor.theme` в `localStorage`):
 ставит `html[data-theme="light"|"dark"]`. Кнопка `[data-theme-toggle]` на главной,
 в кабинете, в `help.html` и в шапке статей. `preview.py` и Jekyll-шаблон
-(`docs/_layouts/default.html`) обязаны подключать `theme.js` **до** `sitenav.js`.
-Если на `/articles/` кнопка темы мёртвая и в HTML нет `/assets/theme.js` — крутится
-старый процесс `preview.py`, его нужно перезапустить.
+  (`docs/_layouts/default.html`) обязаны подключать `theme.js` и `sitenav.css`
+  **до** `sitenav.js`. Если на `/articles/` кнопка темы мёртвая и в HTML нет
+  `/assets/theme.js` — крутится старый процесс `preview.py`, его нужно перезапустить.
 
 **Язык сайта** (`docs/assets/locale.js`, ключ `electrodoctor.locale`): `ru` | `en`,
 ставит `html[lang]` / `html[data-locale]`. Кнопка `[data-locale-toggle]` рядом с темой
@@ -146,17 +148,26 @@ en «заодно», пока Andre явно не сказал перевест�
 
 Точки входа:
 
-`docs/index.html` — стартовая; `assets/theme.js` + инлайн-стили + `totop.js`.
+`docs/index.html` — стартовая; `theme.js`, `locale.js`, `sitenav` + `site.css` /
+`site-style.js`, `totop.js`.
 `docs/help.ru.html` / `help.en.html` — помощь (две колонки); `theme.js`, `locale.js`,
-`sitenav.js`. `help.html` — редирект по `electrodoctor.locale`.
-`docs/app/index.html` — кабинет (`theme.js`, `app.js` модулем, `app.css`, данные из
-`docs/data/*.json`).
+`sitenav` + `site.css`. `help.html` — редирект по `electrodoctor.locale`.
+`docs/app/index.html` — кабинет (`theme.js`, `sitenav` + `site.css`, `app.js` модулем,
+данные из `docs/data/*.json`).
 
-Шапка (`sitenav.js`): Главная · Клиенты · Настройки · Информация · Помощь · тема.
+Шапка (везде одна: `docs/assets/sitenav.js` + `docs/assets/sitenav.css`): домик ·
+  Клиенты · Настройки · Инфо · ? · язык · тема. Не дублировать разметку шапки —
+  только подключить скрипт и CSS. Стили шапки — только в `sitenav.css`.
+Остальной CSS сайта — один файл `docs/assets/site.css` (кабинет, статьи, главная,
+help); правится в Настройки → Прочее (override в браузере) или в репозитории. Не
+размазывать стили по `index.html` / help инлайном и не заводить второй «основной» CSS.
+Типографика общая: в `:root` токены `--fs-h1` / `--fs-h2` / `--fs-h3` / `--fs` /
+`--fs-lead` — `h1`–`h3` одинаковы на всём сайте; локально у заголовков не задавать
+свой `font-size` (исключение — `.sec h2` как подпись секции бланка).
 Корень сайта считает из своего `src`. Прячет служебный заголовок темы GitHub Pages.
 Страницы статей собирает `preview.py` (и Jekyll на Pages) — в `<head>` должны быть
-`theme.js`, `articles.css`, `articles-config.js`, `articles-style.js`, `site-inject.js`,
-в конце тела — `totop.js` и `sitenav.js`.
+`theme.js`, `sitenav.css`, `site.css`, `articles-config.js`, `site-style.js`,
+`site-inject.js`, в конце тела — `totop.js` и `sitenav.js`.
 `meta description` / `keywords` для статей собирает `tools/article_seo.py` (из YAML
 `description`/`keywords`, иначе «Суть:» и до 3 тегов/синонимов) — в `preview.py` и
 `build_site.py`; на GitHub Pages — fallback в `_layouts/default.html`.
@@ -555,7 +566,12 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 
 **Публикация сайта (не зависит от ИИ-конвейера).** `tools/preview.py` — см. раздел
 «Сайт смотреть только через tools/preview.py» выше. `tools/section_pages.py docs/articles`
-пересобирает `index.md` каждого раздела статей. `tools/articles_home.py docs/articles` —
+пересобирает `index.md` каждого раздела статей. У **диагнозов** корень —
+карточки специальностей из `diagnoses.json` + фильтр «Буква»; провал —
+`articles/diagnoses/<id>/`. У **анализов** — карточки по материалу
+(как Нормы и веса / `setlabs.SECS`, group из `labs.json`) →
+`articles/lab-tests/<id>/` (внутри тоже фильтр «Буква»). Остальные разделы
+статей — плоский алфавит. `tools/articles_home.py docs/articles` —
 главная страница статей, карточки разделов с SVG-иконками. `tools/lab_articles_todo.py` —
 список показателей анкеты без статьи → `docs/articles/lab-tests-todo.md`.
 `tools/articles_status.py` — сводка кто написал/вычитал статьи об анализах →
@@ -566,7 +582,7 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 
 Публичный просмотр с git — GitHub Pages: https://andre4561.github.io/electrodoctor/
 (ветка `main`, корень `/docs`, Jekyll). Боевой хост https://32rumba.ru/ — другая
-сборка: **готовая статика** как у `preview.py` (Markdown → HTML + `articles.css`),
+сборка: **готовая статика** как у `preview.py` (Markdown → HTML + `site.css`),
 а не вывод Pages/Jekyll. Иначе на хосте остаются старые Jekyll-страницы, чужая тема
 и битые стили.
 

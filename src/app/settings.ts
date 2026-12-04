@@ -169,15 +169,20 @@ export interface Settings {
   recognizer?: AgentDefaults;       // распознавание анализов по фото: провайдер ("" — общий провайдер агентов) и модель
   labs?: Record<string, any>;       // свои анализы поверх docs/data/labs.json (Нормы и веса)
   exams?: Record<string, any>;      // свои / правки пунктов осмотра (Настройки → Осмотр); в карточку клиента пока не подключено
-  articlesCss?: string;             // свой CSS статей; пусто — docs/assets/articles.css
+  articlesCss?: string;             // свой CSS сайта (site.css, без шапки); пусто — docs/assets/site.css
   i18n?: Record<string, Record<string, string>>; // свои строки поверх locales/* (Настройки → Язык)
 }
 
+/** Ключ LS совместимости: раньше только articles.css, теперь весь site.css (кроме шапки). */
 export const ARTICLES_CSS_LS = "electrodoctor.articles.css";
-const ARTICLES_CSS_URL = "../assets/articles.css";
+const ARTICLES_CSS_URL = "../assets/site.css";
+/** Старый override был коротким articles.css — без кабинета; такой не публикуем. */
+export function isFullSiteCss(css: string): boolean {
+  return !!css && css.includes(".btn.n-icon");
+}
 export function publishArticlesCss(css: string): void {
   try {
-    if (css) localStorage.setItem(ARTICLES_CSS_LS, css);
+    if (css && isFullSiteCss(css)) localStorage.setItem(ARTICLES_CSS_LS, css);
     else localStorage.removeItem(ARTICLES_CSS_LS);
   } catch (e) { /* приватный режим */ }
 }
@@ -493,6 +498,12 @@ export function load(): Settings {
     const def = DEFAULT_AGENTS.find(x => x.id === "endocrinologist");
     if (endo && def && !(endo.examMap || "").trim() && def.examMap) endo.examMap = def.examMap;
   }
+  // Старый articlesCss (только статьи) больше не валиден — иначе сломает кабинет
+  if (s.articlesCss && !isFullSiteCss(s.articlesCss)) {
+    s.articlesCss = "";
+    dirty = true;
+    Store.setData(dataFromSettings(s));
+  }
   publishArticlesCss(s.articlesCss || "");
   // Устаревшие правки к удалённым встроенным пунктам осмотра (не own_*) — выкинуть из настроек
   {
@@ -510,7 +521,8 @@ export function load(): Settings {
   return s;
 }
 export function save(s: Settings): void {
-  s.articlesCss = (s.articlesCss || "").trim() ? s.articlesCss! : "";
+  const rawCss = (s.articlesCss || "").trim();
+  s.articlesCss = rawCss && isFullSiteCss(rawCss) ? rawCss : "";
   const cleaned = Exams.applyOwn(s.exams as Record<string, Partial<Exams.ExamItem> & { id?: string }> | undefined);
   if (s.exams) {
     const rawN = Object.keys(s.exams).length;
@@ -1320,14 +1332,106 @@ export function bindGate(root: HTMLElement, after: () => void): void {
   };
 }
 
+/** Простая подсветка CSS для редактора в Прочее (без внешних библиотек). */
+function highlightCss(code: string): string {
+  let i = 0;
+  let out = "";
+  const n = code.length;
+  const push = (cls: string, s: string) => {
+    out += cls ? `<span class="ch-${cls}">${esc(s)}</span>` : esc(s);
+  };
+  while (i < n) {
+    if (code[i] === "/" && code[i + 1] === "*") {
+      let j = code.indexOf("*/", i + 2);
+      if (j < 0) j = n - 2;
+      push("cmt", code.slice(i, Math.min(j + 2, n)));
+      i = Math.min(j + 2, n);
+      continue;
+    }
+    if (code[i] === '"' || code[i] === "'") {
+      const q = code[i];
+      let j = i + 1;
+      while (j < n) {
+        if (code[j] === "\\") { j += 2; continue; }
+        if (code[j] === q) { j++; break; }
+        j++;
+      }
+      push("str", code.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (code[i] === "#") {
+      let j = i + 1;
+      while (j < n && /[0-9a-fA-F]/.test(code[j]!)) j++;
+      if (j - i >= 4 && j - i <= 9) { push("col", code.slice(i, j)); i = j; continue; }
+    }
+    if (code[i] === "@") {
+      let j = i + 1;
+      while (j < n && /[\w-]/.test(code[j]!)) j++;
+      push("at", code.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (/\d/.test(code[i]!) || (code[i] === "." && i + 1 < n && /\d/.test(code[i + 1]!)) ||
+        (code[i] === "-" && i + 1 < n && /\d/.test(code[i + 1]!))) {
+      let j = i;
+      if (code[j] === "-") j++;
+      while (j < n && /[\d.]/.test(code[j]!)) j++;
+      while (j < n && /[a-z%]/i.test(code[j]!)) j++;
+      push("num", code.slice(i, j));
+      i = j;
+      continue;
+    }
+    if (/[a-zA-Z_\-]/.test(code[i]!)) {
+      let j = i;
+      while (j < n && /[\w-]/.test(code[j]!)) j++;
+      const word = code.slice(i, j);
+      let k = j;
+      while (k < n && (code[k] === " " || code[k] === "\t")) k++;
+      if (code[k] === ":") push("prop", word);
+      else if (word === "important" || word === "inherit" || word === "initial" || word === "unset" || word === "none" || word === "auto") push("kw", word);
+      else push("id", word);
+      i = j;
+      continue;
+    }
+    if ("{}:;,()[]!".includes(code[i]!)) {
+      push("pun", code[i]!);
+      i++;
+      continue;
+    }
+    push("", code[i]!);
+    i++;
+  }
+  return out + "\n";
+}
+
 function openArticlesCssEditor(onDone: () => void): void {
   const own = load().articlesCss || "";
   const ov = document.createElement("div");
   ov.className = "cv-overlay";
-  ov.innerHTML = `<div class="cv-dialog articles-css-dlg" role="dialog" aria-modal="true" aria-labelledby="articles-css-title">
+  // Стили редактора — в самом диалоге: иначе свой override site.css их не увидит
+  ov.innerHTML = `<style>
+.css-ed{position:relative;flex:1 1 auto;min-height:min(55vh,480px);border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.css-ed-hl,.articles-css{margin:0;box-sizing:border-box;width:100%;height:100%;min-height:min(55vh,480px);padding:10px 12px;border:0;border-radius:8px;font:18px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto;word-wrap:normal;overflow-wrap:normal}
+.css-ed-hl{position:absolute;inset:0;pointer-events:none;z-index:0;color:var(--ink);background:transparent}
+.articles-css{position:relative;z-index:1;resize:none;background:transparent;color:transparent;caret-color:var(--ink);outline:none}
+.articles-css::selection{background:color-mix(in srgb,var(--accent) 35%,transparent);color:transparent}
+.css-ed .ch-cmt{color:#6a737d;font-style:italic}.css-ed .ch-str{color:#032f62}.css-ed .ch-at{color:#d73a49;font-weight:600}
+.css-ed .ch-prop{color:#005cc5}.css-ed .ch-num{color:#e36209}.css-ed .ch-col{color:#6f42c1}
+.css-ed .ch-pun{color:var(--muted)}.css-ed .ch-kw{color:#d73a49}.css-ed .ch-id{color:var(--ink)}
+html[data-theme="dark"] .css-ed .ch-cmt{color:#8b949e}html[data-theme="dark"] .css-ed .ch-str{color:#a5d6ff}
+html[data-theme="dark"] .css-ed .ch-at{color:#ff7b72}html[data-theme="dark"] .css-ed .ch-prop{color:#79c0ff}
+html[data-theme="dark"] .css-ed .ch-num{color:#ffa657}html[data-theme="dark"] .css-ed .ch-col{color:#d2a8ff}
+html[data-theme="dark"] .css-ed .ch-pun{color:#8b949e}html[data-theme="dark"] .css-ed .ch-kw{color:#ff7b72}
+.articles-css-dlg{width:min(960px,100%)}
+</style>
+  <div class="cv-dialog articles-css-dlg" role="dialog" aria-modal="true" aria-labelledby="articles-css-title">
     <div class="cv-head"><b id="articles-css-title">${esc(I18n.t("set.misc.css", "CSS"))}</b>
       <button type="button" class="btn cv-x" data-close aria-label="${esc(I18n.t("common.close", "Закрыть"))}">✕</button></div>
-    <textarea class="articles-css" spellcheck="false" disabled>${esc(I18n.t("set.misc.css_loading", "Загрузка…"))}</textarea>
+    <div class="css-ed">
+      <pre class="css-ed-hl" aria-hidden="true"></pre>
+      <textarea class="articles-css" spellcheck="false" disabled autocomplete="off" autocorrect="off" autocapitalize="off">${esc(I18n.t("set.misc.css_loading", "Загрузка…"))}</textarea>
+    </div>
     <p class="muted small" data-css-hint></p>
     <div class="grp">
       <button type="button" class="btn primary" data-css="save" disabled>${esc(I18n.t("common.save", "Сохранить"))}</button>
@@ -1339,6 +1443,7 @@ function openArticlesCssEditor(onDone: () => void): void {
   document.body.appendChild(ov);
   lockScroll();
   const ta = q<HTMLTextAreaElement>(ov, "textarea.articles-css");
+  const hl = q<HTMLPreElement>(ov, "pre.css-ed-hl");
   const hint = q(ov, "[data-css-hint]");
   const flash = q(ov, "[data-css-flash]");
   const saveBtn = q<HTMLButtonElement>(ov, '[data-css="save"]');
@@ -1346,6 +1451,11 @@ function openArticlesCssEditor(onDone: () => void): void {
   let defaultCss = "";
   let dirty = false;
   const norm = (t: string) => t.replace(/\r\n/g, "\n").trimEnd() + "\n";
+  const paintHl = () => {
+    hl.innerHTML = highlightCss(ta.value);
+    hl.scrollTop = ta.scrollTop;
+    hl.scrollLeft = ta.scrollLeft;
+  };
   const refreshHint = () => {
     const saved = load().articlesCss || "";
     const cur = norm(ta.value);
@@ -1384,6 +1494,7 @@ function openArticlesCssEditor(onDone: () => void): void {
     ta.disabled = false;
     saveBtn.disabled = false;
     resetBtn.disabled = false;
+    paintHl();
     refreshHint();
     ta.focus();
   }).catch(e => {
@@ -1391,10 +1502,12 @@ function openArticlesCssEditor(onDone: () => void): void {
     ta.disabled = false;
     saveBtn.disabled = false;
     resetBtn.disabled = !own;
+    paintHl();
     hint.innerHTML = `<span class="err">${esc((e && (e as Error).message) || I18n.t("set.misc.css_load_err", "не удалось загрузить исходный CSS"))}</span>`;
     ta.focus();
   });
-  ta.oninput = () => { dirty = true; refreshHint(); };
+  ta.oninput = () => { dirty = true; paintHl(); refreshHint(); };
+  ta.onscroll = () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft; };
   saveBtn.onclick = () => {
     const text = ta.value;
     const st = load();
@@ -1413,6 +1526,7 @@ function openArticlesCssEditor(onDone: () => void): void {
     st.articlesCss = "";
     save(st);
     dirty = false;
+    paintHl();
     refreshHint();
     savedFlash(flash);
     onDone();
@@ -1640,7 +1754,7 @@ function drawMisc(main: HTMLElement, redraw: () => void): void {
     const resetCard = q<HTMLButtonElement>(main, '[data-css="reset-card"]');
     resetCard.onclick = () => {
       if (!load().articlesCss) return;
-      if (!confirm(I18n.t("set.misc.css_reset_confirm", "Сбросить свой CSS статей в этом браузере к исходному из репозитория?"))) return;
+      if (!confirm(I18n.t("set.misc.css_reset_confirm", "Сбросить свой CSS сайта в этом браузере к исходному из репозитория?"))) return;
       const st2 = load();
       st2.articlesCss = "";
       save(st2);

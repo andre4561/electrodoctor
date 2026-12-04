@@ -15,7 +15,7 @@
 | Каталог пункта и признаки | `src/app/exams.ts` (`BUILTIN`, `E` / `L` / `R`) |
 | Раскладка в настройках | `src/app/setexams.ts` |
 | Бланк в карточке клиента | `src/app/exampick.ts` |
-| Стили бланка | `docs/app/app.css` |
+| Стили бланка | `docs/assets/site.css` |
 | Короткие подписи UI | `src/app/locales/ru.ts` (en — только по просьбе) |
 | Статья «как осматривать» | `docs/articles/exams/*.md` |
 | Сборка | `npm run build` → `docs/app/*.js` (руками JS не править) |

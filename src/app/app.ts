@@ -164,42 +164,15 @@ function route(): void {
   location.hash = "#/clients";
 }
 
-const ICON_HOME = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>`;
-const ICON_USERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
-const ICON_BOOK = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`;
-const ICON_SLIDERS = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg>`;
 const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
 const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
 const ICON_TRASH = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>`;
 const ICON_PLUS = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>`;
 
+/** Подсветка пунктов общей шапки (assets/sitenav.js). */
 function renderNav(): void {
-  const h = location.hash || "";
-  const n = (href: string, label: string, on: boolean, opts?: { icon?: boolean; title?: string }) => {
-    const title = opts?.title || label;
-    return `<a class="btn${on ? " on" : ""}${opts?.icon ? " n-icon" : ""}" href="${href}"${on ? ' aria-current="page"' : ""} title="${esc(title)}" aria-label="${esc(title)}">${label}</a>`;
-  };
-  const w = window as unknown as {
-    EDTheme?: { buttonHtml: (c: string) => string };
-    EDLocale?: { buttonHtml: (c: string) => string };
-  };
-  const brand = document.querySelector<HTMLElement>(".brand[data-i18n], a.brand");
-  if (brand) brand.textContent = I18n.t("nav.brand", "Электродоктор");
-  const homeAria = I18n.t("nav.home_aria", "Главная");
-  const clientsAria = I18n.t("nav.clients", "Клиенты");
-  const settingsAria = I18n.t("nav.settings", "Настройки");
-  const infoAria = I18n.t("nav.info", "Инфо");
-  const helpAria = I18n.t("nav.help_aria", "Помощь");
-  const savedAria = I18n.t("nav.saved_aria", "Сохранение");
-  $("#nav").innerHTML =
-    n("../", ICON_HOME, false, { icon: true, title: homeAria }) +
-    n("#/clients", ICON_USERS, h.startsWith("#/clients") || h.startsWith("#/client/"), { icon: true, title: clientsAria }) +
-    n("#/settings", ICON_SLIDERS, h.startsWith("#/settings"), { icon: true, title: settingsAria }) +
-    n("../articles/", ICON_BOOK, false, { icon: true, title: infoAria }) +
-    n("../" + (I18n.getLocale() === "en" ? "help.en.html" : "help.ru.html"), I18n.t("nav.help", "?"), false, { title: helpAria }) +
-    `<span class="nav-saved" id="nav-saved" title="${esc(savedAria)}" aria-label="${esc(savedAria)}" hidden></span>` +
-    (w.EDLocale ? w.EDLocale.buttonHtml("btn locale-toggle") : `<button type="button" class="btn locale-toggle" data-locale-toggle title="English" aria-label="English">EN</button>`) +
-    (w.EDTheme ? w.EDTheme.buttonHtml("btn theme-toggle") : `<button type="button" class="btn theme-toggle" data-theme-toggle title="Тема" aria-label="Тема">◐</button>`);
+  const w = window as unknown as { EDSiteNav?: { refresh: () => void } };
+  w.EDSiteNav?.refresh();
 }
 
 /** Мигающий значок автосохранения в закреплённой шапке. */

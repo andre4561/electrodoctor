@@ -6,20 +6,15 @@
 <title>Электродоктор — кабинет</title>
 <script src="../assets/theme.js"></script>
 <script src="../assets/locale.js"></script>
-<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="../assets/sitenav.css">
+<link rel="stylesheet" href="../assets/site.css" id="ed-site-css-link">
+<script src="../assets/articles-config.js"></script>
+<script src="../assets/site-style.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <div class="top-in">
-    <a class="brand" href="../" data-i18n="nav.brand">Электродоктор</a>
-    <nav id="nav"></nav>
-  </div>
-</header>
 <main class="wrap" id="view"><p class="muted" data-i18n="app.loading">Загрузка…</p></main>
 <footer class="wrap foot"><span data-i18n="app.footer">Исследовательский проект, не медицинское изделие.</span> <a href="https://github.com/andre4561/electrodoctor">GitHub</a></footer>
-<script>
-  if (window.EDLocale) { EDLocale.refreshButtons(); EDLocale.refreshI18n(); }
-</script>
+<script src="../assets/sitenav.js" defer></script>
 <script type="module" src="app.js"></script>
 <script src="../assets/site-inject.js" defer></script>
 <script src="../assets/totop.js" defer></script>

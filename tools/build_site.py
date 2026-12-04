@@ -60,9 +60,10 @@ def render_md(path: Path) -> bytes:
 <title>{html.escape(title)}</title>{exam_meta}{seo_meta}
 <script src="/assets/theme.js"></script>
 <script src="/assets/locale.js"></script>
-<link rel="stylesheet" href="/assets/articles.css" id="ed-articles-css-link">
+<link rel="stylesheet" href="/assets/sitenav.css">
+<link rel="stylesheet" href="/assets/site.css" id="ed-site-css-link">
 <script src="/assets/articles-config.js"></script>
-<script src="/assets/articles-style.js" defer></script>
+<script src="/assets/site-style.js" defer></script>
 <script src="/assets/site-inject.js" defer></script>
 <script src="/assets/totop.js" defer></script>
 <script src="/assets/sitenav.js" defer></script>
