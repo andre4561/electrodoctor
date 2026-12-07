@@ -4,11 +4,17 @@ AGE,52,,2026-12-02,опрос
 NAME,Пример Подагра+Экзема,,2026-12-02,опрос
 UA,560,мкмоль/л,2026-10-03,анализ
 EXAM:msk_exam:pain,1,,2026-10-03,осмотр
+EXAM:msk_exam:pain_joint,1,,2026-10-03,осмотр
+EXAM:msk_exam:pain_sudden,1,,2026-10-03,осмотр
+EXAM:msk_exam:pain_night,1,,2026-10-03,осмотр
 EXAM:msk_exam:redness,1,,2026-10-03,осмотр
 EXAM:msk_exam:swelling,1,,2026-10-03,осмотр
 EXAM:msk_exam:heat,1,,2026-10-03,осмотр
+EXAM:msk_exam:mtp1,1,,2026-10-03,осмотр
 EXAM:msk_exam:rom,severe,,2026-10-03,осмотр
 EXAM:comp_general:fever,1,,2026-10-03,осмотр
+EXAM:comp_general:fatigue,1,,2026-10-03,осмотр
+EXAM:comp_abd:nausea,1,,2026-10-03,осмотр
 EXAM:comp_lifestyle:alcohol,1,,2026-10-03,осмотр
 EXAM:skin_exam:moisture,dry,,2026-10-03,осмотр
 EXAM:skin_exam:vesicles,1,,2026-10-03,осмотр

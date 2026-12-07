@@ -50,7 +50,11 @@ title: Лекарства — Электродоктор
   margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
 }
 .ed-group li { margin: 0; line-height: 1.45; }
-.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .55; }
+.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .45; }
+/* Через один — чуть другой тон, чтобы имена не сливались в одну ленту */
+.ed-group li:nth-child(odd) > a { color: var(--ink); }
+.ed-group li:nth-child(even) > a { color: var(--muted); }
+.ed-group li > a:hover { color: var(--accent, #2f6fd6); }
 .ed-hide { display: none !important; }
 .ed-dx-grid { margin-top: 8px; }
 .ed-dx-grid a.dx-card { color: inherit; }

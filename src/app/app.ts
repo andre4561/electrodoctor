@@ -1820,11 +1820,16 @@ function renderClient(id: string, stepId: string): void {
       if (t instanceof HTMLInputElement && (t.dataset.line === "waist" || t.dataset.line === "hips")) {
         ExamPick.syncBodyWhr(card);
       }
+      if (card.dataset.exam === "msk_exam") ExamPick.syncMskJointPainGate(card);
       persistCard(card);
     });
     box.addEventListener("change", ev => {
       const card = (ev.target as HTMLElement).closest<HTMLElement>("[data-ef]"); if (!card) return;
+      if (card.dataset.exam === "msk_exam") ExamPick.syncMskJointPainGate(card);
       persistCard(card);
+    });
+    box.querySelectorAll<HTMLElement>("[data-ef][data-exam='msk_exam']").forEach(card => {
+      ExamPick.syncMskJointPainGate(card);
     });
   }
   function bindParams(): void {

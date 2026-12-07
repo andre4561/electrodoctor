@@ -450,6 +450,31 @@ function signsLayoutHtml(it: Exams.ExamItem, disabled: boolean): string {
       const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
       const where = body.filter(l => l.id.startsWith("where_"));
       const rest = body.filter(l => !Exams.usesCheck(l));
+      // Суставы: Боль → Внешний вид → Локальный осмотр (как в карточке диагноза).
+      if (it.id === "msk_exam" && n.id === "joints") {
+        const gateId = "pain_joint";
+        const kindIds = new Set(["pain_sudden", "pain_night", "pain_move", "pain_load", "pain_rest"]);
+        const lookIds = new Set(["swelling", "redness", "crepitus", "deformity", "hypermobility", "effusion", "contracture", "mtp1", "tophi"]);
+        const localIds = new Set(["pain", "heat"]);
+        const gate = checks.find(l => l.id === gateId);
+        const kinds = checks.filter(l => kindIds.has(l.id));
+        const look = checks.filter(l => lookIds.has(l.id));
+        const local = checks.filter(l => localIds.has(l.id));
+        return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
+          <h4 class="exam-sec-h">${esc(n.name)}</h4>
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.pain_h", "Боль"))}</h4>
+          ${gate ? `<div class="exam-check-list cols-2">${checkRowHtml(gate, disabled, it.id)}</div>` : ""}
+          ${kinds.length ? `<div class="exam-check-list cols-2">${kinds.map(l => checkRowHtml(l, true, it.id)).join("")}</div>` : ""}
+          <hr class="exam-sep" aria-hidden="true">
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.look_h", "Внешний вид"))}</h4>
+          ${look.length ? `<div class="exam-check-list cols-2">${look.map(l => checkRowHtml(l, disabled, it.id)).join("")}</div>` : ""}
+          <hr class="exam-sep" aria-hidden="true">
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.local_h", "Локальный осмотр"))}</h4>
+          ${local.length ? `<div class="exam-check-list cols-2">${local.map(l => checkRowHtml(l, disabled, it.id)).join("")}</div>` : ""}
+          ${linesBlockHtml(it, rest, disabled)}
+          ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxesHtml(where, true, it.id)}` : ""}
+        </section>`;
+      }
       return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
         <h4 class="exam-sec-h">${esc(n.name)}</h4>
         ${checks.length ? `<div class="exam-check-list cols-2">${checks.map(l => checkRowHtml(l, disabled, it.id)).join("")}</div>` : ""}

@@ -15,7 +15,6 @@ SWAB = "Мазки — прочее"
 CSF = "Ликвор — прочее"
 FLUID = "Другие жидкости — прочее"
 TISSUE = "Ткань — прочее"
-BREATH = "Выдыхаемый воздух — прочее"
 OTHER = "Прочее — прочее"
 
 # Подгруппы крови — как в src/app/fields.ts (бланк)
@@ -45,8 +44,9 @@ def blob(code, it):
 def guess_material(code, it):
     """Материал по явной пометке; без пометки — кровь."""
     t = blob(code, it)
+    # FeNO и выдыхаемый воздух — в «Прочее» (отдельный материал больше не ведём)
     if re.search(r"\b(feno|выдых|выдыхаем|в выдыхаемом|воздух выдых)", t):
-        return BREATH
+        return OTHER
     if re.search(r"(ликвор|спинномозг|\bcsf\b|цсвж)", t):
         return CSF
     if re.search(r"(в кале|кала\b|копрограм|фекал|стул|\bstool\b|fecal|кал\b|эластаз)", t) and not re.search(r"тканев", t):

@@ -26,8 +26,7 @@ LAB_SECS = [
     {"id": "csf", "title": "Ликвор", "desc": "Спинномозговая жидкость: белок, клетки, инфекции ЦНС", "prefix": "Ликвор"},
     {"id": "fluid", "title": "Другие жидкости", "desc": "Плевральная, синовиальная, асцит, амниотическая и выпоты", "prefix": "Другие жидкости"},
     {"id": "tissue", "title": "Ткань", "desc": "Биоптат, гистология, цитология, FISH и исследования ткани", "prefix": "Ткань"},
-    {"id": "breath", "title": "Выдыхаемый воздух", "desc": "FeNO и другие показатели выдыхаемого воздуха", "prefix": "Выдыхаемый воздух"},
-    {"id": "other", "title": "Прочее", "desc": "Пот, ногти, волосы, кожный соскоб и редкие материалы", "prefix": "Прочее"},
+    {"id": "other", "title": "Прочее", "desc": "Пот, ногти, волосы, кожный соскоб, FeNO и редкие материалы", "prefix": "Прочее"},
 ]
 
 NAMES = {
@@ -130,7 +129,11 @@ STYLE_COMMON = """<style>
   margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
 }
 .ed-group li { margin: 0; line-height: 1.45; }
-.ed-group li:not(:last-child)::after { content: ",\\00a0"; opacity: .55; }
+.ed-group li:not(:last-child)::after { content: ",\\00a0"; opacity: .45; }
+/* Через один — чуть другой тон, чтобы имена не сливались в одну ленту */
+.ed-group li:nth-child(odd) > a { color: var(--ink); }
+.ed-group li:nth-child(even) > a { color: var(--muted); }
+.ed-group li > a:hover { color: var(--accent, #2f6fd6); }
 .ed-hide { display: none !important; }
 .ed-dx-grid { margin-top: 8px; }
 .ed-dx-grid a.dx-card { color: inherit; }

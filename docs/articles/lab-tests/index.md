@@ -50,7 +50,11 @@ title: Анализы — Электродоктор
   margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
 }
 .ed-group li { margin: 0; line-height: 1.45; }
-.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .55; }
+.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .45; }
+/* Через один — чуть другой тон, чтобы имена не сливались в одну ленту */
+.ed-group li:nth-child(odd) > a { color: var(--ink); }
+.ed-group li:nth-child(even) > a { color: var(--muted); }
+.ed-group li > a:hover { color: var(--accent, #2f6fd6); }
 .ed-hide { display: none !important; }
 .ed-dx-grid { margin-top: 8px; }
 .ed-dx-grid a.dx-card { color: inherit; }
@@ -1210,8 +1214,7 @@ title: Анализы — Электродоктор
 <a class="dx-card" href="csf/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ликвор</span></span><span class="dx-desc">Спинномозговая жидкость: белок, клетки, инфекции ЦНС</span><span class="dx-count">35 статей</span></span></a>
 <a class="dx-card" href="fluid/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Другие жидкости</span></span><span class="dx-desc">Плевральная, синовиальная, асцит, амниотическая и выпоты</span><span class="dx-count">15 статей</span></span></a>
 <a class="dx-card" href="tissue/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ткань</span></span><span class="dx-desc">Биоптат, гистология, цитология, FISH и исследования ткани</span><span class="dx-count">27 статей</span></span></a>
-<a class="dx-card" href="breath/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Выдыхаемый воздух</span></span><span class="dx-desc">FeNO и другие показатели выдыхаемого воздуха</span><span class="dx-count">1 статья</span></span></a>
-<a class="dx-card" href="other/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Прочее</span></span><span class="dx-desc">Пот, ногти, волосы, кожный соскоб и редкие материалы</span><span class="dx-count">23 статьи</span></span></a>
+<a class="dx-card" href="other/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Прочее</span></span><span class="dx-desc">Пот, ногти, волосы, кожный соскоб, FeNO и редкие материалы</span><span class="dx-count">24 статьи</span></span></a>
 </div>
 
 <script>

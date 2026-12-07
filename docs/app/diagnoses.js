@@ -712,8 +712,87 @@ function examNameHtml(x) {
     const tip = I18n.t("set.dx.exam_link_tip", "открыть слайдер осмотра в настройках");
     return `<a class="dx-exam-link" href="${esc(href)}" target="_blank" rel="noopener" title="${esc(tip)}">${esc(x.name)}</a>`;
 }
+function examItemHtml(x, linkExam) {
+    return `<li>${linkExam ? examNameHtml(x) : esc(x.name)}${linkExam ? " " + examBindBadge(x) : ""}${x.lineId ? ` <small class="muted">· ${esc(x.lineId)}</small>` : ""}${x.w != null ? ` <small class="muted">${esc(I18n.t("set.dx.w_label", "важность {w}", { w: x.w }))}</small>` : ""}${x.note ? ` <small class="muted">— ${esc(x.note)}</small>` : ""}</li>`;
+}
+const EXAM_UI_GROUP_ORDER = ["pain", "look", "local", "systemic"];
+const EXAM_LINE_GROUP = {
+    pain_joint: "pain", pain_sudden: "pain", pain_night: "pain", pain_move: "pain",
+    pain_load: "pain", pain_rest: "pain", pain_bone: "pain",
+    swelling: "look", redness: "look", tophi: "look", deformity: "look", bone_deformity: "look",
+    crepitus: "look", hypermobility: "look", effusion: "look", contracture: "look",
+    mtp1: "look", low_trauma_fx: "look",
+    pain: "local", heat: "local", bone_tender: "local", rom: "local", shape: "local",
+    fever: "systemic", fatigue: "systemic", nausea: "systemic", alcohol: "systemic",
+    smoking: "systemic", sleep: "systemic",
+};
+const EXAM_SYSTEMIC_IDS = new Set([
+    "comp_general", "comp_lifestyle", "comp_psych", "gen_exam", "params_bp", "params_size",
+]);
+function examUiGroupOf(x) {
+    const lid = (x.lineId || "").trim();
+    if (lid && EXAM_LINE_GROUP[lid])
+        return EXAM_LINE_GROUP[lid];
+    const eid = (x.examId || "").trim();
+    if (eid && EXAM_SYSTEMIC_IDS.has(eid))
+        return "systemic";
+    const n = (x.name || "").toLowerCase();
+    if (/пальпац/.test(n))
+        return "local";
+    if (/гипертерм|горяч|объём движ|осанк/.test(n))
+        return "local";
+    if (/боль|болевой|артралг|миалг|остеалг/.test(n) && !/безболезн/.test(n))
+        return "pain";
+    if (/отёк|отёч|припух|красн|гиперем|деформ|тофус|узел|хруст|крепитац|выпот|гемартроз|контрактур|утолщен/.test(n))
+        return "look";
+    if (/лихорад|озноб|слабость|утомляем|тошнот|рвот|алкогол|курен|образ жизн|общ(ая|ее)/.test(n))
+        return "systemic";
+    if (eid === "msk_exam" || eid === "cardio_exam" || eid === "abd_exam" || eid === "skin_exam" || eid === "neuro_exam")
+        return "local";
+    if (eid.startsWith("comp_"))
+        return "systemic";
+    return "local";
+}
+function examGroupTitle(g) {
+    if (g === "pain")
+        return I18n.t("set.dx.exam_g.pain", "Боль");
+    if (g === "look")
+        return I18n.t("set.dx.exam_g.look", "Внешний вид");
+    if (g === "local")
+        return I18n.t("set.dx.exam_g.local", "Локальный осмотр");
+    return I18n.t("set.dx.exam_g.systemic", "Общее");
+}
+function sortExamSigns(xs) {
+    return [...xs].sort((a, b) => {
+        const wa = a.w ?? -1, wb = b.w ?? -1;
+        if (wb !== wa)
+            return wb - wa;
+        return (a.name || "").localeCompare(b.name || "", "ru");
+    });
+}
+/** Осмотр/жалобы: подгруппы с разделителями (боль → вид → локально → общее). */
+function examGroupedList(xs, empty) {
+    if (!xs || !xs.length)
+        return `<p class="muted dx-later">${empty}</p>`;
+    const buckets = { pain: [], look: [], local: [], systemic: [] };
+    for (const x of xs)
+        buckets[examUiGroupOf(x)].push(x);
+    const parts = [];
+    for (const g of EXAM_UI_GROUP_ORDER) {
+        const rows = sortExamSigns(buckets[g]);
+        if (!rows.length)
+            continue;
+        if (parts.length)
+            parts.push(`<hr class="dx-exam-sep" aria-hidden="true">`);
+        parts.push(`<div class="dx-exam-block" data-exam-g="${esc(g)}">
+      <h5 class="dx-exam-block-h">${esc(examGroupTitle(g))}</h5>
+      <ul class="dx-text">${rows.map(x => examItemHtml(x, true)).join("")}</ul>
+    </div>`);
+    }
+    return `<div class="dx-exam-blocks">${parts.join("")}</div>`;
+}
 const textList = (xs, empty, linkExam = false) => xs && xs.length
-    ? `<ul class="dx-text">${xs.map(x => `<li>${linkExam ? examNameHtml(x) : esc(x.name)}${linkExam ? " " + examBindBadge(x) : ""}${x.lineId ? ` <small class="muted">· ${esc(x.lineId)}</small>` : ""}${x.w != null ? ` <small class="muted">${esc(I18n.t("set.dx.w_label", "важность {w}", { w: x.w }))}</small>` : ""}${x.note ? ` <small class="muted">— ${esc(x.note)}</small>` : ""}</li>`).join("")}</ul>`
+    ? `<ul class="dx-text">${xs.map(x => examItemHtml(x, linkExam)).join("")}</ul>`
     : `<p class="muted dx-later">${empty}</p>`;
 const signCountOf = (s) => (s.labs || []).length + (s.exam || []).length + (s.instr || []).length;
 /** «пр. N» в заголовке слайдера (после названия). */
@@ -1016,7 +1095,7 @@ function dxBody(name) {
     <h4>${esc(I18n.t("set.dx.labs_h", "Анализы"))} <small class="muted dx-labs-leg">(${ICON_BANG} ${esc(I18n.t("set.dx.labs_leg", "важность — показатель"))})</small></h4>
     ${labsTbl}
     ${s.nolist && s.nolist.length ? `<p class="dx-nolist"><b>${esc(I18n.t("set.dx.nolist", "Нужны анализы, которых нет в анкете:"))}</b> ${s.nolist.map(x => `<span title="${esc(x.why || "")}">${esc(x.name)}${x.w != null ? ` (${esc(x.w)})` : ""}</span>`).join(", ")}</p>` : ""}
-    <h4>${esc(I18n.t("set.dx.exam_h", "Осмотр и жалобы"))}</h4>${textList(s.exam, I18n.t("set.dx.exam_empty", "Появится следующим шагом: давление, пульс, отёки, жалобы — с той же важностью 0–10."), true)}
+    <h4>${esc(I18n.t("set.dx.exam_h", "Осмотр и жалобы"))}</h4>${examGroupedList(s.exam, I18n.t("set.dx.exam_empty", "Появится следующим шагом: давление, пульс, отёки, жалобы — с той же важностью 0–10."))}
     <h4>${esc(I18n.t("set.dx.instr_h", "Инструментальные исследования"))} <small class="muted">${esc(I18n.t("set.dx.instr_hint", "ЭКГ, УЗИ, МРТ, рентген…"))}</small></h4>${textList(s.instr, I18n.t("set.dx.instr_empty", "Пока без значений: в карточке клиента ещё нет полей для таких исследований."))}
     <div class="dx-foot"><span class="set-saved ok" data-dxsaved></span>${own ? `<button type="button" class="btn" data-dx-act="reset">${Sg.FILE_SIGNS[name] ? I18n.t("set.dx.reset_file", "Вернуть исходные признаки") : I18n.t("set.dx.reset_clear", "Очистить признаки")}</button>` : ""}</div>
   </div>`;

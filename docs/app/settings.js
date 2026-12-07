@@ -1858,7 +1858,7 @@ function drawMisc(main, redraw) {
 }
 /** Одинаковое предупреждение в обоих блоках хранения, если браузер без File System Access API. */
 function noFsNoteHtml() {
-    return `<div class="note">${esc(I18n.t("set.store.no_fs", "Этот браузер не умеет работать с папками на компьютере — нужен Chrome, Edge, Яндекс.Браузер или Opera. Откройте кабинет в одном из них — на этой странице появятся кнопки выбора папки."))}</div>`;
+    return `<div class="note">${esc(I18n.t("set.store.no_fs", "Этот браузер не умеет работать с папками на компьютере — нужен Chrome, Edge, Vivaldi, Яндекс.Браузер, Opera или другой браузер на Chromium. Откройте кабинет в одном из них — на этой странице появятся кнопки выбора папки."))}</div>`;
 }
 function clientsFolderPathHtml() {
     const st = FS.state;

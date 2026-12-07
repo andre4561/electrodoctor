@@ -5,9 +5,9 @@ title: Прочее — Электродоктор
 <p class="ed-back"><a href="../">← Анализы</a></p>
 <div class="ed-head">
   <h1>Прочее</h1>
-  <p class="ed-lead">23 статьи</p>
+  <p class="ed-lead">24 статьи</p>
 </div>
-<p class="muted" style="margin:-8px 0 14px">Пот, ногти, волосы, кожный соскоб и редкие материалы</p>
+<p class="muted" style="margin:-8px 0 14px">Пот, ногти, волосы, кожный соскоб, FeNO и редкие материалы</p>
 
 <style>
 .ed-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
@@ -52,7 +52,11 @@ title: Прочее — Электродоктор
   margin: 0; padding: 0; list-style: none; min-width: 0; flex: 1;
 }
 .ed-group li { margin: 0; line-height: 1.45; }
-.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .55; }
+.ed-group li:not(:last-child)::after { content: ",\00a0"; opacity: .45; }
+/* Через один — чуть другой тон, чтобы имена не сливались в одну ленту */
+.ed-group li:nth-child(odd) > a { color: var(--ink); }
+.ed-group li:nth-child(even) > a { color: var(--muted); }
+.ed-group li > a:hover { color: var(--accent, #2f6fd6); }
 .ed-hide { display: none !important; }
 .ed-dx-grid { margin-top: 8px; }
 .ed-dx-grid a.dx-card { color: inherit; }
@@ -66,11 +70,15 @@ title: Прочее — Электродоктор
   <button type="button" class="btn" id="ed-letter-clear" hidden>Сбросить</button>
 </div>
 <div id="ed-abc" hidden>
-<div class="ed-abc"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><button type="button" class="ed-abc-btn" data-letter="L">L</button><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><button type="button" class="ed-abc-btn" data-letter="T">T</button><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
+<div class="ed-abc"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><button type="button" class="ed-abc-btn" data-letter="F">F</button><span>G</span><span>H</span><span>I</span><span>J</span><span>K</span><button type="button" class="ed-abc-btn" data-letter="L">L</button><span>M</span><span>N</span><span>O</span><span>P</span><span>Q</span><span>R</span><span>S</span><button type="button" class="ed-abc-btn" data-letter="T">T</button><span>U</span><span>V</span><span>W</span><span>X</span><span>Y</span><span>Z</span></div>
 <div class="ed-abc"><button type="button" class="ed-abc-btn" data-letter="А">А</button><span>Б</span><button type="button" class="ed-abc-btn" data-letter="В">В</button><button type="button" class="ed-abc-btn" data-letter="Г">Г</button><button type="button" class="ed-abc-btn" data-letter="Д">Д</button><span>Е</span><span>Ж</span><span>З</span><button type="button" class="ed-abc-btn" data-letter="И">И</button><span>Й</span><button type="button" class="ed-abc-btn" data-letter="К">К</button><button type="button" class="ed-abc-btn" data-letter="Л">Л</button><button type="button" class="ed-abc-btn" data-letter="М">М</button><button type="button" class="ed-abc-btn" data-letter="Н">Н</button><button type="button" class="ed-abc-btn" data-letter="О">О</button><button type="button" class="ed-abc-btn" data-letter="П">П</button><span>Р</span><span>С</span><button type="button" class="ed-abc-btn" data-letter="Т">Т</button><span>У</span><span>Ф</span><button type="button" class="ed-abc-btn" data-letter="Х">Х</button><span>Ц</span><span>Ч</span><span>Ш</span><span>Щ</span><button type="button" class="ed-abc-btn" data-letter="Э">Э</button><span>Ю</span><span>Я</span></div>
 </div>
 
 <div class="ed-list" id="ed-list">
+<div class="ed-group" data-letter="F"><h3 id="l-F">F</h3>
+<ul>
+<li data-k="FeNO (окислённый азот в выдыхаемом воздухе)" data-letter="F"><a href="../FeNO%20%28%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B7%D0%BE%D1%82%20%D0%B2%20%D0%B2%D1%8B%D0%B4%D1%8B%D1%85%D0%B0%D0%B5%D0%BC%D0%BE%D0%BC%20%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B5%29.html">FeNO (окислённый азот в выдыхаемом воздухе)</a></li>
+</ul></div>
 <div class="ed-group" data-letter="L"><h3 id="l-L">L</h3>
 <ul>
 <li data-k="Lp-PLA2 (липопротеин-связанной фосфолипазы А2) Lp-PLA2" data-letter="L"><a href="../Lp-PLA2%20%28%D0%BB%D0%B8%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD-%D1%81%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9%20%D1%84%D0%BE%D1%81%D1%84%D0%BE%D0%BB%D0%B8%D0%BF%D0%B0%D0%B7%D1%8B%20%D0%902%29.html">Lp-PLA2 (липопротеин-связанной фосфолипазы А2)</a></li>

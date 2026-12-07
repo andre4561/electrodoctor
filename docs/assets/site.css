@@ -1362,6 +1362,13 @@ a.fold-title.dx-art:hover { color: var(--link-soft-hover); text-decoration: none
   .dx-labs-grid { grid-template-columns: 1fr; background: none; }
 }
 .dx-text { margin: 0; padding-left: 18px; font-size: 14px; }
+.dx-exam-blocks { display: grid; gap: 0; }
+.dx-exam-block { display: grid; gap: 4px; }
+.dx-exam-block-h {
+  margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.02em;
+  text-transform: uppercase; color: var(--muted);
+}
+.dx-exam-sep { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
 .dx-exam-link { color: var(--link-soft); text-decoration: none; }
 .dx-exam-link:hover { color: var(--link-soft-hover); text-decoration: none; }
 .dx-later { margin: 0; font-size: 13px; }
@@ -1390,6 +1397,8 @@ a.fold-title.dx-art:hover { color: var(--link-soft-hover); text-decoration: none
 }
 .exam-check { display: flex; align-items: flex-start; gap: 8px; font-size: 14px; line-height: 1.35; cursor: default; }
 .exam-check input { margin-top: 3px; flex: none; }
+.exam-check.is-disabled { opacity: .45; }
+.exam-check.is-disabled input:disabled { cursor: not-allowed; }
 .exam-sep { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
 .exam-comment { display: grid; gap: 6px; margin-top: 4px; font-size: 13px; }
 .exam-comment textarea {

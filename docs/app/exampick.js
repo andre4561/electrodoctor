@@ -15,10 +15,36 @@ function signLabelHtml(examId, line) {
         return `<span>${esc(line.label)}</span>`;
     return `<button type="button" class="exam-sign-link" data-exam-sign-desc="${esc(line.id)}" data-exam-id="${esc(examId)}" title="${esc(I18n.t("set.exam.sign_desc_tip", "как понять этот признак"))}">${esc(line.label)}</button>`;
 }
-function checkBoxes(examId, lines, cols2, values) {
+/** Характер суставной боли — только если отмечена «Боль в суставе». */
+const MSK_PAIN_GATE = "pain_joint";
+const MSK_PAIN_KINDS = ["pain_sudden", "pain_night", "pain_move", "pain_load", "pain_rest"];
+const MSK_PAIN_KIND_SET = new Set(MSK_PAIN_KINDS);
+function checkBoxes(examId, lines, cols2, values, disabledIds) {
     if (!lines.length)
         return "";
-    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => `<label class="exam-check"><input type="checkbox" name="el" value="${esc(l.id)}"${values && values[l.id] ? " checked" : ""}> ${signLabelHtml(examId, l)}</label>`).join("")}</div>`;
+    return `<div class="exam-check-list${cols2 ? " cols-2" : ""}">${lines.map(l => {
+        const dis = disabledIds?.has(l.id) ? " disabled" : "";
+        const on = !!(values && values[l.id]) && !dis;
+        return `<label class="exam-check${dis ? " is-disabled" : ""}"><input type="checkbox" name="el" value="${esc(l.id)}"${on ? " checked" : ""}${dis}> ${signLabelHtml(examId, l)}</label>`;
+    }).join("")}</div>`;
+}
+/** Включить/выключить разновидности боли в бланке msk_exam; при снятии «Боль в суставе» сбрасывает виды. */
+export function syncMskJointPainGate(root) {
+    const gate = root.querySelector(`input[name=el][value="${MSK_PAIN_GATE}"]`);
+    if (!gate)
+        return;
+    const on = gate.checked;
+    for (const id of MSK_PAIN_KINDS) {
+        const inp = root.querySelector(`input[name=el][value="${id}"]`);
+        if (!inp)
+            continue;
+        inp.disabled = !on;
+        const lab = inp.closest("label");
+        if (lab)
+            lab.classList.toggle("is-disabled", !on);
+        if (!on && inp.checked)
+            inp.checked = false;
+    }
 }
 /** Клик по подписи признака → оверлей с фрагментом статьи. */
 export function bindFillSignDescs(scope) {
@@ -277,6 +303,31 @@ export function fillFormHtml(it, fillId = "x", values) {
             const checks = body.filter(l => Exams.usesCheck(l) && !l.id.startsWith("where_"));
             const where = body.filter(l => l.id.startsWith("where_"));
             const rest = body.filter(l => !Exams.usesCheck(l));
+            // Суставы: Боль → Внешний вид → Локальный осмотр (виды боли активны только при pain_joint).
+            if (it.id === "msk_exam" && n.id === "joints") {
+                const lookIds = new Set(["swelling", "redness", "crepitus", "deformity", "hypermobility", "effusion", "contracture", "mtp1", "tophi"]);
+                const localIds = new Set(["pain", "heat"]);
+                const gate = checks.find(l => l.id === MSK_PAIN_GATE);
+                const kinds = checks.filter(l => MSK_PAIN_KIND_SET.has(l.id));
+                const look = checks.filter(l => lookIds.has(l.id));
+                const local = checks.filter(l => localIds.has(l.id));
+                const gateOn = !!(values && values[MSK_PAIN_GATE]);
+                const dis = gateOn ? undefined : MSK_PAIN_KIND_SET;
+                return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
+          <h4 class="exam-sec-h">${esc(n.name)}</h4>
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.pain_h", "Боль"))}</h4>
+          ${gate ? checkBoxes(it.id, [gate], true, values) : ""}
+          ${kinds.length ? checkBoxes(it.id, kinds, true, values, dis) : ""}
+          <hr class="exam-sep" aria-hidden="true">
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.look_h", "Внешний вид"))}</h4>
+          ${look.length ? checkBoxes(it.id, look, true, values) : ""}
+          <hr class="exam-sep" aria-hidden="true">
+          <h4 class="exam-sec-h">${esc(I18n.t("set.exam.msk.local_h", "Локальный осмотр"))}</h4>
+          ${local.length ? checkBoxes(it.id, local, true, values) : ""}
+          ${linesFillBlock(it, rest, fillId, values)}
+          ${where.length ? `<hr class="exam-sep" aria-hidden="true">${checkBoxes(it.id, where, true, values)}` : ""}
+        </section>`;
+            }
             return `<section class="exam-sec" data-exam-sec="${esc(n.id)}">
         <h4 class="exam-sec-h">${esc(n.name)}</h4>
         ${checks.length ? checkBoxes(it.id, checks, true, values) : ""}
@@ -335,6 +386,8 @@ export function readFill(body, it) {
         syncBodyBmi(body);
         syncBodyWhr(body);
     }
+    if (it.id === "msk_exam")
+        syncMskJointPainGate(body);
     const values = {};
     for (const l of Exams.flatSigns(it)) {
         if (Exams.usesCheck(l)) {
@@ -372,6 +425,10 @@ export function readFill(body, it) {
             values.bmi = b;
         else
             delete values.bmi;
+    }
+    if (it.id === "msk_exam" && !values[MSK_PAIN_GATE]) {
+        for (const id of MSK_PAIN_KINDS)
+            delete values[id];
     }
     return values;
 }
