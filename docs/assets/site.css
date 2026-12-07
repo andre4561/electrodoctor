@@ -528,20 +528,27 @@ textarea { width: 100%; min-height: 80px; resize: vertical; }
 .seg button + button { border-left: 1px solid var(--line); }
 .seg button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .seg button:disabled { opacity: .4; cursor: not-allowed; }
-.dx-fav {
-  flex: none; border: 0; background: transparent; color: color-mix(in srgb, var(--muted) 70%, transparent);
-  padding: 0 2px; margin-right: 2px; font-size: 16px; line-height: 1; cursor: pointer;
-}
 .dx-prior {
   flex: none; min-width: 2.6em; font-size: 12px; font-variant-numeric: tabular-nums;
   color: var(--muted); font-weight: 600;
 }
-.dx-fav:hover { color: #ca8a04; }
-.dx-fav.on { color: #eab308; }
-.set-head .dx-scope { margin: 0 4px; }
-.dx-fav-bar { margin-bottom: 12px; }
-.dx-fav-bar #dx-add { flex-shrink: 0; }
-.dxt-scope { margin-left: 4px; }
+.dx-scope-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.set-head .dx-scope { margin: 0; }
+.dx-dxhead { align-items: center; justify-content: flex-start; gap: 8px; margin-bottom: 14px; }
+.dx-dxhead h2 { flex: none; }
+.dx-dxhead > .muted { flex: none; }
+/* двойной отступ между «Диагнозы N» и блоком Все/наборы/+ */
+.dx-dxhead .dx-scope-row { margin-left: 16px; }
+.dx-dxhead .dx-sec-sort { flex: none; }
+.dx-dxhead .dx-q { margin-left: 0; }
+.dx-dxhead #dx-add { margin-left: auto; flex: none; }
+.dx-set-add { flex: none; }
+.dx-set-pick.on { border-color: var(--accent); color: var(--accent); }
+.dx-set-pick-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; max-height: 50vh; overflow: auto; }
+.dx-set-pick-row { display: flex; align-items: center; gap: 8px; cursor: pointer; font: inherit; }
+.dx-set-pick-row input { flex: none; }
+.dx-set-pick-row span { flex: 1; min-width: 0; }
+.dxt-scope { margin-left: 4px; flex-wrap: wrap; }
 .dxt-scope-note { margin: 4px 0 0; font-size: 13px; }
 .scale { display: flex; flex-wrap: wrap; gap: 4px; }
 .scale button { min-width: 32px; padding: 4px 0; border: 1px solid var(--line); background: var(--card); color: var(--muted); border-radius: 6px; font-size: 13px; }
@@ -1114,17 +1121,32 @@ html[data-theme="dark"] .attn-item.k4 { color: #ff7b72; }
 @media (max-width: 720px) {
   .fx-layout { grid-template-columns: 1fr; }
 }
-.dx-home-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
-.dx-home-bar input[type=search] { flex: 1 1 220px; width: auto; min-width: 0; max-width: 420px; }
-.dx-home-bar #dx-add { flex: none; margin-left: auto; }
+/* Ширина ≈ placeholder «Поиск по названию» (size на инпуте) */
+input.dx-q[type=search] {
+  flex: none; width: auto; max-width: 100%; min-width: 0;
+  padding-left: 9px; padding-right: 9px;
+  /* иначе WebKit резервирует справа место под крестик очистки — «ю» обрезается */
+  -webkit-appearance: textfield;
+  appearance: textfield;
+}
+input.dx-q[type=search]::-webkit-search-decoration,
+input.dx-q[type=search]::-webkit-search-cancel-button,
+input.dx-q[type=search]::-webkit-search-results-button,
+input.dx-q[type=search]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+.dx-secbar .dx-q { margin-left: auto; }
 .dx-card-link { display: flex; flex-direction: column; gap: 6px; flex: 1; color: inherit; text-decoration: none; min-width: 0; }
 .dx-card-link:hover { color: inherit; }
-.dx-card-agents { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.dx-card-agents { flex: 1; min-width: 0; }
 .dx-card-agent-link {
   display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0;
   background: transparent; text-align: left; cursor: pointer;
   font: inherit; font-size: 12px; line-height: 1.35; color: var(--accent);
   text-decoration: underline; text-underline-offset: 2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .dx-card-agent-link.empty { color: var(--muted); text-decoration: none; }
 .dx-card-agent-link:hover { color: var(--accent); filter: brightness(1.08); }
@@ -1141,12 +1163,27 @@ html[data-theme="dark"] .attn-item.k4 { color: #ff7b72; }
 @media (max-width: 640px) {
   .dx-hit { grid-template-columns: 1fr; gap: 4px; }
 }
-.dx-card { position: relative; display: flex; flex-direction: column; gap: 0; padding: 16px 14px 14px; min-height: 160px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; transition: border-color .15s, background .15s, transform .15s; }
+.dx-card {
+  position: relative; display: flex; flex-direction: column; gap: 0; height: 100%;
+  padding: 16px 14px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--card); color: var(--ink); text-decoration: none;
+  transition: border-color .15s, background .15s, transform .15s;
+  box-sizing: border-box;
+}
 .dx-card:hover, .dx-card:focus-within { border-color: var(--accent); background: var(--accent-soft); transform: translateY(-2px); }
 .dx-ico { color: var(--accent); flex: none; }
-.dx-card-top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.dx-card-top {
+  display: flex; align-items: flex-start; gap: 8px; min-width: 0; flex: none;
+  min-height: calc(1.25em * 2);
+}
 .dx-card-top .dx-name { flex: 1 1 auto; min-width: 0; }
-.dx-name { font-weight: 600; font-size: 15px; line-height: 1.25; hyphens: auto; overflow-wrap: anywhere; }
+/* две строки на заголовок */
+.dx-name {
+  font-weight: 600; font-size: 15px; line-height: 1.25; hyphens: auto; overflow-wrap: anywhere;
+  min-height: calc(1.25em * 2); max-height: calc(1.25em * 2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .dx-card-copy {
   position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
   margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
@@ -1164,16 +1201,28 @@ html[data-theme="dark"] .attn-item.k4 { color: #ff7b72; }
 }
 .dx-copy-flash.bad { color: var(--danger); }
 .dx-card > .dx-card-link {
-  display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 6px; flex: none; min-width: 0;
   color: inherit; text-decoration: none;
 }
 .dx-card > .dx-card-link:hover { color: inherit; }
+/* низ карточки всегда на одной линии: врач + число */
 .dx-card-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  margin-top: auto; padding-top: 4px;
+  flex: none; margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line);
+  min-height: calc(1.35em + 8px);
 }
-.dx-card-foot .dx-count { color: inherit; text-decoration: none; }
-.dx-desc { font-size: 13px; color: var(--muted); line-height: 1.35; flex: 1; }
+.dx-card-foot:not(:has(.dx-card-agents)) { justify-content: flex-end; }
+.dx-card-foot .dx-count {
+  flex: none; margin: 0; color: var(--muted); font-size: 13px;
+  font-variant-numeric: tabular-nums; line-height: 1.35; white-space: nowrap;
+}
+/* две строки на описание */
+.dx-desc {
+  font-size: 13px; color: var(--muted); line-height: 1.35; flex: none;
+  min-height: calc(1.35em * 2); max-height: calc(1.35em * 2);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+  overflow: hidden;
+}
 .dx-count { font-size: 13px; font-variant-numeric: tabular-nums; }
 .dx-secbar { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; min-width: 0; }
 .dx-secbar a { flex-shrink: 0; white-space: nowrap; font-size: 14px; }
@@ -1181,7 +1230,7 @@ html[data-theme="dark"] .attn-item.k4 { color: #ff7b72; }
 .dx-secbar .muted { flex-shrink: 0; white-space: nowrap; font-size: 14px; }
 .dx-secbar .dx-sec-sort { flex-shrink: 0; }
 .dx-secbar .dx-sec-sort button { padding: 4px 10px; font-size: 12px; }
-.dx-secbar input[type=search] { flex: 1 1 auto; min-width: 0; }
+.dx-secbar input[type=search]:not(.dx-q) { flex: 1 1 auto; min-width: 0; }
 .lab-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
 .lab-chips .dx-chip-n { margin-left: 4px; font-variant-numeric: tabular-nums; opacity: 0.65; font-weight: 600; }
 .lab-card { padding: 4px 8px; }
@@ -1232,7 +1281,7 @@ a.dx-chip { text-decoration: none; }
 .dx-flag.f-urgent { background: rgba(194,59,50,.12); color: var(--danger); }
 .dx-flag.f-child { background: rgba(37,99,201,.12); color: var(--accent); }
 .dx-flag.f-elderly { background: rgba(124,58,237,.12); color: #7c3aed; }
-@media (max-width: 640px) { .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .dx-card { min-height: 140px; } }
+@media (max-width: 640px) { .dx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 
 /* Агенты: общий провайдер и группы */
 .set-shared { margin-bottom: 18px; border-color: var(--accent); }

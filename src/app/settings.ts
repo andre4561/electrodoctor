@@ -162,8 +162,9 @@ export interface Settings {
   sectionAgents?: Record<string, string[]>; // раздел диагнозов → id агентов-врачей (Настройки → Диагнозы, карточки)
   sectionAgentsRev?: number;        // миграция привязок из agent.section
   signMethod?: string;              // как считать силу отклонения: "crit" | "dev"
-  favoriteDiagnoses?: string[];     // избранные диагнозы (имя файла статьи / ключ каталога)
-  dxScope?: "all" | "fav";          // Все / Избранное: список в настройках и расчёт в кабинете
+  dxSets?: { id: string; name: string; diagnoses: string[] }[]; // наборы диагнозов (вместо избранного)
+  favoriteDiagnoses?: string[];     // устарело: одноразово мигрирует в dxSets
+  dxScope?: string;                 // "all" или id набора из dxSets
   favoriteSections?: string[];      // избранные разделы-специальности для фильтра на вкладке Диагнозы
   dxSecFilter?: "all" | "fav";      // Все / Избранное по разделам (кабинет → Диагнозы)
   recognizer?: AgentDefaults;       // распознавание анализов по фото: провайдер ("" — общий провайдер агентов) и модель
@@ -262,7 +263,7 @@ function dataFromSettings(s: Settings): Store.Data {
     agentDefaults: s.agentDefaults, agentsRev: s.agentsRev || AGENTS_REV,
     signs: s.signs || {}, dxSections: s.dxSections || {}, ownDiagnoses: s.ownDiagnoses || {},
     sectionAgents: s.sectionAgents || {}, sectionAgentsRev: s.sectionAgentsRev,
-    signMethod: s.signMethod, favoriteDiagnoses: s.favoriteDiagnoses || [], dxScope: s.dxScope === "fav" ? "fav" : "all",
+    signMethod: s.signMethod, dxSets: s.dxSets || [], favoriteDiagnoses: s.favoriteDiagnoses || [], dxScope: s.dxScope || "all",
     favoriteSections: s.favoriteSections || [], dxSecFilter: s.dxSecFilter === "fav" ? "fav" : "all",
     recognizer: s.recognizer, labs: s.labs || {}, exams: s.exams || {},
     articlesCss: s.articlesCss || "", i18n: s.i18n || {},
@@ -418,7 +419,7 @@ export function load(): Settings {
   const s: Settings = JSON.parse(JSON.stringify({ version: 1, providers: d.providers || {}, agents: d.agents || [], norms: d.norms || {}, curves: d.curves || {},
     agentDefaults: d.agentDefaults || { provider: "", model: "" }, agentsRev: d.agentsRev || 1, signs: d.signs || {}, dxSections: d.dxSections || {}, ownDiagnoses: d.ownDiagnoses || {},
     sectionAgents: d.sectionAgents || {}, sectionAgentsRev: d.sectionAgentsRev || 0,
-    signMethod: d.signMethod, favoriteDiagnoses: d.favoriteDiagnoses || [], dxScope: d.dxScope === "fav" ? "fav" : "all",
+    signMethod: d.signMethod, dxSets: d.dxSets || [], favoriteDiagnoses: d.favoriteDiagnoses || [], dxScope: d.dxScope || "all",
     favoriteSections: d.favoriteSections || [], dxSecFilter: d.dxSecFilter === "fav" ? "fav" : "all",
     recognizer: d.recognizer || { provider: "", model: "" }, labs: d.labs || {}, exams: d.exams || {}, articlesCss: d.articlesCss || "", i18n: d.i18n || {} }));
   let dirty = false;

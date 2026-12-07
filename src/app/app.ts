@@ -341,12 +341,14 @@ const dxSortUi = () => `<span class="seg dxt-sort" role="group" aria-label="${es
 </span>`;
 const dxScopeUi = () => {
   const scope = Dx.dxScope();
-  const n = Dx.favoriteCount();
+  const sets = Dx.dxSets();
+  const setBtns = sets.map(s => {
+    const n = s.diagnoses.length;
+    return `<button type="button" data-dx-scope="${esc(s.id)}"${scope === s.id ? ' class="on"' : ""} title="${esc(I18n.t("dx.scope.set_tip", "Только диагнозы набора «{name}»", { name: s.name }))}">${esc(s.name)}${n ? ` ${n}` : ""}</button>`;
+  }).join("");
   return `<span class="seg dxt-scope" role="group" aria-label="${esc(I18n.t("dx.scope.aria", "Считать по"))}">
     <button type="button" data-dx-scope="all"${scope === "all" ? ' class="on"' : ""} title="${esc(I18n.t("dx.scope.all_tip", "Все диагнозы с признаками"))}">${esc(I18n.t("dx.scope.all", "Все"))}</button>
-    <button type="button" data-dx-scope="fav"${scope === "fav" ? ' class="on"' : ""}${n ? "" : " disabled"} title="${esc(n
-      ? I18n.t("dx.scope.fav_tip", "Только избранные диагнозы")
-      : I18n.t("dx.scope.fav_empty", "Отметьте диагнозы звёздочкой в Настройки → Диагнозы"))}">${esc(I18n.t("dx.scope.fav", "Избранное"))}${n ? ` ${n}` : ""}</button>
+    ${setBtns}
   </span>`;
 };
 /** Сила отклонения — тот же переключатель, что Настройки → Формула. */
@@ -472,8 +474,7 @@ function drawDxTab(c: Client, err: string): void {
   const head = (withSort: boolean) => `<div class="dxt-head"><div class="dxt-title"><h2>${esc(I18n.t("dx.title", "Вероятные диагнозы"))}</h2><button type="button" class="dxt-info" aria-label="${esc(I18n.t("dx.about_aria", "О расчёте"))}" title="${esc(I18n.t("dx.about_aria", "О расчёте"))}">!</button>${dxScopeUi()}${withSort ? dxSortUi() : ""}${filled ? dxMethodUi() : ""}</div>${src}</div>`;
   const bindScope = () => {
     box.querySelectorAll<HTMLButtonElement>("[data-dx-scope]").forEach(b => b.addEventListener("click", () => {
-      if (b.disabled) return;
-      const next = (b.dataset.dxScope || "all") as Dx.DxScope;
+      const next = b.dataset.dxScope || "all";
       if (next === Dx.dxScope()) return;
       Dx.setDxScope(next);
       drawDxTab(c, err);
@@ -504,8 +505,8 @@ function drawDxTab(c: Client, err: string): void {
     return effP(b) - effP(a) || (b.score.p - b.prior) - (a.score.p - a.prior);
   });
   if (!list.length) {
-    const emptyMsg = Dx.dxScope() === "fav"
-      ? I18n.t("dx.empty_fav", "Среди избранных ни один диагноз заметно не вырос. Переключите на «Все» или отметьте другие диагнозы.")
+    const emptyMsg = Dx.dxScope() !== "all"
+      ? I18n.t("dx.empty_set", "В этом наборе ни один диагноз заметно не вырос. Переключите на «Все» или добавьте другие диагнозы в набор.")
       : I18n.t("dx.empty_no_lift", "По этим данным вероятность ни одного диагноза заметно не выросла.");
     box.innerHTML = head(false) + `<div class="empty">${esc(emptyMsg)}</div>`;
     bindDxNote(box); bindDxSrc(box, c); bindScope(); bindMethod(); return;
@@ -552,10 +553,8 @@ function drawDxTab(c: Client, err: string): void {
       ? `<span class="dxt-p dxt-p-exam ${pctCls(r.examScore.p)}" title="${esc(I18n.t("dx.pct.exam", "осмотр"))}">${pct(r.examScore.p)}%<small>${esc(I18n.t("dx.pct.exam", "осмотр"))}</small></span>`
       : `<span class="dxt-p dxt-p-exam dxt-p-none" title="${esc(I18n.t("dx.pct.exam_none", "нет данных"))}">—<small>${esc(I18n.t("dx.pct.exam", "осмотр"))}</small></span>`;
     const examMeta = r.examScore.usable ? pct(r.examScore.p) + "%" : I18n.t("dx.pct.exam_none", "нет данных");
-    const favOn = Dx.isFavorite(r.name);
-    const fav = `<button type="button" class="dx-fav${favOn ? " on" : ""}" data-dx-fav="${esc(r.name)}" aria-pressed="${favOn ? "true" : "false"}" title="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}" aria-label="${esc(favOn ? I18n.t("set.dx.fav_off", "Убрать из избранного") : I18n.t("set.dx.fav_on", "В избранное"))}">★</button>`;
     return `<details class="fold dxt-item" data-dx="${esc(r.name)}" data-secs="${esc(r.item.sections.join(" "))}" data-p="${effP(r)}" data-lift="${Math.max(r.score.p - r.prior, r.examScore.usable ? r.examScore.p - r.prior : 0)}">
-      <summary>${fav}<span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}</span>${Dx.sectionsShortHtml(r.name, r.item)}<span class="dxt-pcts">${examPct}${labPct}</span><button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
+      <summary><span class="dx-title"><span class="fold-title">${esc(r.item.title)}</span>${(r.item.flags || []).map(f => `<span class="dx-flag f-${esc(f)}">${esc(Dx.flagTitle(f))}</span>`).join("")}</span>${Dx.sectionsShortHtml(r.name, r.item)}<span class="dxt-pcts">${examPct}${labPct}</span><button type="button" class="btn dxt-talk" data-dx-talk="${esc(r.name)}" title="${esc(I18n.t("dx.talk_title", "Поговорить с врачом по этому диагнозу"))}">${esc(I18n.t("dx.talk", "Поговорить"))}</button><span class="fold-chev" aria-hidden="true"></span></summary>
       <div class="fold-body dxt-body">
         ${up.length || down.length || miss.length ? `<div class="dxt-pros" aria-label="${esc(I18n.t("dx.lbl.for", "За"))}">${up.map(chip).join("")}</div>
         ${down.length ? `<p><span class="dxt-lbl">${esc(I18n.t("dx.lbl.against", "Против"))}</span>${down.map(chip).join("")}</p>` : ""}
@@ -634,31 +633,6 @@ function drawDxTab(c: Client, err: string): void {
     openDxSecFavPopup(list, () => drawDxTab(c, err));
   });
   box.querySelector<HTMLButtonElement>("#dxtmorebtn")!.addEventListener("click", () => { showAll = true; apply(); });
-  box.querySelectorAll<HTMLButtonElement>("[data-dx-fav]").forEach(btn => {
-    btn.addEventListener("click", ev => {
-      ev.preventDefault();
-      ev.stopPropagation();
-      const name = btn.dataset.dxFav!;
-      const on = Dx.toggleFavorite(name);
-      if (Dx.dxScope() === "fav" && !on) {
-        // сняли звезду в режиме избранного — пересчитать список
-        drawDxTab(c, err);
-        return;
-      }
-      btn.classList.toggle("on", on);
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      btn.title = on
-        ? I18n.t("set.dx.fav_off", "Убрать из избранного")
-        : I18n.t("set.dx.fav_on", "В избранное");
-      btn.setAttribute("aria-label", btn.title);
-      // обновить чип «Избранное N» / disabled
-      const scopeSlot = box.querySelector(".dxt-scope");
-      if (scopeSlot) {
-        scopeSlot.outerHTML = dxScopeUi();
-        bindScope();
-      }
-    });
-  });
   box.querySelectorAll<HTMLButtonElement>("[data-dx-talk]").forEach(btn => {
     btn.addEventListener("click", ev => {
       ev.preventDefault();
