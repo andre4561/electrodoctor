@@ -438,9 +438,10 @@ export function diagnosesUsingLabCount(code: string): number {
 // #/settings/diagnoses/archive[/<имя>] — архив (не в расчёте)
 export function draw(main: HTMLElement): void {
   const needArchive = !archiveData && !archiveError;
-  if ((!data && !loadError) || !signsReady || needArchive) {
+  // causeExtra нужен для строки «Причины» у SL (группы + ссылки в Настройки → Причина)
+  if ((!data && !loadError) || !signsReady || needArchive || causeExtra === null) {
     main.innerHTML = `<p class="muted">${esc(I18n.t("set.dx.loading", "Загружаю разделы…"))}</p>`;
-    Promise.all([loadDiagnoses(), Sg.loadSigns(), loadArchive()]).then(() => { signsReady = true; draw(main); });
+    Promise.all([loadDiagnoses(), Sg.loadSigns(), loadArchive(), loadCauseExtra()]).then(() => { signsReady = true; draw(main); });
     return;
   }
   if (!data) { main.innerHTML = `<div class="card"><p class="err">${esc(loadError)}</p></div>`; return; }
@@ -1156,6 +1157,7 @@ function dxBody(name: string): string {
   return `<div class="dx-form" data-dxform="${esc(name)}">
     <div class="dx-meta">
       <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> % ${roleWordHtml(item)}</p>
+      ${slCausesLineHtml(name, item)}
       ${dxSetPickBtnHtml(name)}
       <span class="dx-meta-secs">${sectionsBtnHtml(name, item)}</span>
       <span class="dx-meta-json">
@@ -1217,6 +1219,45 @@ function roleWordHtml(item: DxItem): string {
     return `<span class="dx-role-word has-tip dx-role-slword" tabindex="0" data-tip="${tipEsc}">следствие</span>`;
   }
   return "";
+}
+
+/** Под распространённостью у SL: причины со ссылками в Настройки → Причина. */
+function slCausesLineHtml(name: string, item: DxItem): string {
+  if (item.role !== "SL") return "";
+  const bits: string[] = [];
+  const seen = new Set<string>();
+  const addHtml = (key: string, html: string) => {
+    if (seen.has(key)) return;
+    seen.add(key);
+    bits.push(html);
+  };
+  for (const g of causeGroups) {
+    if ((g.items || []).includes(name)) {
+      addHtml("g:" + g.id, `<a href="#/settings/causes/${encodeURIComponent(g.id)}">${esc(g.title)}</a>`);
+    }
+  }
+  const idx = dxTitleIndex();
+  for (const raw of item.roleCauses || []) {
+    const c = String(raw || "").trim();
+    if (!c) continue;
+    const linked = findDxName(c, idx);
+    const linkedItem = linked ? itemOf(linked) : undefined;
+    if (linked && linkedItem?.role === "PR") {
+      addHtml("pr:" + linked, `<a href="#/settings/causes/${encodeURIComponent(linked)}">${esc(linkedItem.title || linked)}</a>`);
+      continue;
+    }
+    // свободный текст про травму → группа «Травмы» (без дубля текстом)
+    if (/травм|ушиб|удар|падени|ранен|перелом|растяж|вывих/i.test(c)) {
+      const trauma = causeGroups.find(g => g.id === "trauma");
+      if (trauma) addHtml("g:trauma", `<a href="#/settings/causes/trauma">${esc(trauma.title)}</a>`);
+      continue;
+    }
+    addHtml("t:" + normCauseKey(c), `<span class="dx-cause-text">${esc(c)}</span>`);
+  }
+  if (!bits.length) {
+    return `<p class="dx-sl-causes muted">${esc(I18n.t("set.dx.causes_empty", "Причины: нет данных"))}</p>`;
+  }
+  return `<p class="dx-sl-causes">${esc(I18n.t("set.dx.causes", "Причины"))}: ${bits.join(", ")}</p>`;
 }
 
 /** Короткий указатель диагноза для агента. */
@@ -1880,6 +1921,232 @@ function drawSection(main: HTMLElement, sec: DxSection, focusDx?: string): void 
       det.open = true;
       const body = det.querySelector<HTMLElement>("[data-dxbody]")!;
       if (!body.firstChild) body.innerHTML = dxBody(focusDx);
+      requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+    }
+  }
+}
+
+// ---------- Настройки → Причина ----------
+export const CAUSE_EFFECTS_URL = "../data/dx-cause-effects.json";
+export interface CauseGroup { id: string; title: string; items: string[] }
+let causeExtra: Record<string, string[]> | null = null;
+let causeGroups: CauseGroup[] = [];
+let causeExtraErr = "";
+let causeExtraLoading: Promise<void> | null = null;
+
+function loadCauseExtra(): Promise<void> {
+  return causeExtraLoading || (causeExtraLoading = fetch(CAUSE_EFFECTS_URL, { cache: "no-cache" })
+    .then(r => { if (!r.ok) throw new Error("ответ " + r.status); return r.json(); })
+    .then(j => {
+      if (j.format !== "electrodoctor-cause-effects") throw new Error("неверный формат");
+      causeExtra = (j.items || {}) as Record<string, string[]>;
+      causeGroups = Array.isArray(j.groups) ? j.groups as CauseGroup[] : [];
+      causeExtraErr = "";
+    })
+    .catch(e => {
+      causeExtra = {};
+      causeGroups = [];
+      causeExtraErr = "Не загрузились доп. следствия (" + CAUSE_EFFECTS_URL + "): " + ((e && e.message) || e);
+      causeExtraLoading = null;
+    }));
+}
+
+function normCauseKey(s: string): string {
+  return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/["«»]/g, "").replace(/\s+/g, " ").trim();
+}
+
+function dxCardHash(name: string): string {
+  const sid = sectionsOf(name)[0] || "other";
+  return `#/settings/diagnoses/${encodeURIComponent(sid)}/${encodeURIComponent(name)}`;
+}
+
+/** Индекс title/stem → имя файла для поиска следствий по строке. */
+function dxTitleIndex(): Map<string, string> {
+  const map = new Map<string, string>();
+  if (!data) return map;
+  for (const [name, it] of Object.entries(itemsAll())) {
+    map.set(normCauseKey(it.title), name);
+    map.set(normCauseKey(name), name);
+  }
+  return map;
+}
+
+function findDxName(title: string, idx: Map<string, string>): string | undefined {
+  const n = normCauseKey(title);
+  if (!n) return undefined;
+  const exact = idx.get(n);
+  if (exact) return exact;
+  // подстрока: длинные ключи; короткие (ВИЧ, ВПЧ…) — только если это PR
+  let best: string | undefined;
+  let bestLen = 0;
+  for (const [k, name] of idx) {
+    if (k.length < 3) continue;
+    if (k.length < 5 && itemOf(name)?.role !== "PR") continue;
+    if (n.includes(k) || k.includes(n)) {
+      if (k.length > bestLen) { best = name; bestLen = k.length; }
+    }
+  }
+  return best;
+}
+
+export interface CauseEffectRow {
+  title: string;
+  /** Имя файла статьи, если диагноз есть в каталоге. */
+  name?: string;
+}
+
+function causeWord(n: number): string {
+  const a = Math.abs(n) % 100, d = a % 10;
+  if (a > 10 && a < 20) return I18n.t("set.causes.word_many", "причин");
+  if (d === 1) return I18n.t("set.causes.word_one", "причина");
+  if (d >= 2 && d <= 4) return I18n.t("set.causes.word_few", "причины");
+  return I18n.t("set.causes.word_many", "причин");
+}
+function causeEffectsWord(n: number): string {
+  const a = Math.abs(n) % 100, d = a % 10;
+  if (a > 10 && a < 20) return I18n.t("set.causes.eff_many", "следствий");
+  if (d === 1) return I18n.t("set.causes.eff_one", "следствие");
+  if (d >= 2 && d <= 4) return I18n.t("set.causes.eff_few", "следствия");
+  return I18n.t("set.causes.eff_many", "следствий");
+}
+
+/** Следствия причины: инверсия SL.roleCauses + доп. из dx-cause-effects.json. */
+export function effectsForCause(prName: string): CauseEffectRow[] {
+  if (!data) return [];
+  const pr = itemOf(prName);
+  if (!pr || pr.role !== "PR") return [];
+  const idx = dxTitleIndex();
+  const prKeys = [normCauseKey(pr.title), normCauseKey(prName)].filter(Boolean);
+  const byTitle = new Map<string, CauseEffectRow>();
+
+  const add = (title: string, name?: string) => {
+    const t = title.trim();
+    if (!t) return;
+    const key = normCauseKey(t);
+    const prev = byTitle.get(key);
+    if (prev) {
+      if (!prev.name && name) prev.name = name;
+      return;
+    }
+    byTitle.set(key, name ? { title: t, name } : { title: t });
+  };
+
+  for (const [slName, sl] of Object.entries(itemsAll())) {
+    if (sl.role !== "SL") continue;
+    for (const c of sl.roleCauses || []) {
+      const cn = normCauseKey(c);
+      if (!cn) continue;
+      let hit = false;
+      for (const pk of prKeys) {
+        if (!pk) continue;
+        if (cn === pk || (pk.length >= 5 && cn.includes(pk)) || (cn.length >= 5 && pk.includes(cn))) {
+          hit = true;
+          break;
+        }
+      }
+      if (hit) add(sl.title || slName, slName);
+    }
+  }
+
+  for (const t of causeExtra?.[prName] || []) {
+    const linked = findDxName(t, idx);
+    // не ссылаться на саму причину
+    if (linked === prName) add(t);
+    else add(t, linked);
+  }
+
+  return [...byTitle.values()].sort((a, b) => a.title.localeCompare(b.title, "ru"));
+}
+
+/** Настройки → Причина: группы → плоский список ссылок на диагнозы. */
+export function drawCauses(main: HTMLElement): void {
+  if ((!data && !loadError) || causeExtra === null) {
+    main.innerHTML = `<p class="muted">${esc(I18n.t("set.causes.loading", "Загружаю причины…"))}</p>`;
+    Promise.all([loadDiagnoses(), loadCauseExtra()]).then(() => drawCauses(main));
+    return;
+  }
+  if (!data) { main.innerHTML = `<div class="card"><p class="err">${esc(loadError)}</p></div>`; return; }
+
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const focus = decodeURIComponent(parts[2] || "");
+
+  const allDx = Object.entries(itemsAll())
+    .map(([name, it]) => ({ name, title: it.title || name, role: it.role }));
+  const byName = new Map(allDx.map(c => [c.name, c]));
+  const prAll = allDx.filter(c => c.role === "PR");
+
+  // Из корня убираем только PR, попавшие в инфекционные группы
+  const infectGrouped = new Set<string>();
+  for (const g of causeGroups) {
+    for (const id of g.items || []) {
+      if (itemOf(id)?.role === "PR") infectGrouped.add(id);
+    }
+  }
+
+  type CauseKid = { name: string; title: string; role: DxRole | undefined };
+  const causeLinksUl = (kids: CauseKid[]) => kids.length
+    ? `<ul class="dx-cause-effects">${kids.map(k =>
+        `<li><a href="${dxCardHash(k.name)}">${esc(k.title)}</a></li>`
+      ).join("")}</ul>`
+    : `<p class="muted">${esc(I18n.t("set.causes.group_empty", "Пока пусто."))}</p>`;
+
+  const groupFolds = causeGroups.map(g => {
+    const kids: CauseKid[] = (g.items || [])
+      .map(id => byName.get(id))
+      .filter((c): c is CauseKid => !!c)
+      .sort((a, b) => a.title.localeCompare(b.title, "ru"));
+    const n = kids.length;
+    const asCauses = kids.some(k => k.role === "PR");
+    const status = asCauses
+      ? I18n.t("set.causes.group_n", "{n} {word}", { n, word: causeWord(n) })
+      : I18n.t("set.causes.trauma_n", "{n} {word}", { n, word: causeEffectsWord(n) });
+    const open = focus === g.id || kids.some(k => k.name === focus) ? " open" : "";
+    return `<details class="fold dx-cause-group" data-cause-group="${esc(g.id)}"${open}>
+      <summary>
+        <span class="fold-title">${esc(g.title)}</span>
+        <span class="fold-status">${esc(status)}</span>
+        <span class="fold-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">${causeLinksUl(kids)}</div>
+    </details>`;
+  }).join("");
+
+  const root = prAll
+    .filter(c => !infectGrouped.has(c.name))
+    .sort((a, b) => a.title.localeCompare(b.title, "ru"));
+  const rootKids: CauseKid[] = root.map(c => ({ name: c.name, title: c.title, role: c.role }));
+  const rootOpen = rootKids.some(k => k.name === focus) ? " open" : "";
+  const rootFold = rootKids.length
+    ? `<details class="fold dx-cause-group" data-cause-group="root"${rootOpen}>
+      <summary>
+        <span class="fold-title">${esc(I18n.t("set.causes.root", "Другие причины"))}</span>
+        <span class="fold-status">${esc(I18n.t("set.causes.group_n", "{n} {word}", { n: rootKids.length, word: causeWord(rootKids.length) }))}</span>
+        <span class="fold-chev" aria-hidden="true"></span>
+      </summary>
+      <div class="fold-body">${causeLinksUl(rootKids)}</div>
+    </details>`
+    : "";
+
+  main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.causes", "Причина"))}</h2>
+    <span class="muted">${esc(I18n.t("set.causes.count", "{n} {word}", { n: prAll.length, word: causeWord(prAll.length) }))}</span></div>
+    <p class="muted set-hint">${esc(I18n.t("set.causes.hint", "Группы причин (инфекции, травмы, алкоголь, курение и др.) — внутри сразу список ссылок на диагнозы. Синтетические группы в каталог диагнозов не входят. Остальные PR — в «Другие причины»."))}</p>
+    ${causeExtraErr ? `<p class="err">${esc(causeExtraErr)}</p>` : ""}
+    <div class="set-list dx-cause-list">${groupFolds}${rootFold}</div>`;
+
+  if (focus) {
+    const det = main.querySelector<HTMLDetailsElement>(
+      `details[data-cause-group="${CSS.escape(focus)}"]`
+    ) || (infectGrouped.has(focus) || rootKids.some(k => k.name === focus)
+      ? [...main.querySelectorAll<HTMLDetailsElement>("details.dx-cause-group")].find(d =>
+          !!d.querySelector(`a[href="${dxCardHash(focus)}"]`))
+      : undefined);
+    if (det) {
+      det.open = true;
+      let p: HTMLElement | null = det.parentElement;
+      while (p) {
+        if (p instanceof HTMLDetailsElement) p.open = true;
+        p = p.parentElement;
+      }
       requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
     }
   }

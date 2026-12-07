@@ -5,7 +5,7 @@ title: Другое — Электродоктор
 <p class="ed-back"><a href="../">← Диагнозы</a></p>
 <div class="ed-head">
   <h1>Другое</h1>
-  <p class="ed-lead">3 статьи</p>
+  <p class="ed-lead">2 статьи</p>
 </div>
 <p class="muted" style="margin:-8px 0 14px">Без специальности</p>
 
@@ -69,10 +69,6 @@ title: Другое — Электродоктор
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
 <li data-k="Отравления Интоксикация Передозировка Отравление угарным газом Отравление лекарствами" data-letter="О"><a href="../%D0%9E%D1%82%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.html">Отравления</a></li>
-</ul></div>
-<div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
-<ul>
-<li data-k="Потеря конечностей (ампутация) Ампутация Культя Фантомная боль Протезирование Limb loss" data-letter="П"><a href="../%D0%9F%D0%BE%D1%82%D0%B5%D1%80%D1%8F%20%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9.html">Потеря конечностей (ампутация)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>

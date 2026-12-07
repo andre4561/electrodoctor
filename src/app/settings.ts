@@ -656,16 +656,17 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
   // старый #/settings/storage → Прочее; #/settings/council → врачи
   if (tab === "storage") { location.replace("#/settings/misc"); return; }
   if (tab === "council") { location.replace("#/settings/agents"); return; }
-  const t = tab === "agents" ? "agents" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "formula" ? "formula" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
+  const t = tab === "agents" ? "agents" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "causes" ? "causes" : tab === "formula" ? "formula" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
   view.innerHTML = `
-    <h1 class="set-title">${esc(I18n.t("set.title", "Настройки"))}</h1>
     <div class="set">
       <aside class="set-side" aria-label="${esc(I18n.t("set.side", "Разделы настроек"))}">
+        <h1 class="set-title">${esc(I18n.t("set.title", "Настройки"))}</h1>
         <a class="set-tab${t === "providers" ? " on" : ""}" href="#/settings/providers">${esc(I18n.t("set.tab.providers", "Провайдеры"))}</a>
         <a class="set-tab${t === "agents" ? " on" : ""}" href="#/settings/agents">${esc(I18n.t("set.tab.agents", "Врачи"))}</a>
         <a class="set-tab${t === "weights" ? " on" : ""}" href="#/settings/weights">${esc(I18n.t("set.tab.weights", "Нормы и веса"))}</a>
         <a class="set-tab${t === "exam" ? " on" : ""}" href="#/settings/exam">${esc(I18n.t("set.tab.exam", "Осмотр"))}</a>
         <a class="set-tab${t === "diagnoses" ? " on" : ""}" href="#/settings/diagnoses">${esc(I18n.t("set.tab.diagnoses", "Диагнозы"))}</a>
+        <a class="set-tab${t === "causes" ? " on" : ""}" href="#/settings/causes">${esc(I18n.t("set.tab.causes", "Причина"))}</a>
         <a class="set-tab${t === "formula" ? " on" : ""}" href="#/settings/formula">${esc(I18n.t("set.tab.formula", "Формула"))}</a>
         <a class="set-tab${t === "lang" ? " on" : ""}" href="#/settings/lang">${esc(I18n.t("set.tab.lang", "Язык"))}</a>
         <a class="set-tab${t === "misc" ? " on" : ""}" href="#/settings/misc">${esc(I18n.t("set.tab.misc", "Прочее"))}</a>
@@ -690,6 +691,10 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
   if (t === "diagnoses") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     Dx.draw(main); return;
+  }
+  if (t === "causes") {
+    if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
+    Dx.drawCauses(main); return;
   }
   if (t === "weights") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
