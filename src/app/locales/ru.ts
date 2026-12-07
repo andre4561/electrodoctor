@@ -38,7 +38,8 @@ export const ru: Record<string, string> = {
   "home.title": "Электродоктор",
   "home.enter": "Вход",
   "home.note": "Исследовательский проект, не медицинское изделие. Не для самодиагностики.",
-  "home.github": "Репозиторий на GitHub",
+  "home.github": "GitHub",
+  "home.sitemap": "Карта сайта",
   "home.footer": "Код — GNU AGPL v3, данные — CC BY-SA 4.0.",
 
   "clients.title": "Клиенты",

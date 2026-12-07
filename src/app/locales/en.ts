@@ -37,7 +37,7 @@ export const en: Record<string, string> = {
   "home.title": "Electrodoctor",
   "home.enter": "Enter",
   "home.note": "Research project, not a medical device. Not for self-diagnosis.",
-  "home.github": "GitHub repository",
+  "home.github": "GitHub",
   "home.footer": "Code — GNU AGPL v3, data — CC BY-SA 4.0.",
 
   "clients.title": "Clients",

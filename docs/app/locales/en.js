@@ -34,7 +34,7 @@ export const en = {
     "home.title": "Electrodoctor",
     "home.enter": "Enter",
     "home.note": "Research project, not a medical device. Not for self-diagnosis.",
-    "home.github": "GitHub repository",
+    "home.github": "GitHub",
     "home.footer": "Code — GNU AGPL v3, data — CC BY-SA 4.0.",
     "clients.title": "Clients",
     "clients.private": "The browser won’t save data (private mode?). Records will disappear when you close the tab — export them to a file.",

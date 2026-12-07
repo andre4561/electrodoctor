@@ -1847,15 +1847,18 @@ button.dxt-chip.miss:hover { border-color: var(--accent); background: var(--acce
 /* ——— главная ——— */
 body.page-home .wrap { max-width: 880px; padding: 36px 16px 48px; }
 body.page-home .lead { margin: 10px 0 0; max-width: 640px; }
-body.page-home .enter { margin: 28px 0 24px; }
+body.page-home .enter { margin: 28px 0 24px; text-align: center; }
 body.page-home .enter .btn {
   display: inline-block; padding: 10px 28px; border-radius: 999px; font-weight: 600; font-size: var(--fs);
   border-color: var(--accent); background: var(--accent); color: #fff;
 }
 body.page-home .enter .btn:hover { background: transparent; color: var(--accent); }
-body.page-home .links { margin-top: 24px; font-size: var(--fs-ui); display: flex; flex-wrap: wrap; gap: 6px 16px; }
-body.page-home footer { margin-top: 32px; color: var(--muted); font-size: var(--fs-small); }
-body.page-home .note { margin: 14px 0; }
+body.page-home .links {
+  margin-top: 24px; font-size: var(--fs-ui);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px;
+}
+body.page-home .links .home-lic { color: var(--muted); font-size: var(--fs-small); }
+body.page-home .note { margin: 32px 0 0; }
 
 /* ——— помощь ——— */
 /* Свои цвета страницы — не зависят от чужих --ink/--card (иначе светлый текст на белом / тёмный на тёмном) */

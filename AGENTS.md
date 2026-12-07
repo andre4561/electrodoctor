@@ -582,7 +582,10 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 (как Нормы и веса / `setlabs.SECS`, group из `labs.json`) →
 `articles/lab-tests/<id>/` (внутри тоже фильтр «Буква»). Остальные разделы
 статей — плоский алфавит. `tools/articles_home.py docs/articles` —
-главная страница статей, карточки разделов с SVG-иконками. `tools/lab_articles_todo.py` —
+главная страница статей, карточки разделов с SVG-иконками. `tools/sitemap_pages.py` —
+XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/sitemap/<раздел>.xml`
+(urlset статей); база `https://32rumba.ru`; локально и на хост — как статика.
+`tools/lab_articles_todo.py` —
 список показателей анкеты без статьи → `docs/articles/lab-tests-todo.md`.
 `tools/articles_status.py` — сводка кто написал/вычитал статьи об анализах →
 `ARTICLES_STATUS.md` в корне. Меняется состав разделов — правится список `SECTIONS` в
@@ -602,6 +605,7 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 через обычный FTP (порт 21).
 
 ```bash
+python tools/sitemap_pages.py           # XML-карта сайта (sitemap.xml + sitemap/*.xml)
 python tools/build_site.py              # → tools/out/site/ + архивы
 python tools/ftp_upload_zip.py          # по умолчанию .tar.gz, иначе .zip
 # при необходимости перед выкладкой: python tools/ftp_clean_site.py
