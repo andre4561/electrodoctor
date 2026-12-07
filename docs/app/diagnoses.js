@@ -10,8 +10,13 @@ import * as Exams from "./exams.js";
 import * as I18n from "./i18n.js";
 import { lockScroll, unlockScroll } from "./ui.js";
 export const DX_URL = "../data/diagnoses.json";
+export const DX_ARCHIVE_URL = "../data/diagnoses-archive.json";
+export const signsArchiveUrl = (name) => "../data/signs-archive/" + encodeURIComponent(name) + ".json";
+export const articleArchiveUrl = (name) => "../articles/diagnoses-archive/" + encodeURIComponent(name) + ".html";
 let signsReady = false;
 let data = null, loadError = "", loading = null;
+let archiveData = null, archiveError = "", archiveLoading = null;
+const archiveSignsCache = {};
 export function loadDiagnoses() {
     return loading || (loading = fetch(DX_URL, { cache: "no-cache" })
         .then(r => { if (!r.ok)
@@ -19,6 +24,42 @@ export function loadDiagnoses() {
         .then(j => { if (j.format !== "electrodoctor-diagnoses")
         throw new Error("это не файл разделов диагнозов"); data = j; })
         .catch(e => { loadError = "Не загрузились разделы диагнозов (" + DX_URL + "): " + ((e && e.message) || e); loading = null; }));
+}
+export function loadArchive() {
+    return archiveLoading || (archiveLoading = fetch(DX_ARCHIVE_URL, { cache: "no-cache" })
+        .then(r => { if (!r.ok)
+        throw new Error("ответ " + r.status); return r.json(); })
+        .then(j => {
+        if (j.format !== "electrodoctor-diagnoses-archive")
+            throw new Error("это не файл архива диагнозов");
+        archiveData = j;
+        archiveError = "";
+    })
+        .catch(e => {
+        archiveError = "Не загрузился архив (" + DX_ARCHIVE_URL + "): " + ((e && e.message) || e);
+        archiveData = { format: "electrodoctor-diagnoses-archive", items: {} };
+        archiveLoading = null;
+    }));
+}
+function loadArchiveSigns(name) {
+    if (Object.prototype.hasOwnProperty.call(archiveSignsCache, name)) {
+        return Promise.resolve(archiveSignsCache[name]);
+    }
+    return fetch(signsArchiveUrl(name), { cache: "no-cache" })
+        .then(r => { if (!r.ok)
+        throw new Error("ответ " + r.status); return r.json(); })
+        .then(j => {
+        try {
+            const parsed = parseSignsOne(j);
+            archiveSignsCache[name] = parsed.signs;
+            return parsed.signs;
+        }
+        catch {
+            archiveSignsCache[name] = null;
+            return null;
+        }
+    })
+        .catch(() => { archiveSignsCache[name] = null; return null; });
 }
 const S = 'fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"';
 const ICONS = {
@@ -262,11 +303,13 @@ export function diagnosesUsingLabCount(code) {
     return labDxIndexReady().get(code)?.length || 0;
 }
 // Настройки → Диагнозы: карточки разделов; #/settings/diagnoses/<раздел> — список;
-// #/settings/diagnoses/<раздел>/<имя файла статьи> — сразу раскрытый диагноз с признаками
+// #/settings/diagnoses/<раздел>/<имя файла статьи> — сразу раскрытый диагноз с признаками;
+// #/settings/diagnoses/archive[/<имя>] — архив (не в расчёте)
 export function draw(main) {
-    if ((!data && !loadError) || !signsReady) {
+    const needArchive = !archiveData && !archiveError;
+    if ((!data && !loadError) || !signsReady || needArchive) {
         main.innerHTML = `<p class="muted">${esc(I18n.t("set.dx.loading", "Загружаю разделы…"))}</p>`;
-        Promise.all([loadDiagnoses(), Sg.loadSigns()]).then(() => { signsReady = true; draw(main); });
+        Promise.all([loadDiagnoses(), Sg.loadSigns(), loadArchive()]).then(() => { signsReady = true; draw(main); });
         return;
     }
     if (!data) {
@@ -276,6 +319,8 @@ export function draw(main) {
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     const sub = decodeURIComponent(parts[2] || "");
     const focusDx = decodeURIComponent(parts[3] || "");
+    if (sub === "archive")
+        return drawArchive(main, focusDx || undefined);
     const sec = data.sections.find(s => s.id === sub);
     if (sec)
         return drawSection(main, sec, focusDx || undefined);
@@ -409,6 +454,10 @@ export function draw(main) {
         main.querySelector("#dx-add").addEventListener("click", () => openAddDxDialog());
         return;
     }
+    const archN = archiveData ? Object.keys(archiveData.items || {}).length : 0;
+    const archiveCard = `<div class="dx-card dx-card-archive" data-sec-card="archive">
+        <a class="dx-card-link" href="#/settings/diagnoses/archive"><span class="dx-card-top">${icon("other")}<span class="dx-name">${esc(I18n.t("set.dx.archive", "Архив"))}</span></span><span class="dx-desc">${esc(I18n.t("set.dx.archive_desc", "Снятые с каталога; не в расчёте"))}</span><span class="dx-count">${archN} ${plural(archN)}</span></a>
+      </div>`;
     main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.diagnoses", "Диагнозы"))}</h2>${scopeSegHtml()}<span class="muted">${esc(headCount)}</span></div>
     <div class="dx-home-bar">
       <input type="search" id="dxq-all" placeholder="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}" aria-label="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}">
@@ -422,7 +471,7 @@ export function draw(main) {
         <a class="dx-card-link" href="#/settings/diagnoses/${esc(s.id)}"><span class="dx-card-top">${icon(s.id)}<span class="dx-name">${esc(secLabel(s.id, s.title))}</span></span><span class="dx-desc">${esc(secDesc(s.id, s.desc))}</span><span class="dx-count">${n} ${plural(n)}</span></a>
         <div class="dx-card-agents" data-sec-agents-label="${esc(s.id)}">${agentsLabel(s.id)}</div>
       </div>`;
-    }).join("")}</div>`;
+    }).join("")}${archiveCard}</div>`;
     const qi = main.querySelector("#dxq-all");
     const secsEl = main.querySelector("#dx-secs");
     const hits = main.querySelector("#dx-hits");
@@ -1085,7 +1134,7 @@ function dxBody(name) {
         : `<p class="muted dx-later">${esc(I18n.t("set.dx.labs_empty", "Пока нет анализов в признаках — добавьте через JSON."))}</p>`;
     return `<div class="dx-form" data-dxform="${esc(name)}">
     <div class="dx-meta">
-      <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> %</p>
+      <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> % ${roleWordHtml(item)}</p>
       <span class="dx-meta-secs">${sectionsBtnHtml(name, item)}</span>
       <span class="dx-meta-json">
         <button type="button" class="btn n-icon" data-dx-act="export" title="${esc(I18n.t("set.dx.export_tip", "Скачать признаки этого диагноза в JSON"))}" aria-label="${esc(I18n.t("set.dx.export", "Выгрузить"))}">${ICON_UP}</button>
@@ -1123,6 +1172,27 @@ const ICON_COPY = `<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="
 const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
 const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
 const ICON_BANG = `<svg class="dx-ico-bang" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`;
+function roleBadgeHtml(role) {
+    if (role === "PR")
+        return `<span class="dx-role-badge dx-role-pr">PR</span>`;
+    if (role === "SL")
+        return `<span class="dx-role-badge dx-role-sl">SL</span>`;
+    return "";
+}
+function roleWordHtml(item) {
+    const role = item.role;
+    if (role === "PR")
+        return `<span class="dx-role-word dx-role-prword">${esc(I18n.t("set.dx.role.pr", "причина"))}</span>`;
+    if (role === "SL") {
+        const causes = (item.roleCauses || []).filter(Boolean);
+        const tip = causes.length
+            ? causes.join("\n")
+            : I18n.t("set.dx.role.sl_empty", "нет данных о типичных причинах");
+        const tipEsc = esc(tip);
+        return `<span class="dx-role-word has-tip dx-role-slword" tabindex="0" data-tip="${tipEsc}">следствие</span>`;
+    }
+    return "";
+}
 /** Короткий указатель диагноза для агента. */
 function dxCopyBrief(name, it) {
     const secs = sectionsOf(name, it);
@@ -1170,7 +1240,7 @@ function dxItemRowHtml(name, it) {
         ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
         : `<span class="fold-title">${esc(it.title)}</span>`;
     return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
-    <summary>${favBtn(name, isFavorite(name))}${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <summary>${favBtn(name, isFavorite(name))}${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}${roleBadgeHtml(it.role)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body" data-dxbody></div></details>`;
 }
 /** Раскрытие, правка признаков, звезда. secId — текущий раздел (если убрали раздел — строка исчезает). */
@@ -1511,6 +1581,122 @@ function openDoctorsDialog(name, onSaved) {
         onSaved(picked.slice());
         close();
     });
+}
+function archiveMetaLine(it) {
+    const bits = [];
+    if (it.mergedInto) {
+        bits.push(I18n.t("set.dx.archive_merged", "склеено в «{name}»", { name: it.mergedInto }));
+    }
+    else if (it.reason) {
+        bits.push(it.reason);
+    }
+    if (it.archivedAt)
+        bits.push(it.archivedAt);
+    return bits.join(" · ");
+}
+function archiveBodyHtml(name, s, it) {
+    const signs = s || { labs: [] };
+    const priorText = String(Math.trunc(signs.prior ?? Sg.DEFAULT_PRIOR));
+    const labs = signs.labs || [];
+    const labsTbl = labs.length
+        ? labsGrid(labs)
+        : `<p class="muted dx-later">${esc(I18n.t("set.dx.labs_empty", "Пока нет анализов в признаках — добавьте через JSON."))}</p>`;
+    const meta = archiveMetaLine(it);
+    const secs = (it.sections || []).map(id => esc(sectionTitle(id))).join(", ");
+    const mergeLink = it.mergedInto
+        ? (() => {
+            const target = itemOf(it.mergedInto);
+            const sid = target ? (sectionsOf(it.mergedInto, target)[0] || "other") : "other";
+            return `<p class="muted"><a href="#/settings/diagnoses/${encodeURIComponent(sid)}/${encodeURIComponent(it.mergedInto)}">${esc(I18n.t("set.dx.archive_open_merged", "Открыть «{name}» в каталоге", { name: it.mergedInto }))}</a></p>`;
+        })()
+        : "";
+    return `<div class="dx-form dx-archive-form" data-dx-archive="${esc(name)}">
+    <p class="muted">${esc(I18n.t("set.dx.archive_note", "Только просмотр. Архив не участвует в расчёте вероятностей."))}${meta ? ` · ${esc(meta)}` : ""}</p>
+    ${secs ? `<p class="muted">${esc(I18n.t("set.dx.doctors", "Разделы"))}: ${secs}</p>` : ""}
+    ${mergeLink}
+    <div class="dx-meta">
+      <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> %</p>
+    </div>
+    <h4>${esc(I18n.t("set.dx.labs_h", "Анализы"))} <small class="muted dx-labs-leg">(${ICON_BANG} ${esc(I18n.t("set.dx.labs_leg", "важность — показатель"))})</small></h4>
+    ${labsTbl}
+    ${signs.nolist && signs.nolist.length ? `<p class="dx-nolist"><b>${esc(I18n.t("set.dx.nolist", "Нужны анализы, которых нет в анкете:"))}</b> ${signs.nolist.map(x => `<span title="${esc(x.why || "")}">${esc(x.name)}${x.w != null ? ` (${esc(x.w)})` : ""}</span>`).join(", ")}</p>` : ""}
+    <h4>${esc(I18n.t("set.dx.exam_h", "Осмотр и жалобы"))}</h4>${examGroupedList(signs.exam, I18n.t("set.dx.exam_empty", "Появится следующим шагом: давление, пульс, отёки, жалобы — с той же важностью 0–10."))}
+    <h4>${esc(I18n.t("set.dx.instr_h", "Инструментальные исследования"))} <small class="muted">${esc(I18n.t("set.dx.instr_hint", "ЭКГ, УЗИ, МРТ, рентген…"))}</small></h4>${textList(signs.instr, I18n.t("set.dx.instr_empty", "Пока без значений: в карточке клиента ещё нет полей для таких исследований."))}
+  </div>`;
+}
+function archiveRowHtml(name, it) {
+    const title = `<a class="fold-title dx-art" href="${articleArchiveUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`;
+    const tag = `<span class="dx-tag">${esc(I18n.t("set.dx.archive_tag", "архив"))}</span>`;
+    const meta = archiveMetaLine(it);
+    return `<details class="fold dx-item dx-archive-item" data-dx-arch="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-title="${esc(it.title)}">
+    <summary><span class="dx-title">${title}</span>${tag}${meta ? `<small class="muted dx-arch-meta">${esc(meta)}</small>` : ""}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <div class="fold-body" data-dxbody><p class="muted">${esc(I18n.t("set.dx.loading", "Загружаю разделы…"))}</p></div></details>`;
+}
+function drawArchive(main, focusDx) {
+    if (archiveError && (!archiveData || !Object.keys(archiveData.items || {}).length)) {
+        main.innerHTML = `<div class="card"><p class="err">${esc(archiveError)}</p>
+      <p><a href="#/settings/diagnoses">${esc(I18n.t("set.dx.archive_back", "← к разделам"))}</a></p></div>`;
+        return;
+    }
+    const items = Object.entries(archiveData?.items || {}).sort((a, b) => a[1].title.localeCompare(b[1].title, "ru"));
+    main.innerHTML = `<div class="dx-secbar">
+      ${icon("other", 32)}
+      <h2>${esc(I18n.t("set.dx.archive", "Архив"))}</h2>
+      <span class="muted" id="dxcount">${items.length} ${plural(items.length)}</span>
+      <a href="#/settings/diagnoses">${esc(I18n.t("set.dx.archive_back", "← к разделам"))}</a>
+      <input type="search" id="dxq" placeholder="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}" aria-label="${esc(I18n.t("set.dx.search_ph", "Поиск по названию"))}">
+    </div>
+    <p class="muted">${esc(I18n.t("set.dx.archive_lead", "Снятые с каталога диагнозы. Признаки здесь только для просмотра — в расчёт кабинета не входят."))}</p>
+    <div class="dx-acc" id="dx-arch">${items.map(([name, it]) => archiveRowHtml(name, it)).join("")
+        || `<p class="muted">${esc(I18n.t("set.dx.archive_empty", "Архив пока пуст."))}</p>`}</div>
+    <p class="muted empty" id="dxempty" hidden>${esc(I18n.t("set.dx.empty", "Ничего не найдено"))}</p>`;
+    const acc = main.querySelector("#dx-arch");
+    acc.querySelectorAll("a.dx-art").forEach(a => {
+        a.addEventListener("click", e => e.stopPropagation());
+    });
+    const fillBody = (det, name) => {
+        const body = det.querySelector("[data-dxbody]");
+        const it = archiveData.items[name];
+        if (!it) {
+            body.innerHTML = `<p class="err">${esc(I18n.t("set.dx.archive_missing", "Нет записи в индексе архива."))}</p>`;
+            return;
+        }
+        body.innerHTML = `<p class="muted">${esc(I18n.t("set.dx.loading", "Загружаю разделы…"))}</p>`;
+        loadArchiveSigns(name).then(s => {
+            if (!det.isConnected)
+                return;
+            body.innerHTML = archiveBodyHtml(name, s, it);
+        });
+    };
+    acc.addEventListener("toggle", ev => {
+        const d = ev.target;
+        if (!d.matches || !d.matches("details[data-dx-arch]") || !d.open)
+            return;
+        fillBody(d, d.dataset.dxArch || "");
+    }, true);
+    const qi = main.querySelector("#dxq");
+    const apply = () => {
+        const s = qi.value.trim().toLowerCase();
+        let n = 0;
+        acc.querySelectorAll(".dx-item").forEach(li => {
+            const ok = !s || (li.dataset.k || "").includes(s) || (li.dataset.dxArch || "").toLowerCase().includes(s);
+            li.hidden = !ok;
+            if (ok)
+                n++;
+        });
+        main.querySelector("#dxempty").hidden = n > 0 || !items.length;
+        main.querySelector("#dxcount").textContent =
+            `${n} ${plural(n)}${n !== items.length && items.length ? " из " + items.length : ""}`;
+    };
+    qi.addEventListener("input", apply);
+    if (focusDx) {
+        const det = [...acc.querySelectorAll("details[data-dx-arch]")].find(el => el.dataset.dxArch === focusDx);
+        if (det) {
+            det.open = true;
+            fillBody(det, focusDx);
+            requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+        }
+    }
 }
 function drawSection(main, sec, focusDx) {
     const raw = Object.entries(itemsAll()).filter(([name, it]) => sectionsOf(name, it).includes(sec.id));

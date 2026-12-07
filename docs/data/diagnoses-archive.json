@@ -1,0 +1,17 @@
+{
+ "format": "electrodoctor-diagnoses-archive",
+ "about": "Архив диагнозов: не в signs.json и не в расчёте. Признаки — docs/data/signs-archive/. Статьи — docs/articles/diagnoses-archive/.",
+ "items": {
+  "ВИЧ у женщин": {
+   "title": "ВИЧ у женщин",
+   "sections": [
+    "gyn",
+    "infect",
+    "immuno"
+   ],
+   "archivedAt": "2026-12-07",
+   "reason": "склеено в ВИЧ",
+   "mergedInto": "ВИЧ"
+  }
+ }
+}

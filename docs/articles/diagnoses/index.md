@@ -4,7 +4,7 @@ title: Диагнозы — Электродоктор
 
 <div class="ed-head">
   <h1>Диагнозы</h1>
-  <p class="ed-lead">740 статей</p>
+  <p class="ed-lead">739 статей</p>
 </div>
 
 <style>
@@ -191,8 +191,7 @@ title: Диагнозы — Электродоктор
 <li data-k="Вирусные геморрагические лихорадки ГЛПС Мышиная лихорадка Крымская-Конго лихорадка Эбола Денге Ласса Viral hemorrhagic fevers" data-letter="В"><a href="%D0%93%D0%B5%D0%BC%D0%BE%D1%80%D1%80%D0%B0%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BB%D0%B8%D1%85%D0%BE%D1%80%D0%B0%D0%B4%D0%BA%D0%B8.html">Вирусные геморрагические лихорадки</a></li>
 <li data-k="Височно-нижнечелюстные расстройства (дисфункция ВНЧС) Дисфункция ВНЧС ВНЧР Синдром Костена Миофасциальный болевой синдром лица TMD" data-letter="В"><a href="%D0%A0%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B2%D0%B8%D1%81%D0%BE%D1%87%D0%BD%D0%BE-%D0%BD%D0%B8%D0%B6%D0%BD%D0%B5%D1%87%D0%B5%D0%BB%D1%8E%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B.html">Височно-нижнечелюстные расстройства (дисфункция ВНЧС)</a></li>
 <li data-k="Витилиго Лейкодерма Песис Депигментация кожи Vitiligo" data-letter="В"><a href="%D0%92%D0%B8%D1%82%D0%B8%D0%BB%D0%B8%D0%B3%D0%BE.html">Витилиго</a></li>
-<li data-k="ВИЧ у женщин ВИЧ-инфекция у женщин ВИЧ и беременность Перинатальная передача ВИЧ HIV in women" data-letter="В"><a href="%D0%92%D0%98%D0%A7%20%D1%83%20%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD.html">ВИЧ у женщин</a></li>
-<li data-k="ВИЧ-инфекция Вирус иммунодефицита человека СПИД HIV AIDS" data-letter="В"><a href="%D0%92%D0%98%D0%A7.html">ВИЧ-инфекция</a></li>
+<li data-k="ВИЧ-инфекция Вирус иммунодефицита человека СПИД HIV AIDS ВИЧ у женщин ВИЧ-инфекция у женщин ВИЧ и беременность Перинатальная передача ВИЧ HIV in women" data-letter="В"><a href="%D0%92%D0%98%D0%A7.html">ВИЧ-инфекция</a></li>
 <li data-k="Внезапная остановка сердца Остановка кровообращения Внезапная сердечная смерть Клиническая смерть Sudden cardiac arrest" data-letter="В"><a href="%D0%92%D0%BD%D0%B5%D0%B7%D0%B0%D0%BF%D0%BD%D0%B0%D1%8F%20%D0%BE%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Внезапная остановка сердца</a></li>
 <li data-k="Внематочная беременность Внематочная беременность Трубная беременность Эктопическая беременность Ectopic pregnancy EP" data-letter="В"><a href="%D0%92%D0%BD%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Внематочная беременность</a></li>
 <li data-k="Внутрипечёночный холестаз беременных Акушерский холестаз Холестаз беременности ICP" data-letter="В"><a href="%D0%92%D0%BD%D1%83%D1%82%D1%80%D0%B8%D0%BF%D0%B5%D1%87%D1%91%D0%BD%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D1%85%D0%BE%D0%BB%D0%B5%D1%81%D1%82%D0%B0%D0%B7%20%D0%B1%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D1%85.html">Внутрипечёночный холестаз беременных</a></li>
@@ -915,7 +914,7 @@ title: Диагнозы — Электродоктор
 <a class="dx-card" href="psych/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Психиатрия и психотерапия</span></span><span class="dx-desc">Психика и зависимости</span><span class="dx-count">34 статьи</span></span></a>
 <a class="dx-card" href="nephro/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Нефрология и урология</span></span><span class="dx-desc">Почки и мочевые пути</span><span class="dx-count">39 статей</span></span></a>
 <a class="dx-card" href="gyn/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Гинекология и акушерство</span></span><span class="dx-desc">Женское здоровье, беременность</span><span class="dx-count">61 статья</span></span></a>
-<a class="dx-card" href="andro/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Андрология</span></span><span class="dx-desc">Мужское и сексуальное здоровье</span><span class="dx-count">31 статья</span></span></a>
+<a class="dx-card" href="andro/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Андрология</span></span><span class="dx-desc">Мужское и сексуальное здоровье</span><span class="dx-count">30 статей</span></span></a>
 <a class="dx-card" href="hemat/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Гематология</span></span><span class="dx-desc">Кровь и лимфа</span><span class="dx-count">41 статья</span></span></a>
 <a class="dx-card" href="rheum/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ревматология</span></span><span class="dx-desc">Суставы и соединительная ткань</span><span class="dx-count">40 статей</span></span></a>
 <a class="dx-card" href="ortho/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Травматология и ортопедия</span></span><span class="dx-desc">Кости, мышцы, травмы</span><span class="dx-count">113 статей</span></span></a>
@@ -923,8 +922,8 @@ title: Диагнозы — Электродоктор
 <a class="dx-card" href="ophth/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Офтальмология</span></span><span class="dx-desc">Глаза и зрение</span><span class="dx-count">40 статей</span></span></a>
 <a class="dx-card" href="ent/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Оториноларингология</span></span><span class="dx-desc">Ухо, горло, нос</span><span class="dx-count">32 статьи</span></span></a>
 <a class="dx-card" href="dent/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Стоматология</span></span><span class="dx-desc">Зубы и полость рта</span><span class="dx-count">31 статья</span></span></a>
-<a class="dx-card" href="infect/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Инфекционные болезни</span></span><span class="dx-desc">Инфекции и прививки</span><span class="dx-count">153 статьи</span></span></a>
-<a class="dx-card" href="immuno/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Аллергология и иммунология</span></span><span class="dx-desc">Иммунитет и аллергия</span><span class="dx-count">55 статей</span></span></a>
+<a class="dx-card" href="infect/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Инфекционные болезни</span></span><span class="dx-desc">Инфекции и прививки</span><span class="dx-count">152 статьи</span></span></a>
+<a class="dx-card" href="immuno/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Аллергология и иммунология</span></span><span class="dx-desc">Иммунитет и аллергия</span><span class="dx-count">54 статьи</span></span></a>
 <a class="dx-card" href="onco/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Онкология</span></span><span class="dx-desc">Опухоли</span><span class="dx-count">67 статей</span></span></a>
 <a class="dx-card" href="genetic/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Генетика</span></span><span class="dx-desc">Врождённые и наследственные</span><span class="dx-count">46 статей</span></span></a>
 <a class="dx-card" href="other/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Другое</span></span><span class="dx-desc">Без специальности</span><span class="dx-count">3 статьи</span></span></a>

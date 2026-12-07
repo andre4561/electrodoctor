@@ -63,9 +63,14 @@
   - `norms.json` — нормы и кривые критичности показателей
   - `signs/` — признаки диагнозов по файлу на диагноз (`<имя>.json`); сборка в `signs.json`
   - `signs.json` — собранные признаки для кабинета (`python tools/signs_build.py`)
+  - `signs-archive/` — признаки снятых диагнозов (формат `electrodoctor-signs-one`);
+    `signs_build` эту папку не читает — в расчёт не входят
   - `diagnoses.json` — разделы специальностей и список диагнозов (`items[файл].sections`)
+  - `diagnoses-archive.json` — индекс архива (stem → title, sections, reason, mergedInto);
+    UI: Настройки → Диагнозы → Архив (`#/settings/diagnoses/archive`)
 - `docs/articles/` — статьи в Markdown по разделам (`diagnoses/`, `lab-tests/` и др.);
-  у диагнозов в YAML-шапке есть явное поле `sections:` (id вроде `cardio`, `endo`)
+  у диагнозов в YAML-шапке есть явное поле `sections:` (id вроде `cardio`, `endo`);
+  архивные статьи — `docs/articles/diagnoses-archive/`
 - `tools/` — `preview.py`, генераторы сайта, конвейер ИИ-черновиков данных;
   `dx_sections_sync.py` — разовая/повторная запись `sections:` в шапки статей из
   `diagnoses.json`
@@ -447,7 +452,9 @@ Gemini, YandexGPT. У OpenAI-совместимого один протокол 
 Избранное: звёзды у диагнозов
 (`settings.favoriteDiagnoses`) и режим Все/Избранное (`settings.dxScope`) — на главной
 настроек диагнозов и во вкладке клиента; при «Избранное» список без разделов и расчёт
-только по отмеченным; кнопка неактивна, пока звёзд нет.
+только по отмеченным; кнопка неактивна, пока звёзд нет. Карточка **Архив**
+(`#/settings/diagnoses/archive`) — просмотр снятых диагнозов из
+`diagnoses-archive.json` + `signs-archive/` (не в `rank` / клиентских %).
 
 Разделы диагноза (`cardio`, `endo`…) — только каталог/навигация: в шапке статьи
 `sections:`, в JSON — `items[файл].sections`, оверлей `settings.dxSections` через
@@ -532,11 +539,14 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 
 **Признаки диагнозов.** Исходники — `docs/data/signs/<имя>.json`; кабинет читает сборку
 `docs/data/signs.json` (`python tools/signs_build.py`; разнос монолита —
-`python tools/signs_split.py`). `tools/ai_signs.py --model М --all|--section S` читает
-статью о диагнозе и список анализов анкеты, выписывает признаки в `tools/out/signs/<модель>/`.
-`tools/ai_signs_merge.py --model М [--overwrite]` сводит черновики в папку + сборку
-(не трогая уже записанные без `--overwrite`). Сравнение черновиков — `ai_signs_compare.py`,
-`signs_compare.py`, `signs_consensus.py [--apply]`.
+`python tools/signs_split.py`). Архив (`docs/data/signs-archive/` +
+`diagnoses-archive.json`) в сборку и в `rank` не попадает. `tools/ai_signs.py --model М
+--all|--section S` читает статью о диагнозе и список анализов анкеты, выписывает признаки
+в `tools/out/signs/<модель>/`. `tools/ai_signs_merge.py --model М [--overwrite]` сводит
+черновики в папку + сборку (не трогая уже записанные без `--overwrite`). Сравнение
+черновиков — `ai_signs_compare.py`, `signs_compare.py`, `signs_consensus.py [--apply]`.
+Кандидаты на склейку вариантов («у детей/женщин/мужчин» vs база) —
+`python tools/dx_merge_candidates.py` → `tools/out/dx_merge_candidates.md` (без автосклейки).
 
 **`norms.json` (нормы и кривые).** `tools/ai_norms.py --model М` для числовых анализов без
 нормы просит у ИИ референсный интервал → `tools/out/norms_proposed.json`.

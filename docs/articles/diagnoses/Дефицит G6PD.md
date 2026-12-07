@@ -11,8 +11,8 @@ aliases:
  - Дефицит G6PD
  - G6PD deficiency
 sections:
- - hemat
- - genetic
+  - hemat
+  - genetic
 ---
 
 # Дефицит глюкозо-6-фосфатдегидрогеназы

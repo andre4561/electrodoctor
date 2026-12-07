@@ -52,6 +52,93 @@ OVERRIDES = {
 OTHER = ("other", "Другое", "Без специальности")
 SECTION_IDS = {s[0] for s in SECTIONS} | {OTHER[0]}
 
+ETIOLOGY_TAGS = {"Инфекции", "Вакцинация"}
+# Эвристика: “причина” (PR) — чаще всего этиологический агент/фактор.
+# “следствие” (SL) — чаще клиническое состояние/проявление, которое обычно возникает дальше по цепочке.
+ETIOLOGY_KEYWORDS = [
+    "вирус",
+    "бактер",
+    "хеликоб",
+    "helikob",
+    "микобактер",
+    "паразит",
+    "гриб",
+    "аллерген",
+    "токсин",
+    "токсико",
+    "мутац",
+    "генет",
+    "аутоиммун",
+]
+
+
+def guess_role(title: str, tags: list[str]) -> str:
+    lt = (title or "").lower()
+    tagset = set(tags or [])
+    if tagset & ETIOLOGY_TAGS:
+        return "PR"
+    for kw in ETIOLOGY_KEYWORDS:
+        if kw.lower() in lt:
+            return "PR"
+    return "SL"
+
+
+def strip_html(s: str) -> str:
+    return re.sub(r"<[^>]*>", "", s).replace("&nbsp;", " ").replace("&amp;", "&").strip()
+
+
+def extract_causes_for_tooltip(text: str, limit: int = 6) -> list[str]:
+    # Ищем “Причины и факторы риска” — в статьях почти всегда есть именно такой заголовок.
+    # Дальше вырезаем небольшой кусок и пытаемся извлечь список факторов:
+    # - из первой HTML-таблицы (берём левую колонку)
+    # - иначе из bullet-листов
+    if not text:
+        return []
+    m = re.search(r"^##\s*(?:\d+\.\s*)?Причины[^\n]*$", text, flags=re.M)
+    if not m:
+        m = re.search(r"^##\s*(?:\d+\.\s*)?Причины и факторы риска[^\n]*$", text, flags=re.M)
+    if not m:
+        return []
+    start = m.end()
+    tail = text[start:]
+    m2 = re.search(r"\n##\s+", tail)
+    chunk = tail[:m2.start()] if m2 else tail[:2500]
+
+    # 1) HTML tables: берём td контент первой колонки.
+    tds = re.findall(r"<td[^>]*>(.*?)</td>", chunk, flags=re.S)
+    if tds and len(tds) >= 6:
+        first_col = [strip_html(x) for x in tds[0::3]]
+        # убираем мусорные заголовки и пустые
+        first_col = [x for x in first_col if x and x.lower() not in {"фактор", "влияние на риск", "влияние", "доказательность"}]
+        # уникальные в порядке появления
+        out, seen = [], set()
+        for x in first_col:
+            if x in seen:
+                continue
+            seen.add(x)
+            out.append(x)
+            if len(out) >= limit:
+                break
+        if out:
+            return out
+
+    # 2) Bullet points
+    bullets = re.findall(r"^\s*-\s+(.+?)\s*$", chunk, flags=re.M)
+    out, seen = [], set()
+    for b in bullets:
+        b2 = strip_html(b)
+        if not b2 or b2 in seen:
+            continue
+        # часто в списках встречаются “— …”; подрежем излишнее
+        b2 = re.sub(r"\s+\(.*?\)\s*$", "", b2).strip()
+        if not b2:
+            continue
+        seen.add(b2)
+        out.append(b2)
+        if len(out) >= limit:
+            break
+    return out
+
 
 def front(text):
     m = re.match(r"---\r?\n(.*?)\r?\n---", text, re.S)
@@ -82,10 +169,20 @@ def main():
         if not f.endswith(".md") or f == "index.md":
             continue
         name = f[:-3]
-        title, tags, fm_secs = front(open(os.path.join(DIR, f), encoding="utf-8").read())
+        raw = open(os.path.join(DIR, f), encoding="utf-8").read()
+        title, tags, fm_secs = front(raw)
         secs = fm_secs or OVERRIDES.get(name) or [s[0] for s in SECTIONS if set(s[3]) & set(tags)] or [OTHER[0]]
         flags = [fl[0] for fl in FLAGS if set(fl[2]) & set(tags)]
-        items[name] = {"title": title or name, "sections": secs}
+        role = guess_role(title or name, tags)
+        roleCauses = extract_causes_for_tooltip(raw) if role == "SL" else []
+        items[name] = {
+            "title": title or name,
+            "sections": secs,
+            # PR/SL — смысловая роль диагноза в типичной цепочке (эвристика).
+            "role": role,
+            # Для SL: типичные причины/триггеры (для tooltip).
+            "roleCauses": roleCauses,
+        }
         if flags:
             items[name]["flags"] = flags
         for s in secs:

@@ -1301,6 +1301,48 @@ a.fold-title.dx-art:hover { color: var(--link-soft-hover); text-decoration: none
 .dx-prior-line { margin: 0; }
 .dx-meta-json { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dx-pr-n { color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
+.dx-role-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: rgba(127,127,127,.12);
+}
+.dx-role-badge.dx-role-pr { border-color: rgba(31,138,76,.35); background: rgba(31,138,76,.12); color: var(--ok); }
+.dx-role-badge.dx-role-sl { border-color: rgba(194,59,50,.35); background: rgba(194,59,50,.12); color: var(--danger); }
+.dx-role-word { font-size: 13px; font-weight: 600; margin-left: 8px; white-space: nowrap; }
+.dx-role-prword { color: var(--ok); }
+.dx-role-slword { color: var(--danger); cursor: help; position: relative; outline: none; }
+.dx-role-slword.has-tip:hover::after,
+.dx-role-slword.has-tip:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  display: block;
+  width: max-content;
+  max-width: min(360px, 70vw);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  pointer-events: none;
+}
 .dx-doc-dlg { width: min(420px, 100%); }
 .dx-doc-list { display: grid; gap: 6px; margin: 12px 0; }
 .dx-doc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
