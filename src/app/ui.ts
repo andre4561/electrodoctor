@@ -137,7 +137,8 @@ export function bindExamSignDescClicks(scope: ParentNode, getDesc: (examId: stri
 //   body   — содержимое (HTML); opts.open — раскрыть принудительно; opts.warn — выделить состояние красным.
 // Открыт блок или свёрнут — запоминается в этом браузере отдельно для каждого id.
 const FOLD_KEY = "electrodoctor.fold.";
-function foldOpen(id: string): boolean | null {
+/** Открыт ли fold с этим id (null — человек ещё не трогал). */
+export function foldOpen(id: string): boolean | null {
   try { const v = localStorage.getItem(FOLD_KEY + id); return v === null ? null : v === "1"; } catch (e) { return null; }
 }
 export function fold(id: string, title: string, status: string, body: string, opts: { open?: boolean; warn?: boolean; trail?: string } = {}): string {

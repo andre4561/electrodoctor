@@ -769,7 +769,10 @@ function drawGroup(main: HTMLElement, group: Exams.ExamGroup, focusId?: string):
   bindExamCopyButtons(main);
   if (focusId) {
     const det = main.querySelector<HTMLDetailsElement>(`details[data-exam="${CSS.escape(focusId)}"]`);
-    if (det) requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+    if (det) {
+      const target = det.querySelector<HTMLElement>("summary") || det;
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "auto" }));
+    }
   }
 }
 

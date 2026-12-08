@@ -1335,8 +1335,15 @@ a.dx-chip { text-decoration: none; }
 .dx-item .fold-status:empty { display: none; }
 .dx-item .dx-card-copy { margin-left: auto; }
 .dx-cause-list { display: grid; gap: 8px; }
+.dx-cause-mark-ico {
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none; margin-left: auto; color: var(--muted); opacity: .9;
+}
+.dx-cause-mark-ico .dx-ico { display: block; color: inherit; }
+.dx-cause-marked > summary .fold-chev { margin-left: 0; }
 .dx-cause-nest { display: grid; gap: 8px; padding-top: 4px; }
 .dx-cause-label { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.dx-cause-sep { border: 0; border-top: 1px solid var(--line); margin: 14px 0 12px; }
 .dx-cause-effects { margin: 0; padding-left: 1.2em; }
 .dx-cause-effects li { margin: 4px 0; line-height: 1.4; }
 .dx-cause-effects a { text-decoration: none; }
@@ -1365,7 +1372,18 @@ a.fold-title.dx-art:hover { color: var(--link-soft-hover); text-decoration: none
 .dx-sl-causes { margin: 6px 0 0; font-size: 13px; line-height: 1.45; }
 .dx-sl-causes a { text-decoration: none; }
 .dx-sl-causes a:hover { text-decoration: underline; }
+.dx-cause-parts { margin: 6px 0 0; font-size: 13px; line-height: 1.45; flex: 1 1 100%; }
+.dx-cause-parts a { text-decoration: none; }
+.dx-cause-parts a:hover { text-decoration: underline; }
 .dx-cause-text { color: var(--muted); }
+.dx-cause-part-badge.dx-cause-part-agents { border-color: rgba(37,99,235,.35); background: rgba(37,99,235,.12); color: #2563eb; }
+.dx-cause-part-badge.dx-cause-part-syndromes { border-color: rgba(180,83,9,.35); background: rgba(180,83,9,.12); color: #b45309; }
+.dx-cause-part-badge.dx-cause-part-deficit { border-color: rgba(13,148,136,.35); background: rgba(13,148,136,.12); color: #0f766e; }
+.dx-cause-part-badge.dx-cause-part-excess { border-color: rgba(190,24,93,.35); background: rgba(190,24,93,.12); color: #be185d; }
+html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-agents { color: #93c5fd; }
+html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-syndromes { color: #fdba74; }
+html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-deficit { color: #5eead4; }
+html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-excess { color: #f9a8d4; }
 .dx-meta-json { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dx-pr-n { color: var(--muted); font-size: 13px; font-weight: 500; white-space: nowrap; flex-shrink: 0; }
 .dx-role-badge {

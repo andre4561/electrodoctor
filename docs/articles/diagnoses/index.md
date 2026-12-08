@@ -4,7 +4,7 @@ title: Диагнозы — Электродоктор Генетер
 
 <div class="ed-head">
   <h1>Диагнозы</h1>
-  <p class="ed-lead">735 статей</p>
+  <p class="ed-lead">734 статьи</p>
 </div>
 
 <style>
@@ -603,8 +603,7 @@ title: Диагнозы — Электродоктор Генетер
 <li data-k="Пролапс тазовых органов Генитальный пролапс Опущение и выпадение тазовых органов Опущение стенок влагалища Выпадение матки ПТО Pelvic organ prolapse POP" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D0%BB%D0%B0%D0%BF%D1%81%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2.html">Пролапс тазовых органов</a></li>
 <li data-k="Пролежни Повреждение от давления Декубитальная язва Пролежневая язва Pressure ulcer Bedsore" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D0%BB%D0%B5%D0%B6%D0%BD%D0%B8.html">Пролежни</a></li>
 <li data-k="Простая киста печени Непаразитарная простая киста печени Солитарная киста печени Билиарная киста печени Simple hepatic cyst Simple liver cyst" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%8F%20%D0%BA%D0%B8%D1%81%D1%82%D0%B0%20%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8.html">Простая киста печени</a></li>
-<li data-k="Простой герпес Герпес на губах Лабиальный герпес Генитальный герпес ВПГ-1 ВПГ-2 Herpes simplex HSV" data-letter="П"><a href="%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
-<li data-k="Простой герпес HSV-1 HSV-2 Герпес губ Генитальный герпес Лихорадка на губах Герпетический стоматит Herpes simplex" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B3%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
+<li data-k="Простой герпес Герпес на губах Лабиальный герпес Герпес губ Лихорадка на губах Герпетический стоматит Генитальный герпес ВПГ-1 ВПГ-2 HSV-1 HSV-2 Herpes simplex HSV" data-letter="П"><a href="%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
 <li data-k="Простуда ОРВИ Острый назофарингит Насморк Риновирусная инфекция Common cold" data-letter="П"><a href="%D0%9E%D0%B1%D1%8B%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%83%D0%B4%D0%B0.html">Простуда</a></li>
 <li data-k="Психотические расстройства Психоз Шизофрения Шизоаффективное расстройство Бредовое расстройство Первый психотический эпизод Psychotic disorders" data-letter="П"><a href="%D0%9F%D1%81%D0%B8%D1%85%D0%BE%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0.html">Психотические расстройства</a></li>
 <li data-k="Псориаз Чешуйчатый лишай Бляшечный псориаз Каплевидный псориаз Пустулёзный псориаз Psoriasis" data-letter="П"><a href="%D0%9F%D1%81%D0%BE%D1%80%D0%B8%D0%B0%D0%B7.html">Псориаз</a></li>
@@ -914,11 +913,11 @@ title: Диагнозы — Электродоктор Генетер
 <a class="dx-card" href="hemat/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Гематология</span></span><span class="dx-desc">Кровь и лимфа</span><span class="dx-count">41 статья</span></span></a>
 <a class="dx-card" href="rheum/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ревматология</span></span><span class="dx-desc">Суставы и соединительная ткань</span><span class="dx-count">40 статей</span></span></a>
 <a class="dx-card" href="ortho/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Травматология и ортопедия</span></span><span class="dx-desc">Кости, мышцы, травмы</span><span class="dx-count">113 статей</span></span></a>
-<a class="dx-card" href="derma/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Дерматология</span></span><span class="dx-desc">Кожа, волосы, ногти</span><span class="dx-count">82 статьи</span></span></a>
+<a class="dx-card" href="derma/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Дерматология</span></span><span class="dx-desc">Кожа, волосы, ногти</span><span class="dx-count">79 статей</span></span></a>
 <a class="dx-card" href="ophth/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Офтальмология</span></span><span class="dx-desc">Глаза и зрение</span><span class="dx-count">40 статей</span></span></a>
 <a class="dx-card" href="ent/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Оториноларингология</span></span><span class="dx-desc">Ухо, горло, нос</span><span class="dx-count">32 статьи</span></span></a>
-<a class="dx-card" href="dent/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Стоматология</span></span><span class="dx-desc">Зубы и полость рта</span><span class="dx-count">31 статья</span></span></a>
-<a class="dx-card" href="infect/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Инфекционные болезни</span></span><span class="dx-desc">Инфекции и прививки</span><span class="dx-count">152 статьи</span></span></a>
+<a class="dx-card" href="dent/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Стоматология</span></span><span class="dx-desc">Зубы и полость рта</span><span class="dx-count">28 статей</span></span></a>
+<a class="dx-card" href="infect/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Инфекционные болезни</span></span><span class="dx-desc">Инфекции и прививки</span><span class="dx-count">151 статья</span></span></a>
 <a class="dx-card" href="immuno/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Аллергология и иммунология</span></span><span class="dx-desc">Иммунитет и аллергия</span><span class="dx-count">54 статьи</span></span></a>
 <a class="dx-card" href="onco/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Онкология</span></span><span class="dx-desc">Опухоли</span><span class="dx-count">66 статей</span></span></a>
 <a class="dx-card" href="genetic/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Генетика</span></span><span class="dx-desc">Врождённые и наследственные</span><span class="dx-count">46 статей</span></span></a>

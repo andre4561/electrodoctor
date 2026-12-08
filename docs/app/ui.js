@@ -144,7 +144,8 @@ export function bindExamSignDescClicks(scope, getDesc) {
 //   body   — содержимое (HTML); opts.open — раскрыть принудительно; opts.warn — выделить состояние красным.
 // Открыт блок или свёрнут — запоминается в этом браузере отдельно для каждого id.
 const FOLD_KEY = "electrodoctor.fold.";
-function foldOpen(id) {
+/** Открыт ли fold с этим id (null — человек ещё не трогал). */
+export function foldOpen(id) {
     try {
         const v = localStorage.getItem(FOLD_KEY + id);
         return v === null ? null : v === "1";

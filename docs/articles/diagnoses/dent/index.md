@@ -5,7 +5,7 @@ title: Стоматология — Электродоктор Генетер
 <p class="ed-back"><a href="../">← Диагнозы</a></p>
 <div class="ed-head">
   <h1>Стоматология</h1>
-  <p class="ed-lead">31 статья</p>
+  <p class="ed-lead">28 статей</p>
 </div>
 <p class="muted" style="margin:-8px 0 14px">Зубы и полость рта</p>
 
@@ -109,14 +109,12 @@ title: Стоматология — Электродоктор Генетер
 <li data-k="Периапикальный абсцесс зуба Апикальный абсцесс Абсцесс у верхушки корня Острый гнойный периодонтит Зубной абсцесс Periapical abscess Dental abscess" data-letter="П"><a href="../%D0%9F%D0%B5%D1%80%D0%B8%D0%B0%D0%BF%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B1%D1%81%D1%86%D0%B5%D1%81%D1%81%20%D0%B7%D1%83%D0%B1%D0%B0.html">Периапикальный абсцесс зуба</a></li>
 <li data-k="Перикоронит Перикоронарит Воспаление десневого капюшона Затруднённое прорезывание зуба мудрости Pericoronitis" data-letter="П"><a href="../%D0%9F%D0%B5%D1%80%D0%B8%D0%BA%D0%BE%D1%80%D0%BE%D0%BD%D0%B8%D1%82.html">Перикоронит</a></li>
 <li data-k="Полный вывих зуба Авульсия зуба Экзартикуляция зуба Выбитый зуб Травматическое выпадение зуба Tooth avulsion Dental avulsion" data-letter="П"><a href="../%D0%9F%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%8B%D0%B2%D0%B8%D1%85%20%D0%B7%D1%83%D0%B1%D0%B0.html">Полный вывих зуба</a></li>
-<li data-k="Простой герпес Герпес на губах Лабиальный герпес Генитальный герпес ВПГ-1 ВПГ-2 Herpes simplex HSV" data-letter="П"><a href="../%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
 <li data-k="Пульпит Воспаление пульпы зуба Обратимый пульпит Необратимый пульпит Pulpitis" data-letter="П"><a href="../%D0%9F%D1%83%D0%BB%D1%8C%D0%BF%D0%B8%D1%82.html">Пульпит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
 <li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%20%D0%B8%20%D1%88%D0%B5%D0%B8.html">Рак головы и шеи</a></li>
 <li data-k="Рак полости рта Рак полости рта Плоскоклеточный рак полости рта Рак губы Рак языка Oral cavity cancer Oral squamous cell carcinoma" data-letter="Р"><a href="../%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Рак полости рта</a></li>
-<li data-k="Рак слюнных желез Рак слюнных желез Злокачественные опухоли слюнных желез Карцинома слюнной железы Salivary gland cancer Salivary gland carcinoma" data-letter="Р"><a href="../%D0%A0%D0%B0%D0%BA%20%D1%81%D0%BB%D1%8E%D0%BD%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7.html">Рак слюнных желез</a></li>
 <li data-k="Расстройства вкуса и обоняния Аносмия Гипосмия Паросмия Фантосмия Агевзия Дисгевзия Потеря обоняния Smell and taste disorders" data-letter="Р"><a href="../%D0%A0%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%B8%20%D0%BE%D0%B1%D0%BE%D0%BD%D1%8F%D0%BD%D0%B8%D1%8F.html">Расстройства вкуса и обоняния</a></li>
 <li data-k="Расщелина губы и нёба Заячья губа Волчья пасть Расщелина нёба Хейлосхизис Cleft lip and palate" data-letter="Р"><a href="../%D0%97%D0%B0%D1%8F%D1%87%D1%8C%D1%8F%20%D0%B3%D1%83%D0%B1%D0%B0%20%D0%B8%20%D0%BD%D0%B5%D0%B1%D0%BE.html">Расщелина губы и нёба</a></li>
 <li data-k="Ретенция зуба Ретенированный зуб Непрорезавшийся зуб Полуретенция Ретенция зуба мудрости Impacted tooth" data-letter="Р"><a href="../%D0%A0%D0%B5%D1%82%D0%B5%D0%BD%D1%86%D0%B8%D1%8F%20%D0%B7%D1%83%D0%B1%D0%B0.html">Ретенция зуба</a></li>
@@ -130,10 +128,6 @@ title: Стоматология — Электродоктор Генетер
 <div class="ed-group" data-letter="Ч"><h3 id="l-%D0%A7">Ч</h3>
 <ul>
 <li data-k="Чёрный волосатый язык Волосатый язык Гипертрофия сосочков языка Чёрный ворсистый язык Lingua villosa nigra Black hairy tongue" data-letter="Ч"><a href="../%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%D1%82%D1%8B%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA.html">Чёрный волосатый язык</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
-<ul>
-<li data-k="Эпидемический паротит Свинка Паротит Заушница Вирусный паротит" data-letter="Э"><a href="../%D0%AD%D0%BF%D0%B8%D0%B4%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%B0%D1%80%D0%BE%D1%82%D0%B8%D1%82.html">Эпидемический паротит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Я"><h3 id="l-%D0%AF">Я</h3>
 <ul>

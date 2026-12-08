@@ -780,8 +780,10 @@ function drawGroup(main, group, focusId) {
     bindExamCopyButtons(main);
     if (focusId) {
         const det = main.querySelector(`details[data-exam="${CSS.escape(focusId)}"]`);
-        if (det)
-            requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+        if (det) {
+            const target = det.querySelector("summary") || det;
+            requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "auto" }));
+        }
     }
 }
 export function draw(main) {

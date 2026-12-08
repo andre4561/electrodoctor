@@ -5,7 +5,7 @@ title: Инфекционные болезни — Электродоктор Г
 <p class="ed-back"><a href="../">← Диагнозы</a></p>
 <div class="ed-head">
   <h1>Инфекционные болезни</h1>
-  <p class="ed-lead">152 статьи</p>
+  <p class="ed-lead">151 статья</p>
 </div>
 <p class="muted" style="margin:-8px 0 14px">Инфекции и прививки</p>
 
@@ -217,8 +217,7 @@ title: Инфекционные болезни — Электродоктор Г
 <li data-k="Постковидное состояние (длительный COVID) Длительный COVID Long COVID Постковидный синдром PASC" data-letter="П"><a href="../%D0%A1%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F%20%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%20COVID%20%28%D0%B4%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%20COVID%29.html">Постковидное состояние (длительный COVID)</a></li>
 <li data-k="Пресептальный целлюлит Периорбитальный целлюлит Флегмона века Пресептальная флегмона Preseptal cellulitis Periorbital cellulitis" data-letter="П"><a href="../%D0%9F%D1%80%D0%B5%D1%81%D0%B5%D0%BF%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BB%D0%BB%D1%8E%D0%BB%D0%B8%D1%82.html">Пресептальный целлюлит</a></li>
 <li data-k="Проктит Воспаление прямой кишки Язвенный проктит Лучевой проктит Proctitis" data-letter="П"><a href="../%D0%9F%D1%80%D0%BE%D0%BA%D1%82%D0%B8%D1%82.html">Проктит</a></li>
-<li data-k="Простой герпес Герпес на губах Лабиальный герпес Генитальный герпес ВПГ-1 ВПГ-2 Herpes simplex HSV" data-letter="П"><a href="../%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
-<li data-k="Простой герпес HSV-1 HSV-2 Герпес губ Генитальный герпес Лихорадка на губах Герпетический стоматит Herpes simplex" data-letter="П"><a href="../%D0%9F%D1%80%D0%BE%D1%81%D1%82%D0%BE%D0%B9%20%D0%B3%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
+<li data-k="Простой герпес Герпес на губах Лабиальный герпес Герпес губ Лихорадка на губах Герпетический стоматит Генитальный герпес ВПГ-1 ВПГ-2 HSV-1 HSV-2 Herpes simplex HSV" data-letter="П"><a href="../%D0%93%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Простой герпес</a></li>
 <li data-k="Простуда ОРВИ Острый назофарингит Насморк Риновирусная инфекция Common cold" data-letter="П"><a href="../%D0%9E%D0%B1%D1%8B%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%83%D0%B4%D0%B0.html">Простуда</a></li>
 <li data-k="Птичий грипп Грипп птиц H5N1 H7N9 Высокопатогенный птичий грипп Avian influenza Bird flu" data-letter="П"><a href="../%D0%9F%D1%82%D0%B8%D1%87%D0%B8%D0%B9%20%D0%B3%D1%80%D0%B8%D0%BF%D0%BF.html">Птичий грипп</a></li>
 <li data-k="Пятая болезнь (инфекционная эритема) Инфекционная эритема Парвовирус B19 Синдром «отшлёпанных щёк» Fifth disease" data-letter="П"><a href="../%D0%9F%D1%8F%D1%82%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C.html">Пятая болезнь (инфекционная эритема)</a></li>

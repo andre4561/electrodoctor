@@ -8,7 +8,7 @@ import { STEPS } from "./fields.js";
 import * as Labs from "./labs.js";
 import * as Exams from "./exams.js";
 import * as I18n from "./i18n.js";
-import { lockScroll, unlockScroll } from "./ui.js";
+import { foldOpen, lockScroll, unlockScroll } from "./ui.js";
 export const DX_URL = "../data/diagnoses.json";
 export const DX_ARCHIVE_URL = "../data/diagnoses-archive.json";
 export const signsArchiveUrl = (name) => "../data/signs-archive/" + encodeURIComponent(name) + ".json";
@@ -84,6 +84,8 @@ const ICONS = {
     onco: '<path d="M12 3a3 3 0 0 0-3 3c0 3 6 9 9 15"/><path d="M12 3a3 3 0 0 1 3 3c0 3-6 9-9 15"/>',
     genetic: '<path d="M7 3c0 5 10 7 10 12 0 3-2 5-2 6"/><path d="M17 3c0 5-10 7-10 12 0 3 2 5 2 6"/><path d="M8.5 7h7M8 17h8M10 12h4"/>',
     other: '<circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+    // образ жизни: идущий человек
+    lifestyle: '<circle cx="13" cy="5" r="2"/><path d="M8.5 21 11 13l-2-2-3.5 2.5"/><path d="m14 13 3 8"/><path d="M9 10.5 13 12l3.5-4"/>',
 };
 const icon = (id, size = 20) => `<svg class="dx-ico" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true" ${S}>${ICONS[id] || ICONS.other}</svg>`;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1248,6 +1250,7 @@ function dxBody(name) {
     return `<div class="dx-form" data-dxform="${esc(name)}">
     <div class="dx-meta">
       <p class="dx-prior-line">${esc(I18n.t("set.dx.prior", "Распространённость"))}: <strong>${esc(priorText)}</strong> % ${roleWordHtml(item)}</p>
+      ${causePartMarksLineHtml(name)}
       ${slCausesLineHtml(name, item)}
       ${dxSetPickBtnHtml(name)}
       <span class="dx-meta-secs">${sectionsBtnHtml(name, item)}</span>
@@ -1294,6 +1297,37 @@ function roleBadgeHtml(role) {
     if (role === "SL")
         return `<span class="dx-role-badge dx-role-sl">SL</span>`;
     return "";
+}
+/** Бейджи подразделений из Настройки → Причина (возбудители / синдромы / …). */
+function causePartBadgesHtml(name) {
+    const marks = causePartMarksOf(name);
+    if (!marks.length)
+        return "";
+    const byPart = new Map();
+    for (const m of marks) {
+        const list = byPart.get(m.partId);
+        if (list)
+            list.push(m);
+        else
+            byPart.set(m.partId, [m]);
+    }
+    return [...byPart.values()].map(arr => {
+        const tip = arr.map(m => m.groupTitle).join(", ");
+        const cls = arr[0].partId === "agents" ? "dx-cause-part-agents"
+            : arr[0].partId === "syndromes" ? "dx-cause-part-syndromes"
+                : arr[0].partId === "deficit" ? "dx-cause-part-deficit"
+                    : arr[0].partId === "excess" ? "dx-cause-part-excess"
+                        : "dx-cause-part-other";
+        return `<span class="dx-role-badge dx-cause-part-badge ${cls}" title="${esc(tip)}">${esc(arr[0].partTitle)}</span>`;
+    }).join("");
+}
+/** Строка в карточке: ссылки «Возбудители — Вирусная инфекция» и т.п. */
+function causePartMarksLineHtml(name) {
+    const marks = causePartMarksOf(name);
+    if (!marks.length)
+        return "";
+    const bits = marks.map(m => `<a class="dx-cause-part-link" href="#/settings/causes/${encodeURIComponent(m.groupId)}" title="${esc(I18n.t("set.dx.cause_part_tip", "Открыть группу в Причинах"))}">${esc(m.partTitle)} — ${esc(m.groupTitle)}</a>`);
+    return `<p class="dx-cause-parts">${esc(I18n.t("set.dx.cause_parts", "В причинах"))}: ${bits.join(", ")}</p>`;
 }
 function roleWordHtml(item) {
     const role = item.role;
@@ -1398,7 +1432,7 @@ function dxItemRowHtml(name, it) {
         ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
         : `<span class="fold-title">${esc(it.title)}</span>`;
     return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
-    <summary>${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}${roleBadgeHtml(it.role)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
+    <summary>${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}${roleBadgeHtml(it.role)}${causePartBadgesHtml(name)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body" data-dxbody></div></details>`;
 }
 /** Раскрытие, правка признаков. secId — текущий раздел (если убрали раздел — строка исчезает). */
@@ -2026,7 +2060,7 @@ function drawArchive(main, focusDx) {
         if (det) {
             det.open = true;
             fillBody(det, focusDx);
-            requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+            scrollFocusOnce("dx-arch:" + focusDx, det);
         }
     }
 }
@@ -2077,7 +2111,7 @@ function drawSection(main, sec, focusDx) {
         main.querySelectorAll("[data-sec-sort]").forEach(x => x.classList.toggle("on", x === b));
         reorder();
     }));
-    // Ссылка с вкладки клиента «признаки в настройках» — сразу раскрыть нужный диагноз
+    // Ссылка с вкладки клиента / причин — сразу раскрыть нужный диагноз
     if (focusDx) {
         const det = [...acc.querySelectorAll("details[data-dx]")].find(el => el.dataset.dx === focusDx);
         if (det) {
@@ -2085,16 +2119,56 @@ function drawSection(main, sec, focusDx) {
             const body = det.querySelector("[data-dxbody]");
             if (!body.firstChild)
                 body.innerHTML = dxBody(focusDx);
-            requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+            scrollFocusOnce("dx:" + sec.id + "/" + focusDx, det);
         }
     }
+}
+/**
+ * Прокрутка к раскрытому слайдеру один раз на ключ фокуса.
+ * Smooth + огромный <details> даёт «резину»: анимация тянет обратно при ручном скролле.
+ * Крутим к summary мгновенно; повторный route() с тем же hash не дёргает снова.
+ */
+let scrolledFocusKey = "";
+function scrollFocusOnce(key, det) {
+    if (scrolledFocusKey === key)
+        return;
+    scrolledFocusKey = key;
+    const target = det.querySelector("summary") || det;
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "auto" }));
 }
 // ---------- Настройки → Причина ----------
 export const CAUSE_EFFECTS_URL = "../data/dx-cause-effects.json";
 let causeExtra = null;
 let causeGroups = [];
+let causePartIndex = null;
 let causeExtraErr = "";
 let causeExtraLoading = null;
+function rebuildCausePartIndex() {
+    const map = new Map();
+    for (const g of causeGroups) {
+        for (const p of g.parts || []) {
+            for (const id of p.items || []) {
+                const row = {
+                    groupId: g.id,
+                    groupTitle: g.title,
+                    partId: p.id,
+                    partTitle: p.title,
+                };
+                const list = map.get(id);
+                if (list)
+                    list.push(row);
+                else
+                    map.set(id, [row]);
+            }
+        }
+    }
+    causePartIndex = map;
+}
+function causePartMarksOf(name) {
+    if (!causePartIndex)
+        rebuildCausePartIndex();
+    return causePartIndex.get(name) || [];
+}
 function loadCauseExtra() {
     return causeExtraLoading || (causeExtraLoading = fetch(CAUSE_EFFECTS_URL, { cache: "no-cache" })
         .then(r => { if (!r.ok)
@@ -2104,11 +2178,13 @@ function loadCauseExtra() {
             throw new Error("неверный формат");
         causeExtra = (j.items || {});
         causeGroups = Array.isArray(j.groups) ? j.groups : [];
+        causePartIndex = null;
         causeExtraErr = "";
     })
         .catch(e => {
         causeExtra = {};
         causeGroups = [];
+        causePartIndex = null;
         causeExtraErr = "Не загрузились доп. следствия (" + CAUSE_EFFECTS_URL + "): " + ((e && e.message) || e);
         causeExtraLoading = null;
     }));
@@ -2119,6 +2195,10 @@ function normCauseKey(s) {
 function dxCardHash(name) {
     const sid = sectionsOf(name)[0] || "other";
     return `#/settings/diagnoses/${encodeURIComponent(sid)}/${encodeURIComponent(name)}`;
+}
+/** Полный URL — иначе target=_blank с одним `#/...` может сменить hash в текущей вкладке. */
+function dxCardHref(name) {
+    return `${location.pathname}${location.search}${dxCardHash(name)}`;
 }
 /** Индекс title/stem → имя файла для поиска следствий по строке. */
 function dxTitleIndex() {
@@ -2244,62 +2324,90 @@ export function drawCauses(main) {
     const allDx = Object.entries(itemsAll())
         .map(([name, it]) => ({ name, title: it.title || name, role: it.role }));
     const byName = new Map(allDx.map(c => [c.name, c]));
-    const prAll = allDx.filter(c => c.role === "PR");
-    // Из корня убираем только PR, попавшие в инфекционные группы
-    const infectGrouped = new Set();
-    for (const g of causeGroups) {
-        for (const id of g.items || []) {
-            if (itemOf(id)?.role === "PR")
-                infectGrouped.add(id);
-        }
-    }
+    // старый hash #/settings/causes/root → слитый слайдер «Другие причины» (id=other)
+    const focusGroup = focus === "root" ? "other" : focus;
+    const kidsOf = (ids) => ids
+        .map(id => byName.get(id))
+        .filter((c) => !!c)
+        .sort((a, b) => a.title.localeCompare(b.title, "ru"));
     const causeLinksUl = (kids) => kids.length
-        ? `<ul class="dx-cause-effects">${kids.map(k => `<li><a href="${dxCardHash(k.name)}">${esc(k.title)}</a></li>`).join("")}</ul>`
+        ? `<ul class="dx-cause-effects">${kids.map(k => `<li><a href="${esc(dxCardHref(k.name))}" data-cause-dx="${esc(k.name)}" target="_blank" rel="noopener">${esc(k.title)}</a></li>`).join("")}</ul>`
         : `<p class="muted">${esc(I18n.t("set.causes.group_empty", "Пока пусто."))}</p>`;
+    /** Плоский список или parts с подписями и разделителем (вирусные: возбудители / синдромы). */
+    const causeGroupBody = (g) => {
+        const parts = (g.parts || []).filter(p => (p.items || []).length);
+        if (!parts.length)
+            return causeLinksUl(kidsOf(g.items || []));
+        return parts.map((p, i) => {
+            const kids = kidsOf(p.items || []);
+            const head = `<p class="dx-cause-label">${esc(p.title)}</p>`;
+            const sep = i > 0 ? `<hr class="dx-cause-sep" />` : "";
+            return `${sep}${head}${causeLinksUl(kids)}`;
+        }).join("");
+    };
+    const causeFoldAttrs = (groupId, forceOpen) => {
+        const foldId = "cause-" + groupId;
+        const remembered = foldOpen(foldId) === true || (groupId === "other" && foldOpen("cause-root") === true);
+        const open = forceOpen || remembered;
+        const forced = forceOpen && !remembered ? ` data-forced="1"` : "";
+        return `data-fold="${esc(foldId)}" data-cause-group="${esc(groupId)}"${open ? " open" : ""}${forced}`;
+    };
+    // метки у стрелки: инфекция / образ жизни (алкоголь, травмы, курение…)
+    const causeMarkOf = {
+        viral: { cls: "infect", tip: I18n.t("set.causes.infect_tip", "Инфекция"), ico: "infect" },
+        bacterial: { cls: "infect", tip: I18n.t("set.causes.infect_tip", "Инфекция"), ico: "infect" },
+        fungal: { cls: "infect", tip: I18n.t("set.causes.infect_tip", "Инфекция"), ico: "infect" },
+        parasite: { cls: "infect", tip: I18n.t("set.causes.infect_tip", "Инфекция"), ico: "infect" },
+        alcohol: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        smoking: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        trauma: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        nutrition: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        metabolic: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        occupational: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+        environment: { cls: "lifestyle", tip: I18n.t("set.causes.lifestyle_tip", "Образ жизни"), ico: "lifestyle" },
+    };
     const groupFolds = causeGroups.map(g => {
-        const kids = (g.items || [])
-            .map(id => byName.get(id))
-            .filter((c) => !!c)
-            .sort((a, b) => a.title.localeCompare(b.title, "ru"));
+        const kids = kidsOf(g.items || []);
         const n = kids.length;
         const asCauses = kids.some(k => k.role === "PR");
         const status = asCauses
             ? I18n.t("set.causes.group_n", "{n} {word}", { n, word: causeWord(n) })
             : I18n.t("set.causes.trauma_n", "{n} {word}", { n, word: causeEffectsWord(n) });
-        const open = focus === g.id || kids.some(k => k.name === focus) ? " open" : "";
-        return `<details class="fold dx-cause-group" data-cause-group="${esc(g.id)}"${open}>
+        const forceOpen = focusGroup === g.id || kids.some(k => k.name === focus);
+        const title = g.id === "other"
+            ? I18n.t("set.causes.root", "Другие причины")
+            : g.title;
+        const mark = causeMarkOf[g.id];
+        const endIco = mark
+            ? `<span class="dx-cause-mark-ico dx-cause-${mark.cls}-ico" title="${esc(mark.tip)}" aria-hidden="true">${icon(mark.ico, 16)}</span>`
+            : "";
+        const markCls = mark ? ` dx-cause-marked dx-cause-${mark.cls}` : "";
+        return `<details class="fold dx-cause-group${markCls}" ${causeFoldAttrs(g.id, forceOpen)}>
       <summary>
-        <span class="fold-title">${esc(g.title)}</span>
+        <span class="fold-title">${esc(title)}</span>
         <span class="fold-status">${esc(status)}</span>
-        <span class="fold-chev" aria-hidden="true"></span>
+        ${endIco}<span class="fold-chev" aria-hidden="true"></span>
       </summary>
-      <div class="fold-body">${causeLinksUl(kids)}</div>
+      <div class="fold-body">${causeGroupBody(g)}</div>
     </details>`;
     }).join("");
-    const root = prAll
-        .filter(c => !infectGrouped.has(c.name))
-        .sort((a, b) => a.title.localeCompare(b.title, "ru"));
-    const rootKids = root.map(c => ({ name: c.name, title: c.title, role: c.role }));
-    const rootOpen = rootKids.some(k => k.name === focus) ? " open" : "";
-    const rootFold = rootKids.length
-        ? `<details class="fold dx-cause-group" data-cause-group="root"${rootOpen}>
-      <summary>
-        <span class="fold-title">${esc(I18n.t("set.causes.root", "Другие причины"))}</span>
-        <span class="fold-status">${esc(I18n.t("set.causes.group_n", "{n} {word}", { n: rootKids.length, word: causeWord(rootKids.length) }))}</span>
-        <span class="fold-chev" aria-hidden="true"></span>
-      </summary>
-      <div class="fold-body">${causeLinksUl(rootKids)}</div>
-    </details>`
-        : "";
+    const groupN = causeGroups.length;
+    const groupWord = (() => {
+        const a = Math.abs(groupN) % 100, d = a % 10;
+        if (a > 10 && a < 20)
+            return I18n.t("set.causes.group_word_many", "групп");
+        if (d === 1)
+            return I18n.t("set.causes.group_word_one", "группа");
+        if (d >= 2 && d <= 4)
+            return I18n.t("set.causes.group_word_few", "группы");
+        return I18n.t("set.causes.group_word_many", "групп");
+    })();
     main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.causes", "Причина"))}</h2>
-    <span class="muted">${esc(I18n.t("set.causes.count", "{n} {word}", { n: prAll.length, word: causeWord(prAll.length) }))}</span></div>
-    <p class="muted set-hint">${esc(I18n.t("set.causes.hint", "Группы причин (инфекции, травмы, алкоголь, курение и др.) — внутри сразу список ссылок на диагнозы. Синтетические группы в каталог диагнозов не входят. Остальные PR — в «Другие причины»."))}</p>
+    <span class="muted">${esc(I18n.t("set.causes.count", "{n} {word}", { n: groupN, word: groupWord }))}</span></div>
     ${causeExtraErr ? `<p class="err">${esc(causeExtraErr)}</p>` : ""}
-    <div class="set-list dx-cause-list">${groupFolds}${rootFold}</div>`;
+    <div class="set-list dx-cause-list">${groupFolds}</div>`;
     if (focus) {
-        const det = main.querySelector(`details[data-cause-group="${CSS.escape(focus)}"]`) || (infectGrouped.has(focus) || rootKids.some(k => k.name === focus)
-            ? [...main.querySelectorAll("details.dx-cause-group")].find(d => !!d.querySelector(`a[href="${dxCardHash(focus)}"]`))
-            : undefined);
+        const det = main.querySelector(`details[data-cause-group="${CSS.escape(focusGroup)}"]`) || [...main.querySelectorAll("details.dx-cause-group")].find(d => !!d.querySelector(`a[data-cause-dx="${CSS.escape(focus)}"]`));
         if (det) {
             det.open = true;
             let p = det.parentElement;
@@ -2308,7 +2416,7 @@ export function drawCauses(main) {
                     p.open = true;
                 p = p.parentElement;
             }
-            requestAnimationFrame(() => det.scrollIntoView({ block: "start", behavior: "smooth" }));
+            scrollFocusOnce("cause:" + focus, det);
         }
     }
 }
