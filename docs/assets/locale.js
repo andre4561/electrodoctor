@@ -11,13 +11,13 @@
   // Шапка и главная (дублирует ключи из locales/*.ts — держать синхронно).
   var DICTS = {
     ru: {
-      "nav.brand": "Электродоктор",
+      "nav.brand": "Электродоктор Генетер",
       "theme.dark": "Тёмная тема",
       "theme.light": "Светлая тема",
       "totop": "Наверх",
       "app.footer": "Исследовательский проект, не медицинское изделие.",
       "app.loading": "Загрузка…",
-      "app.title": "Электродоктор — кабинет",
+      "app.title": "Электродоктор Генетер — кабинет",
       "nav.home": "Главная",
       "nav.home_aria": "Главная",
       "nav.clients": "Клиенты",
@@ -26,10 +26,11 @@
       "nav.help": "?",
       "nav.help_aria": "Помощь",
       "nav.sections": "Разделы сайта",
-      "home.title": "Электродоктор",
+      "home.title": "Электродоктор Генетер",
       "home.enter": "Вход",
       "home.note": "Исследовательский проект, не медицинское изделие. Не для самодиагностики.",
       "home.github": "GitHub",
+      "home.telegram": "Telegram",
       "home.sitemap": "Карта сайта",
       "home.footer": "Код — GNU AGPL v3, данные — CC BY-SA 4.0.",
       "articles.title": "Статьи",

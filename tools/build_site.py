@@ -1,8 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Статическая сборка docs/ → tools/out/site/ (как preview.py, без Jekyll).
-# Архивы (файлы в корне — распаковать в корень сайта):
-#   tools/out/electrodoctor-site.tar.gz  — предпочтительно на Linux-хостинге (UTF-8 имена)
-#   tools/out/electrodoctor-site.zip
+# Архив: tools/out/electrodoctor-site.tar.gz (PAX/UTF-8 — для Linux-хостинга).
 # Исходные .md на сайт не копируются — только готовый HTML.
 #
 # Запуск: python tools/build_site.py
@@ -13,7 +11,6 @@ import os
 import re
 import shutil
 import tarfile
-import zipfile
 from pathlib import Path
 
 import markdown
@@ -23,8 +20,8 @@ import article_seo
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 OUT = ROOT / "tools" / "out" / "site"
-ZIP = ROOT / "tools" / "out" / "electrodoctor-site.zip"
 TGZ = ROOT / "tools" / "out" / "electrodoctor-site.tar.gz"
+OLD_ZIP = ROOT / "tools" / "out" / "electrodoctor-site.zip"
 
 SKIP_DIRS = {"_layouts", "_includes", ".git"}
 # site-inject.html — счётчики на хосте правят вручную; в архив не кладём, чтобы не затереть.
@@ -52,12 +49,14 @@ def render_md(path: Path) -> bytes:
     exam = (meta.get("exam") or "").strip()
     exam_meta = f'\n<meta name="ed-exam" content="{html.escape(exam, quote=True)}">' if exam else ""
     seo_meta = article_seo.head_tags(meta, fm_block, body, title)
+    icons = article_seo.favicon_tags()
     page = f"""<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>{exam_meta}{seo_meta}
+{icons}
 <script src="/assets/theme.js"></script>
 <script src="/assets/locale.js"></script>
 <link rel="stylesheet" href="/assets/sitenav.css">
@@ -121,24 +120,6 @@ def build() -> tuple[int, int]:
     return rendered, copied
 
 
-def make_zip() -> int:
-    if ZIP.exists():
-        ZIP.unlink()
-    n = 0
-    with zipfile.ZipFile(ZIP, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
-        for path in OUT.rglob("*"):
-            if not path.is_file():
-                continue
-            arc = path.relative_to(OUT).as_posix()
-            # writestr + флаг UTF-8 — имена с кириллицей
-            info = zipfile.ZipInfo(filename=arc)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.flag_bits |= 0x800
-            zf.writestr(info, path.read_bytes())
-            n += 1
-    return n
-
-
 def make_tgz() -> int:
     if TGZ.exists():
         TGZ.unlink()
@@ -156,10 +137,11 @@ def main() -> int:
     print("Сборка", DOCS, "→", OUT)
     rendered, copied = build()
     print(f"HTML из Markdown: {rendered}, скопировано файлов: {copied} (исходные .md не копируются)")
-    files = make_zip()
-    print(f"ZIP: {ZIP} ({files} файлов, {ZIP.stat().st_size / 1024 / 1024:.1f} МБ)")
+    if OLD_ZIP.exists():
+        OLD_ZIP.unlink()
+        print("удалён устаревший", OLD_ZIP.name)
     files_t = make_tgz()
-    print(f"TAR.GZ: {TGZ} ({files_t} файлов, {TGZ.stat().st_size / 1024 / 1024:.1f} МБ) — лучше для кириллицы")
+    print(f"TAR.GZ: {TGZ} ({files_t} файлов, {TGZ.stat().st_size / 1024 / 1024:.1f} МБ)")
     return 0
 
 

@@ -1,0 +1,48 @@
+---
+description: Не Computer Use; Vivaldi через CDP
+alwaysApply: true
+---
+
+# Браузеры Andre: Vivaldi по умолчанию, Firefox — исключения
+
+## Какой браузер
+
+- **По умолчанию — Vivaldi** (LinkedIn, GitHub, зарубежные сайты, обычный веб) через CDP.
+- **Firefox — только** для российских сервисов, которые плохо/нельзя через VPN:
+  Ozon, Сбербанк, госсайты, Яндекс.Почта и подобные. Не использовать Firefox
+  «на всякий случай» для остального.
+
+## Запрет
+
+Никогда не использовать `cursor-computer-use` (клики/скриншоты рабочего стола).
+Встроенный `cursor-ide-browser` — без сессии LinkedIn Andre; для его профиля не подходит.
+
+## Как подключаться
+
+1. Vivaldi должен быть запущен с отладкой **на его обычном профиле**:
+   ```text
+   C:\Users\1\AppData\Local\Vivaldi\Application\vivaldi.exe --remote-debugging-port=9222 --remote-allow-origins=* --user-data-dir="C:\Users\1\AppData\Local\Vivaldi\User Data"
+   ```
+   Если Vivaldi уже открыт без флага — попросить закрыть и перезапустить так (или агент стартует сам, если закрыт).
+
+2. Проверка: `http://127.0.0.1:9222/json/version` отвечает JSON.
+
+3. Управление — **сырой CDP по websocket** (`websocket-client`), не Selenium ChromeDriver:
+   - browser WS из `/json/version` → `webSocketDebuggerUrl`
+   - `Target.createTarget` / `Target.attachToTarget` (`flatten: true`)
+   - `Runtime.evaluate` для DOM; `Page.enable` иногда подвисает — не обязателен
+   - новая вкладка через HTTP: `PUT /json/new?url=...` (GET даёт 405)
+
+4. Хелпер в репо: `tools/vivaldi_cdp.py` (см. docstring).
+
+Если CDP недоступен — просить URL/текст/экспорт. Не тыкать мышью.
+
+## Драйверы: что ставить, чего не надо
+
+- **Нужно:** пакет `websocket-client` (уже есть). Этого достаточно для CDP.
+- **Не гоняться за ChromeDriver / Selenium attach к Vivaldi.** Selenium падает:
+  «ChromeDriver supports Chrome 158 / Current browser version is 8.2.x» —
+  Vivaldi отдаёт свой номер версии, драйвер путается. Хрупко.
+- **Playwright не обязателен.** Если когда-нибудь ставить — только ради
+  `connect_over_cdp("http://127.0.0.1:9222")`, не ради отдельного браузера.
+- Встроенный браузер Cursor (CDP агента) ≠ Vivaldi Andre.

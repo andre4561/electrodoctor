@@ -442,7 +442,7 @@ def write_flat_index(folder, name, folder_path, items):
     abc_rows = abc_rows_html(groups)
     n = len(items)
     page = f"""---
-title: {name} — Электродоктор
+title: {name} — Электродоктор Генетер
 ---
 
 <div class="ed-head">
@@ -531,7 +531,7 @@ def write_categorized(folder_path, folder_key, root_name, sections, stem_to_secs
             letter_block = ""
             sub_script = SCRIPT_SEARCH_ONLY
         page = f"""---
-title: {stitle} — Электродоктор
+title: {stitle} — Электродоктор Генетер
 ---
 
 <p class="ed-back"><a href="../">← {html.escape(root_name)}</a></p>
@@ -575,7 +575,7 @@ title: {stitle} — Электродоктор
         if secs_heading else ""
     )
     page = f"""---
-title: {root_name} — Электродоктор
+title: {root_name} — Электродоктор Генетер
 ---
 
 <div class="ed-head">

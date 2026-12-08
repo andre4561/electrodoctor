@@ -4,7 +4,7 @@
 // (расшифровка значений, общие фразы выписки).
 
 export const ru: Record<string, string> = {
-  "nav.brand": "Электродоктор",
+  "nav.brand": "Электродоктор Генетер",
   "nav.home": "Главная",
   "nav.home_aria": "Главная",
   "nav.clients": "Клиенты",
@@ -36,10 +36,11 @@ export const ru: Record<string, string> = {
   "set.tab.storage": "Хранение",
   "set.tab.misc": "Прочее",
 
-  "home.title": "Электродоктор",
+  "home.title": "Электродоктор Генетер",
   "home.enter": "Вход",
   "home.note": "Исследовательский проект, не медицинское изделие. Не для самодиагностики.",
   "home.github": "GitHub",
+  "home.telegram": "Telegram",
   "home.sitemap": "Карта сайта",
   "home.footer": "Код — GNU AGPL v3, данные — CC BY-SA 4.0.",
 
@@ -226,7 +227,7 @@ export const ru: Record<string, string> = {
   "set.weights.import_skip": "Неизвестных показателей пропущено: {n}.",
   "set.weights.err.no_base": "Исходные нормы не загружены.",
   "set.weights.err.bad_json": "Файл не читается как JSON.",
-  "set.weights.err.bad_format": "Это не файл норм Электродоктора (нужен format: \"electrodoctor-norms\").",
+  "set.weights.err.bad_format": "Это не файл норм «Электродоктор Генетер» (нужен format: \"electrodoctor-norms\").",
   "set.weights.err.name": "Укажите название.",
   "set.weights.err.code": "Код: латиница, можно цифры и _ , начинается с буквы.",
   "set.weights.err.code_exists": "Код {code} уже есть в справочнике.",
@@ -764,7 +765,7 @@ export const ru: Record<string, string> = {
   "fld.PSY_SLEEP_HOURS.unit": "ч",
   "fld.PSY_NOTES": "Заметки психолога",
 
-  "app.title": "Электродоктор — кабинет",
+  "app.title": "Электродоктор Генетер — кабинет",
   "app.loading": "Загрузка…",
   "app.footer": "Исследовательский проект, не медицинское изделие.",
   "clients.store.first_title": "Где хранить данные клиентов?",

@@ -1,10 +1,10 @@
 ---
-title: Статьи — Электродоктор
+title: Статьи — Электродоктор Генетер
 ---
 
 <div class="ed-head">
   <h1 data-i18n="articles.title">Статьи</h1>
-  <p class="ed-lead" data-i18n="articles.lead" data-n="2705">2705 статей</p>
+  <p class="ed-lead" data-i18n="articles.lead" data-n="2733">2733 статьи</p>
 </div>
 
 <style>
@@ -26,9 +26,9 @@ title: Статьи — Электродоктор
 </style>
 
 <div class="ed-grid">
-<a class="ed-card" href="diagnoses/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M5 3h2M13 3h2"/></svg><span class="ed-name" data-i18n="articles.sec.diagnoses">Диагнозы</span></span><span class="ed-count" data-i18n-count="740">740 статей</span></a>
+<a class="ed-card" href="diagnoses/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 0 0 8 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-2"/><circle cx="18" cy="12" r="2"/><path d="M5 3h2M13 3h2"/></svg><span class="ed-name" data-i18n="articles.sec.diagnoses">Диагнозы</span></span><span class="ed-count" data-i18n-count="735">735 статей</span></a>
 <a class="ed-card" href="lab-tests/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v13a2 2 0 0 0 4 0V3"/><path d="M10 10h4"/><path d="M5 21h14"/></svg><span class="ed-name" data-i18n="articles.sec.lab-tests">Анализы</span></span><span class="ed-count" data-i18n-count="995">995 статей</span></a>
-<a class="ed-card" href="exams/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/><path d="M12 14v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v3"/><path d="M16 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/><path d="M8 11V8a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2"/></svg><span class="ed-name" data-i18n="articles.sec.exams">Осмотры</span></span><span class="ed-count" data-i18n-count="49">49 статей</span></a>
+<a class="ed-card" href="exams/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/><path d="M12 14v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v3"/><path d="M16 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/><path d="M8 11V8a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2"/></svg><span class="ed-name" data-i18n="articles.sec.exams">Осмотры</span></span><span class="ed-count" data-i18n-count="82">82 статьи</span></a>
 <a class="ed-card" href="supplements/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/></svg><span class="ed-name" data-i18n="articles.sec.supplements">БАДы</span></span><span class="ed-count" data-i18n-count="152">152 статьи</span></a>
 <a class="ed-card" href="peptides/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="7" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="7" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M6.6 8.3l3.8 2.6M13.6 10.9l3.8-2.6M10.8 13.6l-2.6 2.8M13.2 13.6l2.6 2.8"/></svg><span class="ed-name" data-i18n="articles.sec.peptides">Пептиды</span></span><span class="ed-count" data-i18n-count="513">513 статей</span></a>
 <a class="ed-card" href="probiotics/"><span class="ed-row"><svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="8" rx="4"/><circle cx="10" cy="12" r="1"/><circle cx="14" cy="11" r=".8"/><path d="M5 12H2M19 12h3M8 8L6.5 5M16 8l1.5-3M8 16l-1.5 3M16 16l1.5 3"/></svg><span class="ed-name" data-i18n="articles.sec.probiotics">Пробиотики</span></span><span class="ed-count" data-i18n-count="165">165 статей</span></a>

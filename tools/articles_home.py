@@ -71,7 +71,7 @@ for folder, name, desc in SECTIONS:
     )
 
 page = f'''---
-title: Статьи — Электродоктор
+title: Статьи — Электродоктор Генетер
 ---
 
 <div class="ed-head">

@@ -1873,8 +1873,12 @@ body.page-home .enter .btn {
 body.page-home .enter .btn:hover { background: transparent; color: var(--accent); }
 body.page-home .links {
   margin-top: 24px; font-size: var(--fs-ui);
-  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 16px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 16px;
 }
+body.page-home .links .home-tg {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+body.page-home .links .home-tg-ico { flex: 0 0 auto; }
 body.page-home .links .home-lic { color: var(--muted); font-size: var(--fs-small); }
 body.page-home .note { margin: 32px 0 0; }
 

@@ -1,0 +1,15 @@
+---
+description: Сводка новостей проекта на следующий день после выкладки на git
+alwaysApply: true
+---
+
+# Новости Электродоктора (Telegram + Discussions + X)
+
+Когда Andre говорит «на гит» / «выложи на гит» — только commit + push.
+**В тот же день посты в Telegram / Discussions / X не делать.**
+
+На **следующий** календарный день: по `git log` за вчера — одна сводка →
+Telegram (`tools/telegram_post.py`), GitHub Discussions (Announcements),
+X через плагин Cursor (`create_posts`, короткий RU-текст; черновик → «да»).
+LinkedIn в ежедневную ленту не класть (редкие длинные посты, стиль
+`drafts/linkedin-style.md`). Дни без выкладок — без поста. См. `AGENTS.md`.

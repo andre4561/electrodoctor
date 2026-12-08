@@ -82,7 +82,7 @@ def description(meta: dict, body: str, title: str) -> str:
         if len(t) >= 40:
             return _truncate(t)
     t = _clean(title)
-    return _truncate(f"{t} — статья Электродоктора") if t else ""
+    return _truncate(f"{t} — статья Электродоктор Генетер") if t else ""
 
 
 def keywords(meta: dict, fm_block: str, title: str) -> str:
@@ -103,6 +103,17 @@ def keywords(meta: dict, fm_block: str, title: str) -> str:
     if not norm and title:
         norm = [title.strip()]
     return ", ".join(norm[:KW_MAX])
+
+
+def favicon_tags() -> str:
+    """Иконки сайта (корень docs/): для вкладки, iOS и Google Search."""
+    return (
+        '<link rel="icon" href="/favicon.ico" sizes="any">\n'
+        '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n'
+        '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">\n'
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png">\n'
+        '<link rel="manifest" href="/site.webmanifest">'
+    )
 
 
 def head_tags(meta: dict, fm_block: str, body: str, title: str) -> str:

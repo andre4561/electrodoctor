@@ -1,4 +1,4 @@
-# Электродоктор — контекст для агентов
+# Электродоктор Генетер — контекст для агентов
 
 `AGENTS.md` — общий файл контекста проекта для любого ИИ-агента (Cursor, Codex и др.).
 В репозитории, читается из корня.
@@ -77,7 +77,44 @@
 - `tools/out/` — промежуточный вывод конвейера (в git не входит)
 - `tests/` — тесты
 - `drafts/` — черновики документов (ещё не в проекте официально): идеология и сырые записи
-- `secrets/` — ключи API для скриптов (в git не входит; не дублировать сюда)
+- `secrets/` — ключи API для скриптов (в git не входит; не дублировать сюда).
+  Кроме `yandex.json` (AI Studio) и `ftp.json`: **`metrika.json`** — OAuth к
+  Яндекс.Метрике и Яндекс.Вебмастеру для `32rumba.ru` (счётчик Метрики
+  `30457742`). Права: `metrika:read` + `metrika:write`; у Вебмастера — внешние
+  ссылки и добавление сайтов / статус индексирования. Токен и secret в чат не
+  писать; детали scope — в `_about` / `services` внутри файла.
+  **`telegram.json`** — бот + каналы (`gentorpeptides` / `-1001751692082`);
+  скрипт `python tools/telegram_post.py` (текст или `--git`). Бот админ канала;
+  токен в чат не писать. Зеркало новостей: GitHub Discussions → Announcements
+  (репо `andre4561/electrodoctor`).
+  **X:** основной путь — плагин Cursor **X** (MCP `plugin-x-x`, OAuth аккаунта;
+  пост через `create_posts` после явного «да» на текст). Запасной —
+  `secrets/x.json` + `tools/x_post.py` (ключи developer.x.com; кабинет часто
+  ломается). Telegram-бот к X не относится.
+  **`linkedin.json`** — OAuth 2.0 Share on LinkedIn (профиль
+  [sir-andre](https://www.linkedin.com/in/sir-andre/)); скрипты
+  `tools/linkedin_oauth.py` и `tools/linkedin_post.py`. Стиль длинных постов —
+  `drafts/linkedin-style.md` (разговорный RU, не маркетинговый «ElectroDoctor»
+  про электронику — это чужой бренд). LinkedIn **не** для ежедневных сводок.
+
+### Новости проекта (Telegram + Discussions + X) — правило для агента
+
+**В день работы и «выложи на гит» посты не публиковать.** Коммиты/пуш — без
+сводки в канал / Discussions / X.
+
+**На следующий календарный день** (в начале сессии или когда Andre на связи):
+1. Собрать, что реально ушло на git за **предыдущий** день (`git log` по дате;
+   дни без коммитов пропускать).
+2. Один пост нормальным языком на весь день (не по каждому коммиту).
+3. Опубликовать:
+   - Telegram — `tools/telegram_post.py` (полный текст);
+   - GitHub Discussions → Announcements (тот же смысл);
+   - X — `tools/x_post.py` (короткая версия ≤280 знаков + ссылка на сайт/тг).
+   Ссылки: https://32rumba.ru/ , https://t.me/gentorpeptides .
+4. Если за вчера ничего не выкладывали — пост не нужен.
+5. Если в `secrets/x.json` ключи пустые / плагин X недоступен — X пропустить.
+6. LinkedIn в ежедневную сводку **не** включать; редкие длинные посты в стиле
+   `drafts/linkedin-style.md` — только по явной просьбе Andre.
 
 ## Команды для агента
 
@@ -176,6 +213,10 @@ help); правится в Настройки → Прочее (override в бр
 `meta description` / `keywords` для статей собирает `tools/article_seo.py` (из YAML
 `description`/`keywords`, иначе «Суть:» и до 3 тегов/синонимов) — в `preview.py` и
 `build_site.py`; на GitHub Pages — fallback в `_layouts/default.html`.
+Иконки сайта в корне `docs/` (`favicon.ico` / `.svg` / `-96x96.png`,
+`apple-touch-icon.png`, `web-app-manifest-*.png`, `site.webmanifest`); в `<head>` —
+`article_seo.favicon_tags()` (статьи) и те же `<link>` на главной, help, кабинете,
+Jekyll-layout. Нужны поисковикам (Google favicon) и вкладкам браузера.
 
 ## Кабинет: модель данных клиента и анкета
 
@@ -608,23 +649,23 @@ XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/
 и битые стили.
 
 Учётные данные FTP — только в `secrets/ftp.json` (в git не входит): `host`, `port`,
-`user`, `password`, `remote_dir`. В чат пароль не писать. SFTP на том же логине/пароле
-обычно **не** работает (порт 22 может быть открыт, аутентификация — нет) — выкладка
-через обычный FTP (порт 21).
+`user`, `password`, `remote_dir`, `protocol` (`ftpes` по умолчанию — explicit TLS).
+Рабочий хост панели: `panel.grifon-radio.ru` (не сырой IP без TLS). В чат пароль не
+писать. SFTP обычно **не** работает; голый FTP по IP часто рвёт data-канал за VPN —
+скрипты `ftp_upload_zip.py` / `ftp_clean_site.py` ходят через `tools/ftp_util.py`
+(FTPS + `PROT P`).
 
 ```bash
 python tools/sitemap_pages.py           # XML-карта сайта (sitemap.xml + sitemap/*.xml)
-python tools/build_site.py              # → tools/out/site/ + архивы
-python tools/ftp_upload_zip.py          # по умолчанию .tar.gz, иначе .zip
+python tools/build_site.py              # → tools/out/site/ + electrodoctor-site.tar.gz
+python tools/ftp_upload_zip.py          # заливка tar.gz на FTP
 # при необходимости перед выкладкой: python tools/ftp_clean_site.py
 ```
 
 **Архив для панели хостинга — `tools/out/electrodoctor-site.tar.gz`.** На Linux-хостинге
 именно его распаковывать в корень сайта (рядом с `.user.ini` / `.well-known`, их не
 трогать). Формат PAX/UTF-8: кириллические имена статей (`АЛТ.html` и т.п.) остаются
-читаемыми. `electrodoctor-site.zip` тоже собирается (флаг UTF-8 в ZipInfo), но панель
-хостинга при распаковке zip часто ломает имена в кракозябры — **zip на этот хост не
-предпочитать**.
+читаемыми. Zip больше не собираем.
 
 В архив **не** входят исходные `.md` статей — только готовый HTML. Если на сервере
 лежат `.md`, это старый мусор (Jekyll/ручная копия `docs/`), для сайта они не нужны;
@@ -639,6 +680,12 @@ python tools/ftp_upload_zip.py          # по умолчанию .tar.gz, ин�
 по-прежнему выкладывается). После распаковки `tar.gz` в корне должны быть
 `index.html`, `app/`, `articles/`, `assets/`, `data/` — без кракозябр в именах файлов
 статей.
+
+**Яндекс.Метрика / Вебмастер (API).** Учётные данные — `secrets/metrika.json`
+(OAuth-токен + client id/secret). Счётчик сайта: `30457742` (`32rumba.ru`; не
+путать с demo-id из интерфейса Метрики). Тем же токеном выданы права Вебмастера
+(ссылки + индексирование). Вызовы: `api-metrika.yandex.net`, заголовок
+`Authorization: OAuth …`.
 
 ## Соглашения
 

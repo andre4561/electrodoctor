@@ -1,36 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Удалить на FTP старый мусор сайта перед новой выкладкой.
+# Удалить на FTP/FTPS старый мусор сайта перед новой выкладкой.
 # Удаляет: articles/, assets/css/, analytics*, _includes/, корневые .md
 # Запуск: python tools/ftp_clean_site.py
 from __future__ import annotations
 
-import json
-import re
 import time
 from ftplib import FTP, error_perm
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-CFG = ROOT / "secrets" / "ftp.json"
-
-
-def load_cfg():
-    cfg = json.loads(CFG.read_text(encoding="utf-8"))
-    raw = str(cfg.get("host") or cfg.get("server") or "").strip()
-    port = int(cfg.get("port") or 21)
-    m = re.match(r"^(?:ftp://)?([^:/]+)(?::(\d+))?$", raw)
-    if not m:
-        raise SystemExit("некорректный host в secrets/ftp.json")
-    host = m.group(1)
-    if m.group(2):
-        port = int(m.group(2))
-    return {
-        "host": host,
-        "port": port,
-        "user": cfg["user"],
-        "password": cfg["password"],
-        "remote_dir": cfg.get("remote_dir") or "/",
-    }
+from ftp_util import close, connect, load_cfg
 
 
 class FtpSession:
@@ -40,26 +17,8 @@ class FtpSession:
         self.connect()
 
     def connect(self) -> None:
-        if self.ftp:
-            try:
-                self.ftp.quit()
-            except Exception:
-                try:
-                    self.ftp.close()
-                except Exception:
-                    pass
-        ftp = FTP()
-        ftp.connect(self.cfg["host"], self.cfg["port"], timeout=120)
-        ftp.login(self.cfg["user"], self.cfg["password"])
-        ftp.encoding = "utf-8"
-        try:
-            ftp.sendcmd("OPTS UTF8 ON")
-        except Exception:
-            pass
-        ftp.set_pasv(True)
-        rd = self.cfg["remote_dir"]
-        if rd and rd not in (".",):
-            ftp.cwd(rd)
+        close(self.ftp)
+        ftp = connect(self.cfg, timeout=120, pasv=True)
         self.ftp = ftp
         print("переподключение, pwd:", ftp.pwd())
 
@@ -259,11 +218,7 @@ def main() -> int:
         except error_perm:
             pass
 
-    try:
-        assert sess.ftp is not None
-        sess.ftp.quit()
-    except Exception:
-        pass
+    close(sess.ftp)
     print(f"Готово. Файлов: {stats['files']}, каталогов: {stats['dirs']}")
     return 0
 

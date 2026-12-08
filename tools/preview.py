@@ -41,8 +41,10 @@ def render(path):
     exam = (meta.get("exam") or "").strip()
     exam_meta = f'\n<meta name="ed-exam" content="{html.escape(exam, quote=True)}">' if exam else ""
     seo_meta = article_seo.head_tags(meta, fm_block, body, title)
+    icons = article_seo.favicon_tags()
     return f"""<!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)}</title>{exam_meta}{seo_meta}
+{icons}
 <script src="/assets/theme.js"></script>
 <script src="/assets/locale.js"></script>
 <link rel="stylesheet" href="/assets/sitenav.css">

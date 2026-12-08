@@ -1,10 +1,10 @@
 ---
-title: Философия — Электродоктор
+title: Философия — Электродоктор Генетер
 ---
 
 <div class="ed-head">
   <h1>Философия</h1>
-  <p class="ed-lead">3 статьи</p>
+  <p class="ed-lead">4 статьи</p>
 </div>
 
 <style>
@@ -68,10 +68,14 @@ title: Философия — Электродоктор
   <button type="button" class="btn" id="ed-letter-clear" hidden>Сбросить</button>
 </div>
 <div id="ed-abc" hidden>
-<div class="ed-abc"><span>А</span><span>Б</span><span>В</span><span>Г</span><span>Д</span><span>Е</span><span>Ж</span><span>З</span><span>И</span><span>Й</span><span>К</span><span>Л</span><span>М</span><span>Н</span><span>О</span><button type="button" class="ed-abc-btn" data-letter="П">П</button><span>Р</span><span>С</span><span>Т</span><button type="button" class="ed-abc-btn" data-letter="У">У</button><span>Ф</span><span>Х</span><span>Ц</span><button type="button" class="ed-abc-btn" data-letter="Ч">Ч</button><span>Ш</span><span>Щ</span><span>Э</span><span>Ю</span><span>Я</span></div>
+<div class="ed-abc"><span>А</span><span>Б</span><span>В</span><span>Г</span><span>Д</span><span>Е</span><span>Ж</span><span>З</span><span>И</span><span>Й</span><span>К</span><span>Л</span><span>М</span><span>Н</span><button type="button" class="ed-abc-btn" data-letter="О">О</button><button type="button" class="ed-abc-btn" data-letter="П">П</button><span>Р</span><span>С</span><span>Т</span><button type="button" class="ed-abc-btn" data-letter="У">У</button><span>Ф</span><span>Х</span><span>Ц</span><button type="button" class="ed-abc-btn" data-letter="Ч">Ч</button><span>Ш</span><span>Щ</span><span>Э</span><span>Ю</span><span>Я</span></div>
 </div>
 
 <div class="ed-list" id="ed-list">
+<div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
+<ul>
+<li data-k="От ксеноморфа к эгоморфу Проект Адам Эгоморф Ксеноморф" data-letter="О"><a href="%D0%9E%D1%82%20%D0%BA%D1%81%D0%B5%D0%BD%D0%BE%D0%BC%D0%BE%D1%80%D1%84%D0%B0%20%D0%BA%20%D1%8D%D0%B3%D0%BE%D0%BC%D0%BE%D1%80%D1%84%D1%83.html">От ксеноморфа к эгоморфу</a></li>
+</ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
 <li data-k="Питание, Минимализм вкуса как философия. Минимализм вкуса" data-letter="П"><a href="%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%2C%20%D0%9C%D0%B8%D0%BD%D0%B8%D0%BC%D0%B0%D0%BB%D0%B8%D0%B7%D0%BC%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%BA%D0%B0%D0%BA%20%D1%84%D0%B8%D0%BB%D0%BE%D1%81%D0%BE%D1%84%D0%B8%D1%8F.html">Питание, Минимализм вкуса как философия.</a></li>

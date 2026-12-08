@@ -77,7 +77,7 @@ async function toFile() {
 }
 function fromFile(f) {
     if (!f || !f.providers || !Array.isArray(f.agents))
-        throw new Error("это не файл настроек Электродоктора");
+        throw new Error("это не файл настроек «Электродоктор Генетер»");
     data = { providers: f.providers, agents: f.agents, norms: f.norms || {}, curves: f.curves || {}, agentDefaults: f.agentDefaults, agentsRev: f.agentsRev, signs: f.signs || {}, dxSections: f.dxSections || {}, ownDiagnoses: f.ownDiagnoses || {}, sectionAgents: f.sectionAgents || {}, sectionAgentsRev: f.sectionAgentsRev, signMethod: f.signMethod, dxSets: f.dxSets || [], favoriteDiagnoses: f.favoriteDiagnoses || [], dxScope: f.dxScope || "all", favoriteSections: f.favoriteSections || [], dxSecFilter: f.dxSecFilter === "fav" ? "fav" : "all", recognizer: f.recognizer, labs: f.labs || {}, exams: f.exams || {}, articlesCss: f.articlesCss || "", i18n: f.i18n || {} };
     cryptoKey = null;
     salt = null;
@@ -338,7 +338,7 @@ export async function importText(text) {
         throw new Error("файл не читается как JSON");
     }
     if (j.format !== FORMAT)
-        throw new Error("это не файл настроек Электродоктора");
+        throw new Error("это не файл настроек «Электродоктор Генетер»");
     fromFile(j);
     await flush();
     changed();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }}{% else %}Электродоктор{% endif %}</title>
+<title>{% if page.title %}{{ page.title }}{% else %}Электродоктор Генетер{% endif %}</title>
 {% if page.exam %}<meta name="ed-exam" content="{{ page.exam }}">{% endif %}
 {% if page.description %}
 <meta name="description" content="{{ page.description | escape }}">
@@ -15,6 +15,11 @@
 {% elsif page.tags %}
 <meta name="keywords" content="{{ page.tags | slice: 0, 3 | join: ', ' | escape }}">
 {% endif %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ '/favicon-96x96.png' | relative_url }}">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 <script src="{{ '/assets/theme.js' | relative_url }}"></script>
 <script src="{{ '/assets/locale.js' | relative_url }}"></script>
 <link rel="stylesheet" href="{{ '/assets/sitenav.css' | relative_url }}">

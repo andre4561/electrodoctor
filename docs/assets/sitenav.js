@@ -76,7 +76,7 @@
       a.setAttribute("aria-label", aria);
     });
     var brand = bar.querySelector(".n-brand");
-    if (brand) brand.textContent = tr("nav.brand", "Электродоктор");
+    if (brand) brand.textContent = tr("nav.brand", "Электродоктор Генетер");
     var nav = bar.querySelector("nav");
     if (nav) nav.setAttribute("aria-label", tr("nav.sections", "Разделы сайта"));
     var saved = bar.querySelector("#nav-saved");
@@ -109,7 +109,7 @@
       '<span class="nav-saved" id="nav-saved" title="' + savedAria + '" aria-label="' + savedAria + '" hidden></span>' +
       localeBtn +
       themeBtn;
-    bar.innerHTML = '<div class="n-in"><a class="n-brand" href="' + base + '" data-i18n="nav.brand">' + tr("nav.brand", "Электродоктор") +
+    bar.innerHTML = '<div class="n-in"><a class="n-brand" href="' + base + '" data-i18n="nav.brand">' + tr("nav.brand", "Электродоктор Генетер") +
       '</a><nav data-i18n-aria="nav.sections" aria-label="' + tr("nav.sections", "Разделы сайта") + '">' + links + "</nav></div>";
     document.body.insertBefore(bar, document.body.firstChild);
 
