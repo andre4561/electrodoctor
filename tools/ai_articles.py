@@ -9,7 +9,7 @@ import argparse, json, os, re, sys, time, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ai_signs import ROOT, URL, PAUSE, MAX_PAUSES
 
-ART = os.path.join(ROOT, "docs", "articles", "lab-tests")
+ART = os.path.join(ROOT, "docs", "articles", "lab-tests", "ru")
 ERR = os.path.join(ROOT, "tools", "out", "articles_err")
 LOG = os.path.join(ROOT, "tools", "out", "articles_log.txt")
 SECTIONS = ["Идентификация и биохимия", "Физиологическая роль", "Патофизиология", "Референсные значения", "Методы определения",

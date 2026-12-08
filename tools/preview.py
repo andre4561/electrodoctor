@@ -82,7 +82,18 @@ class Handler(SimpleHTTPRequestHandler):
             cand = full
         else:
             return None
-        return cand if os.path.isfile(cand) else None
+        if cand and os.path.isfile(cand):
+            return cand
+        # нет <stem>.en.md → заглушка …/en/soon.en.md
+        if full.endswith(".html") and not os.path.exists(full):
+            stem_path = full[:-5]
+            if stem_path.endswith(".en"):
+                lang_dir = os.path.dirname(full)
+                if os.path.basename(lang_dir) == "en":
+                    soon = os.path.join(lang_dir, "soon.en.md")
+                    if os.path.isfile(soon):
+                        return soon
+        return None
 
     def proxy(self, method):
         rest = self.path[len("/proxy/"):]

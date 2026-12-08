@@ -124,12 +124,12 @@ export function resolvedDesc(examId, line) {
 export function articleHref(_line) {
     return undefined;
 }
-/** Статья пункта осмотра: docs/articles/exams/<имя>.html */
+/** Статья пункта осмотра: docs/articles/exams/ru/<имя>.html */
 export function itemArticleHref(it) {
     const name = (it.article || "").trim();
     if (!name)
         return undefined;
-    return "../articles/exams/" + encodeURIComponent(name) + ".html";
+    return "../articles/exams/ru/" + encodeURIComponent(name) + ".html";
 }
 export const DESCS_URL = "../data/exam-descs.json";
 let descs = {};

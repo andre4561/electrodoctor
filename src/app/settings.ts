@@ -73,7 +73,7 @@ function groupLabel(group: string, sec: SetLabs.LabSec): string {
 
 function weightArtUrl(code: string): string | null {
   const name = Labs.LABS[code] && Labs.LABS[code].article;
-  return name ? "../articles/lab-tests/" + encodeURIComponent(name) + ".html" : null;
+  return name ? "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".html" : null;
 }
 
 const weightSecOf = (code: string) => SetLabs.secOfLab(code);
@@ -656,7 +656,7 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
   // старый #/settings/storage → Прочее; #/settings/council → врачи
   if (tab === "storage") { location.replace("#/settings/misc"); return; }
   if (tab === "council") { location.replace("#/settings/agents"); return; }
-  const t = tab === "agents" ? "agents" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "causes" ? "causes" : tab === "formula" ? "formula" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
+  const t = tab === "agents" ? "agents" : tab === "weights" ? "weights" : tab === "exam" ? "exam" : tab === "diagnoses" ? "diagnoses" : tab === "causes" ? "causes" : tab === "protocols" ? "protocols" : tab === "formula" ? "formula" : tab === "lang" ? "lang" : tab === "misc" ? "misc" : "providers";
   view.innerHTML = `
     <div class="set">
       <aside class="set-side" aria-label="${esc(I18n.t("set.side", "Разделы настроек"))}">
@@ -667,6 +667,7 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
         <a class="set-tab${t === "exam" ? " on" : ""}" href="#/settings/exam">${esc(I18n.t("set.tab.exam", "Осмотр"))}</a>
         <a class="set-tab${t === "diagnoses" ? " on" : ""}" href="#/settings/diagnoses">${esc(I18n.t("set.tab.diagnoses", "Диагнозы"))}</a>
         <a class="set-tab${t === "causes" ? " on" : ""}" href="#/settings/causes">${esc(I18n.t("set.tab.causes", "Причина"))}</a>
+        <a class="set-tab${t === "protocols" ? " on" : ""}" href="#/settings/protocols">${esc(I18n.t("set.tab.protocols", "Протоколы"))}</a>
         <a class="set-tab${t === "formula" ? " on" : ""}" href="#/settings/formula">${esc(I18n.t("set.tab.formula", "Формула"))}</a>
         <a class="set-tab${t === "lang" ? " on" : ""}" href="#/settings/lang">${esc(I18n.t("set.tab.lang", "Язык"))}</a>
         <a class="set-tab${t === "misc" ? " on" : ""}" href="#/settings/misc">${esc(I18n.t("set.tab.misc", "Прочее"))}</a>
@@ -695,6 +696,10 @@ export function render(view: HTMLElement, tab: string, steps: StepInfo[]): void 
   if (t === "causes") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
     Dx.drawCauses(main); return;
+  }
+  if (t === "protocols") {
+    if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }
+    Dx.drawProtocols(main); return;
   }
   if (t === "weights") {
     if (Store.state.where === "folder" && !Store.state.loaded) { main.innerHTML = gateHtml(); bindGate(main, redraw); return; }

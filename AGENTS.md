@@ -40,7 +40,9 @@
 - `TODO.md` — текущие задачи
 - `APPS.md` — план нативных приложений (Windows Desktop, Android, iOS): офлайн-ядро,
   стек, окружение, чеклист; **кода приложений пока нет** — только этот документ
-- `AUDIT.md` — playbook аудита для ИИ (только проверка, без правок; отчёты в `audit/reports/`)
+- `AUDIT.md` — playbook аудита для ИИ (только проверка, без правок; отчёты в
+  `audit/reports/`); кроме A–I ещё короткие **K** (сборка), **L** (Client/причины),
+  **R** (риски правок агентами)
 - `docs/data-format.md` — форматы данных
 - `docs/roadmap.md` — дорожная карта
 - `drafts/идеология.md` — идеология проекта (эгоморф / ксеноморф / трансчеловек);
@@ -68,9 +70,15 @@
   - `diagnoses.json` — разделы специальностей и список диагнозов (`items[файл].sections`)
   - `diagnoses-archive.json` — индекс архива (stem → title, sections, reason, mergedInto);
     UI: Настройки → Диагнозы → Архив (`#/settings/diagnoses/archive`)
-- `docs/articles/` — статьи в Markdown по разделам (`diagnoses/`, `lab-tests/` и др.);
-  у диагнозов в YAML-шапке есть явное поле `sections:` (id вроде `cardio`, `endo`);
-  архивные статьи — `docs/articles/diagnoses-archive/`
+- `docs/articles/` — статьи в Markdown по разделам; **язык внутри раздела**:
+  `diagnoses/ru/`, `diagnoses/en/`, `lab-tests/ru/`, `exams/ru/`, `protocols/ru/`
+  и т.д. (суффиксы `.ru.md` / `.en.md` в имени сохраняем, где уже есть).
+  URL короткие: `/articles/diagnoses/ru/<stem>.html`,
+  `/articles/diagnoses/en/<stem>.en.html`. У диагнозов в YAML — `sections:`.
+  Архив: `diagnoses-archive/ru/`. Протоколы: `protocols/ru/<title>.ru.md`
+  (YAML: `cause` / `cause_id` / `diagnosis`). Англ. диагнозы: индекс
+  `docs/data/dx-articles-en.json` (`python tools/dx_articles_en_build.py`);
+  нет файла — `diagnoses/en/soon.en.html#stem=…`.
 - `tools/` — `preview.py`, генераторы сайта, конвейер ИИ-черновиков данных;
   `dx_sections_sync.py` — разовая/повторная запись `sections:` в шапки статей из
   `diagnoses.json`
@@ -499,6 +507,10 @@ Gemini, YandexGPT. У OpenAI-совместимого один протокол 
 `diagnoses-archive.json` + `signs-archive/` (не в `rank` / клиентских %).
 Пункт меню **Причина** (`#/settings/causes`) — слайдеры-группы из
 `docs/data/dx-cause-effects.json` (сборка `python tools/dx_cause_effects_build.py`).
+Пункт **Протоколы** (`#/settings/protocols`) — карточки-категории (= группы
+причин); клик по названию → `#/settings/protocols/<id>` (список дочерних
+протоколов, пока пуст); буква «П» на карточке → статья
+`docs/articles/protocols/ru/<title>.ru.md`.
 В шапке страницы — число **групп** (не PR). Длинной подсказки под заголовком нет.
 Иконки у стрелки: инфекция (вирус/бактерии/грибы/паразиты) и образ жизни
 (алкоголь+наркотики, курение, травмы, питание, метаболизм, проф., среда).
@@ -672,6 +684,10 @@ XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/
 Рабочий хост панели: `panel.grifon-radio.ru` (не сырой IP без TLS). В чат пароль не
 писать. SFTP обычно **не** работает.
 
+**Корень сайта на диске сервера:** `/www/wwwroot/32rumba.ru`
+(не путать с FTP `remote_dir: /` у пользователя `32git` — это тот же каталог с точки
+зрения FTP, а в shell путь абсолютный выше). Распаковка — только в панели хостинга.
+
 **Выкладка / чистка хоста — через WinSCP** (`WinSCP.com`, FTPS explicit, те же
 учётки из `ftp.json`, `-certificate=*` при self-signed). **Python FTP не использовать**
 (`ftplib`, `ftp_util.py`, `ftp_upload_zip.py`, `ftp_clean_site.py`): data-канал FTPS
@@ -682,13 +698,19 @@ XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/
 ```bash
 python tools/sitemap_pages.py           # XML-карта сайта (sitemap.xml + sitemap/*.xml)
 python tools/build_site.py              # → tools/out/site/ + electrodoctor-site.tar.gz
-# дальше — WinSCP: залить/распаковать архив в корень (не python tools/ftp_*.py)
+# дальше — WinSCP: залить архив в корень (не python tools/ftp_*.py)
 ```
 
 **Архив для панели хостинга — `tools/out/electrodoctor-site.tar.gz`.** На Linux-хостинге
 именно его распаковывать в корень сайта (рядом с `.user.ini` / `.well-known`, их не
 трогать). Формат PAX/UTF-8: кириллические имена статей (`АЛТ.html` и т.п.) остаются
 читаемыми. Zip больше не собираем.
+
+**Распаковка после заливки архива.** Через FTPS shell-команд нет. Не синхронизировать
+тысячи файлов WinSCP `synchronize`. PHP-распаковщик не использовать. Порядок агента:
+(1) залить `electrodoctor-site.tar.gz` по WinSCP; (2) **спросить** Andre, распаковать
+ли в панели. Распаковывает Andre в файловом менеджере хостинга («Распаковать») в
+корень `/www/wwwroot/32rumba.ru`. Агент сам архив на сервере не распаковывает.
 
 В архив **не** входят исходные `.md` статей — только готовый HTML. Если на сервере
 лежат `.md`, это старый мусор (Jekyll/ручная копия `docs/`), для сайта они не нужны;

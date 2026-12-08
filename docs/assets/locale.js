@@ -60,6 +60,8 @@
       "articles.sec.practices.desc": "Дыхание, питание, энергия",
       "articles.sec.education": "Образование",
       "articles.sec.education.desc": "Обзоры групп заболеваний",
+      "articles.sec.protocols": "Протоколы",
+      "articles.sec.protocols.desc": "Протоколы лечения по причинам и диагнозам",
       "articles.dx_settings": "признаки в настройках",
       "articles.exam_settings": "осмотр в настройках"
     },

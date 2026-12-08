@@ -3,7 +3,7 @@
 # Запуск:  python tools/articles_status.py   (перезапускать после каждой вычитки — список обновится сам)
 import os, re, collections
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-ART = os.path.join(ROOT, "docs", "articles", "lab-tests")
+ART = os.path.join(ROOT, "docs", "articles", "lab-tests", "ru")
 groups = collections.OrderedDict([
     ("orig", ("Исходные статьи проекта (написаны до ИИ-черновиков) — ещё не проверялись", [])),
     ("orig_rev", ("Исходные статьи проекта, вычитаны Claude — специалистом не проверены", [])),

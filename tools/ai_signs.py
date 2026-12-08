@@ -12,7 +12,7 @@
 import argparse, json, os, re, sys, time, urllib.error, urllib.request
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-ART = os.path.join(ROOT, "docs", "articles", "diagnoses")
+ART = os.path.join(ROOT, "docs", "articles", "diagnoses", "ru")
 OUT = os.path.join(ROOT, "tools", "out", "signs")
 URL = "https://llm.api.cloud.yandex.net/v1/chat/completions"
 MAX_ART = 24000          # символов статьи в запросе

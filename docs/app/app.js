@@ -3137,7 +3137,7 @@ function fieldHtml(f, v, own) {
     if (f.type === "aiimport")
         return aiImportHtml();
     const la = Labs.LABS[f.code]; // название — статья; рядом иконка — норма/кривая в настройках
-    const art = articleUrl(f.code) || (la && la.article ? "../articles/lab-tests/" + encodeURIComponent(la.article) + ".html" : undefined);
+    const art = articleUrl(f.code) || (la && la.article ? "../articles/lab-tests/ru/" + encodeURIComponent(la.article) + ".html" : undefined);
     const title = art
         ? `<a class="art-link" href="${art}" target="_blank" rel="noopener" title="${esc(I18n.t("field.article_title", "статья «{name}» — откроется в новой вкладке", { name: flabel }))}">${esc(flabel)}</a>`
         : esc(flabel);

@@ -10,7 +10,7 @@ import collections, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-ART = os.path.join(ROOT, "docs", "articles", "lab-tests")
+ART = os.path.join(ROOT, "docs", "articles", "lab-tests", "ru")
 # Коды, которые ИИ придумал заново, хотя анализ уже есть в бланке под другим кодом
 REMAP = {"HIV_TEST": "HIV", "HIV_AB": "HIV", "HIV_1_2_AB": "HIV", "HIV_AG_AB_COMBO": "HIV", "ANTI_TTG_IGA": "TTG_IGA", "HIV_AG_AB": "HIV", "HCV_ANTIBODY": "ANTI_HCV", "ANTI_HCV_AB": "ANTI_HCV", "HBS_AG": "HBSAG",
          "PREGNANCY_TEST": "HCG", "BETA_HCG": "HCG", "ANTI_NUCLEAR_ANTIBODIES": "ANA", "ANF": "ANA", "VITAMIN_D": "VITD", "25_OH_D": "VITD",

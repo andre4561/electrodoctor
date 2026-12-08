@@ -1,0 +1,6 @@
+{
+ "format": "electrodoctor-dx-articles-en",
+ "version": 1,
+ "about": "Английские статьи диагнозов: stem → title. Файлы в docs/articles/diagnoses/en/<stem>.en.md (кроме soon.en.md). Сборка: tools/dx_articles_en_build.py. Нет файла — кабинет ведёт на diagnoses/en/soon.en.html#stem=…",
+ "items": {}
+}

@@ -74,151 +74,151 @@ title: Осмотры — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="АД, пульс, t°, SpO₂" data-letter="А"><a href="%D0%90%D0%94%2C%20%D0%BF%D1%83%D0%BB%D1%8C%D1%81%2C%20t%C2%B0%2C%20SpO%E2%82%82.html">АД, пульс, t°, SpO₂</a></li>
-<li data-k="Андрологический осмотр" data-letter="А"><a href="%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Андрологический осмотр</a></li>
-<li data-k="Аускультация лёгких" data-letter="А"><a href="%D0%90%D1%83%D1%81%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D1%85.html">Аускультация лёгких</a></li>
+<li data-k="АД, пульс, t°, SpO₂" data-letter="А"><a href="ru/%D0%90%D0%94%2C%20%D0%BF%D1%83%D0%BB%D1%8C%D1%81%2C%20t%C2%B0%2C%20SpO%E2%82%82.html">АД, пульс, t°, SpO₂</a></li>
+<li data-k="Андрологический осмотр" data-letter="А"><a href="ru/%D0%90%D0%BD%D0%B4%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Андрологический осмотр</a></li>
+<li data-k="Аускультация лёгких" data-letter="А"><a href="ru/%D0%90%D1%83%D1%81%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%BB%D1%91%D0%B3%D0%BA%D0%B8%D1%85.html">Аускультация лёгких</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Болезненность живота" data-letter="Б"><a href="%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%B0.html">Болезненность живота</a></li>
+<li data-k="Болезненность живота" data-letter="Б"><a href="ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%B0.html">Болезненность живота</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Влажность кожи" data-letter="В"><a href="%D0%92%D0%BB%D0%B0%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Влажность кожи</a></li>
-<li data-k="Выражение лица" data-letter="В"><a href="%D0%92%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BB%D0%B8%D1%86%D0%B0.html">Выражение лица</a></li>
+<li data-k="Влажность кожи" data-letter="В"><a href="ru/%D0%92%D0%BB%D0%B0%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Влажность кожи</a></li>
+<li data-k="Выражение лица" data-letter="В"><a href="ru/%D0%92%D1%8B%D1%80%D0%B0%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BB%D0%B8%D1%86%D0%B0.html">Выражение лица</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гинекологический осмотр" data-letter="Г"><a href="%D0%93%D0%B8%D0%BD%D0%B5%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Гинекологический осмотр</a></li>
-<li data-k="Глаза и склеры" data-letter="Г"><a href="%D0%93%D0%BB%D0%B0%D0%B7%D0%B0%20%D0%B8%20%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D1%8B.html">Глаза и склеры</a></li>
-<li data-k="Голова и шея" data-letter="Г"><a href="%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0%20%D0%B8%20%D1%88%D0%B5%D1%8F.html">Голова и шея</a></li>
+<li data-k="Гинекологический осмотр" data-letter="Г"><a href="ru/%D0%93%D0%B8%D0%BD%D0%B5%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Гинекологический осмотр</a></li>
+<li data-k="Глаза и склеры" data-letter="Г"><a href="ru/%D0%93%D0%BB%D0%B0%D0%B7%D0%B0%20%D0%B8%20%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D1%8B.html">Глаза и склеры</a></li>
+<li data-k="Голова и шея" data-letter="Г"><a href="ru/%D0%93%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0%20%D0%B8%20%D1%88%D0%B5%D1%8F.html">Голова и шея</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Двигательный ответ" data-letter="Д"><a href="%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82.html">Двигательный ответ</a></li>
-<li data-k="Деформация — осанка" data-letter="Д"><a href="%D0%94%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%E2%80%94%20%D0%BE%D1%81%D0%B0%D0%BD%D0%BA%D0%B0.html">Деформация — осанка</a></li>
-<li data-k="Дыхание и ЛОР (жалобы)" data-letter="Д"><a href="%D0%94%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%9B%D0%9E%D0%A0%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Дыхание и ЛОР (жалобы)</a></li>
+<li data-k="Двигательный ответ" data-letter="Д"><a href="ru/%D0%94%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82.html">Двигательный ответ</a></li>
+<li data-k="Деформация — осанка" data-letter="Д"><a href="ru/%D0%94%D0%B5%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D1%8F%20%E2%80%94%20%D0%BE%D1%81%D0%B0%D0%BD%D0%BA%D0%B0.html">Деформация — осанка</a></li>
+<li data-k="Дыхание и ЛОР (жалобы)" data-letter="Д"><a href="ru/%D0%94%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%9B%D0%9E%D0%A0%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Дыхание и ЛОР (жалобы)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ж"><h3 id="l-%D0%96">Ж</h3>
 <ul>
-<li data-k="Желтуха" data-letter="Ж"><a href="%D0%96%D0%B5%D0%BB%D1%82%D1%83%D1%85%D0%B0.html">Желтуха</a></li>
-<li data-k="Женское здоровье (жалобы)" data-letter="Ж"><a href="%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Женское здоровье (жалобы)</a></li>
-<li data-k="Живот" data-letter="Ж"><a href="%D0%96%D0%B8%D0%B2%D0%BE%D1%82.html">Живот</a></li>
-<li data-k="Живот и пищеварение (жалобы)" data-letter="Ж"><a href="%D0%96%D0%B8%D0%B2%D0%BE%D1%82%20%D0%B8%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Живот и пищеварение (жалобы)</a></li>
-<li data-k="Жировые складки" data-letter="Ж"><a href="%D0%96%D0%B8%D1%80%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8.html">Жировые складки</a></li>
+<li data-k="Желтуха" data-letter="Ж"><a href="ru/%D0%96%D0%B5%D0%BB%D1%82%D1%83%D1%85%D0%B0.html">Желтуха</a></li>
+<li data-k="Женское здоровье (жалобы)" data-letter="Ж"><a href="ru/%D0%96%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Женское здоровье (жалобы)</a></li>
+<li data-k="Живот" data-letter="Ж"><a href="ru/%D0%96%D0%B8%D0%B2%D0%BE%D1%82.html">Живот</a></li>
+<li data-k="Живот и пищеварение (жалобы)" data-letter="Ж"><a href="ru/%D0%96%D0%B8%D0%B2%D0%BE%D1%82%20%D0%B8%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D0%B0%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Живот и пищеварение (жалобы)</a></li>
+<li data-k="Жировые складки" data-letter="Ж"><a href="ru/%D0%96%D0%B8%D1%80%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%81%D0%BA%D0%BB%D0%B0%D0%B4%D0%BA%D0%B8.html">Жировые складки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="З"><h3 id="l-%D0%97">З</h3>
 <ul>
-<li data-k="Зев и миндалины" data-letter="З"><a href="%D0%97%D0%B5%D0%B2%20%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B4%D0%B0%D0%BB%D0%B8%D0%BD%D1%8B.html">Зев и миндалины</a></li>
-<li data-k="Зрачки" data-letter="З"><a href="%D0%97%D1%80%D0%B0%D1%87%D0%BA%D0%B8.html">Зрачки</a></li>
-<li data-k="Зрение (жалобы)" data-letter="З"><a href="%D0%97%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Зрение (жалобы)</a></li>
+<li data-k="Зев и миндалины" data-letter="З"><a href="ru/%D0%97%D0%B5%D0%B2%20%D0%B8%20%D0%BC%D0%B8%D0%BD%D0%B4%D0%B0%D0%BB%D0%B8%D0%BD%D1%8B.html">Зев и миндалины</a></li>
+<li data-k="Зрачки" data-letter="З"><a href="ru/%D0%97%D1%80%D0%B0%D1%87%D0%BA%D0%B8.html">Зрачки</a></li>
+<li data-k="Зрение (жалобы)" data-letter="З"><a href="ru/%D0%97%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Зрение (жалобы)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Кожа (жалобы)" data-letter="К"><a href="%D0%9A%D0%BE%D0%B6%D0%B0%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Кожа (жалобы)</a></li>
-<li data-k="Контактность" data-letter="К"><a href="%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Контактность</a></li>
+<li data-k="Кожа (жалобы)" data-letter="К"><a href="ru/%D0%9A%D0%BE%D0%B6%D0%B0%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Кожа (жалобы)</a></li>
+<li data-k="Контактность" data-letter="К"><a href="ru/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Контактность</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лимфоузлы" data-letter="Л"><a href="%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D1%8B.html">Лимфоузлы</a></li>
-<li data-k="Лимфоузлы — описание" data-letter="Л"><a href="%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D1%8B%20%E2%80%94%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.html">Лимфоузлы — описание</a></li>
-<li data-k="Локальный статус" data-letter="Л"><a href="%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81.html">Локальный статус</a></li>
-<li data-k="Локальный статус и прочее" data-letter="Л"><a href="%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%87%D0%B5%D0%B5.html">Локальный статус и прочее</a></li>
+<li data-k="Лимфоузлы" data-letter="Л"><a href="ru/%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D1%8B.html">Лимфоузлы</a></li>
+<li data-k="Лимфоузлы — описание" data-letter="Л"><a href="ru/%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D1%8B%20%E2%80%94%20%D0%BE%D0%BF%D0%B8%D1%81%D0%B0%D0%BD%D0%B8%D0%B5.html">Лимфоузлы — описание</a></li>
+<li data-k="Локальный статус" data-letter="Л"><a href="ru/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81.html">Локальный статус</a></li>
+<li data-k="Локальный статус и прочее" data-letter="Л"><a href="ru/%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81%20%D0%B8%20%D0%BF%D1%80%D0%BE%D1%87%D0%B5%D0%B5.html">Локальный статус и прочее</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Менингеальные знаки" data-letter="М"><a href="%D0%9C%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B8.html">Менингеальные знаки</a></li>
-<li data-k="Мочевыделение (жалобы)" data-letter="М"><a href="%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D1%8B%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Мочевыделение (жалобы)</a></li>
-<li data-k="Мочевыделительный осмотр" data-letter="М"><a href="%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D1%8B%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Мочевыделительный осмотр</a></li>
+<li data-k="Менингеальные знаки" data-letter="М"><a href="ru/%D0%9C%D0%B5%D0%BD%D0%B8%D0%BD%D0%B3%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%BD%D0%B0%D0%BA%D0%B8.html">Менингеальные знаки</a></li>
+<li data-k="Мочевыделение (жалобы)" data-letter="М"><a href="ru/%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D1%8B%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Мочевыделение (жалобы)</a></li>
+<li data-k="Мочевыделительный осмотр" data-letter="М"><a href="ru/%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D1%8B%D0%B4%D0%B5%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Мочевыделительный осмотр</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Настроение и сон (жалобы)" data-letter="Н"><a href="%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BE%D0%BD%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Настроение и сон (жалобы)</a></li>
-<li data-k="Неврологический скрининг" data-letter="Н"><a href="%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3.html">Неврологический скрининг</a></li>
-<li data-k="Неврология и боль (жалобы)" data-letter="Н"><a href="%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%B1%D0%BE%D0%BB%D1%8C%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Неврология и боль (жалобы)</a></li>
+<li data-k="Настроение и сон (жалобы)" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D1%81%D0%BE%D0%BD%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Настроение и сон (жалобы)</a></li>
+<li data-k="Неврологический скрининг" data-letter="Н"><a href="ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3.html">Неврологический скрининг</a></li>
+<li data-k="Неврология и боль (жалобы)" data-letter="Н"><a href="ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%B8%20%D0%B1%D0%BE%D0%BB%D1%8C%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Неврология и боль (жалобы)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Образ жизни" data-letter="О"><a href="%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8.html">Образ жизни</a></li>
-<li data-k="Общие жалобы" data-letter="О"><a href="%D0%9E%D0%B1%D1%89%D0%B8%D0%B5%20%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B.html">Общие жалобы</a></li>
-<li data-k="Общий вид" data-letter="О"><a href="%D0%9E%D0%B1%D1%89%D0%B8%D0%B9%20%D0%B2%D0%B8%D0%B4.html">Общий вид</a></li>
-<li data-k="Объём движений" data-letter="О"><a href="%D0%9E%D0%B1%D1%8A%D1%91%D0%BC%20%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9.html">Объём движений</a></li>
-<li data-k="Одышка в покое" data-letter="О"><a href="%D0%9E%D0%B4%D1%8B%D1%88%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%B5.html">Одышка в покое</a></li>
-<li data-k="Опорно-двигательная" data-letter="О"><a href="%D0%9E%D0%BF%D0%BE%D1%80%D0%BD%D0%BE-%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F.html">Опорно-двигательная</a></li>
-<li data-k="Ориентация" data-letter="О"><a href="%D0%9E%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.html">Ориентация</a></li>
-<li data-k="Осмотр живота" data-letter="О"><a href="%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%B0.html">Осмотр живота</a></li>
-<li data-k="Осмотр кожи" data-letter="О"><a href="%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Осмотр кожи</a></li>
-<li data-k="Осмотр молочных желёз" data-letter="О"><a href="%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D1%91%D0%B7.html">Осмотр молочных желёз</a></li>
-<li data-k="Осмотр полости рта" data-letter="О"><a href="%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Осмотр полости рта</a></li>
-<li data-k="Осмотр сердца" data-letter="О"><a href="%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Осмотр сердца</a></li>
-<li data-k="Отёки лица" data-letter="О"><a href="%D0%9E%D1%82%D1%91%D0%BA%D0%B8%20%D0%BB%D0%B8%D1%86%D0%B0.html">Отёки лица</a></li>
-<li data-k="Отёки ног" data-letter="О"><a href="%D0%9E%D1%82%D1%91%D0%BA%D0%B8%20%D0%BD%D0%BE%D0%B3.html">Отёки ног</a></li>
-<li data-k="Открывание глаз" data-letter="О"><a href="%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D0%BB%D0%B0%D0%B7.html">Открывание глаз</a></li>
-<li data-k="Офтальмологический осмотр" data-letter="О"><a href="%D0%9E%D1%84%D1%82%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Офтальмологический осмотр</a></li>
+<li data-k="Образ жизни" data-letter="О"><a href="ru/%D0%9E%D0%B1%D1%80%D0%B0%D0%B7%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8.html">Образ жизни</a></li>
+<li data-k="Общие жалобы" data-letter="О"><a href="ru/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5%20%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B.html">Общие жалобы</a></li>
+<li data-k="Общий вид" data-letter="О"><a href="ru/%D0%9E%D0%B1%D1%89%D0%B8%D0%B9%20%D0%B2%D0%B8%D0%B4.html">Общий вид</a></li>
+<li data-k="Объём движений" data-letter="О"><a href="ru/%D0%9E%D0%B1%D1%8A%D1%91%D0%BC%20%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D0%B9.html">Объём движений</a></li>
+<li data-k="Одышка в покое" data-letter="О"><a href="ru/%D0%9E%D0%B4%D1%8B%D1%88%D0%BA%D0%B0%20%D0%B2%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%B5.html">Одышка в покое</a></li>
+<li data-k="Опорно-двигательная" data-letter="О"><a href="ru/%D0%9E%D0%BF%D0%BE%D1%80%D0%BD%D0%BE-%D0%B4%D0%B2%D0%B8%D0%B3%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F.html">Опорно-двигательная</a></li>
+<li data-k="Ориентация" data-letter="О"><a href="ru/%D0%9E%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B0%D1%86%D0%B8%D1%8F.html">Ориентация</a></li>
+<li data-k="Осмотр живота" data-letter="О"><a href="ru/%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%B0.html">Осмотр живота</a></li>
+<li data-k="Осмотр кожи" data-letter="О"><a href="ru/%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Осмотр кожи</a></li>
+<li data-k="Осмотр молочных желёз" data-letter="О"><a href="ru/%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D1%91%D0%B7.html">Осмотр молочных желёз</a></li>
+<li data-k="Осмотр полости рта" data-letter="О"><a href="ru/%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Осмотр полости рта</a></li>
+<li data-k="Осмотр сердца" data-letter="О"><a href="ru/%D0%9E%D1%81%D0%BC%D0%BE%D1%82%D1%80%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Осмотр сердца</a></li>
+<li data-k="Отёки лица" data-letter="О"><a href="ru/%D0%9E%D1%82%D1%91%D0%BA%D0%B8%20%D0%BB%D0%B8%D1%86%D0%B0.html">Отёки лица</a></li>
+<li data-k="Отёки ног" data-letter="О"><a href="ru/%D0%9E%D1%82%D1%91%D0%BA%D0%B8%20%D0%BD%D0%BE%D0%B3.html">Отёки ног</a></li>
+<li data-k="Открывание глаз" data-letter="О"><a href="ru/%D0%9E%D1%82%D0%BA%D1%80%D1%8B%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D0%BB%D0%B0%D0%B7.html">Открывание глаз</a></li>
+<li data-k="Офтальмологический осмотр" data-letter="О"><a href="ru/%D0%9E%D1%84%D1%82%D0%B0%D0%BB%D1%8C%D0%BC%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80.html">Офтальмологический осмотр</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Параметры дыхания" data-letter="П"><a href="%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B%20%D0%B4%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D1%8F.html">Параметры дыхания</a></li>
-<li data-k="Перистальтика" data-letter="П"><a href="%D0%9F%D0%B5%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%B0.html">Перистальтика</a></li>
-<li data-k="Перкуссия грудной клетки" data-letter="П"><a href="%D0%9F%D0%B5%D1%80%D0%BA%D1%83%D1%81%D1%81%D0%B8%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.html">Перкуссия грудной клетки</a></li>
-<li data-k="Печень" data-letter="П"><a href="%D0%9F%D0%B5%D1%87%D0%B5%D0%BD%D1%8C.html">Печень</a></li>
-<li data-k="Поколачивание по пояснице" data-letter="П"><a href="%D0%9F%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%B5.html">Поколачивание по пояснице</a></li>
-<li data-k="Положение" data-letter="П"><a href="%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.html">Положение</a></li>
-<li data-k="Постукивание грудной клетки" data-letter="П"><a href="%D0%9F%D0%BE%D1%81%D1%82%D1%83%D0%BA%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.html">Постукивание грудной клетки</a></li>
-<li data-k="Проба Ромберга" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D0%B1%D0%B0%20%D0%A0%D0%BE%D0%BC%D0%B1%D0%B5%D1%80%D0%B3%D0%B0.html">Проба Ромберга</a></li>
-<li data-k="Прочие находки осмотра" data-letter="П"><a href="%D0%9F%D1%80%D0%BE%D1%87%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%85%D0%BE%D0%B4%D0%BA%D0%B8%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B0.html">Прочие находки осмотра</a></li>
-<li data-k="Пульс на периферии" data-letter="П"><a href="%D0%9F%D1%83%D0%BB%D1%8C%D1%81%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B8%D1%84%D0%B5%D1%80%D0%B8%D0%B8.html">Пульс на периферии</a></li>
+<li data-k="Параметры дыхания" data-letter="П"><a href="ru/%D0%9F%D0%B0%D1%80%D0%B0%D0%BC%D0%B5%D1%82%D1%80%D1%8B%20%D0%B4%D1%8B%D1%85%D0%B0%D0%BD%D0%B8%D1%8F.html">Параметры дыхания</a></li>
+<li data-k="Перистальтика" data-letter="П"><a href="ru/%D0%9F%D0%B5%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%D0%B0.html">Перистальтика</a></li>
+<li data-k="Перкуссия грудной клетки" data-letter="П"><a href="ru/%D0%9F%D0%B5%D1%80%D0%BA%D1%83%D1%81%D1%81%D0%B8%D1%8F%20%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.html">Перкуссия грудной клетки</a></li>
+<li data-k="Печень" data-letter="П"><a href="ru/%D0%9F%D0%B5%D1%87%D0%B5%D0%BD%D1%8C.html">Печень</a></li>
+<li data-k="Поколачивание по пояснице" data-letter="П"><a href="ru/%D0%9F%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BF%D0%BE%20%D0%BF%D0%BE%D1%8F%D1%81%D0%BD%D0%B8%D1%86%D0%B5.html">Поколачивание по пояснице</a></li>
+<li data-k="Положение" data-letter="П"><a href="ru/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.html">Положение</a></li>
+<li data-k="Постукивание грудной клетки" data-letter="П"><a href="ru/%D0%9F%D0%BE%D1%81%D1%82%D1%83%D0%BA%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B3%D1%80%D1%83%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.html">Постукивание грудной клетки</a></li>
+<li data-k="Проба Ромберга" data-letter="П"><a href="ru/%D0%9F%D1%80%D0%BE%D0%B1%D0%B0%20%D0%A0%D0%BE%D0%BC%D0%B1%D0%B5%D1%80%D0%B3%D0%B0.html">Проба Ромберга</a></li>
+<li data-k="Прочие находки осмотра" data-letter="П"><a href="ru/%D0%9F%D1%80%D0%BE%D1%87%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%85%D0%BE%D0%B4%D0%BA%D0%B8%20%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B0.html">Прочие находки осмотра</a></li>
+<li data-k="Пульс на периферии" data-letter="П"><a href="ru/%D0%9F%D1%83%D0%BB%D1%8C%D1%81%20%D0%BD%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B8%D1%84%D0%B5%D1%80%D0%B8%D0%B8.html">Пульс на периферии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Реакция на боль" data-letter="Р"><a href="%D0%A0%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%BE%D0%BB%D1%8C.html">Реакция на боль</a></li>
-<li data-k="Реакция на обращение" data-letter="Р"><a href="%D0%A0%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5.html">Реакция на обращение</a></li>
-<li data-k="Речевой ответ" data-letter="Р"><a href="%D0%A0%D0%B5%D1%87%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82.html">Речевой ответ</a></li>
-<li data-k="Ритм" data-letter="Р"><a href="%D0%A0%D0%B8%D1%82%D0%BC.html">Ритм</a></li>
-<li data-k="Рост, вес, тело" data-letter="Р"><a href="%D0%A0%D0%BE%D1%81%D1%82%2C%20%D0%B2%D0%B5%D1%81%2C%20%D1%82%D0%B5%D0%BB%D0%BE.html">Рост, вес, тело</a></li>
+<li data-k="Реакция на боль" data-letter="Р"><a href="ru/%D0%A0%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%B1%D0%BE%D0%BB%D1%8C.html">Реакция на боль</a></li>
+<li data-k="Реакция на обращение" data-letter="Р"><a href="ru/%D0%A0%D0%B5%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BD%D0%B0%20%D0%BE%D0%B1%D1%80%D0%B0%D1%89%D0%B5%D0%BD%D0%B8%D0%B5.html">Реакция на обращение</a></li>
+<li data-k="Речевой ответ" data-letter="Р"><a href="ru/%D0%A0%D0%B5%D1%87%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BE%D1%82%D0%B2%D0%B5%D1%82.html">Речевой ответ</a></li>
+<li data-k="Ритм" data-letter="Р"><a href="ru/%D0%A0%D0%B8%D1%82%D0%BC.html">Ритм</a></li>
+<li data-k="Рост, вес, тело" data-letter="Р"><a href="ru/%D0%A0%D0%BE%D1%81%D1%82%2C%20%D0%B2%D0%B5%D1%81%2C%20%D1%82%D0%B5%D0%BB%D0%BE.html">Рост, вес, тело</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Селезёнка" data-letter="С"><a href="%D0%A1%D0%B5%D0%BB%D0%B5%D0%B7%D1%91%D0%BD%D0%BA%D0%B0.html">Селезёнка</a></li>
-<li data-k="Сердце и сосуды (жалобы)" data-letter="С"><a href="%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%B8%20%D1%81%D0%BE%D1%81%D1%83%D0%B4%D1%8B%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Сердце и сосуды (жалобы)</a></li>
-<li data-k="Сила в конечностях" data-letter="С"><a href="%D0%A1%D0%B8%D0%BB%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D1%85.html">Сила в конечностях</a></li>
-<li data-k="Слабость" data-letter="С"><a href="%D0%A1%D0%BB%D0%B0%D0%B1%D0%BE%D1%81%D1%82%D1%8C.html">Слабость</a></li>
-<li data-k="Состав тела (приборы)" data-letter="С"><a href="%D0%A1%D0%BE%D1%81%D1%82%D0%B0%D0%B2%20%D1%82%D0%B5%D0%BB%D0%B0%20%28%D0%BF%D1%80%D0%B8%D0%B1%D0%BE%D1%80%D1%8B%29.html">Состав тела (приборы)</a></li>
-<li data-k="Стопный невростатус" data-letter="С"><a href="%D0%A1%D1%82%D0%BE%D0%BF%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B5%D0%B2%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81.html">Стопный невростатус</a></li>
-<li data-k="Суставы" data-letter="С"><a href="%D0%A1%D1%83%D1%81%D1%82%D0%B0%D0%B2%D1%8B.html">Суставы</a></li>
-<li data-k="Сыпь" data-letter="С"><a href="%D0%A1%D1%8B%D0%BF%D1%8C.html">Сыпь</a></li>
+<li data-k="Селезёнка" data-letter="С"><a href="ru/%D0%A1%D0%B5%D0%BB%D0%B5%D0%B7%D1%91%D0%BD%D0%BA%D0%B0.html">Селезёнка</a></li>
+<li data-k="Сердце и сосуды (жалобы)" data-letter="С"><a href="ru/%D0%A1%D0%B5%D1%80%D0%B4%D1%86%D0%B5%20%D0%B8%20%D1%81%D0%BE%D1%81%D1%83%D0%B4%D1%8B%20%28%D0%B6%D0%B0%D0%BB%D0%BE%D0%B1%D1%8B%29.html">Сердце и сосуды (жалобы)</a></li>
+<li data-k="Сила в конечностях" data-letter="С"><a href="ru/%D0%A1%D0%B8%D0%BB%D0%B0%20%D0%B2%20%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8F%D1%85.html">Сила в конечностях</a></li>
+<li data-k="Слабость" data-letter="С"><a href="ru/%D0%A1%D0%BB%D0%B0%D0%B1%D0%BE%D1%81%D1%82%D1%8C.html">Слабость</a></li>
+<li data-k="Состав тела (приборы)" data-letter="С"><a href="ru/%D0%A1%D0%BE%D1%81%D1%82%D0%B0%D0%B2%20%D1%82%D0%B5%D0%BB%D0%B0%20%28%D0%BF%D1%80%D0%B8%D0%B1%D0%BE%D1%80%D1%8B%29.html">Состав тела (приборы)</a></li>
+<li data-k="Стопный невростатус" data-letter="С"><a href="ru/%D0%A1%D1%82%D0%BE%D0%BF%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B5%D0%B2%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81.html">Стопный невростатус</a></li>
+<li data-k="Суставы" data-letter="С"><a href="ru/%D0%A1%D1%83%D1%81%D1%82%D0%B0%D0%B2%D1%8B.html">Суставы</a></li>
+<li data-k="Сыпь" data-letter="С"><a href="ru/%D0%A1%D1%8B%D0%BF%D1%8C.html">Сыпь</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Телосложение и питание" data-letter="Т"><a href="%D0%A2%D0%B5%D0%BB%D0%BE%D1%81%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5.html">Телосложение и питание</a></li>
-<li data-k="Тоны сердца" data-letter="Т"><a href="%D0%A2%D0%BE%D0%BD%D1%8B%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Тоны сердца</a></li>
-<li data-k="Тяжесть состояния" data-letter="Т"><a href="%D0%A2%D1%8F%D0%B6%D0%B5%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F.html">Тяжесть состояния</a></li>
+<li data-k="Телосложение и питание" data-letter="Т"><a href="ru/%D0%A2%D0%B5%D0%BB%D0%BE%D1%81%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5.html">Телосложение и питание</a></li>
+<li data-k="Тоны сердца" data-letter="Т"><a href="ru/%D0%A2%D0%BE%D0%BD%D1%8B%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Тоны сердца</a></li>
+<li data-k="Тяжесть состояния" data-letter="Т"><a href="ru/%D0%A2%D1%8F%D0%B6%D0%B5%D1%81%D1%82%D1%8C%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D0%BD%D0%B8%D1%8F.html">Тяжесть состояния</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Увеличение лимфоузлов" data-letter="У"><a href="%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BB%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D0%BE%D0%B2.html">Увеличение лимфоузлов</a></li>
-<li data-k="Уровень сознания" data-letter="У"><a href="%D0%A3%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F.html">Уровень сознания</a></li>
+<li data-k="Увеличение лимфоузлов" data-letter="У"><a href="ru/%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BB%D0%B8%D0%BC%D1%84%D0%BE%D1%83%D0%B7%D0%BB%D0%BE%D0%B2.html">Увеличение лимфоузлов</a></li>
+<li data-k="Уровень сознания" data-letter="У"><a href="ru/%D0%A3%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%20%D1%81%D0%BE%D0%B7%D0%BD%D0%B0%D0%BD%D0%B8%D1%8F.html">Уровень сознания</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Хрипы" data-letter="Х"><a href="%D0%A5%D1%80%D0%B8%D0%BF%D1%8B.html">Хрипы</a></li>
+<li data-k="Хрипы" data-letter="Х"><a href="ru/%D0%A5%D1%80%D0%B8%D0%BF%D1%8B.html">Хрипы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
 <ul>
-<li data-k="Цвет кожи" data-letter="Ц"><a href="%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Цвет кожи</a></li>
-<li data-k="Цианоз" data-letter="Ц"><a href="%D0%A6%D0%B8%D0%B0%D0%BD%D0%BE%D0%B7.html">Цианоз</a></li>
+<li data-k="Цвет кожи" data-letter="Ц"><a href="ru/%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Цвет кожи</a></li>
+<li data-k="Цианоз" data-letter="Ц"><a href="ru/%D0%A6%D0%B8%D0%B0%D0%BD%D0%BE%D0%B7.html">Цианоз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ч"><h3 id="l-%D0%A7">Ч</h3>
 <ul>
-<li data-k="ЧДД" data-letter="Ч"><a href="%D0%A7%D0%94%D0%94.html">ЧДД</a></li>
+<li data-k="ЧДД" data-letter="Ч"><a href="ru/%D0%A7%D0%94%D0%94.html">ЧДД</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ш"><h3 id="l-%D0%A8">Ш</h3>
 <ul>
-<li data-k="Шумы сердца" data-letter="Ш"><a href="%D0%A8%D1%83%D0%BC%D1%8B%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Шумы сердца</a></li>
+<li data-k="Шумы сердца" data-letter="Ш"><a href="ru/%D0%A8%D1%83%D0%BC%D1%8B%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Шумы сердца</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Щ"><h3 id="l-%D0%A9">Щ</h3>
 <ul>
-<li data-k="Щитовидная железа" data-letter="Щ"><a href="%D0%A9%D0%B8%D1%82%D0%BE%D0%B2%D0%B8%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%B0.html">Щитовидная железа</a></li>
+<li data-k="Щитовидная железа" data-letter="Щ"><a href="ru/%D0%A9%D0%B8%D1%82%D0%BE%D0%B2%D0%B8%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%B0.html">Щитовидная железа</a></li>
 </ul></div>
 </div>
 

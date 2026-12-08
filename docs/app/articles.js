@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Электродоктор — статьи об анализах: код показателя → файл в docs/articles/lab-tests/ (без .md).
+// Электродоктор — статьи об анализах: код → файл в docs/articles/lab-tests/ru/ (без .md).
 // Название показателя на вкладке «Анализы» становится ссылкой на статью (открывается в новой вкладке).
 // Новую статью добавить сюда одной строкой; тест проверяет, что файл существует.
 export const LAB_ARTICLES = {
@@ -78,8 +78,8 @@ export const LAB_ARTICLES = {
     HCY: "Гомоцистеин",
     LDH: "Лактатдегидрогеназа",
 };
-// Адрес статьи относительно кабинета (docs/app/): ../articles/lab-tests/<имя>.html
+// Адрес статьи относительно кабинета (docs/app/): ../articles/lab-tests/ru/<имя>.html
 export function articleUrl(code) {
     const name = LAB_ARTICLES[code];
-    return name ? "../articles/lab-tests/" + encodeURIComponent(name) + ".html" : undefined;
+    return name ? "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".html" : undefined;
 }

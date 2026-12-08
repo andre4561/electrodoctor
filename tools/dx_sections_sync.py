@@ -8,7 +8,7 @@
 import json, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-DIR = os.path.join(ROOT, "docs/articles/diagnoses")
+DIR = os.path.join(ROOT, "docs/articles/diagnoses/ru")
 DX = os.path.join(ROOT, "docs/data/diagnoses.json")
 
 VALID = {

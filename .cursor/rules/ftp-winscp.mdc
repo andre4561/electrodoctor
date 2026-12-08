@@ -11,6 +11,11 @@ alwaysApply: true
 - **Использовать WinSCP** (`WinSCP.com` / `WinSCP.exe`): FTPS explicit (ftpes),
   хост/порт/логин из `secrets/ftp.json` (`panel.grifon-radio.ru`, обычно `:21`),
   `-certificate=*` при self-signed. Пароль в чат не писать.
+- **Корень сайта на сервере:** `/www/wwwroot/32rumba.ru` — туда же смотрит
+  FTP `remote_dir: /`.
 - Если WinSCP **не коннектится** или заливка падает — сразу сказать Andre:
   **проверить, что трафик на хост/панель не идёт через VPN** (нужны исключения
   VPN для FTP/панели). Не крутить Python FTP «на всякий случай».
+- После заливки `electrodoctor-site.tar.gz` **не распаковывать самому**: спросить
+  Andre. Распаковка **только через панель** хостинга. PHP-скрипты и WinSCP
+  `synchronize` всей статики вместо этого — не использовать.

@@ -10,7 +10,7 @@
 import json, os, re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-DIR = os.path.join(ROOT, "docs/articles/diagnoses")
+DIR = os.path.join(ROOT, "docs/articles/diagnoses/ru")
 OUT = os.path.join(ROOT, "docs/data/diagnoses.json")
 # id, название, подпись, теги
 SECTIONS = [

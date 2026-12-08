@@ -29,6 +29,8 @@ ICONS = {
     'education': '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/><path d="M22 9v6"/>',
     # hand / exam
     'exams': '<path d="M8 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v2"/><path d="M12 14v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v3"/><path d="M16 14v-2a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-3a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1"/><path d="M8 11V8a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2"/>',
+    # clipboard / protocol
+    'protocols': '<path d="M8 4h8"/><path d="M9 2h6v4H9z"/><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 12h6M9 16h6"/>',
 }
 
 # (folder, русский fallback названия, русский fallback описания) — канон в locale
@@ -44,11 +46,25 @@ SECTIONS = [
     ('therapy', 'Терапия', 'Физические и клеточные методы'),
     ('practices', 'Философия', 'Дыхание, питание, энергия'),
     ('education', 'Образование', 'Обзоры групп заболеваний'),
+    ('protocols', 'Протоколы', 'Протоколы лечения по причинам и диагнозам'),
 ]
 
 def count(folder):
     d = os.path.join(base, folder)
-    return sum(1 for f in os.listdir(d) if f.endswith('.md') and f != 'index.md' and 'redirect_to:' not in open(os.path.join(d, f), encoding='utf-8').read(600))
+    src = os.path.join(d, 'ru') if os.path.isdir(os.path.join(d, 'ru')) else d
+    if not os.path.isdir(src):
+        return 0
+    n = 0
+    for f in os.listdir(src):
+        if not f.endswith('.md') or f == 'index.md':
+            continue
+        if folder == 'diagnoses' and (f.endswith('.en.md') or f.endswith('.ru.md')):
+            continue
+        path = os.path.join(src, f)
+        if 'redirect_to:' in open(path, encoding='utf-8').read(600):
+            continue
+        n += 1
+    return n
 
 def plural(n):
     if n % 10 == 1 and n % 100 != 11: return 'статья'

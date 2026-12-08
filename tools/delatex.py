@@ -2,7 +2,7 @@
 # Убрать формулы LaTeX ($\text{PaO}_2$ и т. п.) из статей об анализах: ИИ иногда пишет их, а сайт их не рендерит.
 # Запуск: python tools/delatex.py  (меняет только файлы, где были формулы; печатает их список)
 import glob, os, re
-ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "articles", "lab-tests")
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "articles", "lab-tests", "ru")
 SUB = str.maketrans("0123456789+-", "₀₁₂₃₄₅₆₇₈₉₊₋")
 SUP = str.maketrans("0123456789+-", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻")
 SYM = {r"\cdot": "·", r"\times": "×", r"\geq": "≥", r"\ge": "≥", r"\leq": "≤", r"\le": "≤", r"\approx": "≈", r"\pm": "±",

@@ -75,61 +75,61 @@ title: Лекарства — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="A"><h3 id="l-A">A</h3>
 <ul>
-<li data-k="Armour Thyroid Армур Тироид" data-letter="A"><a href="Armour%20Thyroid.html">Armour Thyroid</a></li>
+<li data-k="Armour Thyroid Армур Тироид" data-letter="A"><a href="ru/Armour%20Thyroid.html">Armour Thyroid</a></li>
 </ul></div>
 <div class="ed-group" data-letter="E"><h3 id="l-E">E</h3>
 <ul>
-<li data-k="EGCG (эпигаллокатехин-3-галлат) EGCG" data-letter="E"><a href="EGCG%20%28%D1%8D%D0%BF%D0%B8%D0%B3%D0%B0%D0%BB%D0%BB%D0%BE%D0%BA%D0%B0%D1%82%D0%B5%D1%85%D0%B8%D0%BD-3-%D0%B3%D0%B0%D0%BB%D0%BB%D0%B0%D1%82%29.html">EGCG (эпигаллокатехин-3-галлат)</a></li>
+<li data-k="EGCG (эпигаллокатехин-3-галлат) EGCG" data-letter="E"><a href="ru/EGCG%20%28%D1%8D%D0%BF%D0%B8%D0%B3%D0%B0%D0%BB%D0%BB%D0%BE%D0%BA%D0%B0%D1%82%D0%B5%D1%85%D0%B8%D0%BD-3-%D0%B3%D0%B0%D0%BB%D0%BB%D0%B0%D1%82%29.html">EGCG (эпигаллокатехин-3-галлат)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="T"><h3 id="l-T">T</h3>
 <ul>
-<li data-k="Tadalafil Тадалафил" data-letter="T"><a href="Tadalafil.html">Tadalafil</a></li>
+<li data-k="Tadalafil Тадалафил" data-letter="T"><a href="ru/Tadalafil.html">Tadalafil</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Акарбоза" data-letter="А"><a href="%D0%90%D0%BA%D0%B0%D1%80%D0%B1%D0%BE%D0%B7%D0%B0.html">Акарбоза</a></li>
+<li data-k="Акарбоза" data-letter="А"><a href="ru/%D0%90%D0%BA%D0%B0%D1%80%D0%B1%D0%BE%D0%B7%D0%B0.html">Акарбоза</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гидроксихлорохин" data-letter="Г"><a href="%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D1%85%D0%BB%D0%BE%D1%80%D0%BE%D1%85%D0%B8%D0%BD.html">Гидроксихлорохин</a></li>
+<li data-k="Гидроксихлорохин" data-letter="Г"><a href="ru/%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D1%85%D0%BB%D0%BE%D1%80%D0%BE%D1%85%D0%B8%D0%BD.html">Гидроксихлорохин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Диметилсульфоксид Диметилсульфоксид – ДМСО" data-letter="Д"><a href="%D0%94%D0%B8%D0%BC%D0%B5%D1%82%D0%B8%D0%BB%D1%81%D1%83%D0%BB%D1%8C%D1%84%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.html">Диметилсульфоксид</a></li>
+<li data-k="Диметилсульфоксид Диметилсульфоксид – ДМСО" data-letter="Д"><a href="ru/%D0%94%D0%B8%D0%BC%D0%B5%D1%82%D0%B8%D0%BB%D1%81%D1%83%D0%BB%D1%8C%D1%84%D0%BE%D0%BA%D1%81%D0%B8%D0%B4.html">Диметилсульфоксид</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Ивермектин" data-letter="И"><a href="%D0%98%D0%B2%D0%B5%D1%80%D0%BC%D0%B5%D0%BA%D1%82%D0%B8%D0%BD.html">Ивермектин</a></li>
+<li data-k="Ивермектин" data-letter="И"><a href="ru/%D0%98%D0%B2%D0%B5%D1%80%D0%BC%D0%B5%D0%BA%D1%82%D0%B8%D0%BD.html">Ивермектин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Кандесартан (Candesartan) Кандесартан" data-letter="К"><a href="%D0%9A%D0%B0%D0%BD%D0%B4%D0%B5%D1%81%D0%B0%D1%80%D1%82%D0%B0%D0%BD%20%28Candesartan%29.html">Кандесартан (Candesartan)</a></li>
-<li data-k="Кверцетин" data-letter="К"><a href="%D0%9A%D0%B2%D0%B5%D1%80%D1%86%D0%B5%D1%82%D0%B8%D0%BD.html">Кверцетин</a></li>
+<li data-k="Кандесартан (Candesartan) Кандесартан" data-letter="К"><a href="ru/%D0%9A%D0%B0%D0%BD%D0%B4%D0%B5%D1%81%D0%B0%D1%80%D1%82%D0%B0%D0%BD%20%28Candesartan%29.html">Кандесартан (Candesartan)</a></li>
+<li data-k="Кверцетин" data-letter="К"><a href="ru/%D0%9A%D0%B2%D0%B5%D1%80%D1%86%D0%B5%D1%82%D0%B8%D0%BD.html">Кверцетин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Левотироксин" data-letter="Л"><a href="%D0%9B%D0%B5%D0%B2%D0%BE%D1%82%D0%B8%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D0%BD.html">Левотироксин</a></li>
-<li data-k="Лоратадин" data-letter="Л"><a href="%D0%9B%D0%BE%D1%80%D0%B0%D1%82%D0%B0%D0%B4%D0%B8%D0%BD.html">Лоратадин</a></li>
+<li data-k="Левотироксин" data-letter="Л"><a href="ru/%D0%9B%D0%B5%D0%B2%D0%BE%D1%82%D0%B8%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D0%BD.html">Левотироксин</a></li>
+<li data-k="Лоратадин" data-letter="Л"><a href="ru/%D0%9B%D0%BE%D1%80%D0%B0%D1%82%D0%B0%D0%B4%D0%B8%D0%BD.html">Лоратадин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мебендазол" data-letter="М"><a href="%D0%9C%D0%B5%D0%B1%D0%B5%D0%BD%D0%B4%D0%B0%D0%B7%D0%BE%D0%BB.html">Мебендазол</a></li>
-<li data-k="Миноксидил" data-letter="М"><a href="%D0%9C%D0%B8%D0%BD%D0%BE%D0%BA%D1%81%D0%B8%D0%B4%D0%B8%D0%BB.html">Миноксидил</a></li>
-<li data-k="МЦП (модифицированный цитрусовый пектин) МЦП" data-letter="М"><a href="%D0%9C%D0%A6%D0%9F%20%28%D0%BC%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D1%86%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B8%D1%82%D1%80%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%BD%29.html">МЦП (модифицированный цитрусовый пектин)</a></li>
+<li data-k="Мебендазол" data-letter="М"><a href="ru/%D0%9C%D0%B5%D0%B1%D0%B5%D0%BD%D0%B4%D0%B0%D0%B7%D0%BE%D0%BB.html">Мебендазол</a></li>
+<li data-k="Миноксидил" data-letter="М"><a href="ru/%D0%9C%D0%B8%D0%BD%D0%BE%D0%BA%D1%81%D0%B8%D0%B4%D0%B8%D0%BB.html">Миноксидил</a></li>
+<li data-k="МЦП (модифицированный цитрусовый пектин) МЦП" data-letter="М"><a href="ru/%D0%9C%D0%A6%D0%9F%20%28%D0%BC%D0%BE%D0%B4%D0%B8%D1%84%D0%B8%D1%86%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B8%D1%82%D1%80%D1%83%D1%81%D0%BE%D0%B2%D1%8B%D0%B9%20%D0%BF%D0%B5%D0%BA%D1%82%D0%B8%D0%BD%29.html">МЦП (модифицированный цитрусовый пектин)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рапамицин" data-letter="Р"><a href="%D0%A0%D0%B0%D0%BF%D0%B0%D0%BC%D0%B8%D1%86%D0%B8%D0%BD.html">Рапамицин</a></li>
+<li data-k="Рапамицин" data-letter="Р"><a href="ru/%D0%A0%D0%B0%D0%BF%D0%B0%D0%BC%D0%B8%D1%86%D0%B8%D0%BD.html">Рапамицин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ф"><h3 id="l-%D0%A4">Ф</h3>
 <ul>
-<li data-k="Фамотидин" data-letter="Ф"><a href="%D0%A4%D0%B0%D0%BC%D0%BE%D1%82%D0%B8%D0%B4%D0%B8%D0%BD.html">Фамотидин</a></li>
-<li data-k="Фенбендазол" data-letter="Ф"><a href="%D0%A4%D0%B5%D0%BD%D0%B1%D0%B5%D0%BD%D0%B4%D0%B0%D0%B7%D0%BE%D0%BB.html">Фенбендазол</a></li>
+<li data-k="Фамотидин" data-letter="Ф"><a href="ru/%D0%A4%D0%B0%D0%BC%D0%BE%D1%82%D0%B8%D0%B4%D0%B8%D0%BD.html">Фамотидин</a></li>
+<li data-k="Фенбендазол" data-letter="Ф"><a href="ru/%D0%A4%D0%B5%D0%BD%D0%B1%D0%B5%D0%BD%D0%B4%D0%B0%D0%B7%D0%BE%D0%BB.html">Фенбендазол</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эволокумаб" data-letter="Э"><a href="%D0%AD%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D1%83%D0%BC%D0%B0%D0%B1.html">Эволокумаб</a></li>
-<li data-k="Эмпаглифлозин (Empagliflozinum) Эмпаглифлозин" data-letter="Э"><a href="%D0%AD%D0%BC%D0%BF%D0%B0%D0%B3%D0%BB%D0%B8%D1%84%D0%BB%D0%BE%D0%B7%D0%B8%D0%BD%20%28Empagliflozinum%29.html">Эмпаглифлозин (Empagliflozinum)</a></li>
+<li data-k="Эволокумаб" data-letter="Э"><a href="ru/%D0%AD%D0%B2%D0%BE%D0%BB%D0%BE%D0%BA%D1%83%D0%BC%D0%B0%D0%B1.html">Эволокумаб</a></li>
+<li data-k="Эмпаглифлозин (Empagliflozinum) Эмпаглифлозин" data-letter="Э"><a href="ru/%D0%AD%D0%BC%D0%BF%D0%B0%D0%B3%D0%BB%D0%B8%D1%84%D0%BB%D0%BE%D0%B7%D0%B8%D0%BD%20%28Empagliflozinum%29.html">Эмпаглифлозин (Empagliflozinum)</a></li>
 </ul></div>
 </div>
 

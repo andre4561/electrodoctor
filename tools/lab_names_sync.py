@@ -8,7 +8,7 @@ from lab_names import NAMES
 import json
 _dm = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dedup_map.json")
 DEDUP = json.load(open(_dm, encoding="utf-8"))["map"] if os.path.exists(_dm) else {}
-ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "articles", "lab-tests")
+ART = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "articles", "lab-tests", "ru")
 bad = '<>:"/\\|?*'
 for f in sorted(os.listdir(ART)):
     if not f.endswith(".md"): continue

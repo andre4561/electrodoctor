@@ -28,10 +28,16 @@ export interface DxData { sections: DxSection[]; flags: DxFlag[]; items: Record<
 
 export const DX_URL = "../data/diagnoses.json";
 export const DX_ARCHIVE_URL = "../data/diagnoses-archive.json";
+export const DX_ARTICLES_EN_URL = "../data/dx-articles-en.json";
 export const signsArchiveUrl = (name: string) =>
   "../data/signs-archive/" + encodeURIComponent(name) + ".json";
-export const articleArchiveUrl = (name: string) =>
-  "../articles/diagnoses-archive/" + encodeURIComponent(name) + ".html";
+export const articleArchiveUrl = (name: string) => {
+  if (I18n.getLocale() === "en") {
+    // архивных en-статей пока нет — та же заглушка soon
+    return "../articles/diagnoses/en/soon.en.html#stem=" + encodeURIComponent(name);
+  }
+  return "../articles/diagnoses-archive/ru/" + encodeURIComponent(name) + ".html";
+};
 
 export interface ArchiveItem {
   title: string;
@@ -51,9 +57,13 @@ let data: DxData | null = null, loadError = "", loading: Promise<void> | null = 
 let archiveData: ArchiveData | null = null, archiveError = "", archiveLoading: Promise<void> | null = null;
 const archiveSignsCache: Record<string, Sg.Signs | null> = {};
 export function loadDiagnoses(): Promise<void> {
-  return loading || (loading = fetch(DX_URL, { cache: "no-cache" })
-    .then(r => { if (!r.ok) throw new Error("ответ " + r.status); return r.json(); })
-    .then(j => { if (j.format !== "electrodoctor-diagnoses") throw new Error("это не файл разделов диагнозов"); data = j; })
+  return loading || (loading = Promise.all([
+    fetch(DX_URL, { cache: "no-cache" })
+      .then(r => { if (!r.ok) throw new Error("ответ " + r.status); return r.json(); })
+      .then(j => { if (j.format !== "electrodoctor-diagnoses") throw new Error("это не файл разделов диагнозов"); data = j; }),
+    loadDxArticlesEn(),
+  ])
+    .then(() => { /* ok */ })
     .catch(e => { loadError = "Не загрузились разделы диагнозов (" + DX_URL + "): " + ((e && e.message) || e); loading = null; }));
 }
 export function loadArchive(): Promise<void> {
@@ -129,7 +139,57 @@ function secLabel(id: string, fallback: string): string {
 function secDesc(id: string, fallback: string): string {
   return I18n.t("set.dx.sec." + id + ".desc", fallback);
 }
-export const articleUrl = (name: string) => "../articles/diagnoses/" + encodeURIComponent(name) + ".html";
+/** Подпись группы причин (слайдер); id канонический, fallback — title из JSON. */
+function causeGroupLabel(id: string, fallback: string): string {
+  return I18n.t("set.causes.g." + id, fallback);
+}
+function causePartLabel(id: string, fallback: string): string {
+  return I18n.t("set.causes.part." + id, fallback);
+}
+/** Англ. статьи диагнозов: stem → { title }. Пусто → ссылки на soon.en.html. */
+let dxEnArticles: Record<string, { title: string }> = {};
+let dxEnLoading: Promise<void> | null = null;
+
+export function loadDxArticlesEn(): Promise<void> {
+  return dxEnLoading || (dxEnLoading = fetch(DX_ARTICLES_EN_URL, { cache: "no-cache" })
+    .then(r => (r.ok ? r.json() : null))
+    .then(j => {
+      dxEnArticles = (j && j.items && typeof j.items === "object") ? j.items : {};
+    })
+    .catch(() => { dxEnArticles = {}; })
+    .then(() => { /* keep resolved */ }));
+}
+
+/** Подпись диагноза в UI: при en — Title из <stem>.en.md, иначе русское из каталога. */
+export function dxDisplayTitle(name: string, fallback: string): string {
+  if (I18n.getLocale() === "en") {
+    const t = (dxEnArticles[name]?.title || "").trim();
+    if (t) return t;
+  }
+  return fallback || name;
+}
+
+/** Статья диагноза: …/diagnoses/ru|<en>/<stem>[.en].html (короткий путь). */
+export const articleUrl = (name: string) => {
+  if (I18n.getLocale() === "en") {
+    if (dxEnArticles[name]) {
+      return "../articles/diagnoses/en/" + encodeURIComponent(name) + ".en.html";
+    }
+    return "../articles/diagnoses/en/soon.en.html#stem=" + encodeURIComponent(name);
+  }
+  return "../articles/diagnoses/ru/" + encodeURIComponent(name) + ".html";
+};
+
+function dxArtTip(name: string): string {
+  if (I18n.getLocale() === "en" && !dxEnArticles[name]) {
+    return I18n.t("set.dx.art_soon_tip", "English article coming soon");
+  }
+  return I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке");
+}
+
+/** Протокол: docs/articles/protocols/ru/<title>.ru.md */
+export const protocolUrl = (title: string) =>
+  "../articles/protocols/ru/" + encodeURIComponent(title) + ".ru.html";
 
 /** Свои оверлеи без полной копии настроек (load() делает JSON deep-clone — дорого в циклах). */
 function dxSectionsOwn(): Record<string, string[]> {
@@ -1221,13 +1281,14 @@ function causePartBadgesHtml(name: string): string {
     else byPart.set(m.partId, [m]);
   }
   return [...byPart.values()].map(arr => {
-    const tip = arr.map(m => m.groupTitle).join(", ");
+    const tip = arr.map(m => causeGroupLabel(m.groupId, m.groupTitle)).join(", ");
     const cls = arr[0].partId === "agents" ? "dx-cause-part-agents"
       : arr[0].partId === "syndromes" ? "dx-cause-part-syndromes"
       : arr[0].partId === "deficit" ? "dx-cause-part-deficit"
       : arr[0].partId === "excess" ? "dx-cause-part-excess"
       : "dx-cause-part-other";
-    return `<span class="dx-role-badge dx-cause-part-badge ${cls}" title="${esc(tip)}">${esc(arr[0].partTitle)}</span>`;
+    const label = causePartLabel(arr[0].partId, arr[0].partTitle);
+    return `<span class="dx-role-badge dx-cause-part-badge ${cls}" title="${esc(tip)}">${esc(label)}</span>`;
   }).join("");
 }
 
@@ -1236,7 +1297,7 @@ function causePartMarksLineHtml(name: string): string {
   const marks = causePartMarksOf(name);
   if (!marks.length) return "";
   const bits = marks.map(m =>
-    `<a class="dx-cause-part-link" href="#/settings/causes/${encodeURIComponent(m.groupId)}" title="${esc(I18n.t("set.dx.cause_part_tip", "Открыть группу в Причинах"))}">${esc(m.partTitle)} — ${esc(m.groupTitle)}</a>`
+    `<a class="dx-cause-part-link" href="#/settings/causes/${encodeURIComponent(m.groupId)}" title="${esc(I18n.t("set.dx.cause_part_tip", "Открыть группу в Причинах"))}">${esc(causePartLabel(m.partId, m.partTitle))} — ${esc(causeGroupLabel(m.groupId, m.groupTitle))}</a>`
   );
   return `<p class="dx-cause-parts">${esc(I18n.t("set.dx.cause_parts", "В причинах"))}: ${bits.join(", ")}</p>`;
 }
@@ -1267,7 +1328,7 @@ function slCausesLineHtml(name: string, item: DxItem): string {
   };
   for (const g of causeGroups) {
     if ((g.items || []).includes(name)) {
-      addHtml("g:" + g.id, `<a href="#/settings/causes/${encodeURIComponent(g.id)}">${esc(g.title)}</a>`);
+      addHtml("g:" + g.id, `<a href="#/settings/causes/${encodeURIComponent(g.id)}">${esc(causeGroupLabel(g.id, g.title))}</a>`);
     }
   }
   const idx = dxTitleIndex();
@@ -1283,7 +1344,7 @@ function slCausesLineHtml(name: string, item: DxItem): string {
     // свободный текст про травму → группа «Травмы» (без дубля текстом)
     if (/травм|ушиб|удар|падени|ранен|перелом|растяж|вывих/i.test(c)) {
       const trauma = causeGroups.find(g => g.id === "trauma");
-      if (trauma) addHtml("g:trauma", `<a href="#/settings/causes/trauma">${esc(trauma.title)}</a>`);
+      if (trauma) addHtml("g:trauma", `<a href="#/settings/causes/trauma">${esc(causeGroupLabel(trauma.id, trauma.title))}</a>`);
       continue;
     }
     addHtml("t:" + normCauseKey(c), `<span class="dx-cause-text">${esc(c)}</span>`);
@@ -1304,7 +1365,7 @@ function dxCopyBrief(name: string, it: DxItem): string {
     `диагноз · ${name} — ${it.title}`,
     secs.length ? `разделы: ${secs.join(", ")}` : null,
     hash,
-    `статья: docs/articles/diagnoses/${name}.md`,
+    `статья: docs/articles/diagnoses/ru/${name}.md`,
   ].filter(Boolean).join("\n");
 }
 
@@ -1336,13 +1397,33 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
+/** Заголовки групп причин (слайдеры Настройки → Причина) — для буквы «П» у одноимённых диагнозов. */
+function causeProtocolTitles(): Set<string> {
+  const out = new Set<string>();
+  for (const g of causeGroups) {
+    if (g.title) out.add(g.title);
+    if (g.id === "other") out.add(I18n.t("set.causes.root", "Другие причины"));
+  }
+  return out;
+}
+
+function protocolLinkHtml(title: string): string {
+  const tip = I18n.t("set.dx.proto_tip", "протокол лечения — откроется в новой вкладке");
+  return `<a class="dx-proto-link" href="${esc(protocolUrl(title))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">П</a>`;
+}
+
 /** Одна строка списка диагноза: % · название · пр.N · роль · статус · копировать · краткие разделы · шеврон. */
 function dxItemRowHtml(name: string, it: DxItem): string {
+  const label = dxDisplayTitle(name, it.title || name);
   const title = data && data.items[name]
-    ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`
-    : `<span class="fold-title">${esc(it.title)}</span>`;
-  return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-prior="${priorOf(name)}" data-title="${esc(it.title)}">
-    <summary>${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}${roleBadgeHtml(it.role)}${causePartBadgesHtml(name)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}<span class="fold-chev" aria-hidden="true"></span></summary>
+    ? `<a class="fold-title dx-art" href="${articleUrl(name)}" target="_blank" rel="noopener" title="${esc(dxArtTip(name))}">${esc(label)}</a>`
+    : `<span class="fold-title">${esc(label)}</span>`;
+  const protoTitles = causeProtocolTitles();
+  const showProto = protoTitles.has(it.title) || protoTitles.has(name);
+  const proto = showProto ? protocolLinkHtml(it.title || name) : "";
+  const searchKey = (label + " " + (it.title || "") + " " + name).toLowerCase();
+  return `<details class="fold dx-item" data-dx="${esc(name)}" data-k="${esc(searchKey)}" data-prior="${priorOf(name)}" data-title="${esc(label)}">
+    <summary>${priorBadge(name)}<span class="dx-title">${title}${signCountHtml(name)}${roleBadgeHtml(it.role)}${causePartBadgesHtml(name)}</span><span class="fold-status" data-dxstatus>${dxStatus(name)}</span>${dxCopyBtnHtml(name)}${sectionsShortHtml(name, it)}${proto}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body" data-dxbody></div></details>`;
 }
 
@@ -1350,7 +1431,7 @@ function dxItemRowHtml(name: string, it: DxItem): string {
 function bindDxItemAcc(main: HTMLElement, acc: HTMLElement, opts?: {
   secId?: string;
 }): void {
-  acc.querySelectorAll<HTMLAnchorElement>("a.dx-art").forEach(a => {
+  acc.querySelectorAll<HTMLAnchorElement>("a.dx-art, a.dx-proto-link").forEach(a => {
     a.addEventListener("click", e => e.stopPropagation());
   });
   acc.querySelectorAll<HTMLButtonElement>("[data-dx-copy]").forEach(btn => {
@@ -1837,10 +1918,12 @@ function archiveBodyHtml(name: string, s: Sg.Signs | null, it: ArchiveItem): str
 }
 
 function archiveRowHtml(name: string, it: ArchiveItem): string {
-  const title = `<a class="fold-title dx-art" href="${articleArchiveUrl(name)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке"))}">${esc(it.title)}</a>`;
+  const label = dxDisplayTitle(name, it.title || name);
+  const title = `<a class="fold-title dx-art" href="${articleArchiveUrl(name)}" target="_blank" rel="noopener" title="${esc(dxArtTip(name))}">${esc(label)}</a>`;
   const tag = `<span class="dx-tag">${esc(I18n.t("set.dx.archive_tag", "архив"))}</span>`;
   const meta = archiveMetaLine(it);
-  return `<details class="fold dx-item dx-archive-item" data-dx-arch="${esc(name)}" data-k="${esc(it.title.toLowerCase())}" data-title="${esc(it.title)}">
+  const searchKey = (label + " " + (it.title || "") + " " + name).toLowerCase();
+  return `<details class="fold dx-item dx-archive-item" data-dx-arch="${esc(name)}" data-k="${esc(searchKey)}" data-title="${esc(label)}">
     <summary><span class="dx-title">${title}</span>${tag}${meta ? `<small class="muted dx-arch-meta">${esc(meta)}</small>` : ""}<span class="fold-chev" aria-hidden="true"></span></summary>
     <div class="fold-body" data-dxbody><p class="muted">${esc(I18n.t("set.dx.loading", "Загружаю разделы…"))}</p></div></details>`;
 }
@@ -2140,7 +2223,73 @@ export function effectsForCause(prName: string): CauseEffectRow[] {
   return [...byTitle.values()].sort((a, b) => a.title.localeCompare(b.title, "ru"));
 }
 
-/** Настройки → Причина: группы → плоский список ссылок на диагнозы. */
+/** Настройки → Протоколы: карточки-категории (= группы причин); «П» → статья протокола причины. */
+export function drawProtocols(main: HTMLElement): void {
+  if (causeExtra === null) {
+    main.innerHTML = `<p class="muted">${esc(I18n.t("set.protocols.loading", "Загружаю протоколы…"))}</p>`;
+    loadCauseExtra().then(() => drawProtocols(main));
+    return;
+  }
+  const parts = location.hash.replace(/^#\/?/, "").split("/");
+  const sub = decodeURIComponent(parts[2] || "");
+  const tip = I18n.t("set.dx.proto_tip", "протокол лечения — откроется в новой вкладке");
+  const protoIcoOf: Record<string, string> = {
+    viral: "infect", bacterial: "infect", fungal: "infect", parasite: "infect",
+    alcohol: "lifestyle", smoking: "lifestyle", trauma: "lifestyle",
+    nutrition: "lifestyle", metabolic: "lifestyle", occupational: "lifestyle",
+    environment: "lifestyle",
+  };
+
+  if (sub) {
+    const g = causeGroups.find(x => x.id === sub);
+    if (!g) {
+      main.innerHTML = `<div class="card"><p class="err">${esc(I18n.t("set.protocols.missing", "Нет такой категории"))}</p>
+        <p><a href="#/settings/protocols">${esc(I18n.t("set.protocols.back", "← к протоколам"))}</a></p></div>`;
+      return;
+    }
+    const canon = g.title || g.id;
+    const title = causeGroupLabel(g.id, canon);
+    // дочерние протоколы категории пока не заведены — только заготовка списка
+    main.innerHTML = `<div class="set-head">
+      <h2><a class="muted" href="#/settings/protocols">${esc(I18n.t("set.head.protocols", "Протоколы"))}</a> · ${esc(title)}</h2>
+      <span class="set-head-trail">${protocolLinkHtml(canon)}<span class="muted">0</span></span>
+    </div>
+    ${causeExtraErr ? `<p class="err">${esc(causeExtraErr)}</p>` : ""}
+    <p class="muted">${esc(I18n.t("set.protocols.cat_empty", "В этой категории пока нет протоколов."))}</p>`;
+    return;
+  }
+
+  const n = causeGroups.length;
+  const cards = causeGroups.map(g => {
+    const canon = g.title || g.id;
+    const title = causeGroupLabel(g.id, canon);
+    const ico = protoIcoOf[g.id];
+    const top = ico
+      ? `<span class="dx-card-top">${icon(ico)}<span class="dx-name">${esc(title)}</span></span>`
+      : `<span class="dx-name">${esc(title)}</span>`;
+    return `<div class="dx-card" data-proto-cat="${esc(g.id)}">
+      <a class="dx-card-link" href="#/settings/protocols/${esc(g.id)}">${top}</a>
+      <div class="dx-card-foot">
+        <a class="dx-proto-link" href="${esc(protocolUrl(canon))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">П</a>
+        <span class="dx-count">0</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.protocols", "Протоколы"))}</h2>
+    <span class="muted">${esc(I18n.t("set.protocols.cats_count", "{n} {word}", { n, word: protoCatWord(n) }))}</span></div>
+    ${causeExtraErr ? `<p class="err">${esc(causeExtraErr)}</p>` : ""}
+    <div class="dx-grid">${cards}</div>`;
+}
+
+function protoCatWord(n: number): string {
+  const a = Math.abs(n) % 100, d = a % 10;
+  if (a > 10 && a < 20) return I18n.t("set.protocols.cat_many", "категорий");
+  if (d === 1) return I18n.t("set.protocols.cat_one", "категория");
+  if (d >= 2 && d <= 4) return I18n.t("set.protocols.cat_few", "категории");
+  return I18n.t("set.protocols.cat_many", "категорий");
+}
+
 export function drawCauses(main: HTMLElement): void {
   if ((!data && !loadError) || causeExtra === null) {
     main.innerHTML = `<p class="muted">${esc(I18n.t("set.causes.loading", "Загружаю причины…"))}</p>`;
@@ -2174,7 +2323,7 @@ export function drawCauses(main: HTMLElement): void {
     if (!parts.length) return causeLinksUl(kidsOf(g.items || []));
     return parts.map((p, i) => {
       const kids = kidsOf(p.items || []);
-      const head = `<p class="dx-cause-label">${esc(p.title)}</p>`;
+      const head = `<p class="dx-cause-label">${esc(causePartLabel(p.id, p.title))}</p>`;
       const sep = i > 0 ? `<hr class="dx-cause-sep" />` : "";
       return `${sep}${head}${causeLinksUl(kids)}`;
     }).join("");
@@ -2210,19 +2359,20 @@ export function drawCauses(main: HTMLElement): void {
       ? I18n.t("set.causes.group_n", "{n} {word}", { n, word: causeWord(n) })
       : I18n.t("set.causes.trauma_n", "{n} {word}", { n, word: causeEffectsWord(n) });
     const forceOpen = focusGroup === g.id || kids.some(k => k.name === focus);
-    const title = g.id === "other"
-      ? I18n.t("set.causes.root", "Другие причины")
-      : g.title;
+    const title = causeGroupLabel(g.id, g.title || g.id);
     const mark = causeMarkOf[g.id];
     const endIco = mark
       ? `<span class="dx-cause-mark-ico dx-cause-${mark.cls}-ico" title="${esc(mark.tip)}" aria-hidden="true">${icon(mark.ico, 16)}</span>`
       : "";
     const markCls = mark ? ` dx-cause-marked dx-cause-${mark.cls}` : "";
+    // файл протокола — по каноническому title группы из JSON (не i18n-подписи)
+    const protoTitle = g.title || g.id;
+    const proto = protocolLinkHtml(protoTitle);
     return `<details class="fold dx-cause-group${markCls}" ${causeFoldAttrs(g.id, forceOpen)}>
       <summary>
         <span class="fold-title">${esc(title)}</span>
         <span class="fold-status">${esc(status)}</span>
-        ${endIco}<span class="fold-chev" aria-hidden="true"></span>
+        <span class="dx-cause-end">${proto}${endIco}</span><span class="fold-chev" aria-hidden="true"></span>
       </summary>
       <div class="fold-body">${causeGroupBody(g)}</div>
     </details>`;
@@ -2256,4 +2406,7 @@ export function drawCauses(main: HTMLElement): void {
       scrollFocusOnce("cause:" + focus, det);
     }
   }
+  main.querySelectorAll<HTMLAnchorElement>("a.dx-proto-link").forEach(a => {
+    a.addEventListener("click", e => e.stopPropagation());
+  });
 }

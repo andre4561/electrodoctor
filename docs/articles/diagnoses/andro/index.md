@@ -68,82 +68,82 @@ title: Андрология — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="M"><h3 id="l-M">M</h3>
 <ul>
-<li data-k="Mpox (оспа обезьян) Mpox Оспа обезьян Monkeypox" data-letter="M"><a href="../%D0%9E%D1%81%D0%BF%D0%B0%20%D0%BE%D0%B1%D0%B5%D0%B7%D1%8C%D1%8F%D0%BD.html">Mpox (оспа обезьян)</a></li>
+<li data-k="Mpox (оспа обезьян) Mpox Оспа обезьян Monkeypox" data-letter="M"><a href="../ru/%D0%9E%D1%81%D0%BF%D0%B0%20%D0%BE%D0%B1%D0%B5%D0%B7%D1%8C%D1%8F%D0%BD.html">Mpox (оспа обезьян)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Баланит и баланопостит Воспаление головки полового члена Баланит Баланопостит" data-letter="Б"><a href="../%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D0%B8%D1%82%20%D0%B8%20%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D0%BE%D0%BF%D0%BE%D1%81%D1%82%D0%B8%D1%82.html">Баланит и баланопостит</a></li>
-<li data-k="Болезнь Пейрони Фибропластическая индурация полового члена Peyronie disease" data-letter="Б"><a href="../%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%9F%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%B8.html">Болезнь Пейрони</a></li>
+<li data-k="Баланит и баланопостит Воспаление головки полового члена Баланит Баланопостит" data-letter="Б"><a href="../ru/%D0%91%D0%B0%D0%BB%D0%B0%D0%BD%D0%B8%D1%82%20%D0%B8%20%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D0%BE%D0%BF%D0%BE%D1%81%D1%82%D0%B8%D1%82.html">Баланит и баланопостит</a></li>
+<li data-k="Болезнь Пейрони Фибропластическая индурация полового члена Peyronie disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%9F%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%B8.html">Болезнь Пейрони</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Вагинит Кольпит Вульвовагинит Бактериальный вагиноз Молочница Трихомониаз Vaginitis" data-letter="В"><a href="../%D0%92%D0%B0%D0%B3%D0%B8%D0%BD%D0%B8%D1%82.html">Вагинит</a></li>
-<li data-k="Варикоцеле Варикозное расширение вен семенного канатика Варикозное расширение вен мошонки Varicocele" data-letter="В"><a href="../%D0%92%D0%B0%D1%80%D0%B8%D0%BA%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Варикоцеле</a></li>
-<li data-k="Вирус папилломы человека (ВПЧ) Папилломавирусная инфекция Остроконечные кондиломы Аногенитальные бородавки HPV" data-letter="В"><a href="../%D0%92%D0%9F%D0%A7.html">Вирус папилломы человека (ВПЧ)</a></li>
-<li data-k="ВИЧ-инфекция Вирус иммунодефицита человека СПИД HIV AIDS ВИЧ у женщин ВИЧ-инфекция у женщин ВИЧ и беременность Перинатальная передача ВИЧ HIV in women" data-letter="В"><a href="../%D0%92%D0%98%D0%A7.html">ВИЧ-инфекция</a></li>
-<li data-k="Воспалительные заболевания органов малого таза ВЗОМТ Сальпингоофорит Аднексит Эндометрит Тубоовариальный абсцесс Pelvic inflammatory disease PID" data-letter="В"><a href="../%D0%92%D0%BE%D1%81%D0%BF%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BC%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B0%D0%B7%D0%B0.html">Воспалительные заболевания органов малого таза</a></li>
+<li data-k="Вагинит Кольпит Вульвовагинит Бактериальный вагиноз Молочница Трихомониаз Vaginitis" data-letter="В"><a href="../ru/%D0%92%D0%B0%D0%B3%D0%B8%D0%BD%D0%B8%D1%82.html">Вагинит</a></li>
+<li data-k="Варикоцеле Варикозное расширение вен семенного канатика Варикозное расширение вен мошонки Varicocele" data-letter="В"><a href="../ru/%D0%92%D0%B0%D1%80%D0%B8%D0%BA%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Варикоцеле</a></li>
+<li data-k="Вирус папилломы человека (ВПЧ) Папилломавирусная инфекция Остроконечные кондиломы Аногенитальные бородавки HPV" data-letter="В"><a href="../ru/%D0%92%D0%9F%D0%A7.html">Вирус папилломы человека (ВПЧ)</a></li>
+<li data-k="ВИЧ-инфекция Вирус иммунодефицита человека СПИД HIV AIDS ВИЧ у женщин ВИЧ-инфекция у женщин ВИЧ и беременность Перинатальная передача ВИЧ HIV in women" data-letter="В"><a href="../ru/%D0%92%D0%98%D0%A7.html">ВИЧ-инфекция</a></li>
+<li data-k="Воспалительные заболевания органов малого таза ВЗОМТ Сальпингоофорит Аднексит Эндометрит Тубоовариальный абсцесс Pelvic inflammatory disease PID" data-letter="В"><a href="../ru/%D0%92%D0%BE%D1%81%D0%BF%D0%B0%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2%20%D0%BC%D0%B0%D0%BB%D0%BE%D0%B3%D0%BE%20%D1%82%D0%B0%D0%B7%D0%B0.html">Воспалительные заболевания органов малого таза</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Генитальный герпес Герпес половых органов Аногенитальная герпетическая инфекция ВПГ-2 Genital herpes" data-letter="Г"><a href="../%D0%93%D0%B5%D0%BD%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Генитальный герпес</a></li>
-<li data-k="Гепатит B Сывороточный гепатит HBV Хронический гепатит B HBsAg-носительство Hepatitis B" data-letter="Г"><a href="../%D0%93%D0%B5%D0%BF%D0%B0%D1%82%D0%B8%D1%82%20%D0%92.html">Гепатит B</a></li>
-<li data-k="Гидроцеле Водянка оболочек яичка Водянка яичка Hydrocele" data-letter="Г"><a href="../%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Гидроцеле</a></li>
-<li data-k="Гонорея Гонококковая инфекция Триппер Gonorrhea Neisseria gonorrhoeae" data-letter="Г"><a href="../%D0%93%D0%BE%D0%BD%D0%BE%D1%80%D0%B5%D1%8F.html">Гонорея</a></li>
+<li data-k="Генитальный герпес Герпес половых органов Аногенитальная герпетическая инфекция ВПГ-2 Genital herpes" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BD%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%B5%D1%80%D0%BF%D0%B5%D1%81.html">Генитальный герпес</a></li>
+<li data-k="Гепатит B Сывороточный гепатит HBV Хронический гепатит B HBsAg-носительство Hepatitis B" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BF%D0%B0%D1%82%D0%B8%D1%82%20%D0%92.html">Гепатит B</a></li>
+<li data-k="Гидроцеле Водянка оболочек яичка Водянка яичка Hydrocele" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Гидроцеле</a></li>
+<li data-k="Гонорея Гонококковая инфекция Триппер Gonorrhea Neisseria gonorrhoeae" data-letter="Г"><a href="../ru/%D0%93%D0%BE%D0%BD%D0%BE%D1%80%D0%B5%D1%8F.html">Гонорея</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Доброкачественная гиперплазия предстательной железы (ДГПЖ) ДГПЖ Аденома предстательной железы Гиперплазия простаты Увеличение простаты Симптомы нижних мочевых путей" data-letter="Д"><a href="../%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B%20%28%D0%94%D0%93%D0%9F%D0%96%29.html">Доброкачественная гиперплазия предстательной железы (ДГПЖ)</a></li>
+<li data-k="Доброкачественная гиперплазия предстательной железы (ДГПЖ) ДГПЖ Аденома предстательной железы Гиперплазия простаты Увеличение простаты Симптомы нижних мочевых путей" data-letter="Д"><a href="../ru/%D0%A3%D0%B2%D0%B5%D0%BB%D0%B8%D1%87%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B%20%28%D0%94%D0%93%D0%9F%D0%96%29.html">Доброкачественная гиперплазия предстательной железы (ДГПЖ)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Инфекция Mycoplasma genitalium Урогенитальная инфекция, вызванная Mycoplasma genitalium Микоплазменная инфекция половых путей Микоплазмоз M. genitalium Mycoplasma genitalium infection MG" data-letter="И"><a href="../%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20Mycoplasma%20genitalium.html">Инфекция Mycoplasma genitalium</a></li>
+<li data-k="Инфекция Mycoplasma genitalium Урогенитальная инфекция, вызванная Mycoplasma genitalium Микоплазменная инфекция половых путей Микоплазмоз M. genitalium Mycoplasma genitalium infection MG" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D1%8F%20Mycoplasma%20genitalium.html">Инфекция Mycoplasma genitalium</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Киста бартолиновой железы Киста протока бартолиновой железы Бартолинит Абсцесс бартолиновой железы Киста большой вестибулярной железы Bartholin cyst Bartholin gland cyst" data-letter="К"><a href="../%D0%9A%D0%B8%D1%81%D1%82%D0%B0%20%D0%B1%D0%B0%D1%80%D1%82%D0%BE%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Киста бартолиновой железы</a></li>
-<li data-k="Контактный дерматит вульвы Раздражительный контактный дерматит вульвы Аллергический контактный дерматит вульвы Контактный вульвит Vulvar contact dermatitis" data-letter="К"><a href="../%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D1%82%20%D0%B2%D1%83%D0%BB%D1%8C%D0%B2%D1%8B.html">Контактный дерматит вульвы</a></li>
+<li data-k="Киста бартолиновой железы Киста протока бартолиновой железы Бартолинит Абсцесс бартолиновой железы Киста большой вестибулярной железы Bartholin cyst Bartholin gland cyst" data-letter="К"><a href="../ru/%D0%9A%D0%B8%D1%81%D1%82%D0%B0%20%D0%B1%D0%B0%D1%80%D1%82%D0%BE%D0%BB%D0%B8%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Киста бартолиновой железы</a></li>
+<li data-k="Контактный дерматит вульвы Раздражительный контактный дерматит вульвы Аллергический контактный дерматит вульвы Контактный вульвит Vulvar contact dermatitis" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B5%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D1%82%20%D0%B2%D1%83%D0%BB%D1%8C%D0%B2%D1%8B.html">Контактный дерматит вульвы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мужское бесплодие Азооспермия Олигозооспермия Мужской фактор бесплодия Male infertility" data-letter="М"><a href="../%D0%9C%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%BE%D0%B4%D0%B8%D0%B5.html">Мужское бесплодие</a></li>
+<li data-k="Мужское бесплодие Азооспермия Олигозооспермия Мужской фактор бесплодия Male infertility" data-letter="М"><a href="../ru/%D0%9C%D1%83%D0%B6%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%BE%D0%B4%D0%B8%D0%B5.html">Мужское бесплодие</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Остроконечные кондиломы Аногенитальные бородавки Венерические бородавки ВПЧ-инфекция Genital warts" data-letter="О"><a href="../%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D0%B4%D0%B8%D0%BB%D0%BE%D0%BC%D1%8B.html">Остроконечные кондиломы</a></li>
-<li data-k="Острый бактериальный простатит Острый простатит Простатит категории I ОБП Acute bacterial prostatitis ABP" data-letter="О"><a href="../%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Острый бактериальный простатит</a></li>
+<li data-k="Остроконечные кондиломы Аногенитальные бородавки Венерические бородавки ВПЧ-инфекция Genital warts" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%BE%D0%BD%D0%B4%D0%B8%D0%BB%D0%BE%D0%BC%D1%8B.html">Остроконечные кондиломы</a></li>
+<li data-k="Острый бактериальный простатит Острый простатит Простатит категории I ОБП Acute bacterial prostatitis ABP" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Острый бактериальный простатит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Патологический фимоз Рубцовый фимоз Приобретённый фимоз Вторичный фимоз Pathological phimosis Secondary phimosis" data-letter="П"><a href="../%D0%9F%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%84%D0%B8%D0%BC%D0%BE%D0%B7.html">Патологический фимоз</a></li>
-<li data-k="Перекрут яичка Перекрут семенного канатика Тестикулярная торсия Заворот яичка Testicular torsion Spermatic cord torsion" data-letter="П"><a href="../%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D1%80%D1%83%D1%82%20%D1%8F%D0%B8%D1%87%D0%BA%D0%B0.html">Перекрут яичка</a></li>
+<li data-k="Патологический фимоз Рубцовый фимоз Приобретённый фимоз Вторичный фимоз Pathological phimosis Secondary phimosis" data-letter="П"><a href="../ru/%D0%9F%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%84%D0%B8%D0%BC%D0%BE%D0%B7.html">Патологический фимоз</a></li>
+<li data-k="Перекрут яичка Перекрут семенного канатика Тестикулярная торсия Заворот яичка Testicular torsion Spermatic cord torsion" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D1%80%D1%83%D1%82%20%D1%8F%D0%B8%D1%87%D0%BA%D0%B0.html">Перекрут яичка</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак предстательной железы Рак предстательной железы Рак простаты Аденокарцинома предстательной железы Prostate cancer Prostate adenocarcinoma" data-letter="Р"><a href="../%D0%A0%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак предстательной железы</a></li>
+<li data-k="Рак предстательной железы Рак предстательной железы Рак простаты Аденокарцинома предстательной железы Prostate cancer Prostate adenocarcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак предстательной железы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Сексуальные проблемы у женщин Женская сексуальная дисфункция Снижение либидо Аноргазмия Диспареуния Вагинизм Female sexual dysfunction" data-letter="С"><a href="../%D0%A1%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%83%20%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD.html">Сексуальные проблемы у женщин</a></li>
-<li data-k="Сексуальные проблемы у мужчин Эректильная дисфункция Импотенция Преждевременная эякуляция Снижение либидо Болезнь Пейрони Male sexual dysfunction" data-letter="С"><a href="../%D0%A1%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Сексуальные проблемы у мужчин</a></li>
-<li data-k="Синдром хронической тазовой боли у мужчин Хронический небактериальный простатит Хронический простатит / синдром хронической тазовой боли Простатодиния СХТБ ХП/СХТБ CP/CPPS Chronic prostatitis/chronic pelvic pain syndrome" data-letter="С"><a href="../%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BE%D0%BB%D0%B8%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Синдром хронической тазовой боли у мужчин</a></li>
-<li data-k="Сперматоцеле Семенная киста придатка яичка Киста придатка яичка Семенная киста Spermatocele Epididymal cyst" data-letter="С"><a href="../%D0%A1%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Сперматоцеле</a></li>
+<li data-k="Сексуальные проблемы у женщин Женская сексуальная дисфункция Снижение либидо Аноргазмия Диспареуния Вагинизм Female sexual dysfunction" data-letter="С"><a href="../ru/%D0%A1%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%83%20%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD.html">Сексуальные проблемы у женщин</a></li>
+<li data-k="Сексуальные проблемы у мужчин Эректильная дисфункция Импотенция Преждевременная эякуляция Снижение либидо Болезнь Пейрони Male sexual dysfunction" data-letter="С"><a href="../ru/%D0%A1%D0%B5%D0%BA%D1%81%D1%83%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Сексуальные проблемы у мужчин</a></li>
+<li data-k="Синдром хронической тазовой боли у мужчин Хронический небактериальный простатит Хронический простатит / синдром хронической тазовой боли Простатодиния СХТБ ХП/СХТБ CP/CPPS Chronic prostatitis/chronic pelvic pain syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BE%D0%BB%D0%B8%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Синдром хронической тазовой боли у мужчин</a></li>
+<li data-k="Сперматоцеле Семенная киста придатка яичка Киста придатка яичка Семенная киста Spermatocele Epididymal cyst" data-letter="С"><a href="../ru/%D0%A1%D0%BF%D0%B5%D1%80%D0%BC%D0%B0%D1%82%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Сперматоцеле</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Уретрит Воспаление мочеиспускательного канала Гонококковый уретрит Негонококковый уретрит НГУ Urethritis" data-letter="У"><a href="../%D0%A3%D1%80%D0%B5%D1%82%D1%80%D0%B8%D1%82.html">Уретрит</a></li>
+<li data-k="Уретрит Воспаление мочеиспускательного канала Гонококковый уретрит Негонококковый уретрит НГУ Urethritis" data-letter="У"><a href="../ru/%D0%A3%D1%80%D0%B5%D1%82%D1%80%D0%B8%D1%82.html">Уретрит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Хронический бактериальный простатит Хронический инфекционный простатит Простатит категории II ХБП Chronic bacterial prostatitis CBP" data-letter="Х"><a href="../%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Хронический бактериальный простатит</a></li>
+<li data-k="Хронический бактериальный простатит Хронический инфекционный простатит Простатит категории II ХБП Chronic bacterial prostatitis CBP" data-letter="Х"><a href="../ru/%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Хронический бактериальный простатит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
 <ul>
-<li data-k="Цервицит Воспаление шейки матки Эндоцервицит Экзоцервицит Слизисто-гнойный цервицит Cervicitis" data-letter="Ц"><a href="../%D0%A6%D0%B5%D1%80%D0%B2%D0%B8%D1%86%D0%B8%D1%82.html">Цервицит</a></li>
+<li data-k="Цервицит Воспаление шейки матки Эндоцервицит Экзоцервицит Слизисто-гнойный цервицит Cervicitis" data-letter="Ц"><a href="../ru/%D0%A6%D0%B5%D1%80%D0%B2%D0%B8%D1%86%D0%B8%D1%82.html">Цервицит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эпидидимит Воспаление придатка яичка Эпидидимоорхит Epididymitis Epididymo-orchitis" data-letter="Э"><a href="../%D0%AD%D0%BF%D0%B8%D0%B4%D0%B8%D0%B4%D0%B8%D0%BC%D0%B8%D1%82.html">Эпидидимит</a></li>
-<li data-k="Эректильная дисфункция Импотенция Нарушение эрекции Расстройство эрекции" data-letter="Э"><a href="../%D0%AD%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B8%D1%81%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F.html">Эректильная дисфункция</a></li>
+<li data-k="Эпидидимит Воспаление придатка яичка Эпидидимоорхит Epididymitis Epididymo-orchitis" data-letter="Э"><a href="../ru/%D0%AD%D0%BF%D0%B8%D0%B4%D0%B8%D0%B4%D0%B8%D0%BC%D0%B8%D1%82.html">Эпидидимит</a></li>
+<li data-k="Эректильная дисфункция Импотенция Нарушение эрекции Расстройство эрекции" data-letter="Э"><a href="../ru/%D0%AD%D1%80%D0%B5%D0%BA%D1%82%D0%B8%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B8%D1%81%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F.html">Эректильная дисфункция</a></li>
 </ul></div>
 </div>
 

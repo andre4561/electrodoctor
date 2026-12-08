@@ -15,7 +15,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(ROOT, "docs", "articles", "exams")
+ART = os.path.join(ROOT, "docs", "articles", "exams", "ru")
 OUT = os.path.join(ROOT, "docs", "data", "exam-descs.json")
 
 FM = re.compile(r"^---\r?\n(.*?)\r?\n---\r?\n?(.*)\Z", re.S)

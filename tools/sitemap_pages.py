@@ -35,6 +35,7 @@ SECTIONS = [
     "therapy",
     "practices",
     "education",
+    "protocols",
 ]
 
 
@@ -56,8 +57,12 @@ def abs_url(*parts: str) -> str:
 
 def collect_stems(folder_path: str) -> list[str]:
     stems = []
+    if not os.path.isdir(folder_path):
+        return stems
     for f in sorted(os.listdir(folder_path)):
         if not f.endswith(".md") or f == "index.md":
+            continue
+        if f.lower() == "soon.en.md":
             continue
         path = os.path.join(folder_path, f)
         if not os.path.isfile(path):
@@ -66,6 +71,21 @@ def collect_stems(folder_path: str) -> list[str]:
             continue
         stems.append(f[:-3])
     return stems
+
+
+def collect_lang_urls(folder: str, folder_path: str) -> list[str]:
+    """Короткие URL: /articles/<folder>/ru|en/<stem>.html"""
+    urls: list[str] = []
+    for lang in ("ru", "en"):
+        d = os.path.join(folder_path, lang)
+        if not os.path.isdir(d):
+            continue
+        for stem in collect_stems(d):
+            urls.append(abs_url("articles", folder, lang, stem + ".html"))
+    if urls:
+        return urls
+    # плоский каталог (на всякий случай)
+    return [abs_url("articles", folder, stem + ".html") for stem in collect_stems(folder_path)]
 
 
 def esc(s: str) -> str:
@@ -141,8 +161,7 @@ def main() -> None:
         path = os.path.join(ARTICLES, folder)
         if not os.path.isdir(path):
             continue
-        stems = collect_stems(path)
-        urls = [abs_url("articles", folder, stem + ".html") for stem in stems]
+        urls = collect_lang_urls(folder, path)
         out = os.path.join(OUT_DIR, f"{folder}.xml")
         write_urlset(out, urls)
         index_locs.append(abs_url("sitemap", f"{folder}.xml"))

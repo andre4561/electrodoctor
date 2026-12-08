@@ -41,6 +41,7 @@ NAMES = {
     "therapy": "Терапия",
     "practices": "Философия",
     "education": "Образование",
+    "protocols": "Протоколы",
 }
 LAT = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
 CYR = list("АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЭЮЯ")
@@ -179,20 +180,34 @@ def list_groups_html(groups, order, url_prefix=""):
     return parts
 
 
-def collect_articles(folder_path):
-    """[(title, aliases, url_filename.html, stem), ...] sorted."""
+def content_dir(folder_path, lang="ru"):
+    """Статьи лежат в <раздел>/ru|en/; если папки нет — плоский каталог (старый вид)."""
+    d = os.path.join(folder_path, lang)
+    return d if os.path.isdir(d) else folder_path
+
+
+def collect_articles(folder_path, skip_lang_suffix=False, lang="ru"):
+    """[(title, aliases, url_filename.html, stem), ...] sorted.
+    skip_lang_suffix: не брать *.en.md / *.ru.md (каталог диагнозов — только русские стволы).
+    url — короткий путь с языком: ru/<stem>.html"""
+    src = content_dir(folder_path, lang)
+    prefix = (lang + "/") if os.path.isdir(os.path.join(folder_path, lang)) else ""
     items = []
-    for f in os.listdir(folder_path):
+    if not os.path.isdir(src):
+        return items
+    for f in os.listdir(src):
         if not f.endswith(".md") or f == "index.md":
             continue
-        path = os.path.join(folder_path, f)
+        if skip_lang_suffix and re.search(r"\.(en|ru)\.md$", f, re.I):
+            continue
+        path = os.path.join(src, f)
         if not os.path.isfile(path):
             continue
         if re.search(r"^redirect_to:", open(path, encoding="utf-8").read(600), re.M):
             continue
         title, aliases = meta(path)
         stem = f[:-3]
-        items.append((title, aliases, quote(stem + ".html", safe="/"), stem))
+        items.append((title, aliases, quote(prefix + stem + ".html", safe="/"), stem))
     items.sort(key=lambda x: key(x[0]))
     return items
 
@@ -485,9 +500,9 @@ def _dedupe_sec_lists(sec_articles):
 
 
 def write_categorized(folder_path, folder_key, root_name, sections, stem_to_secs,
-                      secs_heading=None, subpages_letter=False):
+                      secs_heading=None, subpages_letter=False, skip_lang_suffix=False):
     """Корень с карточками + буква; подпапки — список (с буквой, если subpages_letter)."""
-    articles = collect_articles(folder_path)
+    articles = collect_articles(folder_path, skip_lang_suffix=skip_lang_suffix)
     by_stem = {stem: (title, aliases, url, stem) for title, aliases, url, stem in articles}
     sec_articles = {s["id"]: [] for s in sections}
     unknown = 0
@@ -626,6 +641,7 @@ def write_diagnoses(folder_path):
         folder_path, "diagnoses", "Диагнозы",
         sections, stem_to_secs,
         secs_heading="По специальностям",
+        skip_lang_suffix=True,
     )
 
 

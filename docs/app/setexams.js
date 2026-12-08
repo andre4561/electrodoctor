@@ -75,7 +75,7 @@ function examCopyBrief(kind, id) {
     return [
         `осмотр · слайдер ${it.id} — ${it.name}`,
         `группа ${it.group} · #/settings/exam/${it.group}`,
-        art ? `статья: docs/articles/exams/${art}.md` : null,
+        art ? `статья: docs/articles/exams/ru/${art}.md` : null,
     ].filter(Boolean).join("\n");
 }
 function examCopyBtnHtml(kind, id) {

@@ -5,7 +5,7 @@
 # Запуск:  python tools/review_orig.py tools/out/orig_batch1.json
 import json, os, re, sys
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
-ART = os.path.join(ROOT, "docs", "articles", "lab-tests")
+ART = os.path.join(ROOT, "docs", "articles", "lab-tests", "ru")
 STATUS = "status: исходная статья проекта, вычитано Claude, специалистом не проверено"
 BANNER = "> **Исходная статья проекта** — вычитана Claude, но специалистом не проверена."
 def tidy(t):

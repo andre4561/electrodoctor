@@ -10,7 +10,7 @@
 import argparse, json, os, re, subprocess, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ART = os.path.join(ROOT, "docs", "articles", "lab-tests")
+ART = os.path.join(ROOT, "docs", "articles", "lab-tests", "ru")
 MAP = os.path.join(ROOT, "tools", "dedup_map.json")
 BUILD = os.path.join(ROOT, "tools", "labs_catalog_build.py")
 
