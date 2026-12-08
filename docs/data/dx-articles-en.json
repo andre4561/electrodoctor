@@ -2,5 +2,387 @@
  "format": "electrodoctor-dx-articles-en",
  "version": 1,
  "about": "Английские статьи диагнозов: stem → title. Файлы в docs/articles/diagnoses/en/<stem>.en.md (кроме soon.en.md). Сборка: tools/dx_articles_en_build.py. Нет файла — кабинет ведёт на diagnoses/en/soon.en.html#stem=…",
- "items": {}
+ "items": {
+  "COVID-19 (Коронавирусная инфекция 2019 года)": {
+   "title": "COVID-19 (Coronavirus disease of 2019)"
+  },
+  "Абсцесс бартолиновой железы": {
+   "title": "Bartholin gland abscess"
+  },
+  "Абсцесс молочной железы": {
+   "title": "Breast abscess"
+  },
+  "Абсцесс": {
+   "title": "Abscess"
+  },
+  "Адгезивный капсулит плечевого сустава": {
+   "title": "Adhesive capsulitis of the shoulder joint"
+  },
+  "Аденоиды": {
+   "title": "Adenoid hypertrophy"
+  },
+  "Аденома надпочечника": {
+   "title": "Adrenal adenoma"
+  },
+  "Аденомиоз": {
+   "title": "Adenomyosis"
+  },
+  "Акне": {
+   "title": "Acne"
+  },
+  "Актинический кератоз": {
+   "title": "Actinic keratosis"
+  },
+  "Алкогольная полинейропатия": {
+   "title": "Alcoholic polyneuropathy"
+  },
+  "Алкогольный гепатит": {
+   "title": "Alcoholic hepatitis"
+  },
+  "Анальная интраэпителиальная неоплазия": {
+   "title": "Anal intraepithelial neoplasia"
+  },
+  "Ангулярный хейлит": {
+   "title": "Angular cheilitis"
+  },
+  "Бактериальный вагиноз": {
+   "title": "Bacterial vaginosis"
+  },
+  "Бактериальный фолликулит": {
+   "title": "Bacterial folliculitis"
+  },
+  "Баланит и баланопостит": {
+   "title": "Balanitis and balanoposthitis"
+  },
+  "Бессонница": {
+   "title": "Insomnia"
+  },
+  "Блефарит": {
+   "title": "Blepharitis"
+  },
+  "Болезнь Пейрони": {
+   "title": "Peyronie disease"
+  },
+  "Болезнь Севера": {
+   "title": "Sever's disease"
+  },
+  "Болезнь Тея-Сакса": {
+   "title": "Tay–Sachs Disease"
+  },
+  "Болезнь кошачьих царапин": {
+   "title": "Cat scratch disease"
+  },
+  "Болезнь легионеров": {
+   "title": "Legionnaires' disease"
+  },
+  "Бородавки": {
+   "title": "Warts"
+  },
+  "Бронхоконстрикция, вызванная физической нагрузкой": {
+   "title": "Exercise-induced bronchoconstriction"
+  },
+  "Бурсит": {
+   "title": "Bursitis"
+  },
+  "Вальгусная деформация большого пальца стопы": {
+   "title": "Hallux valgus"
+  },
+  "Варикоцеле": {
+   "title": "Varicocele"
+  },
+  "Вестибулярная мигрень": {
+   "title": "Vestibular migraine"
+  },
+  "Вирус Западного Нила": {
+   "title": "West Nile fever"
+  },
+  "Вирус Зика": {
+   "title": "Zika fever"
+  },
+  "Внутрипечёночный холестаз беременных": {
+   "title": "Intrahepatic cholestasis of pregnancy"
+  },
+  "Внутрипротоковая папиллома молочной железы": {
+   "title": "Intraductal papilloma of the breast"
+  },
+  "Вросший ноготь": {
+   "title": "Ingrown toenail"
+  },
+  "Вульводиния": {
+   "title": "Vulvodynia"
+  },
+  "Вши на теле": {
+   "title": "Body lice (pediculosis corporis)"
+  },
+  "Вывих надколенника": {
+   "title": "Patellar dislocation"
+  },
+  "Вывих нижней челюсти": {
+   "title": "Mandibular dislocation"
+  },
+  "Вывих плеча": {
+   "title": "Shoulder dislocation"
+  },
+  "Выпадение прямой кишки": {
+   "title": "Rectal prolapse"
+  },
+  "Ганглионная киста": {
+   "title": "Ganglion cyst"
+  },
+  "Гемангиома печени": {
+   "title": "Hepatic hemangioma"
+  },
+  "Геморрой": {
+   "title": "Hemorrhoids"
+  },
+  "Гемофильные инфекции": {
+   "title": "Haemophilus influenzae infection"
+  },
+  "Генитальный герпес": {
+   "title": "Genital herpes"
+  },
+  "Генитоуринарный менопаузальный синдром": {
+   "title": "Genitourinary syndrome of menopause"
+  },
+  "Географический язык": {
+   "title": "Geographic tongue"
+  },
+  "Гепатит А": {
+   "title": "Hepatitis A"
+  },
+  "Гидроцеле": {
+   "title": "Hydrocele"
+  },
+  "Гиперплазия эндометрия": {
+   "title": "Endometrial Hyperplasia"
+  },
+  "Диабетическая ретинопатия": {
+   "title": "Diabetic retinopathy"
+  },
+  "Заболевания сонных артерий": {
+   "title": "Carotid artery disease"
+  },
+  "Заикание": {
+   "title": "Stuttering"
+  },
+  "Импетиго": {
+   "title": "Impetigo"
+  },
+  "Инфекции, вызванные лямблиями": {
+   "title": "Giardiasis"
+  },
+  "Инфекционный артрит": {
+   "title": "Infectious (septic) arthritis"
+  },
+  "Инфекционный мононуклеоз": {
+   "title": "Infectious mononucleosis"
+  },
+  "Ишиас": {
+   "title": "Sciatica"
+  },
+  "Киста бартолиновой железы": {
+   "title": "Bartholin gland cyst"
+  },
+  "Менструальная боль": {
+   "title": "Dysmenorrhea (menstrual pain)"
+  },
+  "Микоз стоп": {
+   "title": "Tinea pedis (athlete's foot)"
+  },
+  "Морская болезнь": {
+   "title": "Motion sickness"
+  },
+  "Мукоцеле полости рта": {
+   "title": "Oral mucocele"
+  },
+  "Наботова киста шейки матки": {
+   "title": "Nabothian cyst of the cervix"
+  },
+  "Натоптыши и мозоли": {
+   "title": "Corns and calluses"
+  },
+  "Натуральная оспа": {
+   "title": "Smallpox"
+  },
+  "Неврома слухового нерва": {
+   "title": "Vestibular Schwannoma (Acoustic Neuroma)"
+  },
+  "Непереносимость лактозы": {
+   "title": "Lactose Intolerance"
+  },
+  "Несовершенный остеогенез": {
+   "title": "Osteogenesis imperfecta"
+  },
+  "Норовирусные инфекции": {
+   "title": "Norovirus infection"
+  },
+  "Обезвоживание": {
+   "title": "Dehydration"
+  },
+  "Обсессивно-компульсивное расстройство": {
+   "title": "Obsessive-compulsive disorder"
+  },
+  "Обычная простуда": {
+   "title": "Common cold"
+  },
+  "Оспа обезьян": {
+   "title": "Mpox (monkeypox)"
+  },
+  "Остеонекроз": {
+   "title": "Osteonecrosis"
+  },
+  "Острицы": {
+   "title": "Enterobiasis (pinworms)"
+  },
+  "Остроконечные кондиломы": {
+   "title": "Anogenital warts"
+  },
+  "Острый бронхит": {
+   "title": "Acute bronchitis"
+  },
+  "Острый вялый миелит": {
+   "title": "Acute flaccid myelitis"
+  },
+  "Отравление угарным газом": {
+   "title": "Carbon monoxide poisoning"
+  },
+  "Отслойка сетчатки": {
+   "title": "Retinal detachment"
+  },
+  "Паническое расстройство": {
+   "title": "Panic disorder"
+  },
+  "Паралич Белла": {
+   "title": "Bell's palsy"
+  },
+  "Пептическая язва": {
+   "title": "Peptic ulcer"
+  },
+  "Первичная недостаточность яичников": {
+   "title": "Primary ovarian insufficiency"
+  },
+  "Передозировка опиоидами": {
+   "title": "Opioid overdose"
+  },
+  "Перхоть, шелушение и другие заболевания кожи головы": {
+   "title": "Dandruff and seborrheic dermatitis"
+  },
+  "Пневмоцистные инфекции": {
+   "title": "Pneumocystis pneumonia"
+  },
+  "Повреждения вращательной манжеты плеча": {
+   "title": "Rotator cuff injuries"
+  },
+  "Повреждения плечевого сплетения": {
+   "title": "Brachial plexus injuries"
+  },
+  "Подвывих головки лучевой кости у детей": {
+   "title": "Radial head subluxation in children"
+  },
+  "Подростковая депрессия": {
+   "title": "Adolescent depression"
+  },
+  "Полиомиелит и постполиомиелитный синдром": {
+   "title": "Poliomyelitis and post-polio syndrome"
+  },
+  "Полипы толстой кишки": {
+   "title": "Colonic polyps"
+  },
+  "Порок Киари": {
+   "title": "Chiari Malformation"
+  },
+  "Преддиабет": {
+   "title": "Prediabetes"
+  },
+  "Предменструальный синдром": {
+   "title": "Premenstrual Syndrome"
+  },
+  "Проблемы с почками при диабете": {
+   "title": "Diabetic kidney disease (nephropathy)"
+  },
+  "Прогрессирующий супрануклеарный паралич": {
+   "title": "Progressive Supranuclear Palsy"
+  },
+  "Пролапс митрального клапана": {
+   "title": "Mitral valve prolapse"
+  },
+  "Псориатический артрит": {
+   "title": "Psoriatic arthritis"
+  },
+  "Птичий грипп": {
+   "title": "Avian influenza"
+  },
+  "Пузырчатка": {
+   "title": "Pemphigus"
+  },
+  "Пятая болезнь": {
+   "title": "Fifth disease (erythema infectiosum)"
+  },
+  "Расстройства височно-нижнечелюстной системы": {
+   "title": "Temporomandibular disorders (TMJ dysfunction)"
+  },
+  "Расстройства личности": {
+   "title": "Personality disorders"
+  },
+  "Расстройство желудка": {
+   "title": "Indigestion (Dyspepsia)"
+  },
+  "Растяжения связок": {
+   "title": "Ligament sprains"
+  },
+  "Ревматическая полимиалгия": {
+   "title": "Polymyalgia rheumatica"
+  },
+  "Резус-несовместимость": {
+   "title": "Rh incompatibility"
+  },
+  "Респираторно-синцитиальные вирусные инфекции": {
+   "title": "Respiratory syncytial virus infections"
+  },
+  "Рефлюкс у детей": {
+   "title": "Reflux in children (GERD)"
+  },
+  "Рефлюкс у младенцев": {
+   "title": "Infant reflux"
+  },
+  "Родинки": {
+   "title": "Moles"
+  },
+  "Розацеа": {
+   "title": "Rosacea"
+  },
+  "Ротавирусные инфекции": {
+   "title": "Rotavirus infections"
+  },
+  "Саркома Капоши": {
+   "title": "Kaposi sarcoma"
+  },
+  "Саркома мягких тканей": {
+   "title": "Soft tissue sarcoma"
+  },
+  "Свищи": {
+   "title": "Fistulas"
+  },
+  "Себорейный кератоз": {
+   "title": "Seborrheic keratosis"
+  },
+  "Сезонное аффективное расстройство": {
+   "title": "Seasonal affective disorder"
+  },
+  "Сенная лихорадка": {
+   "title": "Hay fever"
+  },
+  "Складчатый язык": {
+   "title": "Fissured tongue"
+  },
+  "Сперматоцеле": {
+   "title": "Spermatocele"
+  },
+  "Халязион": {
+   "title": "Chalazion"
+  },
+  "Чёрный волосатый язык": {
+   "title": "Black hairy tongue"
+  }
+ }
 }

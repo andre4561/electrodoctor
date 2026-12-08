@@ -1,0 +1,58 @@
+---
+description: Yandex Translate API — режим и секреты для перевода статей
+globs: docs/articles/**/*
+alwaysApply: false
+---
+
+# Перевод статей диагнозов (EN)
+
+## Сейчас: без облачного Translate / без Яндекса на пилоте
+
+Пилот 10 диагнозов переведён **вручную** агентом в
+`docs/articles/diagnoses/en/<stem>.en.md`. Cloud Translate и AI Studio
+для массового прогона пока не гоняем (зависания / обрывы сессии).
+
+Скрипты `tools/dx_articles_en_llm.py` / `yandex_translate.py` остаются
+в репо на будущее — не считать их текущим пайплайном.
+
+Модели в каталоге (gpt://…): `yandexgpt-5.1`, `yandexgpt-5-pro`,
+`aliceai-llm`, `aliceai-llm-flash`, `deepseek-v4.1-flash`, `qwen3.6-35b-a3b`,
+`glm-5.4`. Для медперевода сначала пробуем **yandexgpt-5.1**.
+
+## Translate API (запас, синхронный)
+
+Если снова понадобится сырой MT — **синхронный** Translate API:
+
+- `POST https://translate.api.cloud.yandex.net/translate/v2/translate`
+- ответ сразу: `{ "translations": [ { "text": "…" } ] }`
+- лимит: суммарно ≤ **10 000** символов в `texts[]` за один запрос
+- длинные статьи — **нарезка** на пачки абзацев/строк + пауза/повтор при 429/таймауте
+
+**Параллель:** да, несколько HTTP-запросов сразу (у нас — несколько *статей*
+через `ThreadPool`, `--workers` 3–4). Внутри статьи пачки идут подряд.
+Слишком много воркеров → 429; при отлове backoff в `yandex_translate.py`.
+Пакетный прогон диагнозов: `python tools/dx_articles_en_translate.py --workers 3`.
+
+## Не путать со SpeechKit / Vision
+
+Схема из n8n «отправил → ждёшь готовности → забрал» — это **асинхронные**
+сервисы вроде SpeechKit STT / Vision OCR (`operationId` + poll).
+
+У **Translate** в Cloud такого режима нет: один синхронный
+`POST /translate/v2/translate`, ответ сразу. Порог «много текста» —
+не смена режима API, а лимит **≤10 000** символов на запрос: длинную
+статью режем на пачки сами и шлём несколько sync-вызовов подряд.
+
+## Секреты
+
+1. `secrets/yandex_translate.json` — предпочтительно (`folder_id`, `api_key`)
+2. fallback: `secrets/yandex.json` (AI Studio; тот же каталог часто подходит)
+
+Ключ в чат не писать. Заголовок: `Authorization: Api-Key …`.
+В теле можно передать `folderId` (нужен для user IAM; для SA часто опционален).
+
+## Выход статей диагнозов
+
+`docs/articles/diagnoses/ru/<stem>.md` → `…/diagnoses/en/<stem>.en.md`
+(`lang: en`, `Title` с Translate), затем `python tools/dx_articles_en_build.py`.
+UI EN: `dxDisplayTitle` + ссылка на `.en.html` из `dx-articles-en.json`.

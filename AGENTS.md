@@ -86,7 +86,10 @@
 - `tests/` — тесты
 - `drafts/` — черновики документов (ещё не в проекте официально): идеология и сырые записи
 - `secrets/` — ключи API для скриптов (в git не входит; не дублировать сюда).
-  Кроме `yandex.json` (AI Studio) и `ftp.json`: **`metrika.json`** — OAuth к
+  Кроме `yandex.json` (AI Studio) и `ftp.json`: **`yandex_translate.json`** —
+  Translate API (`endpoint`, `folder_id`, `api_key` сервисного аккаунта;
+  `yc.ai.translate.execute`); ключ в чат не писать.
+  **`metrika.json`** — OAuth к
   Яндекс.Метрике и Яндекс.Вебмастеру для `32rumba.ru` (счётчик Метрики
   `30457742`). Права: `metrika:read` + `metrika:write`; у Вебмастера — внешние
   ссылки и добавление сайтов / статус индексирования. Токен и secret в чат не
