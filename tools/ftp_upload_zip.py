@@ -2,6 +2,10 @@
 # Залить архив сайта в корень FTP/FTPS (secrets/ftp.json).
 # По умолчанию: tools/out/electrodoctor-site.tar.gz
 # Запуск: python tools/ftp_upload_zip.py [путь/к/архиву]
+#
+# Внимание: для боевого 32rumba.ru агентам и людям предпочтителен WinSCP
+# (см. AGENTS.md и .cursor/rules/ftp-winscp.mdc). Python FTPS часто рвёт
+# data-канал; при сбое — проверить VPN-исключения для панели/хоста.
 from __future__ import annotations
 
 import sys
@@ -14,6 +18,11 @@ DEFAULT_TGZ = ROOT / "tools" / "out" / "electrodoctor-site.tar.gz"
 
 
 def main() -> int:
+    print(
+        "ВНИМАНИЕ: для 32rumba.ru лучше WinSCP (FTPS), не этот скрипт. "
+        "Если не коннектится — VPN не должен вести на panel/хост.",
+        file=sys.stderr,
+    )
     zip_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_TGZ
     if not zip_path.is_file():
         raise SystemExit(f"нет архива: {zip_path} (сначала python tools/build_site.py)")

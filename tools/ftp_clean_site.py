@@ -2,12 +2,24 @@
 # Удалить на FTP/FTPS старый мусор сайта перед новой выкладкой.
 # Удаляет: articles/, assets/css/, analytics*, _includes/, корневые .md
 # Запуск: python tools/ftp_clean_site.py
+#
+# Внимание: для боевого 32rumba.ru предпочтителен WinSCP / панель
+# (.cursor/rules/ftp-winscp.mdc). Python FTPS нестабилен; при сбое — VPN.
 from __future__ import annotations
 
+import sys
 import time
 from ftplib import FTP, error_perm
 
 from ftp_util import close, connect, load_cfg
+
+
+def _warn_winscp() -> None:
+    print(
+        "ВНИМАНИЕ: для 32rumba.ru лучше WinSCP/панель, не Python FTP. "
+        "Если не коннектится — VPN не должен вести на panel/хост.",
+        file=sys.stderr,
+    )
 
 
 class FtpSession:
@@ -142,6 +154,7 @@ def rm_tree(sess: FtpSession, path: str, stats: dict) -> None:
 
 
 def main() -> int:
+    _warn_winscp()
     cfg = load_cfg()
     sess = FtpSession(cfg)
     stats = {"files": 0, "dirs": 0}
