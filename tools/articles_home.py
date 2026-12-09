@@ -82,8 +82,8 @@ for folder, name, desc in SECTIONS:
         f'<span class="ed-row">'
         f'<svg class="ed-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" {S}>{ICONS[folder]}</svg>'
         f'<span class="ed-name" data-i18n="{key}">{name}</span>'
-        f'</span>'
-        f'<span class="ed-count" data-i18n-count="{n}">{n} {plural(n)}</span></a>'
+        f'<span class="ed-count">{n}</span>'
+        f'</span></a>'
     )
 
 page = f'''---
@@ -102,14 +102,14 @@ title: Статьи — Электродоктор Генетер
 .ed-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0 0 32px; }}
 @media (max-width: 860px) {{ .ed-grid {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
 @media (max-width: 640px) {{ .ed-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }} }}
-.ed-card {{ display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px;
+.ed-card {{ display: block; padding: 14px 14px 12px;
   border: 1px solid rgba(127,127,127,.28); border-radius: 12px; background: rgba(127,127,127,.05);
   color: inherit !important; text-decoration: none !important; transition: border-color .15s, background .15s, transform .15s; }}
 .ed-card:hover, .ed-card:focus-visible {{ border-color: #2f6fd6; background: rgba(47,111,214,.08); transform: translateY(-2px); }}
-.ed-row {{ display: flex; align-items: center; gap: 8px; min-width: 0; }}
+.ed-row {{ display: flex; align-items: center; gap: 8px; min-width: 0; width: 100%; }}
 .ed-ico {{ flex: none; color: #2f6fd6; width: 1.25em; height: 1.25em; }}
-.ed-name {{ font-weight: 600; font-size: 1.05em; line-height: 1.25; min-width: 0; }}
-.ed-count {{ font-size: .85em; font-variant-numeric: tabular-nums; opacity: .85; }}
+.ed-name {{ font-weight: 600; font-size: 1.05em; line-height: 1.25; min-width: 0; flex: 1; }}
+.ed-count {{ flex: none; margin-left: auto; font-size: .95em; font-variant-numeric: tabular-nums; opacity: .75; font-weight: 600; }}
 @media (prefers-color-scheme: dark) {{ .ed-ico {{ color: #6aa0ff; }} }}
 </style>
 

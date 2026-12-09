@@ -4543,28 +4543,32 @@
     "title_ru": "Андрологический осмотр"
    },
    "Аускультация лёгких": {
-    "slug": "auscultation-of-the-lungs",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "Аускультация лёгких",
-    "title_en": "Auscultation of the lungs"
+    "title_en": "Auscultation of the lungs",
+    "merged_via": "auscultation-of-the-lungs"
    },
    "Болезненность живота": {
-    "slug": "abdominal-pain",
+    "slug": "abd-exam",
     "source": "translate",
     "title_ru": "Болезненность живота",
-    "title_en": "Abdominal pain"
+    "title_en": "Abdominal pain",
+    "merged_via": "abdominal-pain"
    },
    "Влажность кожи": {
-    "slug": "skin-moisture",
+    "slug": "skin-exam",
     "source": "translate",
     "title_ru": "Влажность кожи",
-    "title_en": "Skin moisture"
+    "title_en": "Skin moisture",
+    "merged_via": "skin-moisture"
    },
    "Выражение лица": {
-    "slug": "facial-expression",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Выражение лица",
-    "title_en": "Facial expression"
+    "title_en": "Facial expression",
+    "merged_via": "facial-expression"
    },
    "Гинекологический осмотр": {
     "slug": "gyn-exam",
@@ -4572,10 +4576,11 @@
     "title_ru": "Гинекологический осмотр"
    },
    "Глаза и склеры": {
-    "slug": "eyes-and-sclera",
+    "slug": "head-exam",
     "source": "translate",
     "title_ru": "Глаза и склеры",
-    "title_en": "Eyes and sclera"
+    "title_en": "Eyes and sclera",
+    "merged_via": "eyes-and-sclera"
    },
    "Голова и шея": {
     "slug": "head-exam",
@@ -4583,16 +4588,18 @@
     "title_ru": "Голова и шея"
    },
    "Двигательный ответ": {
-    "slug": "motor-response",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Двигательный ответ",
-    "title_en": "Motor response"
+    "title_en": "Motor response",
+    "merged_via": "motor-response"
    },
    "Деформация — осанка": {
-    "slug": "deformity-posture",
+    "slug": "msk-exam",
     "source": "translate",
     "title_ru": "Деформация — осанка",
-    "title_en": "Deformity — posture"
+    "title_en": "Deformity — posture",
+    "merged_via": "deformity-posture"
    },
    "Дыхание и ЛОР (жалобы)": {
     "slug": "comp-resp",
@@ -4600,10 +4607,11 @@
     "title_ru": "Дыхание и ЛОР (жалобы)"
    },
    "Желтуха": {
-    "slug": "jaundice",
+    "slug": "skin-exam",
     "source": "translate",
     "title_ru": "Желтуха",
-    "title_en": "Jaundice"
+    "title_en": "Jaundice",
+    "merged_via": "jaundice"
    },
    "Женское здоровье (жалобы)": {
     "slug": "comp-gyn",
@@ -4616,10 +4624,11 @@
     "title_ru": "Живот и пищеварение (жалобы)"
    },
    "Живот": {
-    "slug": "belly",
+    "slug": "abd-exam",
     "source": "translate",
     "title_ru": "Живот",
-    "title_en": "Belly"
+    "title_en": "Belly",
+    "merged_via": "belly"
    },
    "Жировые складки": {
     "slug": "params-skinfolds",
@@ -4627,16 +4636,18 @@
     "title_ru": "Жировые складки"
    },
    "Зев и миндалины": {
-    "slug": "pharynx-and-tonsils",
+    "slug": "head-exam",
     "source": "translate",
     "title_ru": "Зев и миндалины",
-    "title_en": "Pharynx and tonsils"
+    "title_en": "Pharynx and tonsils",
+    "merged_via": "pharynx-and-tonsils"
    },
    "Зрачки": {
-    "slug": "pupils",
+    "slug": "neuro-exam",
     "source": "translate",
     "title_ru": "Зрачки",
-    "title_en": "Pupils"
+    "title_en": "Pupils",
+    "merged_via": "pupils"
    },
    "Зрение (жалобы)": {
     "slug": "comp-eye",
@@ -4649,16 +4660,18 @@
     "title_ru": "Кожа (жалобы)"
    },
    "Контактность": {
-    "slug": "contact-information",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Контактность",
-    "title_en": "Contact information"
+    "title_en": "Contact information",
+    "merged_via": "contact-information"
    },
    "Лимфоузлы — описание": {
-    "slug": "lymph-nodes-description",
+    "slug": "lymph-exam",
     "source": "translate",
     "title_ru": "Лимфоузлы — описание",
-    "title_en": "Lymph Nodes — description"
+    "title_en": "Lymph Nodes — description",
+    "merged_via": "lymph-nodes-description"
    },
    "Лимфоузлы": {
     "slug": "lymph-exam",
@@ -4671,16 +4684,18 @@
     "title_ru": "Локальный статус и прочее"
    },
    "Локальный статус": {
-    "slug": "local-status",
+    "slug": "other-exam",
     "source": "translate",
     "title_ru": "Локальный статус",
-    "title_en": "Local status"
+    "title_en": "Local status",
+    "merged_via": "local-status"
    },
    "Менингеальные знаки": {
-    "slug": "meningeal-signs",
+    "slug": "neuro-exam",
     "source": "translate",
     "title_ru": "Менингеальные знаки",
-    "title_en": "Meningeal signs"
+    "title_en": "Meningeal signs",
+    "merged_via": "meningeal-signs"
    },
    "Мочевыделение (жалобы)": {
     "slug": "comp-urine",
@@ -4723,16 +4738,18 @@
     "title_ru": "Общий вид"
    },
    "Объём движений": {
-    "slug": "volume-of-movements",
+    "slug": "msk-exam",
     "source": "translate",
     "title_ru": "Объём движений",
-    "title_en": "Volume of movements"
+    "title_en": "Volume of movements",
+    "merged_via": "volume-of-movements"
    },
    "Одышка в покое": {
-    "slug": "shortness-of-breath-at-rest",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "Одышка в покое",
-    "title_en": "Shortness of breath at rest"
+    "title_en": "Shortness of breath at rest",
+    "merged_via": "shortness-of-breath-at-rest"
    },
    "Опорно-двигательная": {
     "slug": "msk-exam",
@@ -4740,10 +4757,11 @@
     "title_ru": "Опорно-двигательная"
    },
    "Ориентация": {
-    "slug": "orientation",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Ориентация",
-    "title_en": "Orientation"
+    "title_en": "Orientation",
+    "merged_via": "orientation"
    },
    "Осмотр живота": {
     "slug": "abd-exam",
@@ -4771,22 +4789,25 @@
     "title_ru": "Осмотр сердца"
    },
    "Открывание глаз": {
-    "slug": "eye-opening",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Открывание глаз",
-    "title_en": "Eye opening"
+    "title_en": "Eye opening",
+    "merged_via": "eye-opening"
    },
    "Отёки лица": {
-    "slug": "swelling-of-the-face",
+    "slug": "urine-exam",
     "source": "translate",
     "title_ru": "Отёки лица",
-    "title_en": "Swelling of the face"
+    "title_en": "Swelling of the face",
+    "merged_via": "swelling-of-the-face"
    },
    "Отёки ног": {
-    "slug": "swelling-of-the-legs",
+    "slug": "cardio-exam",
     "source": "translate",
     "title_ru": "Отёки ног",
-    "title_en": "Swelling of the legs"
+    "title_en": "Swelling of the legs",
+    "merged_via": "swelling-of-the-legs"
    },
    "Офтальмологический осмотр": {
     "slug": "eye-exam",
@@ -4799,82 +4820,95 @@
     "title_ru": "Параметры дыхания"
    },
    "Перистальтика": {
-    "slug": "peristalsis",
+    "slug": "abd-exam",
     "source": "translate",
     "title_ru": "Перистальтика",
-    "title_en": "Peristalsis"
+    "title_en": "Peristalsis",
+    "merged_via": "peristalsis"
    },
    "Перкуссия грудной клетки": {
-    "slug": "chest-percussion",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "Перкуссия грудной клетки",
-    "title_en": "Chest percussion"
+    "title_en": "Chest percussion",
+    "merged_via": "chest-percussion"
    },
    "Печень": {
-    "slug": "liver",
+    "slug": "abd-exam",
     "source": "translate",
     "title_ru": "Печень",
-    "title_en": "Liver"
+    "title_en": "Liver",
+    "merged_via": "liver"
    },
    "Поколачивание по пояснице": {
-    "slug": "pounding-on-the-lower-back",
+    "slug": "urine-exam",
     "source": "translate",
     "title_ru": "Поколачивание по пояснице",
-    "title_en": "Pounding on the lower back"
+    "title_en": "Pounding on the lower back",
+    "merged_via": "pounding-on-the-lower-back"
    },
    "Положение": {
-    "slug": "position",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Положение",
-    "title_en": "Position"
+    "title_en": "Position",
+    "merged_via": "position"
    },
    "Постукивание грудной клетки": {
-    "slug": "chest-tapping",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "Постукивание грудной клетки",
-    "title_en": "Chest tapping"
+    "title_en": "Chest tapping",
+    "merged_via": "chest-tapping"
    },
    "Проба Ромберга": {
-    "slug": "the-romberg-test",
+    "slug": "neuro-exam",
     "source": "translate",
     "title_ru": "Проба Ромберга",
-    "title_en": "The Romberg test"
+    "title_en": "The Romberg test",
+    "merged_via": "the-romberg-test"
    },
    "Прочие находки осмотра": {
-    "slug": "other-findings-of-the-inspection",
+    "slug": "other-exam",
     "source": "translate",
     "title_ru": "Прочие находки осмотра",
-    "title_en": "Other findings of the inspection"
+    "title_en": "Other findings of the inspection",
+    "merged_via": "other-findings-of-the-inspection"
    },
    "Пульс на периферии": {
-    "slug": "the-pulse-is-on-the-periphery",
+    "slug": "cardio-exam",
     "source": "translate",
     "title_ru": "Пульс на периферии",
-    "title_en": "The pulse is on the periphery"
+    "title_en": "The pulse is on the periphery",
+    "merged_via": "the-pulse-is-on-the-periphery"
    },
    "Реакция на боль": {
-    "slug": "reaction-to-pain",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Реакция на боль",
-    "title_en": "Reaction to pain"
+    "title_en": "Reaction to pain",
+    "merged_via": "reaction-to-pain"
    },
    "Реакция на обращение": {
-    "slug": "reaction-to-the-appeal",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Реакция на обращение",
-    "title_en": "Reaction to the appeal"
+    "title_en": "Reaction to the appeal",
+    "merged_via": "reaction-to-the-appeal"
    },
    "Речевой ответ": {
-    "slug": "speech-response",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Речевой ответ",
-    "title_en": "Speech response"
+    "title_en": "Speech response",
+    "merged_via": "speech-response"
    },
    "Ритм": {
-    "slug": "rhythm",
+    "slug": "cardio-exam",
     "source": "translate",
     "title_ru": "Ритм",
-    "title_en": "Rhythm"
+    "title_en": "Rhythm",
+    "merged_via": "rhythm"
    },
    "Рост, вес, тело": {
     "slug": "params-size",
@@ -4882,10 +4916,11 @@
     "title_ru": "Рост, вес, тело"
    },
    "Селезёнка": {
-    "slug": "the-spleen",
+    "slug": "abd-exam",
     "source": "translate",
     "title_ru": "Селезёнка",
-    "title_en": "The spleen"
+    "title_en": "The spleen",
+    "merged_via": "the-spleen"
    },
    "Сердце и сосуды (жалобы)": {
     "slug": "comp-cardio",
@@ -4893,16 +4928,18 @@
     "title_ru": "Сердце и сосуды (жалобы)"
    },
    "Сила в конечностях": {
-    "slug": "strength-in-the-limbs",
+    "slug": "neuro-exam",
     "source": "translate",
     "title_ru": "Сила в конечностях",
-    "title_en": "Strength in the limbs"
+    "title_en": "Strength in the limbs",
+    "merged_via": "strength-in-the-limbs"
    },
    "Слабость": {
-    "slug": "weakness",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Слабость",
-    "title_en": "Weakness"
+    "title_en": "Weakness",
+    "merged_via": "weakness"
    },
    "Состав тела (приборы)": {
     "slug": "params-bodycomp",
@@ -4915,16 +4952,18 @@
     "title_ru": "Стопный невростатус"
    },
    "Суставы": {
-    "slug": "joints",
+    "slug": "msk-exam",
     "source": "translate",
     "title_ru": "Суставы",
-    "title_en": "Joints"
+    "title_en": "Joints",
+    "merged_via": "joints"
    },
    "Сыпь": {
-    "slug": "the-rash",
+    "slug": "skin-exam",
     "source": "translate",
     "title_ru": "Сыпь",
-    "title_en": "The rash"
+    "title_en": "The rash",
+    "merged_via": "the-rash"
    },
    "Телосложение и питание": {
     "slug": "physique-and-nutrition",
@@ -4933,64 +4972,319 @@
     "title_en": "Physique and nutrition"
    },
    "Тоны сердца": {
-    "slug": "heart-tones",
+    "slug": "cardio-exam",
     "source": "translate",
     "title_ru": "Тоны сердца",
-    "title_en": "Heart Tones"
+    "title_en": "Heart Tones",
+    "merged_via": "heart-tones"
    },
    "Тяжесть состояния": {
-    "slug": "severity-of-the-condition",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Тяжесть состояния",
-    "title_en": "Severity of the condition"
+    "title_en": "Severity of the condition",
+    "merged_via": "severity-of-the-condition"
    },
    "Увеличение лимфоузлов": {
-    "slug": "enlargement-of-lymph-nodes",
+    "slug": "lymph-exam",
     "source": "translate",
     "title_ru": "Увеличение лимфоузлов",
-    "title_en": "Enlargement of lymph nodes"
+    "title_en": "Enlargement of lymph nodes",
+    "merged_via": "enlargement-of-lymph-nodes"
    },
    "Уровень сознания": {
-    "slug": "the-level-of-consciousness",
+    "slug": "gen-exam",
     "source": "translate",
     "title_ru": "Уровень сознания",
-    "title_en": "The level of consciousness"
+    "title_en": "The level of consciousness",
+    "merged_via": "the-level-of-consciousness"
    },
    "Хрипы": {
-    "slug": "wheezing",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "Хрипы",
-    "title_en": "Wheezing"
+    "title_en": "Wheezing",
+    "merged_via": "wheezing"
    },
    "Цвет кожи": {
-    "slug": "skin-color",
+    "slug": "skin-exam",
     "source": "translate",
     "title_ru": "Цвет кожи",
-    "title_en": "Skin color"
+    "title_en": "Skin color",
+    "merged_via": "skin-color"
    },
    "Цианоз": {
-    "slug": "cyanosis",
+    "slug": "skin-exam",
     "source": "translate",
     "title_ru": "Цианоз",
-    "title_en": "Cyanosis"
+    "title_en": "Cyanosis",
+    "merged_via": "cyanosis"
    },
    "ЧДД": {
-    "slug": "bdd",
+    "slug": "gen-rr",
     "source": "translate",
     "title_ru": "ЧДД",
-    "title_en": "BDD"
+    "title_en": "BDD",
+    "merged_via": "bdd"
    },
    "Шумы сердца": {
-    "slug": "heart-murmurs",
+    "slug": "cardio-exam",
     "source": "translate",
     "title_ru": "Шумы сердца",
-    "title_en": "Heart murmurs"
+    "title_en": "Heart murmurs",
+    "merged_via": "heart-murmurs"
    },
    "Щитовидная железа": {
-    "slug": "thyroid-gland",
+    "slug": "head-exam",
     "source": "translate",
     "title_ru": "Щитовидная железа",
-    "title_en": "Thyroid gland"
+    "title_en": "Thyroid gland",
+    "merged_via": "thyroid-gland"
+   },
+   "abdominal-pain": {
+    "slug": "abd-exam",
+    "source": "exam-merge",
+    "title_ru": "abdominal-pain"
+   },
+   "auscultation-of-the-lungs": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "auscultation-of-the-lungs"
+   },
+   "bdd": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "bdd"
+   },
+   "belly": {
+    "slug": "abd-exam",
+    "source": "exam-merge",
+    "title_ru": "belly"
+   },
+   "chest-percussion": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "chest-percussion"
+   },
+   "chest-tapping": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "chest-tapping"
+   },
+   "contact-information": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "contact-information"
+   },
+   "cyanosis": {
+    "slug": "skin-exam",
+    "source": "exam-merge",
+    "title_ru": "cyanosis"
+   },
+   "deformity-posture": {
+    "slug": "msk-exam",
+    "source": "exam-merge",
+    "title_ru": "deformity-posture"
+   },
+   "enlargement-of-lymph-nodes": {
+    "slug": "lymph-exam",
+    "source": "exam-merge",
+    "title_ru": "enlargement-of-lymph-nodes"
+   },
+   "eye-opening": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "eye-opening"
+   },
+   "eyes-and-sclera": {
+    "slug": "head-exam",
+    "source": "exam-merge",
+    "title_ru": "eyes-and-sclera"
+   },
+   "facial-expression": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "facial-expression"
+   },
+   "heart-murmurs": {
+    "slug": "cardio-exam",
+    "source": "exam-merge",
+    "title_ru": "heart-murmurs"
+   },
+   "heart-tones": {
+    "slug": "cardio-exam",
+    "source": "exam-merge",
+    "title_ru": "heart-tones"
+   },
+   "jaundice": {
+    "slug": "skin-exam",
+    "source": "exam-merge",
+    "title_ru": "jaundice"
+   },
+   "joints": {
+    "slug": "msk-exam",
+    "source": "exam-merge",
+    "title_ru": "joints"
+   },
+   "liver": {
+    "slug": "abd-exam",
+    "source": "exam-merge",
+    "title_ru": "liver"
+   },
+   "local-status": {
+    "slug": "other-exam",
+    "source": "exam-merge",
+    "title_ru": "local-status"
+   },
+   "lymph-nodes-description": {
+    "slug": "lymph-exam",
+    "source": "exam-merge",
+    "title_ru": "lymph-nodes-description"
+   },
+   "meningeal-signs": {
+    "slug": "neuro-exam",
+    "source": "exam-merge",
+    "title_ru": "meningeal-signs"
+   },
+   "motor-response": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "motor-response"
+   },
+   "orientation": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "orientation"
+   },
+   "other-findings-of-the-inspection": {
+    "slug": "other-exam",
+    "source": "exam-merge",
+    "title_ru": "other-findings-of-the-inspection"
+   },
+   "peristalsis": {
+    "slug": "abd-exam",
+    "source": "exam-merge",
+    "title_ru": "peristalsis"
+   },
+   "pharynx-and-tonsils": {
+    "slug": "head-exam",
+    "source": "exam-merge",
+    "title_ru": "pharynx-and-tonsils"
+   },
+   "position": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "position"
+   },
+   "pounding-on-the-lower-back": {
+    "slug": "urine-exam",
+    "source": "exam-merge",
+    "title_ru": "pounding-on-the-lower-back"
+   },
+   "pupils": {
+    "slug": "neuro-exam",
+    "source": "exam-merge",
+    "title_ru": "pupils"
+   },
+   "reaction-to-pain": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "reaction-to-pain"
+   },
+   "reaction-to-the-appeal": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "reaction-to-the-appeal"
+   },
+   "rhythm": {
+    "slug": "cardio-exam",
+    "source": "exam-merge",
+    "title_ru": "rhythm"
+   },
+   "severity-of-the-condition": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "severity-of-the-condition"
+   },
+   "shortness-of-breath-at-rest": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "shortness-of-breath-at-rest"
+   },
+   "skin-color": {
+    "slug": "skin-exam",
+    "source": "exam-merge",
+    "title_ru": "skin-color"
+   },
+   "skin-moisture": {
+    "slug": "skin-exam",
+    "source": "exam-merge",
+    "title_ru": "skin-moisture"
+   },
+   "speech-response": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "speech-response"
+   },
+   "strength-in-the-limbs": {
+    "slug": "neuro-exam",
+    "source": "exam-merge",
+    "title_ru": "strength-in-the-limbs"
+   },
+   "swelling-of-the-face": {
+    "slug": "urine-exam",
+    "source": "exam-merge",
+    "title_ru": "swelling-of-the-face"
+   },
+   "swelling-of-the-legs": {
+    "slug": "cardio-exam",
+    "source": "exam-merge",
+    "title_ru": "swelling-of-the-legs"
+   },
+   "the-level-of-consciousness": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "the-level-of-consciousness"
+   },
+   "the-pulse-is-on-the-periphery": {
+    "slug": "cardio-exam",
+    "source": "exam-merge",
+    "title_ru": "the-pulse-is-on-the-periphery"
+   },
+   "the-rash": {
+    "slug": "skin-exam",
+    "source": "exam-merge",
+    "title_ru": "the-rash"
+   },
+   "the-romberg-test": {
+    "slug": "neuro-exam",
+    "source": "exam-merge",
+    "title_ru": "the-romberg-test"
+   },
+   "the-spleen": {
+    "slug": "abd-exam",
+    "source": "exam-merge",
+    "title_ru": "the-spleen"
+   },
+   "thyroid-gland": {
+    "slug": "head-exam",
+    "source": "exam-merge",
+    "title_ru": "thyroid-gland"
+   },
+   "volume-of-movements": {
+    "slug": "msk-exam",
+    "source": "exam-merge",
+    "title_ru": "volume-of-movements"
+   },
+   "weakness": {
+    "slug": "gen-exam",
+    "source": "exam-merge",
+    "title_ru": "weakness"
+   },
+   "wheezing": {
+    "slug": "gen-rr",
+    "source": "exam-merge",
+    "title_ru": "wheezing"
    }
   },
   "diagnoses-archive": {

@@ -12,6 +12,7 @@ import re
 import shutil
 import tarfile
 from pathlib import Path
+from urllib.parse import quote
 
 import markdown
 
@@ -42,18 +43,22 @@ def front_matter(text: str):
     return meta, m.group(1), text[m.end():]
 
 
+def redirect_html(loc: str) -> bytes:
+    loc_e = html.escape(loc, quote=True)
+    return (
+        f'<!doctype html><html><head><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0;url={loc_e}">'
+        f'<link rel="canonical" href="{loc_e}">'
+        f'<title>Redirect</title></head><body>'
+        f'<p><a href="{loc_e}">Redirect</a></p></body></html>'
+    ).encode("utf-8")
+
+
 def render_md(path: Path) -> bytes:
     meta, fm_block, body = front_matter(path.read_text(encoding="utf-8"))
     redir = (meta.get("redirect_to") or "").strip()
     if redir:
-        loc = html.escape(redir, quote=True)
-        return (
-            f'<!doctype html><html><head><meta charset="utf-8">'
-            f'<meta http-equiv="refresh" content="0;url={loc}">'
-            f'<link rel="canonical" href="{loc}">'
-            f'<title>Redirect</title></head><body>'
-            f'<p><a href="{loc}">Redirect</a></p></body></html>'
-        ).encode("utf-8")
+        return redirect_html(redir)
     content = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     title = meta.get("title") or meta.get("Title") or path.stem
     exam = (meta.get("exam") or "").strip()
@@ -77,6 +82,7 @@ def render_md(path: Path) -> bytes:
 <script src="/assets/totop.js" defer></script>
 <script src="/assets/sitenav.js" defer></script>
 <script src="/assets/articles-dx-link.js" defer></script>
+<script src="/assets/articles-lang-links.js" defer></script>
 </head>
 <body>
 <main class="pv-wrap">
@@ -97,7 +103,40 @@ def should_skip(rel: Path) -> bool:
     return False
 
 
-def build() -> tuple[int, int]:
+def emit_missing_en_fallbacks() -> int:
+    """Нет <slug>.en.md → в выкладке HTML-редирект на soon.en.html#stem=…"""
+    arts = DOCS / "articles"
+    if not arts.is_dir():
+        return 0
+    n = 0
+    for sec in arts.iterdir():
+        if not sec.is_dir() or sec.name.startswith("."):
+            continue
+        ru = sec / "ru"
+        if not ru.is_dir():
+            continue
+        soon_html = OUT / "articles" / sec.name / "en" / "soon.en.html"
+        for ru_md in ru.glob("*.ru.md"):
+            if ru_md.name.startswith("soon."):
+                continue
+            head = ru_md.read_text(encoding="utf-8", errors="replace")[:500]
+            if "redirect_to:" in head:
+                continue
+            stem = ru_md.name[: -len(".ru.md")]
+            out_html = OUT / "articles" / sec.name / "en" / f"{stem}.en.html"
+            if out_html.is_file():
+                continue
+            out_html.parent.mkdir(parents=True, exist_ok=True)
+            if soon_html.is_file():
+                loc = f"/articles/{sec.name}/en/soon.en.html#stem={quote(stem)}"
+                out_html.write_bytes(redirect_html(loc))
+            else:
+                continue
+            n += 1
+    return n
+
+
+def build() -> tuple[int, int, int]:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
@@ -127,7 +166,8 @@ def build() -> tuple[int, int]:
             else:
                 shutil.copy2(src, dst_dir / name)
                 copied += 1
-    return rendered, copied
+    en_fb = emit_missing_en_fallbacks()
+    return rendered, copied, en_fb
 
 
 def make_tgz() -> int:
@@ -145,8 +185,11 @@ def make_tgz() -> int:
 
 def main() -> int:
     print("Сборка", DOCS, "→", OUT)
-    rendered, copied = build()
-    print(f"HTML из Markdown: {rendered}, скопировано файлов: {copied} (исходные .md не копируются)")
+    rendered, copied, en_fb = build()
+    print(
+        f"HTML из Markdown: {rendered}, скопировано файлов: {copied}, "
+        f"en-заглушки: {en_fb} (исходные .md не копируются)"
+    )
     if OLD_ZIP.exists():
         OLD_ZIP.unlink()
         print("удалён устаревший", OLD_ZIP.name)

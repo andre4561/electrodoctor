@@ -1207,14 +1207,14 @@ title: Анализы — Электродоктор Генетер
 </div>
 
 <div class="dx-grid ed-dx-grid">
-<a class="dx-card" href="blood/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Кровь</span></span><span class="dx-desc">Общий анализ, биохимия, гормоны, инфекции и другие показатели крови</span><span class="dx-count">698 статей</span></span></a>
-<a class="dx-card" href="urine/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Моча</span></span><span class="dx-desc">Общий анализ мочи, Нечипоренко, суточная и другие</span><span class="dx-count">75 статей</span></span></a>
-<a class="dx-card" href="stool/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Кал</span></span><span class="dx-desc">Копрограмма, скрытая кровь, эластаза, патогены и другие</span><span class="dx-count">55 статей</span></span></a>
-<a class="dx-card" href="swab/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Мазки</span></span><span class="dx-desc">Слюна, мазки, мокрота, отделяемое слизистых и ран</span><span class="dx-count">69 статей</span></span></a>
-<a class="dx-card" href="csf/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ликвор</span></span><span class="dx-desc">Спинномозговая жидкость: белок, клетки, инфекции ЦНС</span><span class="dx-count">35 статей</span></span></a>
-<a class="dx-card" href="fluid/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Другие жидкости</span></span><span class="dx-desc">Плевральная, синовиальная, асцит, амниотическая и выпоты</span><span class="dx-count">15 статей</span></span></a>
-<a class="dx-card" href="tissue/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ткань</span></span><span class="dx-desc">Биоптат, гистология, цитология, FISH и исследования ткани</span><span class="dx-count">27 статей</span></span></a>
-<a class="dx-card" href="other/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Прочее</span></span><span class="dx-desc">Пот, ногти, волосы, кожный соскоб, FeNO и редкие материалы</span><span class="dx-count">24 статьи</span></span></a>
+<a class="dx-card" href="ru/blood/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Кровь</span></span><span class="dx-desc">Общий анализ, биохимия, гормоны, инфекции и другие показатели крови</span><span class="dx-count">698 статей</span></span></a>
+<a class="dx-card" href="ru/urine/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Моча</span></span><span class="dx-desc">Общий анализ мочи, Нечипоренко, суточная и другие</span><span class="dx-count">75 статей</span></span></a>
+<a class="dx-card" href="ru/stool/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Кал</span></span><span class="dx-desc">Копрограмма, скрытая кровь, эластаза, патогены и другие</span><span class="dx-count">55 статей</span></span></a>
+<a class="dx-card" href="ru/swab/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Мазки</span></span><span class="dx-desc">Слюна, мазки, мокрота, отделяемое слизистых и ран</span><span class="dx-count">69 статей</span></span></a>
+<a class="dx-card" href="ru/csf/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ликвор</span></span><span class="dx-desc">Спинномозговая жидкость: белок, клетки, инфекции ЦНС</span><span class="dx-count">35 статей</span></span></a>
+<a class="dx-card" href="ru/fluid/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Другие жидкости</span></span><span class="dx-desc">Плевральная, синовиальная, асцит, амниотическая и выпоты</span><span class="dx-count">15 статей</span></span></a>
+<a class="dx-card" href="ru/tissue/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Ткань</span></span><span class="dx-desc">Биоптат, гистология, цитология, FISH и исследования ткани</span><span class="dx-count">27 статей</span></span></a>
+<a class="dx-card" href="ru/other/"><span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">Прочее</span></span><span class="dx-desc">Пот, ногти, волосы, кожный соскоб, FeNO и редкие материалы</span><span class="dx-count">24 статьи</span></span></a>
 </div>
 
 <script>

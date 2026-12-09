@@ -1,8 +1,10 @@
 """Страницы разделов статей: поиск, фильтр по букве, списки.
 
-Категории на корне + провал в подпапку:
-  diagnoses — специальности из diagnoses.json (как Настройки → Диагнозы);
-  lab-tests — материал из labs.json / SECS (как Настройки → Нормы и веса).
+Категории на корне + провал в подпапку языка:
+  diagnoses — специальности из diagnoses.json → diagnoses/<lang>/<id>/
+    (например diagnoses/ru/cardio; старый diagnoses/cardio/ — редирект);
+  lab-tests — материал из labs.json / SECS → lab-tests/<lang>/<id>/
+    (например lab-tests/ru/blood).
 Буква на корне показывает статьи между кнопкой и карточками.
 Остальные разделы статей — плоский алфавитный список.
 
@@ -522,10 +524,72 @@ def _dedupe_sec_lists(sec_articles):
         sec_articles[sid] = uniq
 
 
+def article_href_from_lang_sec(url: str, lang: str) -> str:
+    """Ссылка на статью со страницы <раздел>/<lang>/<sec>/ → ../<file>.html."""
+    prefix = lang + "/"
+    if url.startswith(prefix):
+        return "../" + url[len(prefix):]
+    return "../" + url.lstrip("/")
+
+
+def rewrite_group_urls(groups, lang: str):
+    """groups: letter → [(title, aliases, url)] с url вида ru/slug.ru.html."""
+    out = {}
+    for letter, rows in groups.items():
+        out[letter] = [
+            (title, aliases, article_href_from_lang_sec(url, lang))
+            for title, aliases, url in rows
+        ]
+    return out
+
+
+def langs_present(folder_path):
+    """Какие языковые папки есть (ru/en). en — только если в ней есть статьи."""
+    found = []
+    for lang in ("ru", "en"):
+        d = os.path.join(folder_path, lang)
+        if not os.path.isdir(d):
+            continue
+        if lang == "ru" or collect_articles(folder_path, lang=lang):
+            found.append(lang)
+    return found or ["ru"]
+
+
+def cleanup_legacy_section_dirs(folder_path, section_ids, lang: str, folder_key: str):
+    """Старые …/diagnoses/cardio/ → редирект на …/diagnoses/ru/cardio/."""
+    for name in list(os.listdir(folder_path)):
+        if name in ("ru", "en") or name.startswith("."):
+            continue
+        path = os.path.join(folder_path, name)
+        if not os.path.isdir(path):
+            continue
+        if name not in section_ids:
+            continue
+        # убрать старое содержимое, оставить заглушку-редирект
+        for root, dirs, files in os.walk(path, topdown=False):
+            for f in files:
+                os.remove(os.path.join(root, f))
+            for d in dirs:
+                try:
+                    os.rmdir(os.path.join(root, d))
+                except OSError:
+                    pass
+        target = f"/articles/{folder_key}/{lang}/{name}/"
+        open(os.path.join(path, "index.md"), "w", encoding="utf-8").write(
+            f"---\nredirect_to: {target}\nTitle: Redirect\n---\n\n"
+            f"# Redirect\n\n→ [{name}]({target})\n"
+        )
+        print(f"  redirect {folder_key}/{name}/ → {lang}/{name}/")
+
+
 def write_categorized(folder_path, folder_key, root_name, sections, stem_to_secs,
-                      secs_heading=None, subpages_letter=False, skip_lang_suffix=False):
-    """Корень с карточками + буква; подпапки — список (с буквой, если subpages_letter)."""
-    articles = collect_articles(folder_path, skip_lang_suffix=skip_lang_suffix)
+                      secs_heading=None, subpages_letter=False, skip_lang_suffix=False,
+                      lang="ru", write_root=True):
+    """Подразделы — внутри <lang>/<sec>/. Корень с карточками — один раз (write_root)."""
+    del skip_lang_suffix
+    articles = collect_articles(folder_path, lang=lang)
+    if not articles and not write_root:
+        return
     by_stem = {stem: (title, aliases, url, stem) for title, aliases, url, stem in articles}
     sec_articles = {s["id"]: [] for s in sections}
     unknown = 0
@@ -545,13 +609,18 @@ def write_categorized(folder_path, folder_key, root_name, sections, stem_to_secs
             sec_articles["other"].append(tup)
     _dedupe_sec_lists(sec_articles)
 
+    lang_dir = os.path.join(folder_path, lang)
+    os.makedirs(lang_dir, exist_ok=True)
+    section_ids = {s["id"] for s in sections}
+
     for s in sections:
         sid, stitle, sdesc = s["id"], s["title"], s.get("desc") or ""
-        sub = os.path.join(folder_path, sid)
+        sub = os.path.join(lang_dir, sid)
         os.makedirs(sub, exist_ok=True)
         arts = sec_articles.get(sid) or []
         groups, order = group_by_letter(arts)
-        parts = list_groups_html(groups, order, url_prefix="../")
+        groups = rewrite_group_urls(groups, lang)
+        parts = list_groups_html(groups, order, url_prefix="")
         abc_rows = abc_rows_html(groups)
         n = len(arts)
         if subpages_letter and parts:
@@ -572,7 +641,7 @@ def write_categorized(folder_path, folder_key, root_name, sections, stem_to_secs
 title: {stitle} — Электродоктор Генетер
 ---
 
-<p class="ed-back"><a href="../">← {html.escape(root_name)}</a></p>
+<p class="ed-back"><a href="../../">← {html.escape(root_name)}</a></p>
 <div class="ed-head">
   <h1>{html.escape(stitle)}</h1>
   <p class="ed-lead">{n} {plural(n)}</p>
@@ -590,7 +659,12 @@ title: {stitle} — Электродоктор Генетер
 {sub_script}
 """
         open(os.path.join(sub, "index.md"), "w", encoding="utf-8").write(page)
-        print(f"  {folder_key}/{sid}", n)
+        print(f"  {folder_key}/{lang}/{sid}", n)
+
+    if not write_root:
+        return
+
+    cleanup_legacy_section_dirs(folder_path, section_ids, lang, folder_key)
 
     groups, order = group_by_letter(articles)
     hit_parts = list_groups_html(groups, order)
@@ -602,7 +676,7 @@ title: {stitle} — Электродоктор Генетер
         if n == 0:
             continue
         cards.append(
-            f'<a class="dx-card" href="{html.escape(sid)}/">'
+            f'<a class="dx-card" href="{html.escape(lang)}/{html.escape(sid)}/">'
             f'<span class="dx-card-link"><span class="dx-card-top"><span class="dx-name">{html.escape(stitle)}</span></span>'
             f'<span class="dx-desc">{html.escape(sdesc)}</span>'
             f'<span class="dx-count">{n} {plural(n)}</span></span></a>'
@@ -660,11 +734,14 @@ def write_diagnoses(folder_path):
         stem: list(meta.get("sections") or [])
         for stem, meta in dx_items.items()
     }
-    write_categorized(
-        folder_path, "diagnoses", "Диагнозы",
-        sections, stem_to_secs,
-        secs_heading="По специальностям",
-    )
+    for i, lang in enumerate(langs_present(folder_path)):
+        write_categorized(
+            folder_path, "diagnoses", "Диагнозы",
+            sections, stem_to_secs,
+            secs_heading="По специальностям",
+            lang=lang,
+            write_root=(i == 0),
+        )
 
 
 def write_lab_tests(folder_path):
@@ -681,12 +758,15 @@ def write_lab_tests(folder_path):
         stem_secs[art].add(sid)
     stem_to_secs = {stem: sorted(ids) for stem, ids in stem_secs.items()}
     sections = [{"id": s["id"], "title": s["title"], "desc": s["desc"]} for s in LAB_SECS]
-    write_categorized(
-        folder_path, "lab-tests", "Анализы",
-        sections, stem_to_secs,
-        secs_heading=None,
-        subpages_letter=True,
-    )
+    for i, lang in enumerate(langs_present(folder_path)):
+        write_categorized(
+            folder_path, "lab-tests", "Анализы",
+            sections, stem_to_secs,
+            secs_heading=None,
+            subpages_letter=True,
+            lang=lang,
+            write_root=(i == 0),
+        )
 
 
 # ---- main ----

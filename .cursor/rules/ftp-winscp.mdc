@@ -5,9 +5,9 @@ alwaysApply: true
 
 # FTP / выкладка на 32rumba.ru
 
-- **Не использовать Python** (`ftplib`, `tools/ftp_util.py`, `ftp_upload_zip.py`,
-  `ftp_clean_site.py`) для заливки/чистки боевого хоста — data-канал FTPS часто
-  зависает или рвётся.
+- **Не использовать Python** (`ftplib` и любые FTP-скрипты) для заливки/чистки
+  боевого хоста — data-канал FTPS часто зависает или рвётся. Старые
+  `tools/ftp_*.py` удалены.
 - **Использовать WinSCP** (`WinSCP.com` / `WinSCP.exe`): FTPS explicit (ftpes),
   хост/порт/логин из `secrets/ftp.json` (`panel.grifon-radio.ru`, обычно `:21`),
   `-certificate=*` при self-signed. Пароль в чат не писать.

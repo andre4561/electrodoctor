@@ -75,10 +75,11 @@
   lab-tests / exams / protocols / …). **Id сущности = латинский slug** (не
   кириллическое имя файла): ключи `diagnoses.json` / `signs/<slug>.json` /
   `labs.article` / `LAB_ARTICLES` / поле `article` у осмотра. Человеческое
-  название — только YAML `Title`. Карта старых имён → slug (редиректы):
-  `docs/data/articles-slug-map.json` (`tools/articles_slug_map_build.py`,
-  `articles_slug_migrate.py`). URL: `/articles/…/ru/<slug>.ru.html`,
-  `/articles/…/en/<slug>.en.html`. У диагнозов в YAML — `sections:`.
+  название — только YAML `Title`. URL: `/articles/…/ru/<slug>.ru.html`,
+  `/articles/…/en/<slug>.en.html`. Старые имена / SEO-редиректы **пока не
+  поддерживаем** (не плодить stub.md и live-редиректы; карта
+  `articles-slug-map.json` — справка миграции, не сервер). Когда проект будет
+  готов к индексации — отдельно. У диагнозов в YAML — `sections:`.
   Архив: `diagnoses-archive/ru/`. Протоколы: slug = `cause_id` группы
   (`viral.ru.md`). Англ. индексы title: `dx-articles-en.json` /
   `exam-articles-en.json` / `protocol-articles-en.json`; нет en-статьи —
@@ -676,10 +677,11 @@ Yandex AI Studio (ключ в `secrets/yandex.json`, не в git) через о�
 «Сайт смотреть только через tools/preview.py» выше. `tools/section_pages.py docs/articles`
 пересобирает `index.md` каждого раздела статей. У **диагнозов** корень —
 карточки специальностей из `diagnoses.json` + фильтр «Буква»; провал —
-`articles/diagnoses/<id>/`. У **анализов** — карточки по материалу
-(как Нормы и веса / `setlabs.SECS`, group из `labs.json`) →
-`articles/lab-tests/<id>/` (внутри тоже фильтр «Буква»). Остальные разделы
-статей — плоский алфавит. `tools/articles_home.py docs/articles` —
+`articles/diagnoses/<lang>/<id>/` (например `diagnoses/ru/cardio/` и `en/`;
+старые `diagnoses/<id>/` — редирект). У **анализов** —
+карточки по материалу (как Нормы и веса / `setlabs.SECS`, group из `labs.json`) →
+`articles/lab-tests/<lang>/<id>/` (например `lab-tests/ru/blood/`;
+внутри тоже фильтр «Буква»; старые `lab-tests/<id>/` — редирект). Остальные разделы статей — плоский алфавит. `tools/articles_home.py docs/articles` —
 главная страница статей, карточки разделов с SVG-иконками. `tools/sitemap_pages.py` —
 XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/sitemap/<раздел>.xml`
 (urlset статей); база `https://32rumba.ru`; локально и на хост — как статика.
@@ -708,15 +710,15 @@ XML-карта для роботов: `docs/sitemap.xml` (индекс) + `docs/
 
 **Выкладка / чистка хоста — через WinSCP** (`WinSCP.com`, FTPS explicit, те же
 учётки из `ftp.json`, `-certificate=*` при self-signed). **Python FTP не использовать**
-(`ftplib`, `ftp_util.py`, `ftp_upload_zip.py`, `ftp_clean_site.py`): data-канал FTPS
-часто зависает. Если WinSCP не коннектится — сказать Andre **проверить VPN**
+(`ftplib` и любые самописные FTP-скрипты): data-канал FTPS часто зависает; старые
+`tools/ftp_*.py` удалены. Если WinSCP не коннектится — сказать Andre **проверить VPN**
 (трафик на панель/хост не должен идти через VPN; нужны исключения). Правило агента:
 `.cursor/rules/ftp-winscp.mdc`.
 
 ```bash
 python tools/sitemap_pages.py           # XML-карта сайта (sitemap.xml + sitemap/*.xml)
 python tools/build_site.py              # → tools/out/site/ + electrodoctor-site.tar.gz
-# дальше — WinSCP: залить архив в корень (не python tools/ftp_*.py)
+# дальше — WinSCP: залить архив в корень (не Python FTP)
 ```
 
 **Архив для панели хостинга — `tools/out/electrodoctor-site.tar.gz`.** На Linux-хостинге
@@ -761,8 +763,8 @@ python tools/build_site.py              # → tools/out/site/ + electrodoctor-si
   Английский (`en.ts`, en-страницы) — **только по явной просьбе**.
 - Новый/правимый слайдер осмотра: `docs/articles/exams/ru/<slug>.ru.md` (slug = id пункта) +
   `article: <slug>` у пункта; заголовок — ссылка. См. `exam-sliders.md` и правило в `.cursor/rules/`.
-- Id статей = латинский slug (`articles-slug-map.json` для редиректов со старых имён);
-  не кириллица в имени файла; суффиксы `.ru.md` / `.en.md` обязательны.
+- Id статей = латинский slug; не кириллица в имени файла; суффиксы `.ru.md` /
+  `.en.md` обязательны. Stub-редиректы старых URL не заводить (пока не SEO).
 - После заметных правок модели клиента, UI кабинета, констант расчёта или `tools/` —
   обновить этот `AGENTS.md` (иначе агенты работают по устаревшей карте). Актуальность
   файла проверяет аудит: `AUDIT.md`, раздел I5.

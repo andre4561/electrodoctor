@@ -4,7 +4,7 @@ title: Осмотры — Электродоктор Генетер
 
 <div class="ed-head">
   <h1>Осмотры</h1>
-  <p class="ed-lead">82 статьи</p>
+  <p class="ed-lead">33 статьи</p>
 </div>
 
 <style>
@@ -68,7 +68,7 @@ title: Осмотры — Электродоктор Генетер
   <button type="button" class="btn" id="ed-letter-clear" hidden>Сбросить</button>
 </div>
 <div id="ed-abc" hidden>
-<div class="ed-abc"><button type="button" class="ed-abc-btn" data-letter="А">А</button><button type="button" class="ed-abc-btn" data-letter="Б">Б</button><button type="button" class="ed-abc-btn" data-letter="В">В</button><button type="button" class="ed-abc-btn" data-letter="Г">Г</button><button type="button" class="ed-abc-btn" data-letter="Д">Д</button><span>Е</span><button type="button" class="ed-abc-btn" data-letter="Ж">Ж</button><button type="button" class="ed-abc-btn" data-letter="З">З</button><span>И</span><span>Й</span><button type="button" class="ed-abc-btn" data-letter="К">К</button><button type="button" class="ed-abc-btn" data-letter="Л">Л</button><button type="button" class="ed-abc-btn" data-letter="М">М</button><button type="button" class="ed-abc-btn" data-letter="Н">Н</button><button type="button" class="ed-abc-btn" data-letter="О">О</button><button type="button" class="ed-abc-btn" data-letter="П">П</button><button type="button" class="ed-abc-btn" data-letter="Р">Р</button><button type="button" class="ed-abc-btn" data-letter="С">С</button><button type="button" class="ed-abc-btn" data-letter="Т">Т</button><button type="button" class="ed-abc-btn" data-letter="У">У</button><span>Ф</span><button type="button" class="ed-abc-btn" data-letter="Х">Х</button><button type="button" class="ed-abc-btn" data-letter="Ц">Ц</button><button type="button" class="ed-abc-btn" data-letter="Ч">Ч</button><button type="button" class="ed-abc-btn" data-letter="Ш">Ш</button><button type="button" class="ed-abc-btn" data-letter="Щ">Щ</button><span>Э</span><span>Ю</span><span>Я</span></div>
+<div class="ed-abc"><button type="button" class="ed-abc-btn" data-letter="А">А</button><span>Б</span><span>В</span><button type="button" class="ed-abc-btn" data-letter="Г">Г</button><button type="button" class="ed-abc-btn" data-letter="Д">Д</button><span>Е</span><button type="button" class="ed-abc-btn" data-letter="Ж">Ж</button><button type="button" class="ed-abc-btn" data-letter="З">З</button><span>И</span><span>Й</span><button type="button" class="ed-abc-btn" data-letter="К">К</button><button type="button" class="ed-abc-btn" data-letter="Л">Л</button><button type="button" class="ed-abc-btn" data-letter="М">М</button><button type="button" class="ed-abc-btn" data-letter="Н">Н</button><button type="button" class="ed-abc-btn" data-letter="О">О</button><button type="button" class="ed-abc-btn" data-letter="П">П</button><button type="button" class="ed-abc-btn" data-letter="Р">Р</button><button type="button" class="ed-abc-btn" data-letter="С">С</button><button type="button" class="ed-abc-btn" data-letter="Т">Т</button><span>У</span><span>Ф</span><span>Х</span><span>Ц</span><span>Ч</span><span>Ш</span><span>Щ</span><span>Э</span><span>Ю</span><span>Я</span></div>
 </div>
 
 <div class="ed-list" id="ed-list">
@@ -76,58 +76,37 @@ title: Осмотры — Электродоктор Генетер
 <ul>
 <li data-k="АД, пульс, t°, SpO₂" data-letter="А"><a href="ru/params-bp.ru.html">АД, пульс, t°, SpO₂</a></li>
 <li data-k="Андрологический осмотр" data-letter="А"><a href="ru/androl-exam.ru.html">Андрологический осмотр</a></li>
-<li data-k="Аускультация лёгких" data-letter="А"><a href="ru/auscultation-of-the-lungs.ru.html">Аускультация лёгких</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
-<ul>
-<li data-k="Болезненность живота" data-letter="Б"><a href="ru/abdominal-pain.ru.html">Болезненность живота</a></li>
-</ul></div>
-<div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
-<ul>
-<li data-k="Влажность кожи" data-letter="В"><a href="ru/skin-moisture.ru.html">Влажность кожи</a></li>
-<li data-k="Выражение лица" data-letter="В"><a href="ru/facial-expression.ru.html">Выражение лица</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
 <li data-k="Гинекологический осмотр" data-letter="Г"><a href="ru/gyn-exam.ru.html">Гинекологический осмотр</a></li>
-<li data-k="Глаза и склеры" data-letter="Г"><a href="ru/eyes-and-sclera.ru.html">Глаза и склеры</a></li>
 <li data-k="Голова и шея" data-letter="Г"><a href="ru/head-exam.ru.html">Голова и шея</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Двигательный ответ" data-letter="Д"><a href="ru/motor-response.ru.html">Двигательный ответ</a></li>
-<li data-k="Деформация — осанка" data-letter="Д"><a href="ru/deformity-posture.ru.html">Деформация — осанка</a></li>
 <li data-k="Дыхание и ЛОР (жалобы)" data-letter="Д"><a href="ru/comp-resp.ru.html">Дыхание и ЛОР (жалобы)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ж"><h3 id="l-%D0%96">Ж</h3>
 <ul>
-<li data-k="Желтуха" data-letter="Ж"><a href="ru/jaundice.ru.html">Желтуха</a></li>
 <li data-k="Женское здоровье (жалобы)" data-letter="Ж"><a href="ru/comp-gyn.ru.html">Женское здоровье (жалобы)</a></li>
-<li data-k="Живот" data-letter="Ж"><a href="ru/belly.ru.html">Живот</a></li>
 <li data-k="Живот и пищеварение (жалобы)" data-letter="Ж"><a href="ru/comp-abd.ru.html">Живот и пищеварение (жалобы)</a></li>
 <li data-k="Жировые складки" data-letter="Ж"><a href="ru/params-skinfolds.ru.html">Жировые складки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="З"><h3 id="l-%D0%97">З</h3>
 <ul>
-<li data-k="Зев и миндалины" data-letter="З"><a href="ru/pharynx-and-tonsils.ru.html">Зев и миндалины</a></li>
-<li data-k="Зрачки" data-letter="З"><a href="ru/pupils.ru.html">Зрачки</a></li>
 <li data-k="Зрение (жалобы)" data-letter="З"><a href="ru/comp-eye.ru.html">Зрение (жалобы)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
 <li data-k="Кожа (жалобы)" data-letter="К"><a href="ru/comp-skin.ru.html">Кожа (жалобы)</a></li>
-<li data-k="Контактность" data-letter="К"><a href="ru/contact-information.ru.html">Контактность</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
 <li data-k="Лимфоузлы" data-letter="Л"><a href="ru/lymph-exam.ru.html">Лимфоузлы</a></li>
-<li data-k="Лимфоузлы — описание" data-letter="Л"><a href="ru/lymph-nodes-description.ru.html">Лимфоузлы — описание</a></li>
-<li data-k="Локальный статус" data-letter="Л"><a href="ru/local-status.ru.html">Локальный статус</a></li>
 <li data-k="Локальный статус и прочее" data-letter="Л"><a href="ru/other-exam.ru.html">Локальный статус и прочее</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Менингеальные знаки" data-letter="М"><a href="ru/meningeal-signs.ru.html">Менингеальные знаки</a></li>
 <li data-k="Мочевыделение (жалобы)" data-letter="М"><a href="ru/comp-urine.ru.html">Мочевыделение (жалобы)</a></li>
 <li data-k="Мочевыделительный осмотр" data-letter="М"><a href="ru/urine-exam.ru.html">Мочевыделительный осмотр</a></li>
 </ul></div>
@@ -142,83 +121,31 @@ title: Осмотры — Электродоктор Генетер
 <li data-k="Образ жизни" data-letter="О"><a href="ru/comp-lifestyle.ru.html">Образ жизни</a></li>
 <li data-k="Общие жалобы" data-letter="О"><a href="ru/comp-general.ru.html">Общие жалобы</a></li>
 <li data-k="Общий вид" data-letter="О"><a href="ru/gen-exam.ru.html">Общий вид</a></li>
-<li data-k="Объём движений" data-letter="О"><a href="ru/volume-of-movements.ru.html">Объём движений</a></li>
-<li data-k="Одышка в покое" data-letter="О"><a href="ru/shortness-of-breath-at-rest.ru.html">Одышка в покое</a></li>
 <li data-k="Опорно-двигательная" data-letter="О"><a href="ru/msk-exam.ru.html">Опорно-двигательная</a></li>
-<li data-k="Ориентация" data-letter="О"><a href="ru/orientation.ru.html">Ориентация</a></li>
 <li data-k="Осмотр живота" data-letter="О"><a href="ru/abd-exam.ru.html">Осмотр живота</a></li>
 <li data-k="Осмотр кожи" data-letter="О"><a href="ru/skin-exam.ru.html">Осмотр кожи</a></li>
 <li data-k="Осмотр молочных желёз" data-letter="О"><a href="ru/breast-exam.ru.html">Осмотр молочных желёз</a></li>
 <li data-k="Осмотр полости рта" data-letter="О"><a href="ru/oral-exam.ru.html">Осмотр полости рта</a></li>
 <li data-k="Осмотр сердца" data-letter="О"><a href="ru/cardio-exam.ru.html">Осмотр сердца</a></li>
-<li data-k="Отёки лица" data-letter="О"><a href="ru/swelling-of-the-face.ru.html">Отёки лица</a></li>
-<li data-k="Отёки ног" data-letter="О"><a href="ru/swelling-of-the-legs.ru.html">Отёки ног</a></li>
-<li data-k="Открывание глаз" data-letter="О"><a href="ru/eye-opening.ru.html">Открывание глаз</a></li>
 <li data-k="Офтальмологический осмотр" data-letter="О"><a href="ru/eye-exam.ru.html">Офтальмологический осмотр</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
 <li data-k="Параметры дыхания" data-letter="П"><a href="ru/gen-rr.ru.html">Параметры дыхания</a></li>
-<li data-k="Перистальтика" data-letter="П"><a href="ru/peristalsis.ru.html">Перистальтика</a></li>
-<li data-k="Перкуссия грудной клетки" data-letter="П"><a href="ru/chest-percussion.ru.html">Перкуссия грудной клетки</a></li>
-<li data-k="Печень" data-letter="П"><a href="ru/liver.ru.html">Печень</a></li>
-<li data-k="Поколачивание по пояснице" data-letter="П"><a href="ru/pounding-on-the-lower-back.ru.html">Поколачивание по пояснице</a></li>
-<li data-k="Положение" data-letter="П"><a href="ru/position.ru.html">Положение</a></li>
-<li data-k="Постукивание грудной клетки" data-letter="П"><a href="ru/chest-tapping.ru.html">Постукивание грудной клетки</a></li>
-<li data-k="Проба Ромберга" data-letter="П"><a href="ru/the-romberg-test.ru.html">Проба Ромберга</a></li>
-<li data-k="Прочие находки осмотра" data-letter="П"><a href="ru/other-findings-of-the-inspection.ru.html">Прочие находки осмотра</a></li>
-<li data-k="Пульс на периферии" data-letter="П"><a href="ru/the-pulse-is-on-the-periphery.ru.html">Пульс на периферии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Реакция на боль" data-letter="Р"><a href="ru/reaction-to-pain.ru.html">Реакция на боль</a></li>
-<li data-k="Реакция на обращение" data-letter="Р"><a href="ru/reaction-to-the-appeal.ru.html">Реакция на обращение</a></li>
-<li data-k="Речевой ответ" data-letter="Р"><a href="ru/speech-response.ru.html">Речевой ответ</a></li>
-<li data-k="Ритм" data-letter="Р"><a href="ru/rhythm.ru.html">Ритм</a></li>
 <li data-k="Рост, вес, тело" data-letter="Р"><a href="ru/params-size.ru.html">Рост, вес, тело</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Селезёнка" data-letter="С"><a href="ru/the-spleen.ru.html">Селезёнка</a></li>
 <li data-k="Сердце и сосуды (жалобы)" data-letter="С"><a href="ru/comp-cardio.ru.html">Сердце и сосуды (жалобы)</a></li>
-<li data-k="Сила в конечностях" data-letter="С"><a href="ru/strength-in-the-limbs.ru.html">Сила в конечностях</a></li>
-<li data-k="Слабость" data-letter="С"><a href="ru/weakness.ru.html">Слабость</a></li>
 <li data-k="Состав тела (приборы)" data-letter="С"><a href="ru/params-bodycomp.ru.html">Состав тела (приборы)</a></li>
 <li data-k="Стопный невростатус" data-letter="С"><a href="ru/neuro-foot.ru.html">Стопный невростатус</a></li>
-<li data-k="Суставы" data-letter="С"><a href="ru/joints.ru.html">Суставы</a></li>
-<li data-k="Сыпь" data-letter="С"><a href="ru/the-rash.ru.html">Сыпь</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
 <li data-k="Телосложение и питание" data-letter="Т"><a href="ru/physique-and-nutrition.ru.html">Телосложение и питание</a></li>
-<li data-k="Тоны сердца" data-letter="Т"><a href="ru/heart-tones.ru.html">Тоны сердца</a></li>
-<li data-k="Тяжесть состояния" data-letter="Т"><a href="ru/severity-of-the-condition.ru.html">Тяжесть состояния</a></li>
-</ul></div>
-<div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
-<ul>
-<li data-k="Увеличение лимфоузлов" data-letter="У"><a href="ru/enlargement-of-lymph-nodes.ru.html">Увеличение лимфоузлов</a></li>
-<li data-k="Уровень сознания" data-letter="У"><a href="ru/the-level-of-consciousness.ru.html">Уровень сознания</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
-<ul>
-<li data-k="Хрипы" data-letter="Х"><a href="ru/wheezing.ru.html">Хрипы</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
-<ul>
-<li data-k="Цвет кожи" data-letter="Ц"><a href="ru/skin-color.ru.html">Цвет кожи</a></li>
-<li data-k="Цианоз" data-letter="Ц"><a href="ru/cyanosis.ru.html">Цианоз</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Ч"><h3 id="l-%D0%A7">Ч</h3>
-<ul>
-<li data-k="ЧДД" data-letter="Ч"><a href="ru/bdd.ru.html">ЧДД</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Ш"><h3 id="l-%D0%A8">Ш</h3>
-<ul>
-<li data-k="Шумы сердца" data-letter="Ш"><a href="ru/heart-murmurs.ru.html">Шумы сердца</a></li>
-</ul></div>
-<div class="ed-group" data-letter="Щ"><h3 id="l-%D0%A9">Щ</h3>
-<ul>
-<li data-k="Щитовидная железа" data-letter="Щ"><a href="ru/thyroid-gland.ru.html">Щитовидная железа</a></li>
 </ul></div>
 </div>
 
