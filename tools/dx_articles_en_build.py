@@ -36,6 +36,9 @@ def main() -> None:
             path = os.path.join(ART, name)
             if not os.path.isfile(path):
                 continue
+            head = open(path, encoding="utf-8").read(600)
+            if re.search(r"^redirect_to:", head, re.M):
+                continue
             items[stem] = {"title": title_of(path, stem)}
     doc = {
         "format": "electrodoctor-dx-articles-en",

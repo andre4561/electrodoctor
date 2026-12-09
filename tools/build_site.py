@@ -44,6 +44,16 @@ def front_matter(text: str):
 
 def render_md(path: Path) -> bytes:
     meta, fm_block, body = front_matter(path.read_text(encoding="utf-8"))
+    redir = (meta.get("redirect_to") or "").strip()
+    if redir:
+        loc = html.escape(redir, quote=True)
+        return (
+            f'<!doctype html><html><head><meta charset="utf-8">'
+            f'<meta http-equiv="refresh" content="0;url={loc}">'
+            f'<link rel="canonical" href="{loc}">'
+            f'<title>Redirect</title></head><body>'
+            f'<p><a href="{loc}">Redirect</a></p></body></html>'
+        ).encode("utf-8")
     content = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     title = meta.get("title") or meta.get("Title") or path.stem
     exam = (meta.get("exam") or "").strip()

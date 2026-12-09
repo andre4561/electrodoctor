@@ -68,117 +68,117 @@ title: Онкология — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Анальная интраэпителиальная неоплазия Анальная дисплазия АИН AIN Anal intraepithelial neoplasia" data-letter="А"><a href="../ru/%D0%90%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%82%D1%80%D0%B0%D1%8D%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B5%D0%BE%D0%BF%D0%BB%D0%B0%D0%B7%D0%B8%D1%8F.html">Анальная интраэпителиальная неоплазия</a></li>
-<li data-k="Анальный рак Анальный рак рак анального канала плоскоклеточный рак анального канала" data-letter="А"><a href="../ru/%D0%90%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BA.html">Анальный рак</a></li>
-<li data-k="Атаксия-телеангиэктазия Синдром Луи-Бар А-Т Ataxia-telangiectasia A-T" data-letter="А"><a href="../ru/%D0%90%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%8F%20%D1%82%D0%B5%D0%BB%D0%B5%D0%B0%D0%BD%D0%B3%D0%B8%D1%8D%D0%BA%D1%82%D0%B0%D0%B7%D0%B8%D1%8F.html">Атаксия-телеангиэктазия</a></li>
+<li data-k="Анальная интраэпителиальная неоплазия Анальная дисплазия АИН AIN Anal intraepithelial neoplasia" data-letter="А"><a href="../ru/anal-intraepithelial-neoplasia.ru.html">Анальная интраэпителиальная неоплазия</a></li>
+<li data-k="Анальный рак Анальный рак рак анального канала плоскоклеточный рак анального канала" data-letter="А"><a href="../ru/anal-cancer.ru.html">Анальный рак</a></li>
+<li data-k="Атаксия-телеангиэктазия Синдром Луи-Бар А-Т Ataxia-telangiectasia A-T" data-letter="А"><a href="../ru/ataxia-telangiectasia.ru.html">Атаксия-телеангиэктазия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D1%84%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BF%D0%BF%D0%B5%D0%BB%D1%8F-%D0%9B%D0%B8%D0%BD%D0%B4%D0%B0%D1%83.html">Болезнь фон Гиппеля–Линдау</a></li>
+<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/von-hippellindau-disease.ru.html">Болезнь фон Гиппеля–Линдау</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Вестибулярная шваннома (неврома слухового нерва) Невринома слухового нерва Неврилеммома слухового нерва Вестибулярная шваннома Акустическая неврома Vestibular schwannoma" data-letter="В"><a href="../ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BC%D0%B0%20%D1%81%D0%BB%D1%83%D1%85%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BD%D0%B5%D1%80%D0%B2%D0%B0.html">Вестибулярная шваннома (неврома слухового нерва)</a></li>
-<li data-k="Вирус папилломы человека (ВПЧ) Папилломавирусная инфекция Остроконечные кондиломы Аногенитальные бородавки HPV" data-letter="В"><a href="../ru/%D0%92%D0%9F%D0%A7.html">Вирус папилломы человека (ВПЧ)</a></li>
+<li data-k="Вестибулярная шваннома (неврома слухового нерва) Невринома слухового нерва Неврилеммома слухового нерва Вестибулярная шваннома Акустическая неврома Vestibular schwannoma" data-letter="В"><a href="../ru/vestibular-schwannoma-acoustic-neuroma.ru.html">Вестибулярная шваннома (неврома слухового нерва)</a></li>
+<li data-k="Вирус папилломы человека (ВПЧ) Папилломавирусная инфекция Остроконечные кондиломы Аногенитальные бородавки HPV" data-letter="В"><a href="../ru/human-papillomavirus-hpv.ru.html">Вирус папилломы человека (ВПЧ)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гепатит B Сывороточный гепатит HBV Хронический гепатит B HBsAg-носительство Hepatitis B" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BF%D0%B0%D1%82%D0%B8%D1%82%20%D0%92.html">Гепатит B</a></li>
+<li data-k="Гепатит B Сывороточный гепатит HBV Хронический гепатит B HBsAg-носительство Hepatitis B" data-letter="Г"><a href="../ru/hepatitis-b.ru.html">Гепатит B</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Карциноидные опухоли Карциноид Хорошо дифференцированная нейроэндокринная опухоль НЭО ЖКТ Бронхолёгочная НЭО Карциноидный синдром" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D1%80%D1%86%D0%B8%D0%BD%D0%BE%D0%B8%D0%B4%D0%BD%D1%8B%D0%B5%20%D0%BE%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8.html">Карциноидные опухоли</a></li>
-<li data-k="Колоректальный рак Рак толстой кишки Рак ободочной кишки Рак прямой кишки КРР Colorectal cancer" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D0%BB%D0%BE%D1%80%D0%B5%D0%BA%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BA.html">Колоректальный рак</a></li>
+<li data-k="Карциноидные опухоли Карциноид Хорошо дифференцированная нейроэндокринная опухоль НЭО ЖКТ Бронхолёгочная НЭО Карциноидный синдром" data-letter="К"><a href="../ru/carcinoid-tumors.ru.html">Карциноидные опухоли</a></li>
+<li data-k="Колоректальный рак Рак толстой кишки Рак ободочной кишки Рак прямой кишки КРР Colorectal cancer" data-letter="К"><a href="../ru/colorectal-cancer.ru.html">Колоректальный рак</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лейкоз (лейкемия) Лейкемия Рак крови ОМЛ ОЛЛ ХМЛ ХЛЛ Leukemia" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%B5%D0%BC%D0%B8%D1%8F.html">Лейкоз (лейкемия)</a></li>
-<li data-k="Лейкоплакия полости рта Оральная лейкоплакия Лейкоплакия слизистой оболочки рта Лейкоплакия языка ПВЛ Oral leukoplakia" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D0%BF%D0%BB%D0%B0%D0%BA%D0%B8%D1%8F%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Лейкоплакия полости рта</a></li>
-<li data-k="Лимфома Неходжкинская лимфома Лимфома Ходжкина Лимфогранулематоз ДВККЛ Lymphoma" data-letter="Л"><a href="../ru/%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D0%BC%D0%B0.html">Лимфома</a></li>
-<li data-k="Лимфома Ходжкина Лимфома Ходжкина Болезнь Ходжкина Hodgkin lymphoma Hodgkin disease" data-letter="Л"><a href="../ru/%D0%9B%D0%B8%D0%BC%D1%84%D0%BE%D0%BC%D0%B0%20%D0%A5%D0%BE%D0%B4%D0%B6%D0%BA%D0%B8%D0%BD%D0%B0.html">Лимфома Ходжкина</a></li>
+<li data-k="Лейкоз (лейкемия) Лейкемия Рак крови ОМЛ ОЛЛ ХМЛ ХЛЛ Leukemia" data-letter="Л"><a href="../ru/leukemia-leukemia.ru.html">Лейкоз (лейкемия)</a></li>
+<li data-k="Лейкоплакия полости рта Оральная лейкоплакия Лейкоплакия слизистой оболочки рта Лейкоплакия языка ПВЛ Oral leukoplakia" data-letter="Л"><a href="../ru/leukoplakia-of-the-oral-cavity.ru.html">Лейкоплакия полости рта</a></li>
+<li data-k="Лимфома Неходжкинская лимфома Лимфома Ходжкина Лимфогранулематоз ДВККЛ Lymphoma" data-letter="Л"><a href="../ru/lymphoma.ru.html">Лимфома</a></li>
+<li data-k="Лимфома Ходжкина Лимфома Ходжкина Болезнь Ходжкина Hodgkin lymphoma Hodgkin disease" data-letter="Л"><a href="../ru/hodgkin-s-lymphoma.ru.html">Лимфома Ходжкина</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мезотелиома Мезотелиома Злокачественная мезотелиома Malignant mesothelioma" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D0%B7%D0%BE%D1%82%D0%B5%D0%BB%D0%B8%D0%BE%D0%BC%D0%B0.html">Мезотелиома</a></li>
-<li data-k="Меланома Меланома Злокачественная меланома Melanoma" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D0%BB%D0%B0%D0%BD%D0%BE%D0%BC%D0%B0.html">Меланома</a></li>
-<li data-k="Миелодиспластические синдромы МДС MDS Миелодиспластические новообразования Предлейкоз Myelodysplastic syndromes" data-letter="М"><a href="../ru/%D0%9C%D0%B8%D0%B5%D0%BB%D0%BE%D0%B4%D0%B8%D1%81%D0%BF%D0%BB%D0%B0%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%81%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%D1%8B.html">Миелодиспластические синдромы</a></li>
-<li data-k="Множественная миелома Плазмоклеточная миелома Миеломная болезнь Болезнь Рустицкого–Калера Multiple myeloma" data-letter="М"><a href="../ru/%D0%9C%D0%BD%D0%BE%D0%B6%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B8%D0%B5%D0%BB%D0%BE%D0%BC%D0%B0.html">Множественная миелома</a></li>
+<li data-k="Мезотелиома Мезотелиома Злокачественная мезотелиома Malignant mesothelioma" data-letter="М"><a href="../ru/mesothelioma.ru.html">Мезотелиома</a></li>
+<li data-k="Меланома Меланома Злокачественная меланома Melanoma" data-letter="М"><a href="../ru/melanoma.ru.html">Меланома</a></li>
+<li data-k="Миелодиспластические синдромы МДС MDS Миелодиспластические новообразования Предлейкоз Myelodysplastic syndromes" data-letter="М"><a href="../ru/myelodysplastic-syndromes.ru.html">Миелодиспластические синдромы</a></li>
+<li data-k="Множественная миелома Плазмоклеточная миелома Миеломная болезнь Болезнь Рустицкого–Калера Multiple myeloma" data-letter="М"><a href="../ru/multiple-myeloma.ru.html">Множественная миелома</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нейробластома Нейробластома у детей Симпатобластома Neuroblastoma" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D0%BE%D0%BC%D0%B0.html">Нейробластома</a></li>
-<li data-k="Нейрофиброматоз Болезнь Реклингхаузена НФ1 NF2-шванноматоз Шванноматоз Neurofibromatosis" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%84%D0%B8%D0%B1%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%B7.html">Нейрофиброматоз</a></li>
+<li data-k="Нейробластома Нейробластома у детей Симпатобластома Neuroblastoma" data-letter="Н"><a href="../ru/neuroblastoma.ru.html">Нейробластома</a></li>
+<li data-k="Нейрофиброматоз Болезнь Реклингхаузена НФ1 NF2-шванноматоз Шванноматоз Neurofibromatosis" data-letter="Н"><a href="../ru/neurofibromatosis.ru.html">Нейрофиброматоз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Опухоли гипофиза Аденома гипофиза Пролактинома Акромегалия Болезнь Кушинга PitNET Pituitary tumors" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8%20%D0%B3%D0%B8%D0%BF%D0%BE%D1%84%D0%B8%D0%B7%D0%B0.html">Опухоли гипофиза</a></li>
-<li data-k="Опухоли головного мозга Глиома Глиобластома Менингиома Метастазы в головной мозг Brain tumors" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B7%D0%B3%D0%B0.html">Опухоли головного мозга</a></li>
-<li data-k="Опухоли головного мозга у детей Медуллобластома Пилоцитарная астроцитома Эпендимома DIPG Детские опухоли ЦНС Pediatric brain tumors" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B7%D0%B3%D0%B0%20%D1%83%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9.html">Опухоли головного мозга у детей</a></li>
-<li data-k="Опухоль Вильмса Нефробластома Вильмса опухоль Wilms tumor nephroblastoma" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D1%8C%20%D0%92%D0%B8%D0%BB%D1%8C%D0%BC%D1%81%D0%B0.html">Опухоль Вильмса</a></li>
-<li data-k="Острые лейкозы у детей Детский лейкоз ОЛЛ ОМЛ Острый лимфобластный лейкоз Childhood leukemia" data-letter="О"><a href="../ru/%D0%94%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%B5%D0%BC%D0%B8%D1%8F.html">Острые лейкозы у детей</a></li>
-<li data-k="Острый лимфобластный лейкоз ОЛЛ Острый лимфолейкоз B-ОЛЛ T-ОЛЛ Acute lymphoblastic leukemia ALL" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%BB%D0%B8%D0%BC%D1%84%D0%BE%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D0%B7.html">Острый лимфобластный лейкоз</a></li>
-<li data-k="Острый миелоидный лейкоз ОМЛ Острый миелобластный лейкоз Острый нелимфобластный лейкоз Острый промиелоцитарный лейкоз Acute myeloid leukemia AML" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%BC%D0%B8%D0%B5%D0%BB%D0%BE%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D0%B7.html">Острый миелоидный лейкоз</a></li>
+<li data-k="Опухоли гипофиза Аденома гипофиза Пролактинома Акромегалия Болезнь Кушинга PitNET Pituitary tumors" data-letter="О"><a href="../ru/tumors-of-the-pituitary-gland.ru.html">Опухоли гипофиза</a></li>
+<li data-k="Опухоли головного мозга Глиома Глиобластома Менингиома Метастазы в головной мозг Brain tumors" data-letter="О"><a href="../ru/brain-tumors.ru.html">Опухоли головного мозга</a></li>
+<li data-k="Опухоли головного мозга у детей Медуллобластома Пилоцитарная астроцитома Эпендимома DIPG Детские опухоли ЦНС Pediatric brain tumors" data-letter="О"><a href="../ru/brain-tumors-in-children.ru.html">Опухоли головного мозга у детей</a></li>
+<li data-k="Опухоль Вильмса Нефробластома Вильмса опухоль Wilms tumor nephroblastoma" data-letter="О"><a href="../ru/wilms-tumor.ru.html">Опухоль Вильмса</a></li>
+<li data-k="Острые лейкозы у детей Детский лейкоз ОЛЛ ОМЛ Острый лимфобластный лейкоз Childhood leukemia" data-letter="О"><a href="../ru/acute-leukemia-in-children.ru.html">Острые лейкозы у детей</a></li>
+<li data-k="Острый лимфобластный лейкоз ОЛЛ Острый лимфолейкоз B-ОЛЛ T-ОЛЛ Acute lymphoblastic leukemia ALL" data-letter="О"><a href="../ru/acute-lymphoblastic-leukemia.ru.html">Острый лимфобластный лейкоз</a></li>
+<li data-k="Острый миелоидный лейкоз ОМЛ Острый миелобластный лейкоз Острый нелимфобластный лейкоз Острый промиелоцитарный лейкоз Acute myeloid leukemia AML" data-letter="О"><a href="../ru/acute-myeloid-leukemia.ru.html">Острый миелоидный лейкоз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Пищевод Барретта Метаплазия Барретта Синдром Барретта Цилиндроклеточная метаплазия пищевода ПБ Barrett&#x27;s esophagus" data-letter="П"><a href="../ru/%D0%9F%D0%B8%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%20%D0%91%D0%B0%D1%80%D1%80%D0%B5%D1%82%D1%82%D0%B0.html">Пищевод Барретта</a></li>
-<li data-k="Полипы толстой кишки Полипы кишечника Аденома толстой кишки Зубчатые полипы Семейный аденоматозный полипоз Colonic polyps" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D0%BB%D0%B8%D0%BF%D1%8B%20%D1%82%D0%BE%D0%BB%D1%81%D1%82%D0%BE%D0%B9%20%D0%BA%D0%B8%D1%88%D0%BA%D0%B8.html">Полипы толстой кишки</a></li>
+<li data-k="Пищевод Барретта Метаплазия Барретта Синдром Барретта Цилиндроклеточная метаплазия пищевода ПБ Barrett&#x27;s esophagus" data-letter="П"><a href="../ru/barrett-s-esophagus.ru.html">Пищевод Барретта</a></li>
+<li data-k="Полипы толстой кишки Полипы кишечника Аденома толстой кишки Зубчатые полипы Семейный аденоматозный полипоз Colonic polyps" data-letter="П"><a href="../ru/colonic-polyps.ru.html">Полипы толстой кишки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак влагалища Первичный рак влагалища Злокачественная опухоль влагалища Vaginal cancer Carcinoma of the vagina" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B2%D0%BB%D0%B0%D0%B3%D0%B0%D0%BB%D0%B8%D1%89%D0%B0.html">Рак влагалища</a></li>
-<li data-k="Рак вульвы Первичный рак вульвы Злокачественная опухоль вульвы Vulvar cancer Carcinoma of the vulva" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B2%D1%83%D0%BB%D1%8C%D0%B2%D1%8B.html">Рак вульвы</a></li>
-<li data-k="Рак глаза Внутриглазная меланома Увеальная меланома Ретинобластома Опухоли конъюнктивы и век" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0.html">Рак глаза</a></li>
-<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%20%D0%B8%20%D1%88%D0%B5%D0%B8.html">Рак головы и шеи</a></li>
-<li data-k="Рак горла Рак ротоглотки Рак гортани Рак гортаноглотки Рак носоглотки Гипофарингеальный рак Плоскоклеточный рак глотки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BB%D0%B0.html">Рак горла</a></li>
-<li data-k="Рак желудка Рак желудка Злокачественная опухоль желудка Gastric cancer Gastric adenocarcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B6%D0%B5%D0%BB%D1%83%D0%B4%D0%BA%D0%B0.html">Рак желудка</a></li>
-<li data-k="Рак желчного пузыря Рак желчного пузыря Злокачественная опухоль желчного пузыря Gallbladder cancer Carcinoma of the gallbladder" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B6%D0%B5%D0%BB%D1%87%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8F.html">Рак желчного пузыря</a></li>
-<li data-k="Рак желчных протоков Рак желчных протоков Холангиокарцинома Intrahepatic cholangiocarcinoma Extrahepatic cholangiocarcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B6%D0%B5%D0%BB%D1%87%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%B2.html">Рак желчных протоков</a></li>
-<li data-k="Рак кишечника Рак тонкой кишки Аденокарцинома тонкой кишки Рак двенадцатиперстной кишки Рак тощей кишки Рак подвздошной кишки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BA%D0%B8%D1%88%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%B0.html">Рак кишечника</a></li>
-<li data-k="Рак кожи Базальноклеточный рак Плоскоклеточный рак кожи Меланома кожи Немеланомный рак кожи" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Рак кожи</a></li>
-<li data-k="Рак костей Остеосаркома Саркома Юинга Хондросаркома Первичная саркома кости Метастазы в кости" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9.html">Рак костей</a></li>
-<li data-k="Рак лёгких Рак лёгких Рак лёгкого Злокачественная опухоль бронха и лёгкого Немелкоклеточный рак лёгкого Мелкоклеточный рак лёгкого Lung cancer" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BB%D0%B5%D0%B3%D0%BA%D0%B8%D1%85.html">Рак лёгких</a></li>
-<li data-k="Рак матки Рак эндометрия Эндометриоидная карцинома Лейомиосаркома матки Эндометриальная стромальная саркома Карциносаркома матки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BC%D0%B0%D1%82%D0%BA%D0%B8.html">Рак матки</a></li>
-<li data-k="Рак молочной железы Рак молочной железы Рак груди Карцинома молочной железы Breast cancer Breast carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак молочной железы</a></li>
-<li data-k="Рак молочной железы у мужчин Рак молочной железы у мужчин Мужской рак молочной железы Мужской рак груди Male breast cancer Male breast carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Рак молочной железы у мужчин</a></li>
-<li data-k="Рак мочевого пузыря Рак мочевого пузыря Уротелиальная карцинома мочевого пузыря Переходноклеточный рак мочевого пузыря Bladder cancer Urothelial carcinoma of the bladder" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8F.html">Рак мочевого пузыря</a></li>
-<li data-k="Рак надпочечников Карцинома коры надпочечника Феохромоцитома Параганглиома Нейробластома надпочечника Метастаз в надпочечник" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BD%D0%B0%D0%B4%D0%BF%D0%BE%D1%87%D0%B5%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.html">Рак надпочечников</a></li>
-<li data-k="Рак носа Рак полости носа Рак околоносовых пазух Плоскоклеточный рак носа Аденокарцинома пазух Эстезионейробластома" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BD%D0%BE%D1%81%D0%B0.html">Рак носа</a></li>
-<li data-k="Рак печени Гепатоцеллюлярная карцинома Печёночно-клеточный рак Холангиокарцинома Фиброламеллярная карцинома" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8.html">Рак печени</a></li>
-<li data-k="Рак пищевода Рак пищевода Карцинома пищевода Плоскоклеточный рак пищевода Аденокарцинома пищевода Esophageal cancer Esophageal carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%D0%B0.html">Рак пищевода</a></li>
-<li data-k="Рак поджелудочной железы Рак поджелудочной железы Протоковая аденокарцинома поджелудочной железы Экзокринный рак поджелудочной железы Pancreatic cancer Pancreatic ductal adenocarcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%B4%D0%B6%D0%B5%D0%BB%D1%83%D0%B4%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак поджелудочной железы</a></li>
-<li data-k="Рак полости рта Рак полости рта Плоскоклеточный рак полости рта Рак губы Рак языка Oral cavity cancer Oral squamous cell carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Рак полости рта</a></li>
-<li data-k="Рак почки Рак почки Почечно-клеточный рак Почечно-клеточная карцинома Гипернефрома Renal cell carcinoma Kidney cancer" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D1%87%D0%BA%D0%B8.html">Рак почки</a></li>
-<li data-k="Рак предстательной железы Рак предстательной железы Рак простаты Аденокарцинома предстательной железы Prostate cancer Prostate adenocarcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак предстательной железы</a></li>
-<li data-k="Рак слюнных желез Рак слюнных желез Злокачественные опухоли слюнных желез Карцинома слюнной железы Salivary gland cancer Salivary gland carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%81%D0%BB%D1%8E%D0%BD%D0%BD%D1%8B%D1%85%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7.html">Рак слюнных желез</a></li>
-<li data-k="Рак тимуса Рак тимуса Рак вилочковой железы Тимома Тимическая карцинома Thymoma Thymic carcinoma Thymic epithelial tumor" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%82%D0%B8%D0%BC%D1%83%D1%81%D0%B0.html">Рак тимуса</a></li>
-<li data-k="Рак шейки матки Рак шейки матки Карцинома шейки матки Рак цервикального канала Cervical cancer Cervical carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%88%D0%B5%D0%B9%D0%BA%D0%B8%20%D0%BC%D0%B0%D1%82%D0%BA%D0%B8.html">Рак шейки матки</a></li>
-<li data-k="Рак щитовидной железы Рак щитовидной железы Карцинома щитовидной железы Папиллярный рак Фолликулярный рак Медуллярный рак Анапластический рак Thyroid cancer" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%89%D0%B8%D1%82%D0%BE%D0%B2%D0%B8%D0%B4%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Рак щитовидной железы</a></li>
-<li data-k="Рак яичек Рак яичек Рак семенников Герминогенная опухоль яичка Семинома Несеминома Testicular cancer Testicular germ cell tumor" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%8F%D0%B8%D1%87%D0%B5%D0%BA.html">Рак яичек</a></li>
-<li data-k="Рак яичников Рак яичников Карцинома яичника Рак маточной трубы Первичный рак брюшины Ovarian cancer Ovarian carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D1%8F%D0%B8%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2.html">Рак яичников</a></li>
+<li data-k="Рак влагалища Первичный рак влагалища Злокачественная опухоль влагалища Vaginal cancer Carcinoma of the vagina" data-letter="Р"><a href="../ru/vaginal-cancer.ru.html">Рак влагалища</a></li>
+<li data-k="Рак вульвы Первичный рак вульвы Злокачественная опухоль вульвы Vulvar cancer Carcinoma of the vulva" data-letter="Р"><a href="../ru/vulvar-cancer.ru.html">Рак вульвы</a></li>
+<li data-k="Рак глаза Внутриглазная меланома Увеальная меланома Ретинобластома Опухоли конъюнктивы и век" data-letter="Р"><a href="../ru/eye-cancer.ru.html">Рак глаза</a></li>
+<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/head-and-neck-cancer.ru.html">Рак головы и шеи</a></li>
+<li data-k="Рак горла Рак ротоглотки Рак гортани Рак гортаноглотки Рак носоглотки Гипофарингеальный рак Плоскоклеточный рак глотки" data-letter="Р"><a href="../ru/throat-cancer.ru.html">Рак горла</a></li>
+<li data-k="Рак желудка Рак желудка Злокачественная опухоль желудка Gastric cancer Gastric adenocarcinoma" data-letter="Р"><a href="../ru/stomach-cancer.ru.html">Рак желудка</a></li>
+<li data-k="Рак желчного пузыря Рак желчного пузыря Злокачественная опухоль желчного пузыря Gallbladder cancer Carcinoma of the gallbladder" data-letter="Р"><a href="../ru/gallbladder-cancer.ru.html">Рак желчного пузыря</a></li>
+<li data-k="Рак желчных протоков Рак желчных протоков Холангиокарцинома Intrahepatic cholangiocarcinoma Extrahepatic cholangiocarcinoma" data-letter="Р"><a href="../ru/cancer-of-the-bile-ducts.ru.html">Рак желчных протоков</a></li>
+<li data-k="Рак кишечника Рак тонкой кишки Аденокарцинома тонкой кишки Рак двенадцатиперстной кишки Рак тощей кишки Рак подвздошной кишки" data-letter="Р"><a href="../ru/bowel-cancer.ru.html">Рак кишечника</a></li>
+<li data-k="Рак кожи Базальноклеточный рак Плоскоклеточный рак кожи Меланома кожи Немеланомный рак кожи" data-letter="Р"><a href="../ru/skin-cancer.ru.html">Рак кожи</a></li>
+<li data-k="Рак костей Остеосаркома Саркома Юинга Хондросаркома Первичная саркома кости Метастазы в кости" data-letter="Р"><a href="../ru/bone-cancer.ru.html">Рак костей</a></li>
+<li data-k="Рак лёгких Рак лёгких Рак лёгкого Злокачественная опухоль бронха и лёгкого Немелкоклеточный рак лёгкого Мелкоклеточный рак лёгкого Lung cancer" data-letter="Р"><a href="../ru/lung-cancer.ru.html">Рак лёгких</a></li>
+<li data-k="Рак матки Рак эндометрия Эндометриоидная карцинома Лейомиосаркома матки Эндометриальная стромальная саркома Карциносаркома матки" data-letter="Р"><a href="../ru/uterine-cancer.ru.html">Рак матки</a></li>
+<li data-k="Рак молочной железы Рак молочной железы Рак груди Карцинома молочной железы Breast cancer Breast carcinoma" data-letter="Р"><a href="../ru/breast-cancer.ru.html">Рак молочной железы</a></li>
+<li data-k="Рак молочной железы у мужчин Рак молочной железы у мужчин Мужской рак молочной железы Мужской рак груди Male breast cancer Male breast carcinoma" data-letter="Р"><a href="../ru/breast-cancer-in-men.ru.html">Рак молочной железы у мужчин</a></li>
+<li data-k="Рак мочевого пузыря Рак мочевого пузыря Уротелиальная карцинома мочевого пузыря Переходноклеточный рак мочевого пузыря Bladder cancer Urothelial carcinoma of the bladder" data-letter="Р"><a href="../ru/bladder-cancer.ru.html">Рак мочевого пузыря</a></li>
+<li data-k="Рак надпочечников Карцинома коры надпочечника Феохромоцитома Параганглиома Нейробластома надпочечника Метастаз в надпочечник" data-letter="Р"><a href="../ru/cancer-of-the-adrenal-glands.ru.html">Рак надпочечников</a></li>
+<li data-k="Рак носа Рак полости носа Рак околоносовых пазух Плоскоклеточный рак носа Аденокарцинома пазух Эстезионейробластома" data-letter="Р"><a href="../ru/nasal-cancer.ru.html">Рак носа</a></li>
+<li data-k="Рак печени Гепатоцеллюлярная карцинома Печёночно-клеточный рак Холангиокарцинома Фиброламеллярная карцинома" data-letter="Р"><a href="../ru/liver-cancer.ru.html">Рак печени</a></li>
+<li data-k="Рак пищевода Рак пищевода Карцинома пищевода Плоскоклеточный рак пищевода Аденокарцинома пищевода Esophageal cancer Esophageal carcinoma" data-letter="Р"><a href="../ru/cancer-of-the-esophagus.ru.html">Рак пищевода</a></li>
+<li data-k="Рак поджелудочной железы Рак поджелудочной железы Протоковая аденокарцинома поджелудочной железы Экзокринный рак поджелудочной железы Pancreatic cancer Pancreatic ductal adenocarcinoma" data-letter="Р"><a href="../ru/pancreatic-cancer.ru.html">Рак поджелудочной железы</a></li>
+<li data-k="Рак полости рта Рак полости рта Плоскоклеточный рак полости рта Рак губы Рак языка Oral cavity cancer Oral squamous cell carcinoma" data-letter="Р"><a href="../ru/oral-cancer.ru.html">Рак полости рта</a></li>
+<li data-k="Рак почки Рак почки Почечно-клеточный рак Почечно-клеточная карцинома Гипернефрома Renal cell carcinoma Kidney cancer" data-letter="Р"><a href="../ru/kidney-cancer.ru.html">Рак почки</a></li>
+<li data-k="Рак предстательной железы Рак предстательной железы Рак простаты Аденокарцинома предстательной железы Prostate cancer Prostate adenocarcinoma" data-letter="Р"><a href="../ru/prostate-cancer.ru.html">Рак предстательной железы</a></li>
+<li data-k="Рак слюнных желез Рак слюнных желез Злокачественные опухоли слюнных желез Карцинома слюнной железы Salivary gland cancer Salivary gland carcinoma" data-letter="Р"><a href="../ru/cancer-of-the-salivary-glands.ru.html">Рак слюнных желез</a></li>
+<li data-k="Рак тимуса Рак тимуса Рак вилочковой железы Тимома Тимическая карцинома Thymoma Thymic carcinoma Thymic epithelial tumor" data-letter="Р"><a href="../ru/cancer-of-the-thymus.ru.html">Рак тимуса</a></li>
+<li data-k="Рак шейки матки Рак шейки матки Карцинома шейки матки Рак цервикального канала Cervical cancer Cervical carcinoma" data-letter="Р"><a href="../ru/cervical-cancer.ru.html">Рак шейки матки</a></li>
+<li data-k="Рак щитовидной железы Рак щитовидной железы Карцинома щитовидной железы Папиллярный рак Фолликулярный рак Медуллярный рак Анапластический рак Thyroid cancer" data-letter="Р"><a href="../ru/thyroid-cancer.ru.html">Рак щитовидной железы</a></li>
+<li data-k="Рак яичек Рак яичек Рак семенников Герминогенная опухоль яичка Семинома Несеминома Testicular cancer Testicular germ cell tumor" data-letter="Р"><a href="../ru/testicular-cancer.ru.html">Рак яичек</a></li>
+<li data-k="Рак яичников Рак яичников Карцинома яичника Рак маточной трубы Первичный рак брюшины Ovarian cancer Ovarian carcinoma" data-letter="Р"><a href="../ru/ovarian-cancer.ru.html">Рак яичников</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Саркома Капоши Саркома Капоши при ВИЧ Классическая саркома Капоши HHV-8 KSHV Kaposi sarcoma" data-letter="С"><a href="../ru/%D0%A1%D0%B0%D1%80%D0%BA%D0%BE%D0%BC%D0%B0%20%D0%9A%D0%B0%D0%BF%D0%BE%D1%88%D0%B8.html">Саркома Капоши</a></li>
-<li data-k="Саркома мягких тканей Липосаркома Лейомиосаркома Синовиальная саркома Рабдомиосаркома Недифференцированная плеоморфная саркома Soft tissue sarcoma" data-letter="С"><a href="../ru/%D0%A1%D0%B0%D1%80%D0%BA%D0%BE%D0%BC%D0%B0%20%D0%BC%D1%8F%D0%B3%D0%BA%D0%B8%D1%85%20%D1%82%D0%BA%D0%B0%D0%BD%D0%B5%D0%B9.html">Саркома мягких тканей</a></li>
+<li data-k="Саркома Капоши Саркома Капоши при ВИЧ Классическая саркома Капоши HHV-8 KSHV Kaposi sarcoma" data-letter="С"><a href="../ru/kaposi-sarcoma.ru.html">Саркома Капоши</a></li>
+<li data-k="Саркома мягких тканей Липосаркома Лейомиосаркома Синовиальная саркома Рабдомиосаркома Недифференцированная плеоморфная саркома Soft tissue sarcoma" data-letter="С"><a href="../ru/soft-tissue-sarcoma.ru.html">Саркома мягких тканей</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Туберозный склероз Комплекс туберозного склероза Болезнь Бурневилля TSC TSC1 TSC2 Эпилоия" data-letter="Т"><a href="../ru/%D0%A2%D1%83%D0%B1%D0%B5%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D0%BE%D0%B7.html">Туберозный склероз</a></li>
+<li data-k="Туберозный склероз Комплекс туберозного склероза Болезнь Бурневилля TSC TSC1 TSC2 Эпилоия" data-letter="Т"><a href="../ru/tuberous-sclerosis.ru.html">Туберозный склероз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ф"><h3 id="l-%D0%A4">Ф</h3>
 <ul>
-<li data-k="Феохромоцитома и параганглиома Параганглиома Опухоль надпочечника Катехоламиновый криз Хромаффинная опухоль" data-letter="Ф"><a href="../ru/%D0%A4%D0%B5%D0%BE%D1%85%D1%80%D0%BE%D0%BC%D0%BE%D1%86%D0%B8%D1%82%D0%BE%D0%BC%D0%B0.html">Феохромоцитома и параганглиома</a></li>
-<li data-k="Фиброаденома молочной железы Фиброаденома Узловая форма фиброаденоматоза Fibroadenoma of the breast" data-letter="Ф"><a href="../ru/%D0%A4%D0%B8%D0%B1%D1%80%D0%BE%D0%B0%D0%B4%D0%B5%D0%BD%D0%BE%D0%BC%D0%B0%20%D0%BC%D0%BE%D0%BB%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Фиброаденома молочной железы</a></li>
+<li data-k="Феохромоцитома и параганглиома Параганглиома Опухоль надпочечника Катехоламиновый криз Хромаффинная опухоль" data-letter="Ф"><a href="../ru/pheochromocytoma-and-paraganglioma.ru.html">Феохромоцитома и параганглиома</a></li>
+<li data-k="Фиброаденома молочной железы Фиброаденома Узловая форма фиброаденоматоза Fibroadenoma of the breast" data-letter="Ф"><a href="../ru/breast-fibroadenoma.ru.html">Фиброаденома молочной железы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Хронический лимфолейкоз ХЛЛ CLL ХЛЛ/лимфома из малых лимфоцитов (CLL/SLL)" data-letter="Х"><a href="../ru/%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BB%D0%B8%D0%BC%D1%84%D0%BE%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D0%B7.html">Хронический лимфолейкоз</a></li>
-<li data-k="Хронический миелоидный лейкоз ХМЛ Миелолейкоз BCR-ABL1-положительный лейкоз Филадельфийская хромосома" data-letter="Х"><a href="../ru/%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B8%D0%B5%D0%BB%D0%BE%D0%B8%D0%B4%D0%BD%D1%8B%D0%B9%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D0%B7.html">Хронический миелоидный лейкоз</a></li>
+<li data-k="Хронический лимфолейкоз ХЛЛ CLL ХЛЛ/лимфома из малых лимфоцитов (CLL/SLL)" data-letter="Х"><a href="../ru/chronic-lymphocytic-leukemia.ru.html">Хронический лимфолейкоз</a></li>
+<li data-k="Хронический миелоидный лейкоз ХМЛ Миелолейкоз BCR-ABL1-положительный лейкоз Филадельфийская хромосома" data-letter="Х"><a href="../ru/chronic-myeloid-leukemia.ru.html">Хронический миелоидный лейкоз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
 <ul>
-<li data-k="Цервикальная интраэпителиальная неоплазия Дисплазия шейки матки Плоскоклеточное интраэпителиальное поражение ЦИН CIN LSIL HSIL Cervical intraepithelial neoplasia" data-letter="Ц"><a href="../ru/%D0%A6%D0%B5%D1%80%D0%B2%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%82%D1%80%D0%B0%D1%8D%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B5%D0%BE%D0%BF%D0%BB%D0%B0%D0%B7%D0%B8%D1%8F.html">Цервикальная интраэпителиальная неоплазия</a></li>
+<li data-k="Цервикальная интраэпителиальная неоплазия Дисплазия шейки матки Плоскоклеточное интраэпителиальное поражение ЦИН CIN LSIL HSIL Cervical intraepithelial neoplasia" data-letter="Ц"><a href="../ru/cervical-intraepithelial-neoplasia.ru.html">Цервикальная интраэпителиальная неоплазия</a></li>
 </ul></div>
 </div>
 

@@ -2,7 +2,7 @@
  "format": "electrodoctor-diagnoses-archive",
  "about": "Архив диагнозов: не в signs.json и не в расчёте. Признаки — docs/data/signs-archive/. Статьи — docs/articles/diagnoses-archive/.",
  "items": {
-  "ВИЧ у женщин": {
+  "hiv-in-women": {
    "title": "ВИЧ у женщин",
    "sections": [
     "gyn",
@@ -13,7 +13,7 @@
    "reason": "склеено в ВИЧ",
    "mergedInto": "ВИЧ"
   },
-  "Простой герпес": {
+  "herpes-simplex": {
    "title": "Простой герпес",
    "sections": [
     "infect"
@@ -23,7 +23,7 @@
    "mergedInto": "Герпес",
    "role": "PR"
   },
-  "Потеря конечностей": {
+  "loss-of-limbs-amputation": {
    "title": "Потеря конечностей (ампутация)",
    "sections": [
     "other"
@@ -32,7 +32,7 @@
    "reason": "последствие лечения/хирургии (ампутация), не для дифференциального расчёта",
    "role": "SL"
   },
-  "Лекарственная акатизия": {
+  "medicinal-akathisia": {
    "title": "Лекарственная акатизия",
    "sections": [
     "neuro",
@@ -42,7 +42,7 @@
    "reason": "побочное действие лекарств, не самостоятельный диагноз для расчёта",
    "role": "SL"
   },
-  "Лекарственный паркинсонизм": {
+  "medicinal-parkinsonism": {
    "title": "Лекарственный паркинсонизм",
    "sections": [
     "neuro"
@@ -54,7 +54,7 @@
    ],
    "role": "SL"
   },
-  "Периферическая нейропатия, вызванная химиотерапией": {
+  "peripheral-neuropathy-caused-by-chemotherapy": {
    "title": "Периферическая нейропатия, вызванная химиотерапией",
    "sections": [
     "neuro",

@@ -186,10 +186,20 @@ def content_dir(folder_path, lang="ru"):
     return d if os.path.isdir(d) else folder_path
 
 
+def article_stem(filename: str) -> str:
+    """Имя файла → id/slug без .md и без языкового суффикса .ru/.en."""
+    stem = filename[:-3] if filename.endswith(".md") else filename
+    if stem.endswith(".en") or stem.endswith(".ru"):
+        stem = stem[:-3]
+    return stem
+
+
 def collect_articles(folder_path, skip_lang_suffix=False, lang="ru"):
     """[(title, aliases, url_filename.html, stem), ...] sorted.
-    skip_lang_suffix: не брать *.en.md / *.ru.md (каталог диагнозов — только русские стволы).
-    url — короткий путь с языком: ru/<stem>.html"""
+    Файлы: <slug>.ru.md / <slug>.en.md (legacy: <stem>.md ещё читаем).
+    skip_lang_suffix — устарело (игнорируется): языковой суффикс снимается в stem.
+    url — ru/<slug>.ru.html или en/<slug>.en.html"""
+    del skip_lang_suffix  # совместимость вызовов
     src = content_dir(folder_path, lang)
     prefix = (lang + "/") if os.path.isdir(os.path.join(folder_path, lang)) else ""
     items = []
@@ -198,16 +208,29 @@ def collect_articles(folder_path, skip_lang_suffix=False, lang="ru"):
     for f in os.listdir(src):
         if not f.endswith(".md") or f == "index.md":
             continue
-        if skip_lang_suffix and re.search(r"\.(en|ru)\.md$", f, re.I):
+        if f.startswith("soon."):
             continue
+        # для lang=ru берём *.ru.md и legacy *.md без .en; для en — *.en.md
+        if lang == "en":
+            if not f.endswith(".en.md"):
+                continue
+        else:
+            if f.endswith(".en.md"):
+                continue
+            if re.search(r"\.(zh|de|fr)\.md$", f, re.I):
+                continue
         path = os.path.join(src, f)
         if not os.path.isfile(path):
             continue
         if re.search(r"^redirect_to:", open(path, encoding="utf-8").read(600), re.M):
             continue
         title, aliases = meta(path)
-        stem = f[:-3]
-        items.append((title, aliases, quote(prefix + stem + ".html", safe="/"), stem))
+        stem = article_stem(f)
+        if stem == "soon":
+            continue
+        # URL сохраняет языковой суффикс в имени файла, если он есть
+        url_name = f[:-3] + ".html"  # foo.ru.md → foo.ru.html
+        items.append((title, aliases, quote(prefix + url_name, safe="/"), stem))
     items.sort(key=lambda x: key(x[0]))
     return items
 
@@ -641,7 +664,6 @@ def write_diagnoses(folder_path):
         folder_path, "diagnoses", "Диагнозы",
         sections, stem_to_secs,
         secs_heading="По специальностям",
-        skip_lang_suffix=True,
     )
 
 

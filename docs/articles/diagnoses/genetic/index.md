@@ -68,94 +68,94 @@ title: Генетика — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Артериовенозные мальформации АВМ Артериовенозная мальформация головного мозга Arteriovenous malformation AVM" data-letter="А"><a href="../ru/%D0%90%D1%80%D1%82%D0%B5%D1%80%D0%B8%D0%BE%D0%B2%D0%B5%D0%BD%D0%BE%D0%B7%D0%BD%D1%8B%D0%B5%20%D0%BC%D0%B0%D0%BB%D1%8C%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%86%D0%B8%D0%B8.html">Артериовенозные мальформации</a></li>
-<li data-k="Атаксия Фридрейха Болезнь Фридрейха Наследственная спинальная атаксия Friedreich ataxia FRDA" data-letter="А"><a href="../ru/%D0%90%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%8F%20%D0%A4%D1%80%D0%B8%D0%B4%D1%80%D0%B5%D0%B9%D1%85%D0%B0.html">Атаксия Фридрейха</a></li>
-<li data-k="Атаксия-телеангиэктазия Синдром Луи-Бар А-Т Ataxia-telangiectasia A-T" data-letter="А"><a href="../ru/%D0%90%D1%82%D0%B0%D0%BA%D1%81%D0%B8%D1%8F%20%D1%82%D0%B5%D0%BB%D0%B5%D0%B0%D0%BD%D0%B3%D0%B8%D1%8D%D0%BA%D1%82%D0%B0%D0%B7%D0%B8%D1%8F.html">Атаксия-телеангиэктазия</a></li>
+<li data-k="Артериовенозные мальформации АВМ Артериовенозная мальформация головного мозга Arteriovenous malformation AVM" data-letter="А"><a href="../ru/arteriovenous-malformations.ru.html">Артериовенозные мальформации</a></li>
+<li data-k="Атаксия Фридрейха Болезнь Фридрейха Наследственная спинальная атаксия Friedreich ataxia FRDA" data-letter="А"><a href="../ru/friedreich-s-ataxia.ru.html">Атаксия Фридрейха</a></li>
+<li data-k="Атаксия-телеангиэктазия Синдром Луи-Бар А-Т Ataxia-telangiectasia A-T" data-letter="А"><a href="../ru/ataxia-telangiectasia.ru.html">Атаксия-телеангиэктазия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Боковой амиотрофический склероз БАС Болезнь двигательного нейрона Болезнь Лу Герига Болезнь Шарко Amyotrophic lateral sclerosis ALS" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BA%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B0%D0%BC%D0%B8%D0%BE%D1%82%D1%80%D0%BE%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D0%BE%D0%B7.html">Боковой амиотрофический склероз</a></li>
-<li data-k="Болезнь Вильсона Болезнь Вильсона–Коновалова Гепатолентикулярная дегенерация Болезнь накопления меди Wilson disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%92%D0%B8%D0%BB%D1%8C%D1%81%D0%BE%D0%BD%D0%B0.html">Болезнь Вильсона</a></li>
-<li data-k="Болезнь Гоше Дефицит глюкоцереброзидазы Глюкозилцерамидный липидоз Gaucher disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%93%D0%BE%D1%88%D0%B5.html">Болезнь Гоше</a></li>
-<li data-k="Болезнь Крейтцфельдта–Якоба БКЯ Прионная болезнь Губкообразная энцефалопатия Creutzfeldt-Jakob disease CJD" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%9A%D1%80%D0%B5%D0%B9%D1%82%D1%86%D1%84%D0%B5%D0%BB%D1%8C%D0%B4%D1%82%D0%B0-%D0%AF%D0%BA%D0%BE%D0%B1%D0%B0.html">Болезнь Крейтцфельдта–Якоба</a></li>
-<li data-k="Болезнь Паркинсона Дрожательный паралич Идиопатический паркинсонизм Parkinson&#x27;s disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%9F%D0%B0%D1%80%D0%BA%D0%B8%D0%BD%D1%81%D0%BE%D0%BD%D0%B0.html">Болезнь Паркинсона</a></li>
-<li data-k="Болезнь Тея–Сакса GM2-ганглиозидоз типа B Дефицит гексозаминидазы A Амавротическая идиотия Tay-Sachs disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%A2%D0%B5%D1%8F-%D0%A1%D0%B0%D0%BA%D1%81%D0%B0.html">Болезнь Тея–Сакса</a></li>
-<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D1%84%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BF%D0%BF%D0%B5%D0%BB%D1%8F-%D0%9B%D0%B8%D0%BD%D0%B4%D0%B0%D1%83.html">Болезнь фон Гиппеля–Линдау</a></li>
-<li data-k="Болезнь Хантингтона Хорея Хантингтона Наследственная хорея Huntington&#x27;s disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%A5%D0%B0%D0%BD%D1%82%D0%B8%D0%BD%D0%B3%D1%82%D0%BE%D0%BD%D0%B0.html">Болезнь Хантингтона</a></li>
-<li data-k="Болезнь Шарко–Мари–Тута Наследственная моторно-сенсорная нейропатия НМСН Перонеальная мышечная атрофия Charcot-Marie-Tooth disease CMT" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%A8%D0%B0%D1%80%D0%BA%D0%BE-%D0%9C%D0%B0%D1%80%D0%B8-%D0%A2%D1%83%D1%82%D0%B0.html">Болезнь Шарко–Мари–Тута</a></li>
+<li data-k="Боковой амиотрофический склероз БАС Болезнь двигательного нейрона Болезнь Лу Герига Болезнь Шарко Amyotrophic lateral sclerosis ALS" data-letter="Б"><a href="../ru/amyotrophic-lateral-sclerosis.ru.html">Боковой амиотрофический склероз</a></li>
+<li data-k="Болезнь Вильсона Болезнь Вильсона–Коновалова Гепатолентикулярная дегенерация Болезнь накопления меди Wilson disease" data-letter="Б"><a href="../ru/wilson-s-disease.ru.html">Болезнь Вильсона</a></li>
+<li data-k="Болезнь Гоше Дефицит глюкоцереброзидазы Глюкозилцерамидный липидоз Gaucher disease" data-letter="Б"><a href="../ru/gaucher-s-disease.ru.html">Болезнь Гоше</a></li>
+<li data-k="Болезнь Крейтцфельдта–Якоба БКЯ Прионная болезнь Губкообразная энцефалопатия Creutzfeldt-Jakob disease CJD" data-letter="Б"><a href="../ru/creutzfeldtjakob-disease.ru.html">Болезнь Крейтцфельдта–Якоба</a></li>
+<li data-k="Болезнь Паркинсона Дрожательный паралич Идиопатический паркинсонизм Parkinson&#x27;s disease" data-letter="Б"><a href="../ru/parkinson-s-disease.ru.html">Болезнь Паркинсона</a></li>
+<li data-k="Болезнь Тея–Сакса GM2-ганглиозидоз типа B Дефицит гексозаминидазы A Амавротическая идиотия Tay-Sachs disease" data-letter="Б"><a href="../ru/taysachs-disease.ru.html">Болезнь Тея–Сакса</a></li>
+<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/von-hippellindau-disease.ru.html">Болезнь фон Гиппеля–Линдау</a></li>
+<li data-k="Болезнь Хантингтона Хорея Хантингтона Наследственная хорея Huntington&#x27;s disease" data-letter="Б"><a href="../ru/huntington-s-disease.ru.html">Болезнь Хантингтона</a></li>
+<li data-k="Болезнь Шарко–Мари–Тута Наследственная моторно-сенсорная нейропатия НМСН Перонеальная мышечная атрофия Charcot-Marie-Tooth disease CMT" data-letter="Б"><a href="../ru/charcotmarietooth-disease.ru.html">Болезнь Шарко–Мари–Тута</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Врождённые пороки сердца ВПС ДМЖП ДМПП Тетрада Фалло Коарктация аорты Congenital heart defects" data-letter="В"><a href="../ru/%D0%92%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BF%D0%BE%D1%80%D0%BE%D0%BA%D0%B8%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0.html">Врождённые пороки сердца</a></li>
-<li data-k="Высокий холестерин у детей и подростков Дислипидемия у детей Семейная гиперхолестеринемия СГХС Pediatric hypercholesterolemia" data-letter="В"><a href="../ru/%D0%92%D1%8B%D1%81%D0%BE%D0%BA%D0%B8%D0%B9%20%D1%83%D1%80%D0%BE%D0%B2%D0%B5%D0%BD%D1%8C%20%D1%85%D0%BE%D0%BB%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B0%20%D1%83%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9%20%D0%B8%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D1%81%D1%82%D0%BA%D0%BE%D0%B2.html">Высокий холестерин у детей и подростков</a></li>
+<li data-k="Врождённые пороки сердца ВПС ДМЖП ДМПП Тетрада Фалло Коарктация аорты Congenital heart defects" data-letter="В"><a href="../ru/congenital-heart-defects.ru.html">Врождённые пороки сердца</a></li>
+<li data-k="Высокий холестерин у детей и подростков Дислипидемия у детей Семейная гиперхолестеринемия СГХС Pediatric hypercholesterolemia" data-letter="В"><a href="../ru/high-cholesterol-in-children-and-adolescents.ru.html">Высокий холестерин у детей и подростков</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гемофилия Гемофилия A Гемофилия B Болезнь Кристмаса Дефицит фактора VIII Haemophilia" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BC%D0%BE%D1%84%D0%B8%D0%BB%D0%B8%D1%8F.html">Гемофилия</a></li>
+<li data-k="Гемофилия Гемофилия A Гемофилия B Болезнь Кристмаса Дефицит фактора VIII Haemophilia" data-letter="Г"><a href="../ru/hemophilia.ru.html">Гемофилия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Дальтонизм Нарушение цветового зрения Цветослепота Дихромазия Ахроматопсия Color blindness" data-letter="Д"><a href="../ru/%D0%94%D0%B0%D0%BB%D1%8C%D1%82%D0%BE%D0%BD%D0%B8%D0%B7%D0%BC.html">Дальтонизм</a></li>
-<li data-k="Дефекты нервной трубки ДНТ Spina bifida Спинномозговая грыжа Миеломенингоцеле Анэнцефалия Neural tube defects" data-letter="Д"><a href="../ru/%D0%94%D0%B5%D1%84%D0%B5%D0%BA%D1%82%D1%8B%20%D0%BD%D0%B5%D1%80%D0%B2%D0%BD%D0%BE%D0%B9%20%D1%82%D1%80%D1%83%D0%B1%D0%BA%D0%B8.html">Дефекты нервной трубки</a></li>
-<li data-k="Дефицит альфа-1-антитрипсина ДААТ AATD Наследственная эмфизема Alpha-1 antitrypsin deficiency" data-letter="Д"><a href="../ru/%D0%94%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%20%D0%B0%D0%BB%D1%8C%D1%84%D0%B0-1%20%D0%B0%D0%BD%D1%82%D0%B8%D1%82%D1%80%D0%B8%D0%BF%D1%81%D0%B8%D0%BD%D0%B0.html">Дефицит альфа-1-антитрипсина</a></li>
-<li data-k="Дефицит глюкозо-6-фосфатдегидрогеназы Дефицит ГФД Фавизм Дефицит G6PD G6PD deficiency" data-letter="Д"><a href="../ru/%D0%94%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%20G6PD.html">Дефицит глюкозо-6-фосфатдегидрогеназы</a></li>
-<li data-k="Дисплазия тазобедренного сустава Врождённый вывих бедра Дисплазия тазобедренных суставов ДТБС Developmental dysplasia of the hip DDH" data-letter="Д"><a href="../ru/%D0%94%D0%B8%D1%81%D0%BF%D0%BB%D0%B0%D0%B7%D0%B8%D1%8F%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B1%D0%B5%D0%B4%D1%80%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D1%81%D1%83%D1%81%D1%82%D0%B0%D0%B2%D0%B0.html">Дисплазия тазобедренного сустава</a></li>
+<li data-k="Дальтонизм Нарушение цветового зрения Цветослепота Дихромазия Ахроматопсия Color blindness" data-letter="Д"><a href="../ru/color-blindness.ru.html">Дальтонизм</a></li>
+<li data-k="Дефекты нервной трубки ДНТ Spina bifida Спинномозговая грыжа Миеломенингоцеле Анэнцефалия Neural tube defects" data-letter="Д"><a href="../ru/neural-tube-defects.ru.html">Дефекты нервной трубки</a></li>
+<li data-k="Дефицит альфа-1-антитрипсина ДААТ AATD Наследственная эмфизема Alpha-1 antitrypsin deficiency" data-letter="Д"><a href="../ru/alpha-1-antitrypsin-deficiency.ru.html">Дефицит альфа-1-антитрипсина</a></li>
+<li data-k="Дефицит глюкозо-6-фосфатдегидрогеназы Дефицит ГФД Фавизм Дефицит G6PD G6PD deficiency" data-letter="Д"><a href="../ru/glucose-6-phosphate-dehydrogenase-deficiency.ru.html">Дефицит глюкозо-6-фосфатдегидрогеназы</a></li>
+<li data-k="Дисплазия тазобедренного сустава Врождённый вывих бедра Дисплазия тазобедренных суставов ДТБС Developmental dysplasia of the hip DDH" data-letter="Д"><a href="../ru/hip-dysplasia.ru.html">Дисплазия тазобедренного сустава</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Карликовость Низкорослость Ахондроплазия Гипохондроплазия Скелетная дисплазия" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D1%80%D0%BB%D0%B8%D0%BA%D0%BE%D0%B2%D0%BE%D1%81%D1%82%D1%8C.html">Карликовость</a></li>
+<li data-k="Карликовость Низкорослость Ахондроплазия Гипохондроплазия Скелетная дисплазия" data-letter="К"><a href="../ru/dwarfism.ru.html">Карликовость</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лейкодистрофии Адренолейкодистрофия Метахроматическая лейкодистрофия Болезнь Краббе Болезнь Канавана Leukodystrophies" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%BE%D1%84%D0%B8%D0%B8.html">Лейкодистрофии</a></li>
-<li data-k="Лихорадка Зика Вирус Зика Болезнь, вызванная вирусом Зика Врождённый синдром Зика Zika virus" data-letter="Л"><a href="../ru/%D0%92%D0%B8%D1%80%D1%83%D1%81%20%D0%97%D0%B8%D0%BA%D0%B0.html">Лихорадка Зика</a></li>
+<li data-k="Лейкодистрофии Адренолейкодистрофия Метахроматическая лейкодистрофия Болезнь Краббе Болезнь Канавана Leukodystrophies" data-letter="Л"><a href="../ru/leukodystrophy.ru.html">Лейкодистрофии</a></li>
+<li data-k="Лихорадка Зика Вирус Зика Болезнь, вызванная вирусом Зика Врождённый синдром Зика Zika virus" data-letter="Л"><a href="../ru/zika-fever.ru.html">Лихорадка Зика</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мальформация Киари Порок Киари Мальформация Арнольда–Киари Аномалия Киари Сирингомиелия Chiari malformation" data-letter="М"><a href="../ru/%D0%9F%D0%BE%D1%80%D0%BE%D0%BA%20%D0%9A%D0%B8%D0%B0%D1%80%D0%B8.html">Мальформация Киари</a></li>
-<li data-k="Митохондриальные заболевания Митохондриальные болезни MELAS MERRF Синдром Ли Атрофия зрительных нервов Лебера Mitochondrial diseases" data-letter="М"><a href="../ru/%D0%9C%D0%B8%D1%82%D0%BE%D1%85%D0%BE%D0%BD%D0%B4%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Митохондриальные заболевания</a></li>
-<li data-k="Муковисцидоз Кистозный фиброз CFTR Cystic fibrosis" data-letter="М"><a href="../ru/%D0%9C%D1%83%D0%BA%D0%BE%D0%B2%D0%B8%D1%81%D1%86%D0%B8%D0%B4%D0%BE%D0%B7.html">Муковисцидоз</a></li>
-<li data-k="Мышечные дистрофии Миодистрофия МД Миодистрофия Дюшенна Миодистрофия Беккера Миотоническая дистрофия Muscular dystrophy" data-letter="М"><a href="../ru/%D0%9C%D1%8B%D1%88%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%BE%D1%84%D0%B8%D1%8F.html">Мышечные дистрофии</a></li>
+<li data-k="Мальформация Киари Порок Киари Мальформация Арнольда–Киари Аномалия Киари Сирингомиелия Chiari malformation" data-letter="М"><a href="../ru/chiari-malformation.ru.html">Мальформация Киари</a></li>
+<li data-k="Митохондриальные заболевания Митохондриальные болезни MELAS MERRF Синдром Ли Атрофия зрительных нервов Лебера Mitochondrial diseases" data-letter="М"><a href="../ru/mitochondrial-diseases.ru.html">Митохондриальные заболевания</a></li>
+<li data-k="Муковисцидоз Кистозный фиброз CFTR Cystic fibrosis" data-letter="М"><a href="../ru/cystic-fibrosis.ru.html">Муковисцидоз</a></li>
+<li data-k="Мышечные дистрофии Миодистрофия МД Миодистрофия Дюшенна Миодистрофия Беккера Миотоническая дистрофия Muscular dystrophy" data-letter="М"><a href="../ru/muscular-dystrophies.ru.html">Мышечные дистрофии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Наследственный гемохроматоз Гемохроматоз Перегрузка железом Бронзовый диабет HFE-гемохроматоз Hemochromatosis" data-letter="Н"><a href="../ru/%D0%93%D0%B5%D0%BC%D0%BE%D1%85%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%B7.html">Наследственный гемохроматоз</a></li>
-<li data-k="Нейрофиброматоз Болезнь Реклингхаузена НФ1 NF2-шванноматоз Шванноматоз Neurofibromatosis" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%84%D0%B8%D0%B1%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%B7.html">Нейрофиброматоз</a></li>
-<li data-k="Несовершенный остеогенез Болезнь хрупких костей НО Синдром Лобштейна–Вролика Osteogenesis imperfecta" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D1%81%D0%BE%D0%B2%D0%B5%D1%80%D1%88%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BE%D1%81%D1%82%D0%B5%D0%BE%D0%B3%D0%B5%D0%BD%D0%B5%D0%B7.html">Несовершенный остеогенез</a></li>
+<li data-k="Наследственный гемохроматоз Гемохроматоз Перегрузка железом Бронзовый диабет HFE-гемохроматоз Hemochromatosis" data-letter="Н"><a href="../ru/hereditary-hemochromatosis.ru.html">Наследственный гемохроматоз</a></li>
+<li data-k="Нейрофиброматоз Болезнь Реклингхаузена НФ1 NF2-шванноматоз Шванноматоз Neurofibromatosis" data-letter="Н"><a href="../ru/neurofibromatosis.ru.html">Нейрофиброматоз</a></li>
+<li data-k="Несовершенный остеогенез Болезнь хрупких костей НО Синдром Лобштейна–Вролика Osteogenesis imperfecta" data-letter="Н"><a href="../ru/osteogenesis-imperfecta.ru.html">Несовершенный остеогенез</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Порфирии Острая перемежающаяся порфирия Поздняя кожная порфирия Эритропоэтическая протопорфирия Porphyria" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D1%80%D1%84%D0%B8%D1%80%D0%B8%D1%8F.html">Порфирии</a></li>
+<li data-k="Порфирии Острая перемежающаяся порфирия Поздняя кожная порфирия Эритропоэтическая протопорфирия Porphyria" data-letter="П"><a href="../ru/porfiry.ru.html">Порфирии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Расщелина губы и нёба Заячья губа Волчья пасть Расщелина нёба Хейлосхизис Cleft lip and palate" data-letter="Р"><a href="../ru/%D0%97%D0%B0%D1%8F%D1%87%D1%8C%D1%8F%20%D0%B3%D1%83%D0%B1%D0%B0%20%D0%B8%20%D0%BD%D0%B5%D0%B1%D0%BE.html">Расщелина губы и нёба</a></li>
+<li data-k="Расщелина губы и нёба Заячья губа Волчья пасть Расщелина нёба Хейлосхизис Cleft lip and palate" data-letter="Р"><a href="../ru/cleft-lip-and-palate.ru.html">Расщелина губы и нёба</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%90%D1%88%D0%B5%D1%80%D0%B0.html">Синдром Ашера (Ушера)</a></li>
-<li data-k="Синдром Дауна Трисомия 21 Down syndrome Болезнь Дауна" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%94%D0%B0%D1%83%D0%BD%D0%B0.html">Синдром Дауна</a></li>
-<li data-k="Синдром Клайнфелтера 47,XXY Трисомия XXY Klinefelter syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%9A%D0%BB%D0%B0%D0%B9%D0%BD%D1%84%D0%B5%D0%BB%D1%82%D0%B5%D1%80%D0%B0.html">Синдром Клайнфелтера</a></li>
-<li data-k="Синдром Марфана Болезнь Марфана FBN1 Арахнодактилия Marfan syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%9C%D0%B0%D1%80%D1%84%D0%B0%D0%BD%D0%B0.html">Синдром Марфана</a></li>
-<li data-k="Синдром Прадера–Вилли Prader-Willi syndrome Гиперфагия при синдроме Прадера-Вилли 15q11-q13" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%9F%D1%80%D0%B0%D0%B4%D0%B5%D1%80%D0%B0-%D0%92%D0%B8%D0%BB%D0%BB%D0%B8.html">Синдром Прадера–Вилли</a></li>
-<li data-k="Синдром Ретта Rett syndrome MECP2 Синдром Ретт" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%A0%D0%B5%D1%82%D1%82%D0%B0.html">Синдром Ретта</a></li>
-<li data-k="Синдром Тернера Синдром Шерешевского–Тернера 45,X Моносомия X Turner syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%A2%D0%B5%D1%80%D0%BD%D0%B5%D1%80%D0%B0.html">Синдром Тернера</a></li>
-<li data-k="Синдром Туретта Болезнь Туретта Тиковое расстройство Тики Tourette syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%A2%D1%83%D1%80%D0%B5%D1%82%D1%82%D0%B0.html">Синдром Туретта</a></li>
-<li data-k="Синдром хрупкой X-хромосомы Синдром Мартина–Белла FMR1 Fragile X syndrome FXPOI FXTAS" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D1%85%D1%80%D1%83%D0%BF%D0%BA%D0%BE%D0%B3%D0%BE%20%D0%A5.html">Синдром хрупкой X-хромосомы</a></li>
-<li data-k="Синдромы Элерса–Данло ЭДС Гипермобильный тип Сосудистый тип hEDS vEDS Ehlers-Danlos syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%AD%D0%BB%D0%B5%D1%80%D1%81%D0%B0-%D0%94%D0%B0%D0%BD%D0%BB%D0%BE.html">Синдромы Элерса–Данло</a></li>
-<li data-k="Спинальная мышечная атрофия СМА SMA Болезнь Верднига–Гоффмана Болезнь Кугельберга–Веландер SMN1" data-letter="С"><a href="../ru/%D0%A1%D0%BF%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BC%D1%8B%D1%88%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B0%D1%82%D1%80%D0%BE%D1%84%D0%B8%D1%8F.html">Спинальная мышечная атрофия</a></li>
+<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/asher-s-syndrome-usher-s-syndrome.ru.html">Синдром Ашера (Ушера)</a></li>
+<li data-k="Синдром Дауна Трисомия 21 Down syndrome Болезнь Дауна" data-letter="С"><a href="../ru/down-syndrome.ru.html">Синдром Дауна</a></li>
+<li data-k="Синдром Клайнфелтера 47,XXY Трисомия XXY Klinefelter syndrome" data-letter="С"><a href="../ru/klinefelter-syndrome.ru.html">Синдром Клайнфелтера</a></li>
+<li data-k="Синдром Марфана Болезнь Марфана FBN1 Арахнодактилия Marfan syndrome" data-letter="С"><a href="../ru/marfan-syndrome.ru.html">Синдром Марфана</a></li>
+<li data-k="Синдром Прадера–Вилли Prader-Willi syndrome Гиперфагия при синдроме Прадера-Вилли 15q11-q13" data-letter="С"><a href="../ru/praderwilli-syndrome.ru.html">Синдром Прадера–Вилли</a></li>
+<li data-k="Синдром Ретта Rett syndrome MECP2 Синдром Ретт" data-letter="С"><a href="../ru/rett-syndrome.ru.html">Синдром Ретта</a></li>
+<li data-k="Синдром Тернера Синдром Шерешевского–Тернера 45,X Моносомия X Turner syndrome" data-letter="С"><a href="../ru/turner-syndrome.ru.html">Синдром Тернера</a></li>
+<li data-k="Синдром Туретта Болезнь Туретта Тиковое расстройство Тики Tourette syndrome" data-letter="С"><a href="../ru/tourette-s-syndrome.ru.html">Синдром Туретта</a></li>
+<li data-k="Синдром хрупкой X-хромосомы Синдром Мартина–Белла FMR1 Fragile X syndrome FXPOI FXTAS" data-letter="С"><a href="../ru/fragile-x-chromosome-syndrome.ru.html">Синдром хрупкой X-хромосомы</a></li>
+<li data-k="Синдромы Элерса–Данло ЭДС Гипермобильный тип Сосудистый тип hEDS vEDS Ehlers-Danlos syndrome" data-letter="С"><a href="../ru/ehlersdanlo-syndromes.ru.html">Синдромы Элерса–Данло</a></li>
+<li data-k="Спинальная мышечная атрофия СМА SMA Болезнь Верднига–Гоффмана Болезнь Кугельберга–Веландер SMN1" data-letter="С"><a href="../ru/spinal-muscular-atrophy.ru.html">Спинальная мышечная атрофия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Туберозный склероз Комплекс туберозного склероза Болезнь Бурневилля TSC TSC1 TSC2 Эпилоия" data-letter="Т"><a href="../ru/%D0%A2%D1%83%D0%B1%D0%B5%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D0%BE%D0%B7.html">Туберозный склероз</a></li>
+<li data-k="Туберозный склероз Комплекс туберозного склероза Болезнь Бурневилля TSC TSC1 TSC2 Эпилоия" data-letter="Т"><a href="../ru/tuberous-sclerosis.ru.html">Туберозный склероз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ф"><h3 id="l-%D0%A4">Ф</h3>
 <ul>
-<li data-k="Фенилкетонурия ФКУ PKU Гиперфенилаланинемия Болезнь Фёллинга" data-letter="Ф"><a href="../ru/%D0%A4%D0%B5%D0%BD%D0%B8%D0%BB%D0%BA%D0%B5%D1%82%D0%BE%D0%BD%D1%83%D1%80%D0%B8%D1%8F.html">Фенилкетонурия</a></li>
+<li data-k="Фенилкетонурия ФКУ PKU Гиперфенилаланинемия Болезнь Фёллинга" data-letter="Ф"><a href="../ru/phenylketonuria.ru.html">Фенилкетонурия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ч"><h3 id="l-%D0%A7">Ч</h3>
 <ul>
-<li data-k="Черепно-лицевые аномалии Расщелина губы и нёба Краниосиностоз Черепно-лицевые пороки развития Аномалии развития лица и черепа" data-letter="Ч"><a href="../ru/%D0%A7%D0%B5%D1%80%D0%B5%D0%BF%D0%BD%D0%BE-%D0%BB%D0%B8%D1%86%D0%B5%D0%B2%D1%8B%D0%B5%20%D0%B0%D0%BD%D0%BE%D0%BC%D0%B0%D0%BB%D0%B8%D0%B8.html">Черепно-лицевые аномалии</a></li>
+<li data-k="Черепно-лицевые аномалии Расщелина губы и нёба Краниосиностоз Черепно-лицевые пороки развития Аномалии развития лица и черепа" data-letter="Ч"><a href="../ru/craniofacial-anomalies.ru.html">Черепно-лицевые аномалии</a></li>
 </ul></div>
 </div>
 

@@ -1,0 +1,6 @@
+{
+ "format": "electrodoctor-protocol-articles-en",
+ "version": 1,
+ "about": "Английские статьи протоколов: stem → title. Файлы в docs/articles/protocols/en/<stem>.en.md (кроме soon.en.md); stem = канонический title группы (= RU файл protocols/ru/<stem>.ru.md без .ru.md). Сборка: tools/protocol_articles_en_build.py. Нет файла — кабинет ведёт на protocols/en/soon.en.html#stem=…",
+ "items": {}
+}

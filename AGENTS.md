@@ -70,15 +70,19 @@
   - `diagnoses.json` — разделы специальностей и список диагнозов (`items[файл].sections`)
   - `diagnoses-archive.json` — индекс архива (stem → title, sections, reason, mergedInto);
     UI: Настройки → Диагнозы → Архив (`#/settings/diagnoses/archive`)
-- `docs/articles/` — статьи в Markdown по разделам; **язык внутри раздела**:
-  `diagnoses/ru/`, `diagnoses/en/`, `lab-tests/ru/`, `exams/ru/`, `protocols/ru/`
-  и т.д. (суффиксы `.ru.md` / `.en.md` в имени сохраняем, где уже есть).
-  URL короткие: `/articles/diagnoses/ru/<stem>.html`,
-  `/articles/diagnoses/en/<stem>.en.html`. У диагнозов в YAML — `sections:`.
-  Архив: `diagnoses-archive/ru/`. Протоколы: `protocols/ru/<title>.ru.md`
-  (YAML: `cause` / `cause_id` / `diagnosis`). Англ. диагнозы: индекс
-  `docs/data/dx-articles-en.json` (`python tools/dx_articles_en_build.py`);
-  нет файла — `diagnoses/en/soon.en.html#stem=…`.
+- `docs/articles/` — статьи в Markdown по разделам; **язык в папке и в суффиксе**:
+  `diagnoses/ru/<slug>.ru.md`, `diagnoses/en/<slug>.en.md` (и то же для
+  lab-tests / exams / protocols / …). **Id сущности = латинский slug** (не
+  кириллическое имя файла): ключи `diagnoses.json` / `signs/<slug>.json` /
+  `labs.article` / `LAB_ARTICLES` / поле `article` у осмотра. Человеческое
+  название — только YAML `Title`. Карта старых имён → slug (редиректы):
+  `docs/data/articles-slug-map.json` (`tools/articles_slug_map_build.py`,
+  `articles_slug_migrate.py`). URL: `/articles/…/ru/<slug>.ru.html`,
+  `/articles/…/en/<slug>.en.html`. У диагнозов в YAML — `sections:`.
+  Архив: `diagnoses-archive/ru/`. Протоколы: slug = `cause_id` группы
+  (`viral.ru.md`). Англ. индексы title: `dx-articles-en.json` /
+  `exam-articles-en.json` / `protocol-articles-en.json`; нет en-статьи —
+  `…/en/soon.en.html#stem=…`.
 - `tools/` — `preview.py`, генераторы сайта, конвейер ИИ-черновиков данных;
   `dx_sections_sync.py` — разовая/повторная запись `sections:` в шапки статей из
   `diagnoses.json`
@@ -191,6 +195,17 @@ placeholder’ы, пустые состояния, короткие поясне
 `docs/assets/locale.js`. В разметке — `t()` / `I18n.t()` или `data-i18n="…"`. Русский
 в коде — только как fallback `t(key, "…")`. **Не** пихай в locale длинные статьи и
 help: для них отдельные страницы по языку (`help.ru.html` / `help.en.html` и т.п.).
+
+**Locale ≠ медназвания.** В `locales/*` только хром интерфейса. Названия диагнозов,
+пунктов осмотра, протоколов, анализов — **не** в словарь (ни в один файл, ни во
+второй «medical» locale). Источник правды: каталог JSON / YAML `title` статьи.
+Для en-подписей в кабинете — индекс из en-статей + `*DisplayTitle()`:
+`dx-articles-en.json` / `dxDisplayTitle`, `exam-articles-en.json` /
+`examDisplayTitle`, `protocol-articles-en.json` / `protocolDisplayTitle`
+(сборка: `tools/dx_articles_en_build.py`, `exam_articles_en_build.py`,
+`protocol_articles_en_build.py`). Исключение: фиксированные **группы** UI
+(`set.exam.g.*`, `set.causes.g.*` — десятки подписей разделов настроек), это хром,
+не каталог сущностей. Не заводить `locales/*-medical*`.
 
 **Переводы на английский — только по явной просьбе.** Сайт двуязычный (`ru`/`en`,
 переключатель, словари, отдельные en-страницы), инфраструктуру языка не ломай. Но
@@ -741,9 +756,13 @@ python tools/build_site.py              # → tools/out/site/ + electrodoctor-si
 - Правка собранного `docs/**/*.js` руками запрещена — только через `src/` и `npm run build`.
 - Короткие тексты интерфейса — в `src/app/locales/ru.ts` (+ `docs/assets/locale.js` для
   статики); длинные статьи / help — отдельные страницы по языку, не в словарь.
-  Английский (`en.ts`, en-страницы) — **только по явной просьбе**. См. «Язык сайта».
-- Новый/правимый слайдер осмотра: статья в `docs/articles/exams/` (найти или создать) +
-  `article` у пункта; заголовок — ссылка. См. `exam-sliders.md` и правило в `.cursor/rules/`.
+  Медназвания (диагнозы / осмотры / протоколы / анализы) — в каталогах и статьях,
+  не в locale; en-подписи — через `*-articles-en.json` + `*DisplayTitle`. См. «Язык сайта».
+  Английский (`en.ts`, en-страницы) — **только по явной просьбе**.
+- Новый/правимый слайдер осмотра: `docs/articles/exams/ru/<slug>.ru.md` (slug = id пункта) +
+  `article: <slug>` у пункта; заголовок — ссылка. См. `exam-sliders.md` и правило в `.cursor/rules/`.
+- Id статей = латинский slug (`articles-slug-map.json` для редиректов со старых имён);
+  не кириллица в имени файла; суффиксы `.ru.md` / `.en.md` обязательны.
 - После заметных правок модели клиента, UI кабинета, констант расчёта или `tools/` —
   обновить этот `AGENTS.md` (иначе агенты работают по устаревшей карте). Актуальность
   файла проверяет аудит: `AUDIT.md`, раздел I5.

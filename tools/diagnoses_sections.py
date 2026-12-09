@@ -43,11 +43,11 @@ FLAGS = [
 ]
 # Ручные разделы для статей, которым теги не помогают (имя файла без .md → разделы)
 OVERRIDES = {
-    "Бактериальный вагиноз": ["gyn", "infect"],
-    "Вульводиния": ["gyn"],
-    "Эндометриоз": ["gyn"],
-    "Гидроцеле": ["andro", "nephro"],
-    "Перекрут яичка": ["andro", "nephro"],
+    "bacterial-vaginosis": ["gyn", "infect"],
+    "vulvodynia": ["gyn"],
+    "endometriosis": ["gyn"],
+    "hydrocele": ["andro", "nephro"],
+    "testicular-torsion": ["andro", "nephro"],
 }
 OTHER = ("other", "Другое", "Без специальности")
 SECTION_IDS = {s[0] for s in SECTIONS} | {OTHER[0]}
@@ -163,13 +163,24 @@ def front(text):
     return raw, tags, secs
 
 
+def article_id(filename: str) -> str:
+    """Имя файла → slug (без .md и без .ru/.en)."""
+    stem = filename[:-3] if filename.endswith(".md") else filename
+    if stem.endswith(".ru") or stem.endswith(".en"):
+        stem = stem[:-3]
+    return stem
+
+
 def main():
     items, counts = {}, {}
     for f in sorted(os.listdir(DIR)):
-        if not f.endswith(".md") or f == "index.md":
+        if not f.endswith(".md") or f == "index.md" or f.startswith("soon."):
             continue
-        name = f[:-3]
-        raw = open(os.path.join(DIR, f), encoding="utf-8").read()
+        path = os.path.join(DIR, f)
+        raw = open(path, encoding="utf-8").read()
+        if re.search(r"^redirect_to:", raw[:600], re.M):
+            continue
+        name = article_id(f)
         title, tags, fm_secs = front(raw)
         secs = fm_secs or OVERRIDES.get(name) or [s[0] for s in SECTIONS if set(s[3]) & set(tags)] or [OTHER[0]]
         flags = [fl[0] for fl in FLAGS if set(fl[2]) & set(tags)]
@@ -192,7 +203,7 @@ def main():
         sections.append({"id": OTHER[0], "title": OTHER[1], "desc": OTHER[2], "tags": []})
     data = {
         "format": "electrodoctor-diagnoses", "version": 1,
-        "about": "Разделы диагнозов по специальностям врачей. items: имя статьи → sections и пометки. Собирается tools/diagnoses_sections.py (приоритет: YAML sections → OVERRIDES → tags).",
+        "about": "Разделы диагнозов по специальностям врачей. items: slug статьи → sections и пометки. Собирается tools/diagnoses_sections.py (приоритет: YAML sections → OVERRIDES → tags).",
         "sections": sections,
         "flags": [{"id": i, "title": t, "tags": tg} for i, t, tg in FLAGS],
         "items": items,

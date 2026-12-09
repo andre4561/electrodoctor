@@ -68,77 +68,77 @@ title: Оториноларингология — Электродоктор Г�
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Апноэ во сне Синдром обструктивного апноэ сна СОАС ОАС Центральное апноэ сна Sleep apnea OSA" data-letter="А"><a href="../ru/%D0%90%D0%BF%D0%BD%D0%BE%D1%8D%20%D0%B2%D0%BE%20%D1%81%D0%BD%D0%B5.html">Апноэ во сне</a></li>
+<li data-k="Апноэ во сне Синдром обструктивного апноэ сна СОАС ОАС Центральное апноэ сна Sleep apnea OSA" data-letter="А"><a href="../ru/sleep-apnea.ru.html">Апноэ во сне</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Баротравма Баротравма уха Аэроотит Баротравма лёгких Barotrauma" data-letter="Б"><a href="../ru/%D0%91%D0%B0%D1%80%D0%BE%D1%82%D1%80%D0%B0%D0%B2%D0%BC%D0%B0.html">Баротравма</a></li>
-<li data-k="Болезнь Меньера Эндолимфатический гидропс Синдром Меньера Ménière&#x27;s disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%9C%D0%B5%D0%BD%D1%8C%D0%B5%D1%80%D0%B0.html">Болезнь Меньера</a></li>
+<li data-k="Баротравма Баротравма уха Аэроотит Баротравма лёгких Barotrauma" data-letter="Б"><a href="../ru/barotrauma.ru.html">Баротравма</a></li>
+<li data-k="Болезнь Меньера Эндолимфатический гидропс Синдром Меньера Ménière&#x27;s disease" data-letter="Б"><a href="../ru/meniere-s-disease.ru.html">Болезнь Меньера</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Вестибулярная мигрень Мигрень-ассоциированное головокружение Мигренозное головокружение Vestibular migraine" data-letter="В"><a href="../ru/%D0%92%D0%B5%D1%81%D1%82%D0%B8%D0%B1%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B8%D0%B3%D1%80%D0%B5%D0%BD%D1%8C.html">Вестибулярная мигрень</a></li>
+<li data-k="Вестибулярная мигрень Мигрень-ассоциированное головокружение Мигренозное головокружение Vestibular migraine" data-letter="В"><a href="../ru/vestibular-migraine.ru.html">Вестибулярная мигрень</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гипертрофия аденоидов Аденоиды гипертрофия носоглоточной миндалины аденоидные вегетации" data-letter="Г"><a href="../ru/%D0%90%D0%B4%D0%B5%D0%BD%D0%BE%D0%B8%D0%B4%D1%8B.html">Гипертрофия аденоидов</a></li>
+<li data-k="Гипертрофия аденоидов Аденоиды гипертрофия носоглоточной миндалины аденоидные вегетации" data-letter="Г"><a href="../ru/adenoid-hypertrophy.ru.html">Гипертрофия аденоидов</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Дисфункция слуховой трубы Дисфункция евстахиевой трубы Евстахиит Тубоотит Зияющая слуховая труба Eustachian tube dysfunction ETD" data-letter="Д"><a href="../ru/%D0%94%D0%B8%D1%81%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%20%D1%81%D0%BB%D1%83%D1%85%D0%BE%D0%B2%D0%BE%D0%B9%20%D1%82%D1%80%D1%83%D0%B1%D1%8B.html">Дисфункция слуховой трубы</a></li>
-<li data-k="Дифтерия Дифтерия ротоглотки Истинный круп Corynebacterium diphtheriae Diphtheria" data-letter="Д"><a href="../ru/%D0%94%D0%B8%D1%84%D1%82%D0%B5%D1%80%D0%B8%D1%8F.html">Дифтерия</a></li>
-<li data-k="Доброкачественное пароксизмальное позиционное головокружение ДППГ Купулолитиаз Каналолитиаз Позиционное головокружение Benign paroxysmal positional vertigo BPPV" data-letter="Д"><a href="../ru/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%B0%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D0%B7%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BE%D0%B7%D0%B8%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BE%D0%BA%D1%80%D1%83%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.html">Доброкачественное пароксизмальное позиционное головокружение</a></li>
+<li data-k="Дисфункция слуховой трубы Дисфункция евстахиевой трубы Евстахиит Тубоотит Зияющая слуховая труба Eustachian tube dysfunction ETD" data-letter="Д"><a href="../ru/dysfunction-of-the-auditory-tube.ru.html">Дисфункция слуховой трубы</a></li>
+<li data-k="Дифтерия Дифтерия ротоглотки Истинный круп Corynebacterium diphtheriae Diphtheria" data-letter="Д"><a href="../ru/diphtheria.ru.html">Дифтерия</a></li>
+<li data-k="Доброкачественное пароксизмальное позиционное головокружение ДППГ Купулолитиаз Каналолитиаз Позиционное головокружение Benign paroxysmal positional vertigo BPPV" data-letter="Д"><a href="../ru/benign-paroxysmal-positional-vertigo.ru.html">Доброкачественное пароксизмальное позиционное головокружение</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Инфекционный мононуклеоз Мононуклеоз Железистая лихорадка Болезнь поцелуев ВЭБ-инфекция Infectious mononucleosis" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%BE%D0%BD%D0%BE%D0%BD%D1%83%D0%BA%D0%BB%D0%B5%D0%BE%D0%B7.html">Инфекционный мононуклеоз</a></li>
-<li data-k="Искривление носовой перегородки Девиация носовой перегородки Деформация носовой перегородки Смещение носовой перегородки Septal deviation Deviated nasal septum" data-letter="И"><a href="../ru/%D0%98%D1%81%D0%BA%D1%80%D0%B8%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BD%D0%BE%D1%81%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BA%D0%B8.html">Искривление носовой перегородки</a></li>
+<li data-k="Инфекционный мононуклеоз Мононуклеоз Железистая лихорадка Болезнь поцелуев ВЭБ-инфекция Infectious mononucleosis" data-letter="И"><a href="../ru/infectious-mononucleosis.ru.html">Инфекционный мононуклеоз</a></li>
+<li data-k="Искривление носовой перегородки Девиация носовой перегородки Деформация носовой перегородки Смещение носовой перегородки Septal deviation Deviated nasal septum" data-letter="И"><a href="../ru/curvature-of-the-nasal-septum.ru.html">Искривление носовой перегородки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Круп Круп Острый обструктивный ларингит Ларинготрахеит Croup" data-letter="К"><a href="../ru/%D0%9A%D1%80%D1%83%D0%BF.html">Круп</a></li>
+<li data-k="Круп Круп Острый обструктивный ларингит Ларинготрахеит Croup" data-letter="К"><a href="../ru/croup.ru.html">Круп</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нарушения голоса (дисфония) Дисфония Охриплость Ларингит Узелки голосовых складок Voice disorders Dysphonia" data-letter="Н"><a href="../ru/%D0%93%D0%BE%D0%BB%D0%BE%D1%81%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0.html">Нарушения голоса (дисфония)</a></li>
-<li data-k="Неаллергический ринит Вазомоторный ринит Идиопатический ринит Неаллергическая ринопатия NAR Non-allergic rhinitis Vasomotor rhinitis" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B0%D0%BB%D0%BB%D0%B5%D1%80%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B8%D0%BD%D0%B8%D1%82.html">Неаллергический ринит</a></li>
-<li data-k="Нистагм Непроизвольные колебательные движения глаз Инфантильный нистагм Врождённый нистагм Приобретённый нистагм Nystagmus" data-letter="Н"><a href="../ru/%D0%9D%D0%B8%D1%81%D1%82%D0%B0%D0%B3%D0%BC.html">Нистагм</a></li>
+<li data-k="Нарушения голоса (дисфония) Дисфония Охриплость Ларингит Узелки голосовых складок Voice disorders Dysphonia" data-letter="Н"><a href="../ru/voice-disorders-dysphonia.ru.html">Нарушения голоса (дисфония)</a></li>
+<li data-k="Неаллергический ринит Вазомоторный ринит Идиопатический ринит Неаллергическая ринопатия NAR Non-allergic rhinitis Vasomotor rhinitis" data-letter="Н"><a href="../ru/non-allergic-rhinitis.ru.html">Неаллергический ринит</a></li>
+<li data-k="Нистагм Непроизвольные колебательные движения глаз Инфантильный нистагм Врождённый нистагм Приобретённый нистагм Nystagmus" data-letter="Н"><a href="../ru/nystagmus.ru.html">Нистагм</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Острый ларингит Острое воспаление гортани Острый катаральный ларингит Круп Acute laryngitis" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%BB%D0%B0%D1%80%D0%B8%D0%BD%D0%B3%D0%B8%D1%82.html">Острый ларингит</a></li>
-<li data-k="Острый фарингит Острое воспаление глотки Стрептококковый фарингит Тонзиллофарингит Acute pharyngitis Sore throat" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%84%D0%B0%D1%80%D0%B8%D0%BD%D0%B3%D0%B8%D1%82.html">Острый фарингит</a></li>
-<li data-k="Отосклероз Отоспонгиоз Кохлеарный отосклероз Фенестральный отосклероз Otosclerosis Otospongiosis" data-letter="О"><a href="../ru/%D0%9E%D1%82%D0%BE%D1%81%D0%BA%D0%BB%D0%B5%D1%80%D0%BE%D0%B7.html">Отосклероз</a></li>
+<li data-k="Острый ларингит Острое воспаление гортани Острый катаральный ларингит Круп Acute laryngitis" data-letter="О"><a href="../ru/acute-laryngitis.ru.html">Острый ларингит</a></li>
+<li data-k="Острый фарингит Острое воспаление глотки Стрептококковый фарингит Тонзиллофарингит Acute pharyngitis Sore throat" data-letter="О"><a href="../ru/acute-pharyngitis.ru.html">Острый фарингит</a></li>
+<li data-k="Отосклероз Отоспонгиоз Кохлеарный отосклероз Фенестральный отосклероз Otosclerosis Otospongiosis" data-letter="О"><a href="../ru/otosclerosis.ru.html">Отосклероз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Перелом костей носа Перелом носа Перелом носовых костей Травма носа Nasal fracture Broken nose" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%20%D0%BA%D0%BE%D1%81%D1%82%D0%B5%D0%B9%20%D0%BD%D0%BE%D1%81%D0%B0.html">Перелом костей носа</a></li>
-<li data-k="Перфорация барабанной перепонки Разрыв барабанной перепонки Травматическая перфорация барабанной перепонки Отверстие в барабанной перепонке Tympanic membrane perforation Perforated eardrum" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D1%84%D0%BE%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B1%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%BE%D0%BD%D0%BA%D0%B8.html">Перфорация барабанной перепонки</a></li>
-<li data-k="Простуда ОРВИ Острый назофарингит Насморк Риновирусная инфекция Common cold" data-letter="П"><a href="../ru/%D0%9E%D0%B1%D1%8B%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%83%D0%B4%D0%B0.html">Простуда</a></li>
+<li data-k="Перелом костей носа Перелом носа Перелом носовых костей Травма носа Nasal fracture Broken nose" data-letter="П"><a href="../ru/fractured-nose-bones.ru.html">Перелом костей носа</a></li>
+<li data-k="Перфорация барабанной перепонки Разрыв барабанной перепонки Травматическая перфорация барабанной перепонки Отверстие в барабанной перепонке Tympanic membrane perforation Perforated eardrum" data-letter="П"><a href="../ru/perforation-of-the-eardrum.ru.html">Перфорация барабанной перепонки</a></li>
+<li data-k="Простуда ОРВИ Острый назофарингит Насморк Риновирусная инфекция Common cold" data-letter="П"><a href="../ru/common-cold.ru.html">Простуда</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%20%D0%B8%20%D1%88%D0%B5%D0%B8.html">Рак головы и шеи</a></li>
-<li data-k="Рак горла Рак ротоглотки Рак гортани Рак гортаноглотки Рак носоглотки Гипофарингеальный рак Плоскоклеточный рак глотки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D1%80%D0%BB%D0%B0.html">Рак горла</a></li>
-<li data-k="Рак носа Рак полости носа Рак околоносовых пазух Плоскоклеточный рак носа Аденокарцинома пазух Эстезионейробластома" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BD%D0%BE%D1%81%D0%B0.html">Рак носа</a></li>
-<li data-k="Расстройства вкуса и обоняния Аносмия Гипосмия Паросмия Фантосмия Агевзия Дисгевзия Потеря обоняния Smell and taste disorders" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%B8%20%D0%BE%D0%B1%D0%BE%D0%BD%D1%8F%D0%BD%D0%B8%D1%8F.html">Расстройства вкуса и обоняния</a></li>
+<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/head-and-neck-cancer.ru.html">Рак головы и шеи</a></li>
+<li data-k="Рак горла Рак ротоглотки Рак гортани Рак гортаноглотки Рак носоглотки Гипофарингеальный рак Плоскоклеточный рак глотки" data-letter="Р"><a href="../ru/throat-cancer.ru.html">Рак горла</a></li>
+<li data-k="Рак носа Рак полости носа Рак околоносовых пазух Плоскоклеточный рак носа Аденокарцинома пазух Эстезионейробластома" data-letter="Р"><a href="../ru/nasal-cancer.ru.html">Рак носа</a></li>
+<li data-k="Расстройства вкуса и обоняния Аносмия Гипосмия Паросмия Фантосмия Агевзия Дисгевзия Потеря обоняния Smell and taste disorders" data-letter="Р"><a href="../ru/disorders-of-taste-and-smell.ru.html">Расстройства вкуса и обоняния</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Сенная лихорадка Поллиноз Сезонный аллергический ринит Аллергия на пыльцу Аллергический риноконъюнктивит Hay fever" data-letter="С"><a href="../ru/%D0%A1%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%BB%D0%B8%D1%85%D0%BE%D1%80%D0%B0%D0%B4%D0%BA%D0%B0.html">Сенная лихорадка</a></li>
-<li data-k="Серная пробка Скопление ушной серы Обтурация слухового прохода серой Церуменальная пробка Cerumen impaction Earwax impaction" data-letter="С"><a href="../ru/%D0%A1%D0%B5%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B1%D0%BA%D0%B0.html">Серная пробка</a></li>
-<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%90%D1%88%D0%B5%D1%80%D0%B0.html">Синдром Ашера (Ушера)</a></li>
-<li data-k="Синусит (риносинусит) Риносинусит Гайморит Фронтит Полипы носа Хронический синусит Sinusitis" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D1%83%D1%81%D0%B8%D1%82.html">Синусит (риносинусит)</a></li>
-<li data-k="Стрептококковые инфекции Streptococcus pyogenes Стрептококк группы A Стрептококк группы B Скарлатина Эризипелас Некротизирующий фасциит Ревматическая лихорадка" data-letter="С"><a href="../ru/%D0%A1%D1%82%D1%80%D0%B5%D0%BF%D1%82%D0%BE%D0%BA%D0%BE%D0%BA%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Стрептококковые инфекции</a></li>
+<li data-k="Сенная лихорадка Поллиноз Сезонный аллергический ринит Аллергия на пыльцу Аллергический риноконъюнктивит Hay fever" data-letter="С"><a href="../ru/hay-fever.ru.html">Сенная лихорадка</a></li>
+<li data-k="Серная пробка Скопление ушной серы Обтурация слухового прохода серой Церуменальная пробка Cerumen impaction Earwax impaction" data-letter="С"><a href="../ru/the-sulfur-plug.ru.html">Серная пробка</a></li>
+<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/asher-s-syndrome-usher-s-syndrome.ru.html">Синдром Ашера (Ушера)</a></li>
+<li data-k="Синусит (риносинусит) Риносинусит Гайморит Фронтит Полипы носа Хронический синусит Sinusitis" data-letter="С"><a href="../ru/sinusitis-rhinosinusitis.ru.html">Синусит (риносинусит)</a></li>
+<li data-k="Стрептококковые инфекции Streptococcus pyogenes Стрептококк группы A Стрептококк группы B Скарлатина Эризипелас Некротизирующий фасциит Ревматическая лихорадка" data-letter="С"><a href="../ru/streptococcal-infections.ru.html">Стрептококковые инфекции</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Тонзиллит Ангина Тонзиллофарингит Воспаление миндалин Стрептококковый тонзиллит Паратонзиллярный абсцесс" data-letter="Т"><a href="../ru/%D0%A2%D0%BE%D0%BD%D0%B7%D0%B8%D0%BB%D0%BB%D0%B8%D1%82.html">Тонзиллит</a></li>
-<li data-k="Тугоухость у детей Проблемы со слухом у детей Врождённая тугоухость Детская глухота Сенсоневральная тугоухость Hearing loss in children" data-letter="Т"><a href="../ru/%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%81%D0%BE%20%D1%81%D0%BB%D1%83%D1%85%D0%BE%D0%BC%20%D1%83%20%D0%B4%D0%B5%D1%82%D0%B5%D0%B9.html">Тугоухость у детей</a></li>
+<li data-k="Тонзиллит Ангина Тонзиллофарингит Воспаление миндалин Стрептококковый тонзиллит Паратонзиллярный абсцесс" data-letter="Т"><a href="../ru/tonsillitis.ru.html">Тонзиллит</a></li>
+<li data-k="Тугоухость у детей Проблемы со слухом у детей Врождённая тугоухость Детская глухота Сенсоневральная тугоухость Hearing loss in children" data-letter="Т"><a href="../ru/hearing-loss-in-children.ru.html">Тугоухость у детей</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Ушные инфекции (отиты) Отит Средний отит Наружный отит Ухо пловца Экссудативный отит Мастоидит" data-letter="У"><a href="../ru/%D0%A3%D1%88%D0%BD%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Ушные инфекции (отиты)</a></li>
+<li data-k="Ушные инфекции (отиты) Отит Средний отит Наружный отит Ухо пловца Экссудативный отит Мастоидит" data-letter="У"><a href="../ru/ear-infections-otitis-media.ru.html">Ушные инфекции (отиты)</a></li>
 </ul></div>
 </div>
 

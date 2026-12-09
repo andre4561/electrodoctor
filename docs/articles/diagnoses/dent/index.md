@@ -68,70 +68,70 @@ title: Стоматология — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Ангулярный хейлит Заеды Угловой хейлит Ангулярный стоматит" data-letter="А"><a href="../ru/%D0%90%D0%BD%D0%B3%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20%D1%85%D0%B5%D0%B9%D0%BB%D0%B8%D1%82.html">Ангулярный хейлит</a></li>
-<li data-k="Аномалии прикуса Неправильный прикус малокклюзия malocclusion" data-letter="А"><a href="../ru/%D0%90%D0%BD%D0%BE%D0%BC%D0%B0%D0%BB%D0%B8%D0%B8%20%D0%BF%D1%80%D0%B8%D0%BA%D1%83%D1%81%D0%B0.html">Аномалии прикуса</a></li>
-<li data-k="Апикальный периодонтит Верхушечный периодонтит apical periodontitis" data-letter="А"><a href="../ru/%D0%90%D0%BF%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B8%D0%BE%D0%B4%D0%BE%D0%BD%D1%82%D0%B8%D1%82.html">Апикальный периодонтит</a></li>
+<li data-k="Ангулярный хейлит Заеды Угловой хейлит Ангулярный стоматит" data-letter="А"><a href="../ru/angular-cheilitis.ru.html">Ангулярный хейлит</a></li>
+<li data-k="Аномалии прикуса Неправильный прикус малокклюзия malocclusion" data-letter="А"><a href="../ru/malocclusion.ru.html">Аномалии прикуса</a></li>
+<li data-k="Апикальный периодонтит Верхушечный периодонтит apical periodontitis" data-letter="А"><a href="../ru/apical-periodontitis.ru.html">Апикальный периодонтит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Височно-нижнечелюстные расстройства (дисфункция ВНЧС) Дисфункция ВНЧС ВНЧР Синдром Костена Миофасциальный болевой синдром лица TMD" data-letter="В"><a href="../ru/%D0%A0%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B2%D0%B8%D1%81%D0%BE%D1%87%D0%BD%D0%BE-%D0%BD%D0%B8%D0%B6%D0%BD%D0%B5%D1%87%D0%B5%D0%BB%D1%8E%D1%81%D1%82%D0%BD%D0%BE%D0%B9%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D1%8B.html">Височно-нижнечелюстные расстройства (дисфункция ВНЧС)</a></li>
-<li data-k="Вывих нижней челюсти Вывих височно-нижнечелюстного сустава Передний вывих нижней челюсти Привычный вывих челюсти TMJ dislocation" data-letter="В"><a href="../ru/%D0%92%D1%8B%D0%B2%D0%B8%D1%85%20%D0%BD%D0%B8%D0%B6%D0%BD%D0%B5%D0%B9%20%D1%87%D0%B5%D0%BB%D1%8E%D1%81%D1%82%D0%B8.html">Вывих нижней челюсти</a></li>
+<li data-k="Височно-нижнечелюстные расстройства (дисфункция ВНЧС) Дисфункция ВНЧС ВНЧР Синдром Костена Миофасциальный болевой синдром лица TMD" data-letter="В"><a href="../ru/temporomandibular-disorders-tmj-dysfunction.ru.html">Височно-нижнечелюстные расстройства (дисфункция ВНЧС)</a></li>
+<li data-k="Вывих нижней челюсти Вывих височно-нижнечелюстного сустава Передний вывих нижней челюсти Привычный вывих челюсти TMJ dislocation" data-letter="В"><a href="../ru/mandibular-dislocation.ru.html">Вывих нижней челюсти</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Географический язык Доброкачественный мигрирующий глоссит Десквамативный глоссит Мигрирующая эритема языка Geographic tongue" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA.html">Географический язык</a></li>
+<li data-k="Географический язык Доброкачественный мигрирующий глоссит Десквамативный глоссит Мигрирующая эритема языка Geographic tongue" data-letter="Г"><a href="../ru/geographic-tongue.ru.html">Географический язык</a></li>
 </ul></div>
 <div class="ed-group" data-letter="З"><h3 id="l-%D0%97">З</h3>
 <ul>
-<li data-k="Заболевания дёсен (гингивит и пародонтит) Заболевания пародонта Гингивит Пародонтит Пародонтоз Periodontal disease" data-letter="З"><a href="../ru/%D0%97%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B4%D0%B5%D1%81%D0%B5%D0%BD.html">Заболевания дёсен (гингивит и пародонтит)</a></li>
+<li data-k="Заболевания дёсен (гингивит и пародонтит) Заболевания пародонта Гингивит Пародонтит Пародонтоз Periodontal disease" data-letter="З"><a href="../ru/gum-diseases-gingivitis-and-periodontitis.ru.html">Заболевания дёсен (гингивит и пародонтит)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Кандидоз Дрожжевые инфекции Молочница Вульвовагинальный кандидоз Кандидемия Candidiasis" data-letter="К"><a href="../ru/%D0%94%D1%80%D0%BE%D0%B6%D0%B6%D0%B5%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Кандидоз</a></li>
-<li data-k="Кариес зубов Кариес Кариозные полости Dental caries Tooth decay Dental cavities" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D1%80%D0%B8%D0%B5%D1%81.html">Кариес зубов</a></li>
+<li data-k="Кандидоз Дрожжевые инфекции Молочница Вульвовагинальный кандидоз Кандидемия Candidiasis" data-letter="К"><a href="../ru/candidiasis.ru.html">Кандидоз</a></li>
+<li data-k="Кариес зубов Кариес Кариозные полости Dental caries Tooth decay Dental cavities" data-letter="К"><a href="../ru/dental-caries.ru.html">Кариес зубов</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лейкоплакия полости рта Оральная лейкоплакия Лейкоплакия слизистой оболочки рта Лейкоплакия языка ПВЛ Oral leukoplakia" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D0%BF%D0%BB%D0%B0%D0%BA%D0%B8%D1%8F%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Лейкоплакия полости рта</a></li>
+<li data-k="Лейкоплакия полости рта Оральная лейкоплакия Лейкоплакия слизистой оболочки рта Лейкоплакия языка ПВЛ Oral leukoplakia" data-letter="Л"><a href="../ru/leukoplakia-of-the-oral-cavity.ru.html">Лейкоплакия полости рта</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мукоцеле полости рта Слизистая киста малой слюнной железы Ретенционная киста слизистой губы Мукоцеле губы Ранула Oral mucocele Mucous cyst" data-letter="М"><a href="../ru/%D0%9C%D1%83%D0%BA%D0%BE%D1%86%D0%B5%D0%BB%D0%B5%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Мукоцеле полости рта</a></li>
+<li data-k="Мукоцеле полости рта Слизистая киста малой слюнной железы Ретенционная киста слизистой губы Мукоцеле губы Ранула Oral mucocele Mucous cyst" data-letter="М"><a href="../ru/oral-mucocele.ru.html">Мукоцеле полости рта</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Острый бактериальный сиалоаденит Острый гнойный сиалоаденит Острый гнойный паротит Бактериальный паротит Сиаладенит Acute bacterial sialadenitis Acute suppurative parotitis" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%B0%D0%BB%D0%BE%D0%B0%D0%B4%D0%B5%D0%BD%D0%B8%D1%82.html">Острый бактериальный сиалоаденит</a></li>
+<li data-k="Острый бактериальный сиалоаденит Острый гнойный сиалоаденит Острый гнойный паротит Бактериальный паротит Сиаладенит Acute bacterial sialadenitis Acute suppurative parotitis" data-letter="О"><a href="../ru/acute-bacterial-sialoadenitis.ru.html">Острый бактериальный сиалоаденит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Перелом зуба Перелом коронки зуба Перелом корня зуба Коронково-корневой перелом Скол зуба Трещина зуба Tooth fracture Cracked tooth" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%20%D0%B7%D1%83%D0%B1%D0%B0.html">Перелом зуба</a></li>
-<li data-k="Перелом нижней челюсти Мандибулярный перелом Перелом челюсти Перелом мыщелкового отростка Перелом угла нижней челюсти Mandibular fracture Broken jaw" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%20%D0%BD%D0%B8%D0%B6%D0%BD%D0%B5%D0%B9%20%D1%87%D0%B5%D0%BB%D1%8E%D1%81%D1%82%D0%B8.html">Перелом нижней челюсти</a></li>
-<li data-k="Периапикальный абсцесс зуба Апикальный абсцесс Абсцесс у верхушки корня Острый гнойный периодонтит Зубной абсцесс Periapical abscess Dental abscess" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B8%D0%B0%D0%BF%D0%B8%D0%BA%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B1%D1%81%D1%86%D0%B5%D1%81%D1%81%20%D0%B7%D1%83%D0%B1%D0%B0.html">Периапикальный абсцесс зуба</a></li>
-<li data-k="Перикоронит Перикоронарит Воспаление десневого капюшона Затруднённое прорезывание зуба мудрости Pericoronitis" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B8%D0%BA%D0%BE%D1%80%D0%BE%D0%BD%D0%B8%D1%82.html">Перикоронит</a></li>
-<li data-k="Полный вывих зуба Авульсия зуба Экзартикуляция зуба Выбитый зуб Травматическое выпадение зуба Tooth avulsion Dental avulsion" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D0%BB%D0%BD%D1%8B%D0%B9%20%D0%B2%D1%8B%D0%B2%D0%B8%D1%85%20%D0%B7%D1%83%D0%B1%D0%B0.html">Полный вывих зуба</a></li>
-<li data-k="Пульпит Воспаление пульпы зуба Обратимый пульпит Необратимый пульпит Pulpitis" data-letter="П"><a href="../ru/%D0%9F%D1%83%D0%BB%D1%8C%D0%BF%D0%B8%D1%82.html">Пульпит</a></li>
+<li data-k="Перелом зуба Перелом коронки зуба Перелом корня зуба Коронково-корневой перелом Скол зуба Трещина зуба Tooth fracture Cracked tooth" data-letter="П"><a href="../ru/tooth-fracture.ru.html">Перелом зуба</a></li>
+<li data-k="Перелом нижней челюсти Мандибулярный перелом Перелом челюсти Перелом мыщелкового отростка Перелом угла нижней челюсти Mandibular fracture Broken jaw" data-letter="П"><a href="../ru/fracture-of-the-lower-jaw.ru.html">Перелом нижней челюсти</a></li>
+<li data-k="Периапикальный абсцесс зуба Апикальный абсцесс Абсцесс у верхушки корня Острый гнойный периодонтит Зубной абсцесс Periapical abscess Dental abscess" data-letter="П"><a href="../ru/periapical-tooth-abscess.ru.html">Периапикальный абсцесс зуба</a></li>
+<li data-k="Перикоронит Перикоронарит Воспаление десневого капюшона Затруднённое прорезывание зуба мудрости Pericoronitis" data-letter="П"><a href="../ru/pericoronitis.ru.html">Перикоронит</a></li>
+<li data-k="Полный вывих зуба Авульсия зуба Экзартикуляция зуба Выбитый зуб Травматическое выпадение зуба Tooth avulsion Dental avulsion" data-letter="П"><a href="../ru/complete-dislocation-of-the-tooth.ru.html">Полный вывих зуба</a></li>
+<li data-k="Пульпит Воспаление пульпы зуба Обратимый пульпит Необратимый пульпит Pulpitis" data-letter="П"><a href="../ru/pulpitis.ru.html">Пульпит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%20%D0%B8%20%D1%88%D0%B5%D0%B8.html">Рак головы и шеи</a></li>
-<li data-k="Рак полости рта Рак полости рта Плоскоклеточный рак полости рта Рак губы Рак языка Oral cavity cancer Oral squamous cell carcinoma" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D0%B8%20%D1%80%D1%82%D0%B0.html">Рак полости рта</a></li>
-<li data-k="Расстройства вкуса и обоняния Аносмия Гипосмия Паросмия Фантосмия Агевзия Дисгевзия Потеря обоняния Smell and taste disorders" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0%20%D0%B2%D0%BA%D1%83%D1%81%D0%B0%20%D0%B8%20%D0%BE%D0%B1%D0%BE%D0%BD%D1%8F%D0%BD%D0%B8%D1%8F.html">Расстройства вкуса и обоняния</a></li>
-<li data-k="Расщелина губы и нёба Заячья губа Волчья пасть Расщелина нёба Хейлосхизис Cleft lip and palate" data-letter="Р"><a href="../ru/%D0%97%D0%B0%D1%8F%D1%87%D1%8C%D1%8F%20%D0%B3%D1%83%D0%B1%D0%B0%20%D0%B8%20%D0%BD%D0%B5%D0%B1%D0%BE.html">Расщелина губы и нёба</a></li>
-<li data-k="Ретенция зуба Ретенированный зуб Непрорезавшийся зуб Полуретенция Ретенция зуба мудрости Impacted tooth" data-letter="Р"><a href="../ru/%D0%A0%D0%B5%D1%82%D0%B5%D0%BD%D1%86%D0%B8%D1%8F%20%D0%B7%D1%83%D0%B1%D0%B0.html">Ретенция зуба</a></li>
-<li data-k="Рецидивирующий афтозный стоматит Рецидивирующие афты полости рта Хронический рецидивирующий афтозный стоматит Афтозные язвы РАС ХРАС Recurrent aphthous stomatitis" data-letter="Р"><a href="../ru/%D0%A0%D0%B5%D1%86%D0%B8%D0%B4%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%8E%D1%89%D0%B8%D0%B9%20%D0%B0%D1%84%D1%82%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D1%82.html">Рецидивирующий афтозный стоматит</a></li>
+<li data-k="Рак головы и шеи Плоскоклеточный рак головы и шеи Рак полости рта Рак ротоглотки Рак гортани Рак носоглотки" data-letter="Р"><a href="../ru/head-and-neck-cancer.ru.html">Рак головы и шеи</a></li>
+<li data-k="Рак полости рта Рак полости рта Плоскоклеточный рак полости рта Рак губы Рак языка Oral cavity cancer Oral squamous cell carcinoma" data-letter="Р"><a href="../ru/oral-cancer.ru.html">Рак полости рта</a></li>
+<li data-k="Расстройства вкуса и обоняния Аносмия Гипосмия Паросмия Фантосмия Агевзия Дисгевзия Потеря обоняния Smell and taste disorders" data-letter="Р"><a href="../ru/disorders-of-taste-and-smell.ru.html">Расстройства вкуса и обоняния</a></li>
+<li data-k="Расщелина губы и нёба Заячья губа Волчья пасть Расщелина нёба Хейлосхизис Cleft lip and palate" data-letter="Р"><a href="../ru/cleft-lip-and-palate.ru.html">Расщелина губы и нёба</a></li>
+<li data-k="Ретенция зуба Ретенированный зуб Непрорезавшийся зуб Полуретенция Ретенция зуба мудрости Impacted tooth" data-letter="Р"><a href="../ru/tooth-retention.ru.html">Ретенция зуба</a></li>
+<li data-k="Рецидивирующий афтозный стоматит Рецидивирующие афты полости рта Хронический рецидивирующий афтозный стоматит Афтозные язвы РАС ХРАС Recurrent aphthous stomatitis" data-letter="Р"><a href="../ru/recurrent-aphthous-stomatitis.ru.html">Рецидивирующий афтозный стоматит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Складчатый язык Бороздчатый язык Скротальный язык Морщинистый язык Fissured tongue Scrotal tongue Lingua plicata" data-letter="С"><a href="../ru/%D0%A1%D0%BA%D0%BB%D0%B0%D0%B4%D1%87%D0%B0%D1%82%D1%8B%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA.html">Складчатый язык</a></li>
-<li data-k="Слюннокаменная болезнь Сиалолитиаз Камни слюнных желёз Калькулёзный сиаладенит СКБ Sialolithiasis Salivary stones" data-letter="С"><a href="../ru/%D0%A1%D0%BB%D1%8E%D0%BD%D0%BD%D0%BE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C.html">Слюннокаменная болезнь</a></li>
+<li data-k="Складчатый язык Бороздчатый язык Скротальный язык Морщинистый язык Fissured tongue Scrotal tongue Lingua plicata" data-letter="С"><a href="../ru/fissured-tongue.ru.html">Складчатый язык</a></li>
+<li data-k="Слюннокаменная болезнь Сиалолитиаз Камни слюнных желёз Калькулёзный сиаладенит СКБ Sialolithiasis Salivary stones" data-letter="С"><a href="../ru/salivary-stone-disease.ru.html">Слюннокаменная болезнь</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ч"><h3 id="l-%D0%A7">Ч</h3>
 <ul>
-<li data-k="Чёрный волосатый язык Волосатый язык Гипертрофия сосочков языка Чёрный ворсистый язык Lingua villosa nigra Black hairy tongue" data-letter="Ч"><a href="../ru/%D0%A7%D1%91%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%D1%82%D1%8B%D0%B9%20%D1%8F%D0%B7%D1%8B%D0%BA.html">Чёрный волосатый язык</a></li>
+<li data-k="Чёрный волосатый язык Волосатый язык Гипертрофия сосочков языка Чёрный ворсистый язык Lingua villosa nigra Black hairy tongue" data-letter="Ч"><a href="../ru/black-hairy-tongue.ru.html">Чёрный волосатый язык</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Я"><h3 id="l-%D0%AF">Я</h3>
 <ul>
-<li data-k="Язвенная болезнь желудка и двенадцатиперстной кишки Язва желудка Язва двенадцатиперстной кишки Пептическая язва Helicobacter pylori" data-letter="Я"><a href="../ru/%D0%AF%D0%B7%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C.html">Язвенная болезнь желудка и двенадцатиперстной кишки</a></li>
+<li data-k="Язвенная болезнь желудка и двенадцатиперстной кишки Язва желудка Язва двенадцатиперстной кишки Пептическая язва Helicobacter pylori" data-letter="Я"><a href="../ru/peptic-ulcer-of-the-stomach-and-duodenum.ru.html">Язвенная болезнь желудка и двенадцатиперстной кишки</a></li>
 </ul></div>
 </div>
 

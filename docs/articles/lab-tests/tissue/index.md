@@ -77,72 +77,72 @@ title: Ткань — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="F"><h3 id="l-F">F</h3>
 <ul>
-<li data-k="FISH del(17p) и другие исследования FISH FISH del(17p) и другие флюоресцентные гибридизации FISH 17p deletion FISH del(17p) и др" data-letter="F"><a href="../ru/FISH%20del%2817p%29%20%D0%B8%20%D0%B4%D1%80%D1%83%D0%B3%D0%B8%D0%B5%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20FISH.html">FISH del(17p) и другие исследования FISH</a></li>
-<li data-k="FISH на филадельфийскую хромосому (BCR::ABL1) FISH/цитогенетика филадельфийской хромосомы (Philadelphia chromosome) FISH Philadelphia FISH/цитогенетика (филадельфийская хромосома)" data-letter="F"><a href="../ru/FISH%20%D0%BD%D0%B0%20%D1%84%D0%B8%D0%BB%D0%B0%D0%B4%D0%B5%D0%BB%D1%8C%D1%84%D0%B8%D0%B9%D1%81%D0%BA%D1%83%D1%8E%20%D1%85%D1%80%D0%BE%D0%BC%D0%BE%D1%81%D0%BE%D0%BC%D1%83%20%28BCR--ABL1%29.html">FISH на филадельфийскую хромосому (BCR::ABL1)</a></li>
-<li data-k="FISH участка 15q11-q13 Микроматричный анализ (FISH) участка 15q11‑q13 FISH 15q11‑q13" data-letter="F"><a href="../ru/FISH%20%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BA%D0%B0%2015q11-q13.html">FISH участка 15q11-q13</a></li>
+<li data-k="FISH del(17p) и другие исследования FISH FISH del(17p) и другие флюоресцентные гибридизации FISH 17p deletion FISH del(17p) и др" data-letter="F"><a href="../ru/fish-17p.ru.html">FISH del(17p) и другие исследования FISH</a></li>
+<li data-k="FISH на филадельфийскую хромосому (BCR::ABL1) FISH/цитогенетика филадельфийской хромосомы (Philadelphia chromosome) FISH Philadelphia FISH/цитогенетика (филадельфийская хромосома)" data-letter="F"><a href="../ru/fish-philadelphia.ru.html">FISH на филадельфийскую хромосому (BCR::ABL1)</a></li>
+<li data-k="FISH участка 15q11-q13 Микроматричный анализ (FISH) участка 15q11‑q13 FISH 15q11‑q13" data-letter="F"><a href="../ru/fish-15q11-13.ru.html">FISH участка 15q11-q13</a></li>
 </ul></div>
 <div class="ed-group" data-letter="H"><h3 id="l-H">H</h3>
 <ul>
-<li data-k="HER2, FISH FISH HER2" data-letter="H"><a href="../ru/HER2%2C%20FISH.html">HER2, FISH</a></li>
-<li data-k="HER2, иммуногистохимия HER2 IHC" data-letter="H"><a href="../ru/HER2%2C%20%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%8F.html">HER2, иммуногистохимия</a></li>
+<li data-k="HER2, FISH FISH HER2" data-letter="H"><a href="../ru/her2-fish.ru.html">HER2, FISH</a></li>
+<li data-k="HER2, иммуногистохимия HER2 IHC" data-letter="H"><a href="../ru/her2-ihc.ru.html">HER2, иммуногистохимия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="P"><h3 id="l-P">P</h3>
 <ul>
-<li data-k="p16, иммуногистохимия p16 иммуностофинг Иммунохимия p16" data-letter="P"><a href="../ru/p16%2C%20%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%8F.html">p16, иммуногистохимия</a></li>
-<li data-k="p53, иммуногистохимия p53 immunohistochemistry p53 IHC" data-letter="P"><a href="../ru/p53%2C%20%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%8F.html">p53, иммуногистохимия</a></li>
+<li data-k="p16, иммуногистохимия p16 иммуностофинг Иммунохимия p16" data-letter="P"><a href="../ru/p16-ihc.ru.html">p16, иммуногистохимия</a></li>
+<li data-k="p53, иммуногистохимия p53 immunohistochemistry p53 IHC" data-letter="P"><a href="../ru/p53-ihc.ru.html">p53, иммуногистохимия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="W"><h3 id="l-W">W</h3>
 <ul>
-<li data-k="WATS3D (щёточная биопсия пищевода с компьютерным 3D-анализом) WATS3D" data-letter="W"><a href="../ru/WATS3D%20%28%D1%89%D1%91%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%D0%B0%20%D1%81%20%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D1%8B%D0%BC%203D-%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%BE%D0%BC%29.html">WATS3D (щёточная биопсия пищевода с компьютерным 3D-анализом)</a></li>
+<li data-k="WATS3D (щёточная биопсия пищевода с компьютерным 3D-анализом) WATS3D" data-letter="W"><a href="../ru/wats3d.ru.html">WATS3D (щёточная биопсия пищевода с компьютерным 3D-анализом)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Антитела к тканевой трансглутаминазе (anti-tTG) anti-tTG" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D0%B0%20%D0%BA%20%D1%82%D0%BA%D0%B0%D0%BD%D0%B5%D0%B2%D0%BE%D0%B9%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B3%D0%BB%D1%83%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0%D0%B7%D0%B5%20%28anti-tTG%29.html">Антитела к тканевой трансглутаминазе (anti-tTG)</a></li>
-<li data-k="Антитела к тканевой трансглутаминазе IgA Anti‑tTG IgA anti‑tTG IgA tTG IgA Антитела к тканевой трансглутаминазе (IgA) Антитела к тканевой трансглутаминазе IgA (tTG IgA) Скрининг целиакии (tTG IgA) ТТГ‑IgA (tTG‑IgA) Тканевая трансглутаминаза IgA" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D0%B0%20%D0%BA%20%D1%82%D0%BA%D0%B0%D0%BD%D0%B5%D0%B2%D0%BE%D0%B9%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%B3%D0%BB%D1%83%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D0%B0%D0%B7%D0%B5%20IgA.html">Антитела к тканевой трансглутаминазе IgA</a></li>
+<li data-k="Антитела к тканевой трансглутаминазе (anti-tTG) anti-tTG" data-letter="А"><a href="../ru/anti-ttg.ru.html">Антитела к тканевой трансглутаминазе (anti-tTG)</a></li>
+<li data-k="Антитела к тканевой трансглутаминазе IgA Anti‑tTG IgA anti‑tTG IgA tTG IgA Антитела к тканевой трансглутаминазе (IgA) Антитела к тканевой трансглутаминазе IgA (tTG IgA) Скрининг целиакии (tTG IgA) ТТГ‑IgA (tTG‑IgA) Тканевая трансглутаминаза IgA" data-letter="А"><a href="../ru/ttg-iga.ru.html">Антитела к тканевой трансглутаминазе IgA</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Биопсия кости с посевом" data-letter="Б"><a href="../ru/%D0%91%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%20%D0%BA%D0%BE%D1%81%D1%82%D0%B8%20%D1%81%20%D0%BF%D0%BE%D1%81%D0%B5%D0%B2%D0%BE%D0%BC.html">Биопсия кости с посевом</a></li>
-<li data-k="Биопсия/гистология удалённой железы Gland biopsy histology" data-letter="Б"><a href="../ru/%D0%91%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%20%D0%B3%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D1%8B.html">Биопсия/гистология удалённой железы</a></li>
-<li data-k="Быстрый уреазный тест (биоптат) Биопсия с быстрым уреазным тестом Rapid urease test" data-letter="Б"><a href="../ru/%D0%91%D1%8B%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%83%D1%80%D0%B5%D0%B0%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20%28%D0%B1%D0%B8%D0%BE%D0%BF%D1%82%D0%B0%D1%82%29.html">Быстрый уреазный тест (биоптат)</a></li>
+<li data-k="Биопсия кости с посевом" data-letter="Б"><a href="../ru/bone-biopsy-culture.ru.html">Биопсия кости с посевом</a></li>
+<li data-k="Биопсия/гистология удалённой железы Gland biopsy histology" data-letter="Б"><a href="../ru/gland-biopsy-histo.ru.html">Биопсия/гистология удалённой железы</a></li>
+<li data-k="Быстрый уреазный тест (биоптат) Биопсия с быстрым уреазным тестом Rapid urease test" data-letter="Б"><a href="../ru/rapid-urease-biopsy.ru.html">Быстрый уреазный тест (биоптат)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гистологическое исследование удалённого полипа Polyp histology" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B5%20%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D1%83%D0%B4%D0%B0%D0%BB%D1%91%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%BF%D0%B0.html">Гистологическое исследование удалённого полипа</a></li>
-<li data-k="Гистология ногтя с PAS‑окраской" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%8F%20%D0%BD%D0%BE%D0%B3%D1%82%D1%8F%20%D1%81%20PAS%E2%80%91%D0%BE%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%BE%D0%B9.html">Гистология ногтя с PAS‑окраской</a></li>
+<li data-k="Гистологическое исследование удалённого полипа Polyp histology" data-letter="Г"><a href="../ru/polyp-histology.ru.html">Гистологическое исследование удалённого полипа</a></li>
+<li data-k="Гистология ногтя с PAS‑окраской" data-letter="Г"><a href="../ru/nail-histo-pas.ru.html">Гистология ногтя с PAS‑окраской</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ж"><h3 id="l-%D0%96">Ж</h3>
 <ul>
-<li data-k="Жидкостная биопсия (ctDNA) ctDNA (жидкостная биопсия) ctDNA ctDNA (жидкая биопсия) жидкая биопсия" data-letter="Ж"><a href="../ru/%D0%96%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%20%28ctDNA%29.html">Жидкостная биопсия (ctDNA)</a></li>
+<li data-k="Жидкостная биопсия (ctDNA) ctDNA (жидкостная биопсия) ctDNA ctDNA (жидкая биопсия) жидкая биопсия" data-letter="Ж"><a href="../ru/ctdna.ru.html">Жидкостная биопсия (ctDNA)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Иммунохимия p16 (биопсия) p16 IHC" data-letter="И"><a href="../ru/%D0%98%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%8F%20p16%20%28%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%29.html">Иммунохимия p16 (биопсия)</a></li>
+<li data-k="Иммунохимия p16 (биопсия) p16 IHC" data-letter="И"><a href="../ru/ihc-p16.ru.html">Иммунохимия p16 (биопсия)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Масс-спектрометрия белков биоптата Массовая спектрометрия белка из биоптата Mass spec of biopsy protein Protein MS Масс-спектрометрия белка из биоптата" data-letter="М"><a href="../ru/%D0%9C%D0%B0%D1%81%D1%81-%D1%81%D0%BF%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F%20%D0%B1%D0%B5%D0%BB%D0%BA%D0%BE%D0%B2%20%D0%B1%D0%B8%D0%BE%D0%BF%D1%82%D0%B0%D1%82%D0%B0.html">Масс-спектрометрия белков биоптата</a></li>
-<li data-k="Медь в печени (биопсия) Copper liver biopsy" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D0%B4%D1%8C%20%D0%B2%20%D0%BF%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%20%28%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%29.html">Медь в печени (биопсия)</a></li>
-<li data-k="Молекулярный тест (FISH/NGS) на MDM2, SS18, EWSR1, FUS" data-letter="М"><a href="../ru/%D0%9C%D0%BE%D0%BB%D0%B5%D0%BA%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20%28FISH%20NGS%29%20%D0%BD%D0%B0%20MDM2%2C%20SS18%2C%20EWSR1%2C%20FUS.html">Молекулярный тест (FISH/NGS) на MDM2, SS18, EWSR1, FUS</a></li>
+<li data-k="Масс-спектрометрия белков биоптата Массовая спектрометрия белка из биоптата Mass spec of biopsy protein Protein MS Масс-спектрометрия белка из биоптата" data-letter="М"><a href="../ru/mass-spec-protein-biopsy.ru.html">Масс-спектрометрия белков биоптата</a></li>
+<li data-k="Медь в печени (биопсия) Copper liver biopsy" data-letter="М"><a href="../ru/cu-liver-biopsy.ru.html">Медь в печени (биопсия)</a></li>
+<li data-k="Молекулярный тест (FISH/NGS) на MDM2, SS18, EWSR1, FUS" data-letter="М"><a href="../ru/fish-ngs-panel.ru.html">Молекулярный тест (FISH/NGS) на MDM2, SS18, EWSR1, FUS</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Перестройка EWSR1‑FLI1 (FISH/RT‑PCR) FISH/RT‑PCR на перестройку EWSR1‑FLI1 (саркома Юинга)" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D1%81%D1%82%D1%80%D0%BE%D0%B9%D0%BA%D0%B0%20EWSR1%E2%80%91FLI1%20%28FISH%20RT%E2%80%91PCR%29.html">Перестройка EWSR1‑FLI1 (FISH/RT‑PCR)</a></li>
-<li data-k="ПЦР кожи (биопсия) Skin biopsy PCR" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BA%D0%BE%D0%B6%D0%B8%20%28%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D1%8F%29.html">ПЦР кожи (биопсия)</a></li>
-<li data-k="ПЦР на ДНК Histoplasma (ткань, БАЛ) PCR for Histoplasma DNA (tissue, BAL) Histoplasma PCR" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BD%D0%B0%20%D0%94%D0%9D%D0%9A%20Histoplasma%20%28%D1%82%D0%BA%D0%B0%D0%BD%D1%8C%2C%20%D0%91%D0%90%D0%9B%29.html">ПЦР на ДНК Histoplasma (ткань, БАЛ)</a></li>
-<li data-k="ПЦР на ДНК Leishmania Leishmania PCR ПЦР крови/тканевого материала на ДНК Leishmania" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BD%D0%B0%20%D0%94%D0%9D%D0%9A%20Leishmania.html">ПЦР на ДНК Leishmania</a></li>
+<li data-k="Перестройка EWSR1‑FLI1 (FISH/RT‑PCR) FISH/RT‑PCR на перестройку EWSR1‑FLI1 (саркома Юинга)" data-letter="П"><a href="../ru/ewsr1-fli1-fusion.ru.html">Перестройка EWSR1‑FLI1 (FISH/RT‑PCR)</a></li>
+<li data-k="ПЦР кожи (биопсия) Skin biopsy PCR" data-letter="П"><a href="../ru/pcr-skin-biopsy.ru.html">ПЦР кожи (биопсия)</a></li>
+<li data-k="ПЦР на ДНК Histoplasma (ткань, БАЛ) PCR for Histoplasma DNA (tissue, BAL) Histoplasma PCR" data-letter="П"><a href="../ru/histo-pcr.ru.html">ПЦР на ДНК Histoplasma (ткань, БАЛ)</a></li>
+<li data-k="ПЦР на ДНК Leishmania Leishmania PCR ПЦР крови/тканевого материала на ДНК Leishmania" data-letter="П"><a href="../ru/leishmania-pcr.ru.html">ПЦР на ДНК Leishmania</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Статус HER2 (иммунохимия/FISH) HER2 статус (иммунохимия/FISH)" data-letter="С"><a href="../ru/%D0%A1%D1%82%D0%B0%D1%82%D1%83%D1%81%20HER2%20%28%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D1%85%D0%B8%D0%BC%D0%B8%D1%8F%20FISH%29.html">Статус HER2 (иммунохимия/FISH)</a></li>
+<li data-k="Статус HER2 (иммунохимия/FISH) HER2 статус (иммунохимия/FISH)" data-letter="С"><a href="../ru/her2-ihc-fish.ru.html">Статус HER2 (иммунохимия/FISH)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ф"><h3 id="l-%D0%A4">Ф</h3>
 <ul>
-<li data-k="Флуоресцентная гибридизация in situ (FISH) FISH Chromosome analysis Fluorescence in situ hybridization Karyotype Karyotype from blood NGS cytogenetics chromosome microarray karyotype Кариотип Кариотип (кровь) Кариотип (хромосомный анализ) Кариотип (цитогенетика, FISH) Кариотипный анализ (хромосомный микроматричный)" data-letter="Ф"><a href="../ru/%D0%A4%D0%BB%D1%83%D0%BE%D1%80%D0%B5%D1%81%D1%86%D0%B5%D0%BD%D1%82%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%B8%D0%B1%D1%80%D0%B8%D0%B4%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F%20in%20situ%20%28FISH%29.html">Флуоресцентная гибридизация in situ (FISH)</a></li>
+<li data-k="Флуоресцентная гибридизация in situ (FISH) FISH Chromosome analysis Fluorescence in situ hybridization Karyotype Karyotype from blood NGS cytogenetics chromosome microarray karyotype Кариотип Кариотип (кровь) Кариотип (хромосомный анализ) Кариотип (цитогенетика, FISH) Кариотипный анализ (хромосомный микроматричный)" data-letter="Ф"><a href="../ru/fish.ru.html">Флуоресцентная гибридизация in situ (FISH)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эозинофилы в биопсии пищевода" data-letter="Э"><a href="../ru/%D0%AD%D0%BE%D0%B7%D0%B8%D0%BD%D0%BE%D1%84%D0%B8%D0%BB%D1%8B%20%D0%B2%20%D0%B1%D0%B8%D0%BE%D0%BF%D1%81%D0%B8%D0%B8%20%D0%BF%D0%B8%D1%89%D0%B5%D0%B2%D0%BE%D0%B4%D0%B0.html">Эозинофилы в биопсии пищевода</a></li>
+<li data-k="Эозинофилы в биопсии пищевода" data-letter="Э"><a href="../ru/eosinophil-biopsy-esophagus.ru.html">Эозинофилы в биопсии пищевода</a></li>
 </ul></div>
 </div>
 

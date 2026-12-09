@@ -75,88 +75,88 @@ title: Общие — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="#"><h3 id="l-num">#</h3>
 <ul>
-<li data-k="μ- (мю) и δ- (дельта) рецепторы Opioid Receptors" data-letter="#"><a href="ru/%CE%BC-%20%28%D0%BC%D1%8E%29%20%D0%B8%20%CE%B4-%20%28%D0%B4%D0%B5%D0%BB%D1%8C%D1%82%D0%B0%29%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D0%BE%D1%80%D1%8B.html">μ- (мю) и δ- (дельта) рецепторы</a></li>
+<li data-k="μ- (мю) и δ- (дельта) рецепторы Opioid Receptors" data-letter="#"><a href="ru/mu-and-delta-receptors.ru.html">μ- (мю) и δ- (дельта) рецепторы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Активация гена SIRT6 SIRT6" data-letter="А"><a href="ru/%D0%90%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B3%D0%B5%D0%BD%D0%B0%20SIRT6.html">Активация гена SIRT6</a></li>
-<li data-k="Аминокислоты - из чего состоят, классификация, роль amino-acids" data-letter="А"><a href="ru/%D0%90%D0%BC%D0%B8%D0%BD%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D1%8B%20-%20%D0%B8%D0%B7%20%D1%87%D0%B5%D0%B3%D0%BE%20%D1%81%D0%BE%D1%81%D1%82%D0%BE%D1%8F%D1%82%2C%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8F%2C%20%D1%80%D0%BE%D0%BB%D1%8C.html">Аминокислоты - из чего состоят, классификация, роль</a></li>
-<li data-k="Атом - клетка - жизнь" data-letter="А"><a href="ru/%D0%90%D1%82%D0%BE%D0%BC%20-%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%20-%20%D0%B6%D0%B8%D0%B7%D0%BD%D1%8C.html">Атом - клетка - жизнь</a></li>
+<li data-k="Активация гена SIRT6 SIRT6" data-letter="А"><a href="ru/activation-of-the-sirt6-gene.ru.html">Активация гена SIRT6</a></li>
+<li data-k="Аминокислоты - из чего состоят, классификация, роль amino-acids" data-letter="А"><a href="ru/amino-acids-what-they-consist-of-classification-role.ru.html">Аминокислоты - из чего состоят, классификация, роль</a></li>
+<li data-k="Атом - клетка - жизнь" data-letter="А"><a href="ru/atom-cell-life.ru.html">Атом - клетка - жизнь</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Белки Сиртуины - восстановлении ДНК, защита от стресса и продлении жизни клеток Sirtuins" data-letter="Б"><a href="ru/%D0%91%D0%B5%D0%BB%D0%BA%D0%B8%20%D0%A1%D0%B8%D1%80%D1%82%D1%83%D0%B8%D0%BD%D1%8B%20-%20%D0%B2%D0%BE%D1%81%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%94%D0%9D%D0%9A%2C%20%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D0%B0%20%D0%BE%D1%82%20%D1%81%D1%82%D1%80%D0%B5%D1%81%D1%81%D0%B0%20%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B4%D0%BB%D0%B5%D0%BD%D0%B8%D0%B8%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D0%BA.html">Белки Сиртуины - восстановлении ДНК, защита от стресса и продлении жизни клеток</a></li>
+<li data-k="Белки Сиртуины - восстановлении ДНК, защита от стресса и продлении жизни клеток Sirtuins" data-letter="Б"><a href="ru/sirtuin-proteins-dna-repair-stress-protection-and-prolong-cell-life.ru.html">Белки Сиртуины - восстановлении ДНК, защита от стресса и продлении жизни клеток</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гликирование - зло с которым нужно бороться Glycation" data-letter="Г"><a href="ru/%D0%93%D0%BB%D0%B8%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20-%20%D0%B7%D0%BB%D0%BE%20%D1%81%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%BC%20%D0%BD%D1%83%D0%B6%D0%BD%D0%BE%20%D0%B1%D0%BE%D1%80%D0%BE%D1%82%D1%8C%D1%81%D1%8F.html">Гликирование - зло с которым нужно бороться</a></li>
-<li data-k="Глютен и щитовидная железа - ожирение Gluten" data-letter="Г"><a href="ru/%D0%93%D0%BB%D1%8E%D1%82%D0%B5%D0%BD%20%D0%B8%20%D1%89%D0%B8%D1%82%D0%BE%D0%B2%D0%B8%D0%B4%D0%BD%D0%B0%D1%8F%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%B0%20-%20%D0%BE%D0%B6%D0%B8%D1%80%D0%B5%D0%BD%D0%B8%D0%B5.html">Глютен и щитовидная железа - ожирение</a></li>
+<li data-k="Гликирование - зло с которым нужно бороться Glycation" data-letter="Г"><a href="ru/glycation-is-an-evil-that-needs-to-be-fought.ru.html">Гликирование - зло с которым нужно бороться</a></li>
+<li data-k="Глютен и щитовидная железа - ожирение Gluten" data-letter="Г"><a href="ru/gluten-and-thyroid-obesity.ru.html">Глютен и щитовидная железа - ожирение</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Две сестры жизни: как ДНК хранит тайны, а РНК превращает их в реальность" data-letter="Д"><a href="ru/%D0%94%D0%B2%D0%B5%20%D1%81%D0%B5%D1%81%D1%82%D1%80%D1%8B%20%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D0%94%D0%9D%D0%9A%20%D1%85%D1%80%D0%B0%D0%BD%D0%B8%D1%82%20%D1%82%D0%B0%D0%B9%D0%BD%D1%8B%2C%20%D0%B0%20%D0%A0%D0%9D%D0%9A%20%D0%BF%D1%80%D0%B5%D0%B2%D1%80%D0%B0%D1%89%D0%B0%D0%B5%D1%82%20%D0%B8%D1%85%20%D0%B2%20%D1%80%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Две сестры жизни: как ДНК хранит тайны, а РНК превращает их в реальность</a></li>
-<li data-k="Дофаминовая зависимость Dopamine" data-letter="Д"><a href="ru/%D0%94%D0%BE%D1%84%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B7%D0%B0%D0%B2%D0%B8%D1%81%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C.html">Дофаминовая зависимость</a></li>
+<li data-k="Две сестры жизни: как ДНК хранит тайны, а РНК превращает их в реальность" data-letter="Д"><a href="ru/two-sisters-of-life-how-dna-keeps-secrets-and-rna-turns-them-into-reality.ru.html">Две сестры жизни: как ДНК хранит тайны, а РНК превращает их в реальность</a></li>
+<li data-k="Дофаминовая зависимость Dopamine" data-letter="Д"><a href="ru/dopamine-addiction.ru.html">Дофаминовая зависимость</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ж"><h3 id="l-%D0%96">Ж</h3>
 <ul>
-<li data-k="Железистый эпителий Epithelium" data-letter="Ж"><a href="ru/%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%B8%D1%81%D1%82%D1%8B%D0%B9%20%D1%8D%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D0%B8%D0%B9.html">Железистый эпителий</a></li>
-<li data-k="Железо в организме и Гемосидерин Iron" data-letter="Ж"><a href="ru/%D0%96%D0%B5%D0%BB%D0%B5%D0%B7%D0%BE%20%D0%B2%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D0%B7%D0%BC%D0%B5%20%D0%B8%20%D0%93%D0%B5%D0%BC%D0%BE%D1%81%D0%B8%D0%B4%D0%B5%D1%80%D0%B8%D0%BD.html">Железо в организме и Гемосидерин</a></li>
+<li data-k="Железистый эпителий Epithelium" data-letter="Ж"><a href="ru/glandular-epithelium.ru.html">Железистый эпителий</a></li>
+<li data-k="Железо в организме и Гемосидерин Iron" data-letter="Ж"><a href="ru/iron-in-the-body-and-hemosiderin.ru.html">Железо в организме и Гемосидерин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Игроки на рынке долголетия" data-letter="И"><a href="ru/%D0%98%D0%B3%D1%80%D0%BE%D0%BA%D0%B8%20%D0%BD%D0%B0%20%D1%80%D1%8B%D0%BD%D0%BA%D0%B5%20%D0%B4%D0%BE%D0%BB%D0%B3%D0%BE%D0%BB%D0%B5%D1%82%D0%B8%D1%8F.html">Игроки на рынке долголетия</a></li>
-<li data-k="Идеальный дубликат: как клетка копирует свою главную инструкцию перед делением" data-letter="И"><a href="ru/%D0%98%D0%B4%D0%B5%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B4%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%D1%82%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%20%D0%BA%D0%BE%D0%BF%D0%B8%D1%80%D1%83%D0%B5%D1%82%20%D1%81%D0%B2%D0%BE%D1%8E%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%83%D1%8E%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D1%8E%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%20%D0%B4%D0%B5%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5%D0%BC.html">Идеальный дубликат: как клетка копирует свою главную инструкцию перед делением</a></li>
+<li data-k="Игроки на рынке долголетия" data-letter="И"><a href="ru/players-in-the-longevity-market.ru.html">Игроки на рынке долголетия</a></li>
+<li data-k="Идеальный дубликат: как клетка копирует свою главную инструкцию перед делением" data-letter="И"><a href="ru/the-perfect-duplicate-how-does-a-cell-copy-its-main-instruction-before-dividing.ru.html">Идеальный дубликат: как клетка копирует свою главную инструкцию перед делением</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Как лейкоциты прорываются к очагу воспаления" data-letter="К"><a href="ru/%D0%9A%D0%B0%D0%BA%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D1%8B%20%D0%BF%D1%80%D0%BE%D1%80%D1%8B%D0%B2%D0%B0%D1%8E%D1%82%D1%81%D1%8F%20%D0%BA%20%D0%BE%D1%87%D0%B0%D0%B3%D1%83%20%D0%B2%D0%BE%D1%81%D0%BF%D0%B0%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F.html">Как лейкоциты прорываются к очагу воспаления</a></li>
+<li data-k="Как лейкоциты прорываются к очагу воспаления" data-letter="К"><a href="ru/how-white-blood-cells-break-through-to-the-focus-of-inflammation.ru.html">Как лейкоциты прорываются к очагу воспаления</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Метаболические циклы - мочевины, пентозофосфатный, β-окисления, Кори, фолатов Metabolic Cycles" data-letter="М"><a href="ru/%D0%9C%D0%B5%D1%82%D0%B0%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%86%D0%B8%D0%BA%D0%BB%D1%8B%20-%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%B8%D0%BD%D1%8B%2C%20%D0%BF%D0%B5%D0%BD%D1%82%D0%BE%D0%B7%D0%BE%D1%84%D0%BE%D1%81%D1%84%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%2C%20%CE%B2-%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F%2C%20%D0%9A%D0%BE%D1%80%D0%B8%2C%20%D1%84%D0%BE%D0%BB%D0%B0%D1%82%D0%BE%D0%B2.html">Метаболические циклы - мочевины, пентозофосфатный, β-окисления, Кори, фолатов</a></li>
-<li data-k="Молекулярная фабрика внутри нас - митохондрии Mitochondria" data-letter="М"><a href="ru/%D0%9C%D0%BE%D0%BB%D0%B5%D0%BA%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%B0%D1%8F%20%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0%20%D0%B2%D0%BD%D1%83%D1%82%D1%80%D0%B8%20%D0%BD%D0%B0%D1%81%20-%20%D0%BC%D0%B8%D1%82%D0%BE%D1%85%D0%BE%D0%BD%D0%B4%D1%80%D0%B8%D0%B8.html">Молекулярная фабрика внутри нас - митохондрии</a></li>
-<li data-k="Молекулярный курьер: как клетка переписывает генетические инструкции для сборки белков" data-letter="М"><a href="ru/%D0%9C%D0%BE%D0%BB%D0%B5%D0%BA%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D1%80%D1%8C%D0%B5%D1%80%20%D0%BA%D0%B0%D0%BA%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B0%20%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B8%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%86%D0%B8%D0%B8%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B1%D0%BE%D1%80%D0%BA%D0%B8%20%D0%B1%D0%B5%D0%BB%D0%BA%D0%BE%D0%B2.html">Молекулярный курьер: как клетка переписывает генетические инструкции для сборки белков</a></li>
+<li data-k="Метаболические циклы - мочевины, пентозофосфатный, β-окисления, Кори, фолатов Metabolic Cycles" data-letter="М"><a href="ru/metabolic-cycles-urea-pentose-phosphate-oxidation-measles-folate.ru.html">Метаболические циклы - мочевины, пентозофосфатный, β-окисления, Кори, фолатов</a></li>
+<li data-k="Молекулярная фабрика внутри нас - митохондрии Mitochondria" data-letter="М"><a href="ru/the-molecular-factory-inside-us-is-mitochondria.ru.html">Молекулярная фабрика внутри нас - митохондрии</a></li>
+<li data-k="Молекулярный курьер: как клетка переписывает генетические инструкции для сборки белков" data-letter="М"><a href="ru/molecular-courier-how-a-cell-rewrites-genetic-instructions-for-protein-assembly.ru.html">Молекулярный курьер: как клетка переписывает генетические инструкции для сборки белков</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Направленная эволюция Направленная эволюция – эволюция" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%8D%D0%B2%D0%BE%D0%BB%D1%8E%D1%86%D0%B8%D1%8F.html">Направленная эволюция</a></li>
+<li data-k="Направленная эволюция Направленная эволюция – эволюция" data-letter="Н"><a href="ru/directed-evolution.ru.html">Направленная эволюция</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Общие стеки" data-letter="О"><a href="ru/%D0%9E%D0%B1%D1%89%D0%B8%D0%B5%20%D1%81%D1%82%D0%B5%D0%BA%D0%B8.html">Общие стеки</a></li>
-<li data-k="Омоложение клеток - все варианты и способы Cellular Rejuvenation" data-letter="О"><a href="ru/%D0%9E%D0%BC%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D0%BA%20-%20%D0%B2%D1%81%D0%B5%20%D0%B2%D0%B0%D1%80%D0%B8%D0%B0%D0%BD%D1%82%D1%8B%20%D0%B8%20%D1%81%D0%BF%D0%BE%D1%81%D0%BE%D0%B1%D1%8B.html">Омоложение клеток - все варианты и способы</a></li>
-<li data-k="Опасность применения гормона роста hGH" data-letter="О"><a href="ru/%D0%9E%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BF%D1%80%D0%B8%D0%BC%D0%B5%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B3%D0%BE%D1%80%D0%BC%D0%BE%D0%BD%D0%B0%20%D1%80%D0%BE%D1%81%D1%82%D0%B0.html">Опасность применения гормона роста</a></li>
+<li data-k="Общие стеки" data-letter="О"><a href="ru/shared-stacks.ru.html">Общие стеки</a></li>
+<li data-k="Омоложение клеток - все варианты и способы Cellular Rejuvenation" data-letter="О"><a href="ru/cell-rejuvenation-all-options-and-methods.ru.html">Омоложение клеток - все варианты и способы</a></li>
+<li data-k="Опасность применения гормона роста hGH" data-letter="О"><a href="ru/the-danger-of-using-growth-hormone.ru.html">Опасность применения гормона роста</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Процесс переваривания пищи в ЖКТ Digestion" data-letter="П"><a href="ru/%D0%9F%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%B0%D1%80%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%BF%D0%B8%D1%89%D0%B8%20%D0%B2%20%D0%96%D0%9A%D0%A2.html">Процесс переваривания пищи в ЖКТ</a></li>
+<li data-k="Процесс переваривания пищи в ЖКТ Digestion" data-letter="П"><a href="ru/the-process-of-digestion-of-food-in-the-digestive-tract.ru.html">Процесс переваривания пищи в ЖКТ</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Размеры пептида, аминокислоты, белка... Пептиды – размеры и структура" data-letter="Р"><a href="ru/%D0%A0%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%BF%D0%B5%D0%BF%D1%82%D0%B8%D0%B4%D0%B0%2C%20%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D1%8B%2C%20%D0%B1%D0%B5%D0%BB%D0%BA%D0%B0.html">Размеры пептида, аминокислоты, белка...</a></li>
-<li data-k="Рецепторы конечных продуктов гликирования - RAGE RAGE" data-letter="Р"><a href="ru/%D0%A0%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D0%BE%D1%80%D1%8B%20%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D1%85%20%D0%BF%D1%80%D0%BE%D0%B4%D1%83%D0%BA%D1%82%D0%BE%D0%B2%20%D0%B3%D0%BB%D0%B8%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%20-%20RAGE.html">Рецепторы конечных продуктов гликирования - RAGE</a></li>
+<li data-k="Размеры пептида, аминокислоты, белка... Пептиды – размеры и структура" data-letter="Р"><a href="ru/the-size-of-the-peptide-amino-acid-protein.ru.html">Размеры пептида, аминокислоты, белка...</a></li>
+<li data-k="Рецепторы конечных продуктов гликирования - RAGE RAGE" data-letter="Р"><a href="ru/receptors-of-glycation-end-products-rage.ru.html">Рецепторы конечных продуктов гликирования - RAGE</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Сосудистый эндотелий Endothelium" data-letter="С"><a href="ru/%D0%A1%D0%BE%D1%81%D1%83%D0%B4%D0%B8%D1%81%D1%82%D1%8B%D0%B9%20%D1%8D%D0%BD%D0%B4%D0%BE%D1%82%D0%B5%D0%BB%D0%B8%D0%B9.html">Сосудистый эндотелий</a></li>
-<li data-k="Стимуляция аутофагии autophagy" data-letter="С"><a href="ru/%D0%A1%D1%82%D0%B8%D0%BC%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F%20%D0%B0%D1%83%D1%82%D0%BE%D1%84%D0%B0%D0%B3%D0%B8%D0%B8.html">Стимуляция аутофагии</a></li>
+<li data-k="Сосудистый эндотелий Endothelium" data-letter="С"><a href="ru/vascular-endothelium.ru.html">Сосудистый эндотелий</a></li>
+<li data-k="Стимуляция аутофагии autophagy" data-letter="С"><a href="ru/stimulation-of-autophagy.ru.html">Стимуляция аутофагии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Твердофазный синтез пептидов Твердофазный синтез" data-letter="Т"><a href="ru/%D0%A2%D0%B2%D0%B5%D1%80%D0%B4%D0%BE%D1%84%D0%B0%D0%B7%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BD%D1%82%D0%B5%D0%B7%20%D0%BF%D0%B5%D0%BF%D1%82%D0%B8%D0%B4%D0%BE%D0%B2.html">Твердофазный синтез пептидов</a></li>
-<li data-k="Технологии производства пептидов Пептиды – производство" data-letter="Т"><a href="ru/%D0%A2%D0%B5%D1%85%D0%BD%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B8%D0%B7%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%B0%20%D0%BF%D0%B5%D0%BF%D1%82%D0%B8%D0%B4%D0%BE%D0%B2.html">Технологии производства пептидов</a></li>
+<li data-k="Твердофазный синтез пептидов Твердофазный синтез" data-letter="Т"><a href="ru/solid-phase-synthesis-of-peptides.ru.html">Твердофазный синтез пептидов</a></li>
+<li data-k="Технологии производства пептидов Пептиды – производство" data-letter="Т"><a href="ru/peptide-production-technologies.ru.html">Технологии производства пептидов</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ф"><h3 id="l-%D0%A4">Ф</h3>
 <ul>
-<li data-k="Фруктозамин-3-киназа Fructosamine-3-Kinase" data-letter="Ф"><a href="ru/%D0%A4%D1%80%D1%83%D0%BA%D1%82%D0%BE%D0%B7%D0%B0%D0%BC%D0%B8%D0%BD-3-%D0%BA%D0%B8%D0%BD%D0%B0%D0%B7%D0%B0.html">Фруктозамин-3-киназа</a></li>
+<li data-k="Фруктозамин-3-киназа Fructosamine-3-Kinase" data-letter="Ф"><a href="ru/fructosamine-3-kinase.ru.html">Фруктозамин-3-киназа</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
 <ul>
-<li data-k="Цикл Кребса - Основная функция, этапы, значение Krebs Cycle" data-letter="Ц"><a href="ru/%D0%A6%D0%B8%D0%BA%D0%BB%20%D0%9A%D1%80%D0%B5%D0%B1%D1%81%D0%B0%20-%20%D0%9E%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D0%B0%D1%8F%20%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%2C%20%D1%8D%D1%82%D0%B0%D0%BF%D1%8B%2C%20%D0%B7%D0%BD%D0%B0%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.html">Цикл Кребса - Основная функция, этапы, значение</a></li>
+<li data-k="Цикл Кребса - Основная функция, этапы, значение Krebs Cycle" data-letter="Ц"><a href="ru/krebs-cycle-main-function-stages-meaning.ru.html">Цикл Кребса - Основная функция, этапы, значение</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эндоплазматический ретикулум: главный логистический центр живой клетки" data-letter="Э"><a href="ru/%D0%AD%D0%BD%D0%B4%D0%BE%D0%BF%D0%BB%D0%B0%D0%B7%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%80%D0%B5%D1%82%D0%B8%D0%BA%D1%83%D0%BB%D1%83%D0%BC%20%D0%B3%D0%BB%D0%B0%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%86%D0%B5%D0%BD%D1%82%D1%80%20%D0%B6%D0%B8%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BA%D0%B8.html">Эндоплазматический ретикулум: главный логистический центр живой клетки</a></li>
+<li data-k="Эндоплазматический ретикулум: главный логистический центр живой клетки" data-letter="Э"><a href="ru/endoplasmic-reticulum-the-main-logistics-center-of-a-living-cell.ru.html">Эндоплазматический ретикулум: главный логистический центр живой клетки</a></li>
 </ul></div>
 </div>
 

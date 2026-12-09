@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// English locale (draft). Same keys as ru; UI switcher comes later.
+// English UI locale (draft). Same keys as ru — chrome only, not medical catalog names.
+// Diagnosis / exam / protocol titles: *-articles-en.json + *DisplayTitle, not this file.
 // Empty string = fall back to Russian / key until filled.
 export const en = {
     "nav.brand": "Electrodoctor",
@@ -283,6 +284,7 @@ export const en = {
     "set.head.diagnoses": "Diagnoses",
     "set.dx.art_tip": "diagnosis article — opens in a new tab",
     "set.dx.art_soon_tip": "English article coming soon",
+    "set.dx.proto_soon_tip": "English protocol article coming soon",
     "set.head.causes": "Cause",
     "set.head.protocols": "Protocols",
     "set.causes.loading": "Loading causes…",
@@ -900,6 +902,7 @@ export const en = {
     "set.exam.reply.radio_short": "radio",
     "set.exam.comment_ph": "Comment",
     "set.exam.article_tip": "how to examine — article on the site",
+    "set.exam.art_soon_tip": "English exam article coming soon",
     "set.exam.rr_hint": "breaths per minute",
     "set.exam.desc_title": "Description: {label}",
     "set.exam.desc_empty": "No description yet.",

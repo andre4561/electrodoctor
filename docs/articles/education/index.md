@@ -74,72 +74,72 @@ title: Образование — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Аутоиммунные заболевания" data-letter="А"><a href="ru/%D0%90%D1%83%D1%82%D0%BE%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Аутоиммунные заболевания</a></li>
+<li data-k="Аутоиммунные заболевания" data-letter="А"><a href="ru/autoimmune-diseases.ru.html">Аутоиммунные заболевания</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Бактериальные инфекции" data-letter="Б"><a href="ru/%D0%91%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Бактериальные инфекции</a></li>
-<li data-k="Болезни животных и ваше здоровье Зоонозы" data-letter="Б"><a href="ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D0%B8%20%D0%B6%D0%B8%D0%B2%D0%BE%D1%82%D0%BD%D1%8B%D1%85%20%D0%B8%20%D0%B2%D0%B0%D1%88%D0%B5%20%D0%B7%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%8C%D0%B5.html">Болезни животных и ваше здоровье</a></li>
-<li data-k="Болезни сердца у женщин" data-letter="Б"><a href="ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D0%B8%20%D1%81%D0%B5%D1%80%D0%B4%D1%86%D0%B0%20%D1%83%20%D0%B6%D0%B5%D0%BD%D1%89%D0%B8%D0%BD.html">Болезни сердца у женщин</a></li>
+<li data-k="Бактериальные инфекции" data-letter="Б"><a href="ru/bacterial-infections.ru.html">Бактериальные инфекции</a></li>
+<li data-k="Болезни животных и ваше здоровье Зоонозы" data-letter="Б"><a href="ru/animal-diseases-and-your-health.ru.html">Болезни животных и ваше здоровье</a></li>
+<li data-k="Болезни сердца у женщин" data-letter="Б"><a href="ru/heart-diseases-in-women.ru.html">Болезни сердца у женщин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Вирусные инфекции" data-letter="В"><a href="ru/%D0%92%D0%B8%D1%80%D1%83%D1%81%D0%BD%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Вирусные инфекции</a></li>
-<li data-k="Врожденные дефекты" data-letter="В"><a href="ru/%D0%92%D1%80%D0%BE%D0%B6%D0%B4%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B5%D1%84%D0%B5%D0%BA%D1%82%D1%8B.html">Врожденные дефекты</a></li>
+<li data-k="Вирусные инфекции" data-letter="В"><a href="ru/viral-infections.ru.html">Вирусные инфекции</a></li>
+<li data-k="Врожденные дефекты" data-letter="В"><a href="ru/birth-defects.ru.html">Врожденные дефекты</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Генетические нарушения" data-letter="Г"><a href="ru/%D0%93%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F.html">Генетические нарушения</a></li>
-<li data-k="Генетические нарушения головного мозга Врожденные генетические нарушения мозга" data-letter="Г"><a href="ru/%D0%93%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BD%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B7%D0%B3%D0%B0.html">Генетические нарушения головного мозга</a></li>
-<li data-k="Грибковые инфекции Микозы" data-letter="Г"><a href="ru/%D0%93%D1%80%D0%B8%D0%B1%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8.html">Грибковые инфекции</a></li>
+<li data-k="Генетические нарушения" data-letter="Г"><a href="ru/genetic-disorders.ru.html">Генетические нарушения</a></li>
+<li data-k="Генетические нарушения головного мозга Врожденные генетические нарушения мозга" data-letter="Г"><a href="ru/genetic-disorders-of-the-brain.ru.html">Генетические нарушения головного мозга</a></li>
+<li data-k="Грибковые инфекции Микозы" data-letter="Г"><a href="ru/fungal-infections.ru.html">Грибковые инфекции</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Двойной диагноз" data-letter="Д"><a href="ru/%D0%94%D0%B2%D0%BE%D0%B9%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%B8%D0%B0%D0%B3%D0%BD%D0%BE%D0%B7.html">Двойной диагноз</a></li>
-<li data-k="Доброкачественные опухоли Доброкачественные новообразования Нераковые опухоли" data-letter="Д"><a href="ru/%D0%94%D0%BE%D0%B1%D1%80%D0%BE%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BE%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8.html">Доброкачественные опухоли</a></li>
+<li data-k="Двойной диагноз" data-letter="Д"><a href="ru/double-diagnosis.ru.html">Двойной диагноз</a></li>
+<li data-k="Доброкачественные опухоли Доброкачественные новообразования Нераковые опухоли" data-letter="Д"><a href="ru/benign-tumors.ru.html">Доброкачественные опухоли</a></li>
 </ul></div>
 <div class="ed-group" data-letter="З"><h3 id="l-%D0%97">З</h3>
 <ul>
-<li data-k="Заболевания головного мозга" data-letter="З"><a href="ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D0%B8%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B7%D0%B3%D0%B0.html">Заболевания головного мозга</a></li>
+<li data-k="Заболевания головного мозга" data-letter="З"><a href="ru/brain-diseases.ru.html">Заболевания головного мозга</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Иммунная система и расстройства" data-letter="И"><a href="ru/%D0%98%D0%BC%D0%BC%D1%83%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%20%D0%B8%20%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0.html">Иммунная система и расстройства</a></li>
-<li data-k="Инфекционные заболевания Инфекционные заболевания" data-letter="И"><a href="ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Инфекционные заболевания</a></li>
+<li data-k="Иммунная система и расстройства" data-letter="И"><a href="ru/the-immune-system-and-disorders.ru.html">Иммунная система и расстройства</a></li>
+<li data-k="Инфекционные заболевания Инфекционные заболевания" data-letter="И"><a href="ru/infectious-diseases.ru.html">Инфекционные заболевания</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мозжечковые расстройства" data-letter="М"><a href="ru/%D0%9C%D0%BE%D0%B7%D0%B6%D0%B5%D1%87%D0%BA%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0.html">Мозжечковые расстройства</a></li>
+<li data-k="Мозжечковые расстройства" data-letter="М"><a href="ru/cerebellar-disorders.ru.html">Мозжечковые расстройства</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нарушения зрения и слепота Слабое зрение" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B7%D1%80%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B8%20%D1%81%D0%BB%D0%B5%D0%BF%D0%BE%D1%82%D0%B0.html">Нарушения зрения и слепота</a></li>
-<li data-k="Нарушения липидного обмена" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BB%D0%B8%D0%BF%D0%B8%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD%D0%B0.html">Нарушения липидного обмена</a></li>
-<li data-k="Нарушения обмена аминокислот" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82.html">Нарушения обмена аминокислот</a></li>
-<li data-k="Нарушения обмена веществ" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD%D0%B0%20%D0%B2%D0%B5%D1%89%D0%B5%D1%81%D1%82%D0%B2.html">Нарушения обмена веществ</a></li>
-<li data-k="Нарушения роста" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%80%D0%BE%D1%81%D1%82%D0%B0.html">Нарушения роста</a></li>
-<li data-k="Нарушения углеводного обмена" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%80%D1%83%D1%88%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%83%D0%B3%D0%BB%D0%B5%D0%B2%D0%BE%D0%B4%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BE%D0%B1%D0%BC%D0%B5%D0%BD%D0%B0.html">Нарушения углеводного обмена</a></li>
-<li data-k="Неврологические заболевания Заболевания нервной системы" data-letter="Н"><a href="ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Неврологические заболевания</a></li>
+<li data-k="Нарушения зрения и слепота Слабое зрение" data-letter="Н"><a href="ru/visual-impairment-and-blindness.ru.html">Нарушения зрения и слепота</a></li>
+<li data-k="Нарушения липидного обмена" data-letter="Н"><a href="ru/lipid-metabolism-disorders.ru.html">Нарушения липидного обмена</a></li>
+<li data-k="Нарушения обмена аминокислот" data-letter="Н"><a href="ru/amino-acid-metabolism-disorders.ru.html">Нарушения обмена аминокислот</a></li>
+<li data-k="Нарушения обмена веществ" data-letter="Н"><a href="ru/metabolic-disorders.ru.html">Нарушения обмена веществ</a></li>
+<li data-k="Нарушения роста" data-letter="Н"><a href="ru/growth-disorders.ru.html">Нарушения роста</a></li>
+<li data-k="Нарушения углеводного обмена" data-letter="Н"><a href="ru/disorders-of-carbohydrate-metabolism.ru.html">Нарушения углеводного обмена</a></li>
+<li data-k="Неврологические заболевания Заболевания нервной системы" data-letter="Н"><a href="ru/neurological-diseases.ru.html">Неврологические заболевания</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Опухоли и беременность" data-letter="О"><a href="ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8%20%D0%B8%20%D0%B1%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Опухоли и беременность</a></li>
-<li data-k="Отклонения в развитии" data-letter="О"><a href="ru/%D0%9E%D1%82%D0%BA%D0%BB%D0%BE%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D0%B8.html">Отклонения в развитии</a></li>
+<li data-k="Опухоли и беременность" data-letter="О"><a href="ru/tumors-and-pregnancy.ru.html">Опухоли и беременность</a></li>
+<li data-k="Отклонения в развитии" data-letter="О"><a href="ru/developmental-disabilities.ru.html">Отклонения в развитии</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Паразитарные заболевания" data-letter="П"><a href="ru/%D0%9F%D0%B0%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Паразитарные заболевания</a></li>
-<li data-k="Пороки развития головного мозга Расстройства головного мозга" data-letter="П"><a href="ru/%D0%9F%D0%BE%D1%80%D0%BE%D0%BA%D0%B8%20%D1%80%D0%B0%D0%B7%D0%B2%D0%B8%D1%82%D0%B8%D1%8F%20%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BC%D0%BE%D0%B7%D0%B3%D0%B0.html">Пороки развития головного мозга</a></li>
-<li data-k="Психические расстройства Психическое заболевание" data-letter="П"><a href="ru/%D0%9F%D1%81%D0%B8%D1%85%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D1%80%D0%B0%D1%81%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0.html">Психические расстройства</a></li>
+<li data-k="Паразитарные заболевания" data-letter="П"><a href="ru/parasitic-diseases.ru.html">Паразитарные заболевания</a></li>
+<li data-k="Пороки развития головного мозга Расстройства головного мозга" data-letter="П"><a href="ru/malformations-of-the-brain.ru.html">Пороки развития головного мозга</a></li>
+<li data-k="Психические расстройства Психическое заболевание" data-letter="П"><a href="ru/mental-disorders.ru.html">Психические расстройства</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак Карцинома Злокачественное новообразование Новообразования Опухоль" data-letter="Р"><a href="ru/%D0%A0%D0%B0%D0%BA.html">Рак</a></li>
-<li data-k="Раны и увечья Травматические повреждения" data-letter="Р"><a href="ru/%D0%A0%D0%B0%D0%BD%D1%8B%20%D0%B8%20%D1%83%D0%B2%D0%B5%D1%87%D1%8C%D1%8F.html">Раны и увечья</a></li>
+<li data-k="Рак Карцинома Злокачественное новообразование Новообразования Опухоль" data-letter="Р"><a href="ru/cancer.ru.html">Рак</a></li>
+<li data-k="Раны и увечья Травматические повреждения" data-letter="Р"><a href="ru/wounds-and-mutilations.ru.html">Раны и увечья</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эндокринные заболевания" data-letter="Э"><a href="ru/%D0%AD%D0%BD%D0%B4%D0%BE%D0%BA%D1%80%D0%B8%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B7%D0%B0%D0%B1%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F.html">Эндокринные заболевания</a></li>
+<li data-k="Эндокринные заболевания" data-letter="Э"><a href="ru/endocrine-diseases.ru.html">Эндокринные заболевания</a></li>
 </ul></div>
 </div>
 

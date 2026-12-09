@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Мультиязычность кабинета. Встроенные словари + оверлей из настроек (Настройки → Язык).
 // Выбор языка — docs/assets/locale.js (кнопка в шапке, ключ electrodoctor.locale).
+// locales/* — только хром UI; медназвания — каталоги/статьи + *DisplayTitle.
 import { ru } from "./locales/ru.js";
 import { en } from "./locales/en.js";
 export const LOCALE_IDS = ["ru", "en"];

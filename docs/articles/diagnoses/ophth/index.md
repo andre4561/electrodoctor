@@ -68,94 +68,94 @@ title: Офтальмология — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Амблиопия Амблиопия ленивый глаз синдром ленивого глаза" data-letter="А"><a href="../ru/%D0%90%D0%BC%D0%B1%D0%BB%D0%B8%D0%BE%D0%BF%D0%B8%D1%8F.html">Амблиопия</a></li>
-<li data-k="Аномалии рефракции Аномалии рефракции миопия близорукость гиперметропия дальнозоркость астигматизм пресбиопия анизометропия" data-letter="А"><a href="../ru/%D0%90%D0%BD%D0%BE%D0%BC%D0%B0%D0%BB%D0%B8%D0%B8%20%D1%80%D0%B5%D1%84%D1%80%D0%B0%D0%BA%D1%86%D0%B8%D0%B8.html">Аномалии рефракции</a></li>
+<li data-k="Амблиопия Амблиопия ленивый глаз синдром ленивого глаза" data-letter="А"><a href="../ru/amblyopia.ru.html">Амблиопия</a></li>
+<li data-k="Аномалии рефракции Аномалии рефракции миопия близорукость гиперметропия дальнозоркость астигматизм пресбиопия анизометропия" data-letter="А"><a href="../ru/refractive-errors.ru.html">Аномалии рефракции</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Блефарит Воспаление краёв век Blepharitis" data-letter="Б"><a href="../ru/%D0%91%D0%BB%D0%B5%D1%84%D0%B0%D1%80%D0%B8%D1%82.html">Блефарит</a></li>
-<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D1%84%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BF%D0%BF%D0%B5%D0%BB%D1%8F-%D0%9B%D0%B8%D0%BD%D0%B4%D0%B0%D1%83.html">Болезнь фон Гиппеля–Линдау</a></li>
+<li data-k="Блефарит Воспаление краёв век Blepharitis" data-letter="Б"><a href="../ru/blepharitis.ru.html">Блефарит</a></li>
+<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/von-hippellindau-disease.ru.html">Болезнь фон Гиппеля–Линдау</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Возрастная макулярная дегенерация ВМД Дегенерация жёлтого пятна Макулодистрофия Age-related macular degeneration AMD" data-letter="В"><a href="../ru/%D0%94%D0%B5%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B6%D0%B5%D0%BB%D1%82%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%8F%D1%82%D0%BD%D0%B0.html">Возрастная макулярная дегенерация</a></li>
+<li data-k="Возрастная макулярная дегенерация ВМД Дегенерация жёлтого пятна Макулодистрофия Age-related macular degeneration AMD" data-letter="В"><a href="../ru/age-related-macular-degeneration.ru.html">Возрастная макулярная дегенерация</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Гигантоклеточный артериит Височный артериит Болезнь Хортона ГКА Giant cell arteritis GCA" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D0%B3%D0%B0%D0%BD%D1%82%D0%BE%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B0%D1%80%D1%82%D0%B5%D1%80%D0%B8%D0%B8%D1%82.html">Гигантоклеточный артериит</a></li>
-<li data-k="Глаукома Открытоугольная глаукома Закрытоугольная глаукома ПОУГ Glaucoma" data-letter="Г"><a href="../ru/%D0%93%D0%BB%D0%B0%D1%83%D0%BA%D0%BE%D0%BC%D0%B0.html">Глаукома</a></li>
+<li data-k="Гигантоклеточный артериит Височный артериит Болезнь Хортона ГКА Giant cell arteritis GCA" data-letter="Г"><a href="../ru/giant-cell-arteritis.ru.html">Гигантоклеточный артериит</a></li>
+<li data-k="Глаукома Открытоугольная глаукома Закрытоугольная глаукома ПОУГ Glaucoma" data-letter="Г"><a href="../ru/glaucoma.ru.html">Глаукома</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Дакриоцистит Воспаление слёзного мешка Дакриоцистит новорождённых Dacryocystitis" data-letter="Д"><a href="../ru/%D0%94%D0%B0%D0%BA%D1%80%D0%B8%D0%BE%D1%86%D0%B8%D1%81%D1%82%D0%B8%D1%82.html">Дакриоцистит</a></li>
-<li data-k="Дальтонизм Нарушение цветового зрения Цветослепота Дихромазия Ахроматопсия Color blindness" data-letter="Д"><a href="../ru/%D0%94%D0%B0%D0%BB%D1%8C%D1%82%D0%BE%D0%BD%D0%B8%D0%B7%D0%BC.html">Дальтонизм</a></li>
-<li data-k="Диабетическая ретинопатия Проблемы со зрением при диабете Диабетическая ретинопатия и другие проблемы со зрением при диабете Диабетический макулярный отёк Диабетические проблемы со зрением Diabetic retinopathy" data-letter="Д"><a href="../ru/%D0%94%D0%B8%D0%B0%D0%B1%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%80%D0%B5%D1%82%D0%B8%D0%BD%D0%BE%D0%BF%D0%B0%D1%82%D0%B8%D1%8F.html">Диабетическая ретинопатия</a></li>
-<li data-k="Друзы диска зрительного нерва Друзы головки зрительного нерва Друзы ДЗН Псевдозастойный диск Optic disc drusen ODD" data-letter="Д"><a href="../ru/%D0%94%D1%80%D1%83%D0%B7%D1%8B%20%D0%B4%D0%B8%D1%81%D0%BA%D0%B0%20%D0%B7%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BD%D0%B5%D1%80%D0%B2%D0%B0.html">Друзы диска зрительного нерва</a></li>
+<li data-k="Дакриоцистит Воспаление слёзного мешка Дакриоцистит новорождённых Dacryocystitis" data-letter="Д"><a href="../ru/dacryocystitis.ru.html">Дакриоцистит</a></li>
+<li data-k="Дальтонизм Нарушение цветового зрения Цветослепота Дихромазия Ахроматопсия Color blindness" data-letter="Д"><a href="../ru/color-blindness.ru.html">Дальтонизм</a></li>
+<li data-k="Диабетическая ретинопатия Проблемы со зрением при диабете Диабетическая ретинопатия и другие проблемы со зрением при диабете Диабетический макулярный отёк Диабетические проблемы со зрением Diabetic retinopathy" data-letter="Д"><a href="../ru/diabetic-retinopathy.ru.html">Диабетическая ретинопатия</a></li>
+<li data-k="Друзы диска зрительного нерва Друзы головки зрительного нерва Друзы ДЗН Псевдозастойный диск Optic disc drusen ODD" data-letter="Д"><a href="../ru/druses-of-the-optic-disc.ru.html">Друзы диска зрительного нерва</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Инфекционный кератит Микробный кератит Бактериальный кератит Язва роговицы Гнойная язва роговицы Microbial keratitis Infectious keratitis" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%B5%D1%80%D0%B0%D1%82%D0%B8%D1%82.html">Инфекционный кератит</a></li>
+<li data-k="Инфекционный кератит Микробный кератит Бактериальный кератит Язва роговицы Гнойная язва роговицы Microbial keratitis Infectious keratitis" data-letter="И"><a href="../ru/infectious-keratitis.ru.html">Инфекционный кератит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Катаракта Катаракта Помутнение хрусталика Cataract" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D1%82%D0%B0%D1%80%D0%B0%D0%BA%D1%82%D0%B0.html">Катаракта</a></li>
-<li data-k="Кератоконус Коническая роговица Кератэктазия КК Keratoconus KC" data-letter="К"><a href="../ru/%D0%9A%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D0%BA%D0%BE%D0%BD%D1%83%D1%81.html">Кератоконус</a></li>
-<li data-k="Конъюнктивит Конъюнктивит Красный глаз Conjunctivitis Pink eye" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D0%BD%D1%8A%D1%8E%D0%BD%D0%BA%D1%82%D0%B8%D0%B2%D0%B8%D1%82.html">Конъюнктивит</a></li>
-<li data-k="Косоглазие Страбизм Гетеротропия Сходящееся косоглазие (эзотропия) Расходящееся косоглазие (экзотропия) Strabismus Squint" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D0%B7%D0%B8%D0%B5.html">Косоглазие</a></li>
-<li data-k="Ксантелазма век Ксантелазма Ксантелазма века Плоская ксантома век Xanthelasma palpebrarum Xanthelasma" data-letter="К"><a href="../ru/%D0%9A%D1%81%D0%B0%D0%BD%D1%82%D0%B5%D0%BB%D0%B0%D0%B7%D0%BC%D0%B0%20%D0%B2%D0%B5%D0%BA.html">Ксантелазма век</a></li>
+<li data-k="Катаракта Катаракта Помутнение хрусталика Cataract" data-letter="К"><a href="../ru/cataract.ru.html">Катаракта</a></li>
+<li data-k="Кератоконус Коническая роговица Кератэктазия КК Keratoconus KC" data-letter="К"><a href="../ru/keratoconus.ru.html">Кератоконус</a></li>
+<li data-k="Конъюнктивит Конъюнктивит Красный глаз Conjunctivitis Pink eye" data-letter="К"><a href="../ru/conjunctivitis.ru.html">Конъюнктивит</a></li>
+<li data-k="Косоглазие Страбизм Гетеротропия Сходящееся косоглазие (эзотропия) Расходящееся косоглазие (экзотропия) Strabismus Squint" data-letter="К"><a href="../ru/strabismus.ru.html">Косоглазие</a></li>
+<li data-k="Ксантелазма век Ксантелазма Ксантелазма века Плоская ксантома век Xanthelasma palpebrarum Xanthelasma" data-letter="К"><a href="../ru/xanthelasm-of-the-eyelid.ru.html">Ксантелазма век</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Макулярное отверстие Макулярный разрыв Сквозное макулярное отверстие Идиопатическое макулярное отверстие СМО Macular hole FTMH" data-letter="М"><a href="../ru/%D0%9C%D0%B0%D0%BA%D1%83%D0%BB%D1%8F%D1%80%D0%BD%D0%BE%D0%B5%20%D0%BE%D1%82%D0%B2%D0%B5%D1%80%D1%81%D1%82%D0%B8%D0%B5.html">Макулярное отверстие</a></li>
+<li data-k="Макулярное отверстие Макулярный разрыв Сквозное макулярное отверстие Идиопатическое макулярное отверстие СМО Macular hole FTMH" data-letter="М"><a href="../ru/macular-hole.ru.html">Макулярное отверстие</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Неартериитная передняя ишемическая оптическая нейропатия Неартериитная передняя ишемическая нейропатия зрительного нерва Передняя ишемическая нейропатия Инфаркт диска зрительного нерва НАПИОН ПИОН NAION Non-arteritic anterior ischemic optic neuropathy" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B0%D1%80%D1%82%D0%B5%D1%80%D0%B8%D0%B8%D1%82%D0%BD%D0%B0%D1%8F%20%D0%BF%D0%B5%D1%80%D0%B5%D0%B4%D0%BD%D1%8F%D1%8F%20%D0%B8%D1%88%D0%B5%D0%BC%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BE%D0%BF%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BF%D0%B0%D1%82%D0%B8%D1%8F.html">Неартериитная передняя ишемическая оптическая нейропатия</a></li>
-<li data-k="Неврит зрительного нерва Оптический неврит Ретробульбарный неврит Папиллит Демиелинизирующий неврит зрительного нерва ОН Optic neuritis" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%B8%D1%82%20%D0%B7%D1%80%D0%B8%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE%20%D0%BD%D0%B5%D1%80%D0%B2%D0%B0.html">Неврит зрительного нерва</a></li>
-<li data-k="Недостаточность конвергенции Конвергенционная недостаточность Слабость конвергенции Нарушение конвергенции CI Convergence insufficiency" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BA%D0%BE%D0%BD%D0%B2%D0%B5%D1%80%D0%B3%D0%B5%D0%BD%D1%86%D0%B8%D0%B8.html">Недостаточность конвергенции</a></li>
-<li data-k="Нистагм Непроизвольные колебательные движения глаз Инфантильный нистагм Врождённый нистагм Приобретённый нистагм Nystagmus" data-letter="Н"><a href="../ru/%D0%9D%D0%B8%D1%81%D1%82%D0%B0%D0%B3%D0%BC.html">Нистагм</a></li>
+<li data-k="Неартериитная передняя ишемическая оптическая нейропатия Неартериитная передняя ишемическая нейропатия зрительного нерва Передняя ишемическая нейропатия Инфаркт диска зрительного нерва НАПИОН ПИОН NAION Non-arteritic anterior ischemic optic neuropathy" data-letter="Н"><a href="../ru/non-arteritic-anterior-ischemic-optic-neuropathy.ru.html">Неартериитная передняя ишемическая оптическая нейропатия</a></li>
+<li data-k="Неврит зрительного нерва Оптический неврит Ретробульбарный неврит Папиллит Демиелинизирующий неврит зрительного нерва ОН Optic neuritis" data-letter="Н"><a href="../ru/optic-neuritis.ru.html">Неврит зрительного нерва</a></li>
+<li data-k="Недостаточность конвергенции Конвергенционная недостаточность Слабость конвергенции Нарушение конвергенции CI Convergence insufficiency" data-letter="Н"><a href="../ru/lack-of-convergence.ru.html">Недостаточность конвергенции</a></li>
+<li data-k="Нистагм Непроизвольные колебательные движения глаз Инфантильный нистагм Врождённый нистагм Приобретённый нистагм Nystagmus" data-letter="Н"><a href="../ru/nystagmus.ru.html">Нистагм</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Окклюзия вен сетчатки Тромбоз центральной вены сетчатки Тромбоз ветви центральной вены сетчатки Ретинальная венозная окклюзия ОЦВС ОВЦВС РВО Retinal vein occlusion RVO CRVO BRVO" data-letter="О"><a href="../ru/%D0%9E%D0%BA%D0%BA%D0%BB%D1%8E%D0%B7%D0%B8%D1%8F%20%D0%B2%D0%B5%D0%BD%20%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D0%BA%D0%B8.html">Окклюзия вен сетчатки</a></li>
-<li data-k="Отслойка сетчатки Отслоение сетчатки Разрыв сетчатки Регматогенная отслойка Retinal detachment" data-letter="О"><a href="../ru/%D0%9E%D1%82%D1%81%D0%BB%D0%BE%D0%B9%D0%BA%D0%B0%20%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D0%BA%D0%B8.html">Отслойка сетчатки</a></li>
+<li data-k="Окклюзия вен сетчатки Тромбоз центральной вены сетчатки Тромбоз ветви центральной вены сетчатки Ретинальная венозная окклюзия ОЦВС ОВЦВС РВО Retinal vein occlusion RVO CRVO BRVO" data-letter="О"><a href="../ru/retinal-vein-occlusion.ru.html">Окклюзия вен сетчатки</a></li>
+<li data-k="Отслойка сетчатки Отслоение сетчатки Разрыв сетчатки Регматогенная отслойка Retinal detachment" data-letter="О"><a href="../ru/retinal-detachment.ru.html">Отслойка сетчатки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Папиллома века Плоскоклеточная папиллома века Фиброэпителиальный полип века Акрохордон Eyelid papilloma Squamous papilloma of the eyelid" data-letter="П"><a href="../ru/%D0%9F%D0%B0%D0%BF%D0%B8%D0%BB%D0%BB%D0%BE%D0%BC%D0%B0%20%D0%B2%D0%B5%D0%BA%D0%B0.html">Папиллома века</a></li>
-<li data-k="Перелом скуловой кости Перелом скуло-глазничного комплекса Перелом скуловой дуги Перелом скулы Zygomatic fracture Zygomaticomaxillary complex fracture" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BB%D0%BE%D0%BC%20%D1%81%D0%BA%D1%83%D0%BB%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Перелом скуловой кости</a></li>
-<li data-k="Пресептальный целлюлит Периорбитальный целлюлит Флегмона века Пресептальная флегмона Preseptal cellulitis Periorbital cellulitis" data-letter="П"><a href="../ru/%D0%9F%D1%80%D0%B5%D1%81%D0%B5%D0%BF%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B5%D0%BB%D0%BB%D1%8E%D0%BB%D0%B8%D1%82.html">Пресептальный целлюлит</a></li>
-<li data-k="Птеригиум Крыловидная плева Крыловидный птеригиум Глаз сёрфера Pterygium Surfer&#x27;s eye" data-letter="П"><a href="../ru/%D0%9F%D1%82%D0%B5%D1%80%D0%B8%D0%B3%D0%B8%D1%83%D0%BC.html">Птеригиум</a></li>
-<li data-k="Птоз верхнего века Блефароптоз Опущение верхнего века Птоз века Blepharoptosis Ptosis" data-letter="П"><a href="../ru/%D0%9F%D1%82%D0%BE%D0%B7%20%D0%B2%D0%B5%D1%80%D1%85%D0%BD%D0%B5%D0%B3%D0%BE%20%D0%B2%D0%B5%D0%BA%D0%B0.html">Птоз верхнего века</a></li>
+<li data-k="Папиллома века Плоскоклеточная папиллома века Фиброэпителиальный полип века Акрохордон Eyelid papilloma Squamous papilloma of the eyelid" data-letter="П"><a href="../ru/papilloma-of-the-century.ru.html">Папиллома века</a></li>
+<li data-k="Перелом скуловой кости Перелом скуло-глазничного комплекса Перелом скуловой дуги Перелом скулы Zygomatic fracture Zygomaticomaxillary complex fracture" data-letter="П"><a href="../ru/fracture-of-the-zygomatic-bone.ru.html">Перелом скуловой кости</a></li>
+<li data-k="Пресептальный целлюлит Периорбитальный целлюлит Флегмона века Пресептальная флегмона Preseptal cellulitis Periorbital cellulitis" data-letter="П"><a href="../ru/preseptal-cellulite.ru.html">Пресептальный целлюлит</a></li>
+<li data-k="Птеригиум Крыловидная плева Крыловидный птеригиум Глаз сёрфера Pterygium Surfer&#x27;s eye" data-letter="П"><a href="../ru/pterygium.ru.html">Птеригиум</a></li>
+<li data-k="Птоз верхнего века Блефароптоз Опущение верхнего века Птоз века Blepharoptosis Ptosis" data-letter="П"><a href="../ru/ptosis-of-the-upper-eyelid.ru.html">Птоз верхнего века</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Разрыв сетчатки Клапанный разрыв сетчатки Подковообразный разрыв сетчатки Периферический разрыв сетчатки Retinal tear Retinal break" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%B7%D1%80%D1%8B%D0%B2%20%D1%81%D0%B5%D1%82%D1%87%D0%B0%D1%82%D0%BA%D0%B8.html">Разрыв сетчатки</a></li>
-<li data-k="Рак глаза Внутриглазная меланома Увеальная меланома Ретинобластома Опухоли конъюнктивы и век" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0.html">Рак глаза</a></li>
+<li data-k="Разрыв сетчатки Клапанный разрыв сетчатки Подковообразный разрыв сетчатки Периферический разрыв сетчатки Retinal tear Retinal break" data-letter="Р"><a href="../ru/retinal-rupture.ru.html">Разрыв сетчатки</a></li>
+<li data-k="Рак глаза Внутриглазная меланома Увеальная меланома Ретинобластома Опухоли конъюнктивы и век" data-letter="Р"><a href="../ru/eye-cancer.ru.html">Рак глаза</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D0%90%D1%88%D0%B5%D1%80%D0%B0.html">Синдром Ашера (Ушера)</a></li>
-<li data-k="Синдром сухого глаза Болезнь сухого глаза Сухой кератоконъюнктивит ССГ Dry eye disease Dry eye syndrome Keratoconjunctivitis sicca" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D1%81%D1%83%D1%85%D0%BE%D0%B3%D0%BE%20%D0%B3%D0%BB%D0%B0%D0%B7%D0%B0.html">Синдром сухого глаза</a></li>
+<li data-k="Синдром Ашера (Ушера) Синдром Ушера Usher syndrome Глухота с пигментным ретинитом" data-letter="С"><a href="../ru/asher-s-syndrome-usher-s-syndrome.ru.html">Синдром Ашера (Ушера)</a></li>
+<li data-k="Синдром сухого глаза Болезнь сухого глаза Сухой кератоконъюнктивит ССГ Dry eye disease Dry eye syndrome Keratoconjunctivitis sicca" data-letter="С"><a href="../ru/dry-eye-syndrome.ru.html">Синдром сухого глаза</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Травматическая эрозия роговицы Ссадина роговицы Абразия роговицы Эрозия роговицы Corneal abrasion" data-letter="Т"><a href="../ru/%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D0%B0%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D1%8D%D1%80%D0%BE%D0%B7%D0%B8%D1%8F%20%D1%80%D0%BE%D0%B3%D0%BE%D0%B2%D0%B8%D1%86%D1%8B.html">Травматическая эрозия роговицы</a></li>
-<li data-k="Травмы глаза Травма глаза Ожог глаза Инородное тело глаза Эрозия роговицы Гифема Контузия глаза Перелом глазницы" data-letter="Т"><a href="../ru/%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D1%8B%20%D0%B3%D0%BB%D0%B0%D0%B7.html">Травмы глаза</a></li>
+<li data-k="Травматическая эрозия роговицы Ссадина роговицы Абразия роговицы Эрозия роговицы Corneal abrasion" data-letter="Т"><a href="../ru/traumatic-erosion-of-the-cornea.ru.html">Травматическая эрозия роговицы</a></li>
+<li data-k="Травмы глаза Травма глаза Ожог глаза Инородное тело глаза Эрозия роговицы Гифема Контузия глаза Перелом глазницы" data-letter="Т"><a href="../ru/eye-injuries.ru.html">Травмы глаза</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Халязион Халазион Мейбомиева киста Градина Chalazion" data-letter="Х"><a href="../ru/%D0%A5%D0%B0%D0%BB%D1%8F%D0%B7%D0%B8%D0%BE%D0%BD.html">Халязион</a></li>
+<li data-k="Халязион Халазион Мейбомиева киста Градина Chalazion" data-letter="Х"><a href="../ru/chalazion.ru.html">Халязион</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эктропион века Выворот века Эктропион Старческий выворот века Ectropion Eyelid ectropion" data-letter="Э"><a href="../ru/%D0%AD%D0%BA%D1%82%D1%80%D0%BE%D0%BF%D0%B8%D0%BE%D0%BD%20%D0%B2%D0%B5%D0%BA%D0%B0.html">Эктропион века</a></li>
-<li data-k="Энтропион века Заворот века Энтропион Старческий заворот века Entropion Eyelid entropion" data-letter="Э"><a href="../ru/%D0%AD%D0%BD%D1%82%D1%80%D0%BE%D0%BF%D0%B8%D0%BE%D0%BD%20%D0%B2%D0%B5%D0%BA%D0%B0.html">Энтропион века</a></li>
-<li data-k="Эпиретинальная мембрана Макулярная складка Эпиретинальный фиброз Целлофановая макулопатия Морщинистость макулы ЭРМ ERM Epiretinal membrane Macular pucker" data-letter="Э"><a href="../ru/%D0%AD%D0%BF%D0%B8%D1%80%D0%B5%D1%82%D0%B8%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B5%D0%BC%D0%B1%D1%80%D0%B0%D0%BD%D0%B0.html">Эпиретинальная мембрана</a></li>
+<li data-k="Эктропион века Выворот века Эктропион Старческий выворот века Ectropion Eyelid ectropion" data-letter="Э"><a href="../ru/ectropion-of-the-century.ru.html">Эктропион века</a></li>
+<li data-k="Энтропион века Заворот века Энтропион Старческий заворот века Entropion Eyelid entropion" data-letter="Э"><a href="../ru/entropion-of-the-century.ru.html">Энтропион века</a></li>
+<li data-k="Эпиретинальная мембрана Макулярная складка Эпиретинальный фиброз Целлофановая макулопатия Морщинистость макулы ЭРМ ERM Epiretinal membrane Macular pucker" data-letter="Э"><a href="../ru/epiretinal-membrane.ru.html">Эпиретинальная мембрана</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Я"><h3 id="l-%D0%AF">Я</h3>
 <ul>
-<li data-k="Ячмень Гордеолум Наружный ячмень Внутренний ячмень Мейбомит Hordeolum Stye" data-letter="Я"><a href="../ru/%D0%AF%D1%87%D0%BC%D0%B5%D0%BD%D1%8C.html">Ячмень</a></li>
+<li data-k="Ячмень Гордеолум Наружный ячмень Внутренний ячмень Мейбомит Hordeolum Stye" data-letter="Я"><a href="../ru/barley.ru.html">Ячмень</a></li>
 </ul></div>
 </div>
 

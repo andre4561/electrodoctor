@@ -77,45 +77,45 @@ title: Другие жидкости — Электродоктор Генете
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="A"><h3 id="l-A">A</h3>
 <ul>
-<li data-k="ADA в плевральной жидкости ADA (аденозиндезаминаза) в плевральной жидкости Pleural fluid ADA" data-letter="A"><a href="../ru/ADA%20%D0%B2%20%D0%BF%D0%BB%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">ADA в плевральной жидкости</a></li>
+<li data-k="ADA в плевральной жидкости ADA (аденозиндезаминаза) в плевральной жидкости Pleural fluid ADA" data-letter="A"><a href="../ru/ada-pleural.ru.html">ADA в плевральной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="P"><h3 id="l-P">P</h3>
 <ul>
-<li data-k="pH плевральной жидкости" data-letter="P"><a href="../ru/pH%20%D0%BF%D0%BB%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">pH плевральной жидкости</a></li>
+<li data-k="pH плевральной жидкости" data-letter="P"><a href="../ru/ph-pleural.ru.html">pH плевральной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Альфа‑дефензин в синовиальной жидкости Alpha-defensin synovial fluid" data-letter="А"><a href="../ru/%D0%90%D0%BB%D1%8C%D1%84%D0%B0%E2%80%91%D0%B4%D0%B5%D1%84%D0%B5%D0%BD%D0%B7%D0%B8%D0%BD%20%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Альфа‑дефензин в синовиальной жидкости</a></li>
+<li data-k="Альфа‑дефензин в синовиальной жидкости Alpha-defensin synovial fluid" data-letter="А"><a href="../ru/alpha-defensin-syn.ru.html">Альфа‑дефензин в синовиальной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Белок в плевральной жидкости Протеин в плевральной жидкости" data-letter="Б"><a href="../ru/%D0%91%D0%B5%D0%BB%D0%BE%D0%BA%20%D0%B2%20%D0%BF%D0%BB%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Белок в плевральной жидкости</a></li>
+<li data-k="Белок в плевральной жидкости Протеин в плевральной жидкости" data-letter="Б"><a href="../ru/protein-pleural.ru.html">Белок в плевральной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Глюкоза в плевральной жидкости" data-letter="Г"><a href="../ru/%D0%93%D0%BB%D1%8E%D0%BA%D0%BE%D0%B7%D0%B0%20%D0%B2%20%D0%BF%D0%BB%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Глюкоза в плевральной жидкости</a></li>
-<li data-k="Грам‑окраска синовиальной жидкости Gram stain synovial fluid Synovial Gram stain" data-letter="Г"><a href="../ru/%D0%93%D1%80%D0%B0%D0%BC%E2%80%91%D0%BE%D0%BA%D1%80%D0%B0%D1%81%D0%BA%D0%B0%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Грам‑окраска синовиальной жидкости</a></li>
+<li data-k="Глюкоза в плевральной жидкости" data-letter="Г"><a href="../ru/glu-pleural.ru.html">Глюкоза в плевральной жидкости</a></li>
+<li data-k="Грам‑окраска синовиальной жидкости Gram stain synovial fluid Synovial Gram stain" data-letter="Г"><a href="../ru/synovial-gram-stain.ru.html">Грам‑окраска синовиальной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Кристаллы моноурата в синовиальной жидкости (микроскопия) Synovial fluid monosodium urate crystals" data-letter="К"><a href="../ru/%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D0%BB%D1%8B%20%D0%BC%D0%BE%D0%BD%D0%BE%D1%83%D1%80%D0%B0%D1%82%D0%B0%20%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8%20%28%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D1%81%D0%BA%D0%BE%D0%BF%D0%B8%D1%8F%29.html">Кристаллы моноурата в синовиальной жидкости (микроскопия)</a></li>
-<li data-k="Кристаллы ПФК в синовиальной жидкости Synovial fluid calcium pyrophosphate crystals Синовиальная жидкость: кристаллы ПФК" data-letter="К"><a href="../ru/%D0%9A%D1%80%D0%B8%D1%81%D1%82%D0%B0%D0%BB%D0%BB%D1%8B%20%D0%9F%D0%A4%D0%9A%20%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Кристаллы ПФК в синовиальной жидкости</a></li>
+<li data-k="Кристаллы моноурата в синовиальной жидкости (микроскопия) Synovial fluid monosodium urate crystals" data-letter="К"><a href="../ru/synovial-monourate-crystals.ru.html">Кристаллы моноурата в синовиальной жидкости (микроскопия)</a></li>
+<li data-k="Кристаллы ПФК в синовиальной жидкости Synovial fluid calcium pyrophosphate crystals Синовиальная жидкость: кристаллы ПФК" data-letter="К"><a href="../ru/synovial-crystals-pfc.ru.html">Кристаллы ПФК в синовиальной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лейкоциты в синовиальной жидкости Лейкоциты в синовиальной жидкости (пунктирный подсчёт) Leukocytes in synovial fluid Synovial fluid WBC count" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D1%8B%20%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Лейкоциты в синовиальной жидкости</a></li>
+<li data-k="Лейкоциты в синовиальной жидкости Лейкоциты в синовиальной жидкости (пунктирный подсчёт) Leukocytes in synovial fluid Synovial fluid WBC count" data-letter="Л"><a href="../ru/synovial-wbc.ru.html">Лейкоциты в синовиальной жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нейтрофилы в асцитической жидкости Ascitic fluid neutrophils нейтрофилы в асцитической жидкости" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%82%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D1%8B%20%D0%B2%20%D0%B0%D1%81%D1%86%D0%B8%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Нейтрофилы в асцитической жидкости</a></li>
+<li data-k="Нейтрофилы в асцитической жидкости Ascitic fluid neutrophils нейтрофилы в асцитической жидкости" data-letter="Н"><a href="../ru/ascites-neutrophils.ru.html">Нейтрофилы в асцитической жидкости</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Посев плаценты/амниотической жидкости" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D1%81%D0%B5%D0%B2%20%D0%BF%D0%BB%D0%B0%D1%86%D0%B5%D0%BD%D1%82%D1%8B%20%D0%B0%D0%BC%D0%BD%D0%B8%D0%BE%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Посев плаценты/амниотической жидкости</a></li>
-<li data-k="Посев синовиальной жидкости Synovial fluid culture" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D1%81%D0%B5%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">Посев синовиальной жидкости</a></li>
-<li data-k="ПЦР амниотической жидкости Amniotic fluid PCR PCR амнио" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%B0%D0%BC%D0%BD%D0%B8%D0%BE%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">ПЦР амниотической жидкости</a></li>
-<li data-k="ПЦР на гонококк в синовиальной жидкости PCR Neisseria gonorrhoeae synovial fluid Synovial fluid gonorrhea PCR" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BD%D0%B0%20%D0%B3%D0%BE%D0%BD%D0%BE%D0%BA%D0%BE%D0%BA%D0%BA%20%D0%B2%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">ПЦР на гонококк в синовиальной жидкости</a></li>
-<li data-k="ПЦР синовиальной жидкости Synovial fluid PCR" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D1%81%D0%B8%D0%BD%D0%BE%D0%B2%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B9%20%D0%B6%D0%B8%D0%B4%D0%BA%D0%BE%D1%81%D1%82%D0%B8.html">ПЦР синовиальной жидкости</a></li>
+<li data-k="Посев плаценты/амниотической жидкости" data-letter="П"><a href="../ru/placenta-amniotic-culture.ru.html">Посев плаценты/амниотической жидкости</a></li>
+<li data-k="Посев синовиальной жидкости Synovial fluid culture" data-letter="П"><a href="../ru/synovial-culture.ru.html">Посев синовиальной жидкости</a></li>
+<li data-k="ПЦР амниотической жидкости Amniotic fluid PCR PCR амнио" data-letter="П"><a href="../ru/amniotic-fluid-pcr.ru.html">ПЦР амниотической жидкости</a></li>
+<li data-k="ПЦР на гонококк в синовиальной жидкости PCR Neisseria gonorrhoeae synovial fluid Synovial fluid gonorrhea PCR" data-letter="П"><a href="../ru/pcr-gonorrhea-syn.ru.html">ПЦР на гонококк в синовиальной жидкости</a></li>
+<li data-k="ПЦР синовиальной жидкости Synovial fluid PCR" data-letter="П"><a href="../ru/pcr-synovial-fluid.ru.html">ПЦР синовиальной жидкости</a></li>
 </ul></div>
 </div>
 

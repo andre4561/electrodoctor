@@ -56,9 +56,9 @@ def count(folder):
         return 0
     n = 0
     for f in os.listdir(src):
-        if not f.endswith('.md') or f == 'index.md':
+        if not f.endswith('.md') or f == 'index.md' or f.startswith('soon.'):
             continue
-        if folder == 'diagnoses' and (f.endswith('.en.md') or f.endswith('.ru.md')):
+        if f.endswith('.en.md'):
             continue
         path = os.path.join(src, f)
         if 'redirect_to:' in open(path, encoding='utf-8').read(600):

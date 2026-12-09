@@ -74,29 +74,29 @@ title: Терапия — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Генная терапия фоллистатином" data-letter="Г"><a href="ru/%D0%93%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D1%8F%20%D1%84%D0%BE%D0%BB%D0%BB%D0%B8%D1%81%D1%82%D0%B0%D1%82%D0%B8%D0%BD%D0%BE%D0%BC.html">Генная терапия фоллистатином</a></li>
-<li data-k="Гипербарический кислород (HBOT)" data-letter="Г"><a href="ru/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%B0%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%80%D0%BE%D0%B4%20%28HBOT%29.html">Гипербарический кислород (HBOT)</a></li>
+<li data-k="Генная терапия фоллистатином" data-letter="Г"><a href="ru/follistatin-gene-therapy.ru.html">Генная терапия фоллистатином</a></li>
+<li data-k="Гипербарический кислород (HBOT)" data-letter="Г"><a href="ru/hyperbaric-oxygen-hbot.ru.html">Гипербарический кислород (HBOT)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Инъекции мезенхимальных стволовых клеток" data-letter="И"><a href="ru/%D0%98%D0%BD%D1%8A%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%D0%BC%D0%B5%D0%B7%D0%B5%D0%BD%D1%85%D0%B8%D0%BC%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85%20%D1%81%D1%82%D0%B2%D0%BE%D0%BB%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BA%D0%BB%D0%B5%D1%82%D0%BE%D0%BA.html">Инъекции мезенхимальных стволовых клеток</a></li>
+<li data-k="Инъекции мезенхимальных стволовых клеток" data-letter="И"><a href="ru/injections-of-mesenchymal-stem-cells.ru.html">Инъекции мезенхимальных стволовых клеток</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лазерные процедуры для кожи" data-letter="Л"><a href="ru/%D0%9B%D0%B0%D0%B7%D0%B5%D1%80%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D0%B4%D1%83%D1%80%D1%8B%20%D0%B4%D0%BB%D1%8F%20%D0%BA%D0%BE%D0%B6%D0%B8.html">Лазерные процедуры для кожи</a></li>
+<li data-k="Лазерные процедуры для кожи" data-letter="Л"><a href="ru/laser-skin-treatments.ru.html">Лазерные процедуры для кожи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Сухая сауна" data-letter="С"><a href="ru/%D0%A1%D1%83%D1%85%D0%B0%D1%8F%20%D1%81%D0%B0%D1%83%D0%BD%D0%B0.html">Сухая сауна</a></li>
+<li data-k="Сухая сауна" data-letter="С"><a href="ru/dry-sauna.ru.html">Сухая сауна</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Терапия красным светом" data-letter="Т"><a href="ru/%D0%A2%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D1%8F%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%8B%D0%BC%20%D1%81%D0%B2%D0%B5%D1%82%D0%BE%D0%BC.html">Терапия красным светом</a></li>
+<li data-k="Терапия красным светом" data-letter="Т"><a href="ru/red-light-therapy.ru.html">Терапия красным светом</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Ударно-волновая терапия" data-letter="У"><a href="ru/%D0%A3%D0%B4%D0%B0%D1%80%D0%BD%D0%BE-%D0%B2%D0%BE%D0%BB%D0%BD%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%82%D0%B5%D1%80%D0%B0%D0%BF%D0%B8%D1%8F.html">Ударно-волновая терапия</a></li>
-<li data-k="УФБИ — ультрафиолетовое бактерицидное излучение" data-letter="У"><a href="ru/%D0%A3%D0%A4%D0%91%D0%98%20%E2%80%94%20%D1%83%D0%BB%D1%8C%D1%82%D1%80%D0%B0%D1%84%D0%B8%D0%BE%D0%BB%D0%B5%D1%82%D0%BE%D0%B2%D0%BE%D0%B5%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D1%86%D0%B8%D0%B4%D0%BD%D0%BE%D0%B5%20%D0%B8%D0%B7%D0%BB%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D0%B5.html">УФБИ — ультрафиолетовое бактерицидное излучение</a></li>
+<li data-k="Ударно-волновая терапия" data-letter="У"><a href="ru/shock-wave-therapy.ru.html">Ударно-волновая терапия</a></li>
+<li data-k="УФБИ — ультрафиолетовое бактерицидное излучение" data-letter="У"><a href="ru/uvbi-ultraviolet-bactericidal-radiation.ru.html">УФБИ — ультрафиолетовое бактерицидное излучение</a></li>
 </ul></div>
 </div>
 

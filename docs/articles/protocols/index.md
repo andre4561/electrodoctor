@@ -74,63 +74,63 @@ title: Протоколы — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Алкоголь и наркотики" data-letter="А"><a href="ru/%D0%90%D0%BB%D0%BA%D0%BE%D0%B3%D0%BE%D0%BB%D1%8C%20%D0%B8%20%D0%BD%D0%B0%D1%80%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%D0%B8.ru.html">Алкоголь и наркотики</a></li>
-<li data-k="Аллергены и атопия" data-letter="А"><a href="ru/%D0%90%D0%BB%D0%BB%D0%B5%D1%80%D0%B3%D0%B5%D0%BD%D1%8B%20%D0%B8%20%D0%B0%D1%82%D0%BE%D0%BF%D0%B8%D1%8F.ru.html">Аллергены и атопия</a></li>
-<li data-k="Артериальная гипертензия" data-letter="А"><a href="ru/%D0%90%D1%80%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B3%D0%B8%D0%BF%D0%B5%D1%80%D1%82%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F.ru.html">Артериальная гипертензия</a></li>
-<li data-k="Аутоиммунные процессы" data-letter="А"><a href="ru/%D0%90%D1%83%D1%82%D0%BE%D0%B8%D0%BC%D0%BC%D1%83%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BF%D1%80%D0%BE%D1%86%D0%B5%D1%81%D1%81%D1%8B.ru.html">Аутоиммунные процессы</a></li>
+<li data-k="Алкоголь и наркотики" data-letter="А"><a href="ru/alcohol.ru.html">Алкоголь и наркотики</a></li>
+<li data-k="Аллергены и атопия" data-letter="А"><a href="ru/allergy.ru.html">Аллергены и атопия</a></li>
+<li data-k="Артериальная гипертензия" data-letter="А"><a href="ru/hypertension.ru.html">Артериальная гипертензия</a></li>
+<li data-k="Аутоиммунные процессы" data-letter="А"><a href="ru/autoimmune.ru.html">Аутоиммунные процессы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Бактериальная инфекция" data-letter="Б"><a href="ru/%D0%91%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D1%8F.ru.html">Бактериальная инфекция</a></li>
-<li data-k="Беременность и роды" data-letter="Б"><a href="ru/%D0%91%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D1%80%D0%BE%D0%B4%D1%8B.ru.html">Беременность и роды</a></li>
+<li data-k="Бактериальная инфекция" data-letter="Б"><a href="ru/bacterial.ru.html">Бактериальная инфекция</a></li>
+<li data-k="Беременность и роды" data-letter="Б"><a href="ru/pregnancy.ru.html">Беременность и роды</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Вирусная инфекция" data-letter="В"><a href="ru/%D0%92%D0%B8%D1%80%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D1%8F.ru.html">Вирусная инфекция</a></li>
-<li data-k="Внешние воздействия" data-letter="В"><a href="ru/%D0%92%D0%BD%D0%B5%D1%88%D0%BD%D0%B8%D0%B5%20%D0%B2%D0%BE%D0%B7%D0%B4%D0%B5%D0%B9%D1%81%D1%82%D0%B2%D0%B8%D1%8F.ru.html">Внешние воздействия</a></li>
-<li data-k="Возраст и конституция" data-letter="В"><a href="ru/%D0%92%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%20%D0%B8%20%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%86%D0%B8%D1%8F.ru.html">Возраст и конституция</a></li>
+<li data-k="Вирусная инфекция" data-letter="В"><a href="ru/viral.ru.html">Вирусная инфекция</a></li>
+<li data-k="Внешние воздействия" data-letter="В"><a href="ru/environment.ru.html">Внешние воздействия</a></li>
+<li data-k="Возраст и конституция" data-letter="В"><a href="ru/aging.ru.html">Возраст и конституция</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Грибковая инфекция" data-letter="Г"><a href="ru/%D0%93%D1%80%D0%B8%D0%B1%D0%BA%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D1%8F.ru.html">Грибковая инфекция</a></li>
+<li data-k="Грибковая инфекция" data-letter="Г"><a href="ru/fungal.ru.html">Грибковая инфекция</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Другие причины" data-letter="Д"><a href="ru/%D0%94%D1%80%D1%83%D0%B3%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D1%8B.ru.html">Другие причины</a></li>
+<li data-k="Другие причины" data-letter="Д"><a href="ru/other.ru.html">Другие причины</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Курение" data-letter="К"><a href="ru/%D0%9A%D1%83%D1%80%D0%B5%D0%BD%D0%B8%D0%B5.ru.html">Курение</a></li>
+<li data-k="Курение" data-letter="К"><a href="ru/smoking.ru.html">Курение</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лекарства и токсины" data-letter="Л"><a href="ru/%D0%9B%D0%B5%D0%BA%D0%B0%D1%80%D1%81%D1%82%D0%B2%D0%B0%20%D0%B8%20%D1%82%D0%BE%D0%BA%D1%81%D0%B8%D0%BD%D1%8B.ru.html">Лекарства и токсины</a></li>
+<li data-k="Лекарства и токсины" data-letter="Л"><a href="ru/drugs.ru.html">Лекарства и токсины</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Наследственность и генетика" data-letter="Н"><a href="ru/%D0%9D%D0%B0%D1%81%D0%BB%D0%B5%D0%B4%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B8%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D0%BA%D0%B0.ru.html">Наследственность и генетика</a></li>
-<li data-k="Неврологические причины" data-letter="Н"><a href="ru/%D0%9D%D0%B5%D0%B2%D1%80%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D1%8B.ru.html">Неврологические причины</a></li>
+<li data-k="Наследственность и генетика" data-letter="Н"><a href="ru/genetics.ru.html">Наследственность и генетика</a></li>
+<li data-k="Неврологические причины" data-letter="Н"><a href="ru/neuro.ru.html">Неврологические причины</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Ожирение и метаболизм" data-letter="О"><a href="ru/%D0%9E%D0%B6%D0%B8%D1%80%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%BC%D0%B5%D1%82%D0%B0%D0%B1%D0%BE%D0%BB%D0%B8%D0%B7%D0%BC.ru.html">Ожирение и метаболизм</a></li>
-<li data-k="Операции и ятрогения" data-letter="О"><a href="ru/%D0%9E%D0%BF%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B8%20%D0%B8%20%D1%8F%D1%82%D1%80%D0%BE%D0%B3%D0%B5%D0%BD%D0%B8%D1%8F.ru.html">Операции и ятрогения</a></li>
-<li data-k="Опухоли" data-letter="О"><a href="ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8.ru.html">Опухоли</a></li>
+<li data-k="Ожирение и метаболизм" data-letter="О"><a href="ru/metabolic.ru.html">Ожирение и метаболизм</a></li>
+<li data-k="Операции и ятрогения" data-letter="О"><a href="ru/iatrogenic.ru.html">Операции и ятрогения</a></li>
+<li data-k="Опухоли" data-letter="О"><a href="ru/tumor.ru.html">Опухоли</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Паразиты" data-letter="П"><a href="ru/%D0%9F%D0%B0%D1%80%D0%B0%D0%B7%D0%B8%D1%82%D1%8B.ru.html">Паразиты</a></li>
-<li data-k="Питание и дефициты" data-letter="П"><a href="ru/%D0%9F%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%B8%20%D0%B4%D0%B5%D1%84%D0%B8%D1%86%D0%B8%D1%82%D1%8B.ru.html">Питание и дефициты</a></li>
-<li data-k="Профессиональные факторы" data-letter="П"><a href="ru/%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5%20%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%D1%8B.ru.html">Профессиональные факторы</a></li>
+<li data-k="Паразиты" data-letter="П"><a href="ru/parasite.ru.html">Паразиты</a></li>
+<li data-k="Питание и дефициты" data-letter="П"><a href="ru/nutrition.ru.html">Питание и дефициты</a></li>
+<li data-k="Профессиональные факторы" data-letter="П"><a href="ru/occupational.ru.html">Профессиональные факторы</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Сосудистые и сердечные" data-letter="С"><a href="ru/%D0%A1%D0%BE%D1%81%D1%83%D0%B4%D0%B8%D1%81%D1%82%D1%8B%D0%B5%20%D0%B8%20%D1%81%D0%B5%D1%80%D0%B4%D0%B5%D1%87%D0%BD%D1%8B%D0%B5.ru.html">Сосудистые и сердечные</a></li>
-<li data-k="Стоматологические причины" data-letter="С"><a href="ru/%D0%A1%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D1%80%D0%B8%D1%87%D0%B8%D0%BD%D1%8B.ru.html">Стоматологические причины</a></li>
+<li data-k="Сосудистые и сердечные" data-letter="С"><a href="ru/vascular.ru.html">Сосудистые и сердечные</a></li>
+<li data-k="Стоматологические причины" data-letter="С"><a href="ru/dental.ru.html">Стоматологические причины</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Травмы" data-letter="Т"><a href="ru/%D0%A2%D1%80%D0%B0%D0%B2%D0%BC%D1%8B.ru.html">Травмы</a></li>
+<li data-k="Травмы" data-letter="Т"><a href="ru/trauma.ru.html">Травмы</a></li>
 </ul></div>
 </div>
 

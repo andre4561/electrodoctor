@@ -68,87 +68,87 @@ title: Нефрология и урология — Электродоктор �
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Артериальная гипертензия Высокое давление Гипертоническая болезнь Гипертония АГ Hypertension" data-letter="А"><a href="../ru/%D0%92%D1%8B%D1%81%D0%BE%D0%BA%D0%BE%D0%B5%20%D0%BA%D1%80%D0%BE%D0%B2%D1%8F%D0%BD%D0%BE%D0%B5%20%D0%B4%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5.html">Артериальная гипертензия</a></li>
+<li data-k="Артериальная гипертензия Высокое давление Гипертоническая болезнь Гипертония АГ Hypertension" data-letter="А"><a href="../ru/arterial-hypertension.ru.html">Артериальная гипертензия</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/%D0%91%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D1%84%D0%BE%D0%BD%20%D0%93%D0%B8%D0%BF%D0%BF%D0%B5%D0%BB%D1%8F-%D0%9B%D0%B8%D0%BD%D0%B4%D0%B0%D1%83.html">Болезнь фон Гиппеля–Линдау</a></li>
+<li data-k="Болезнь фон Гиппеля–Линдау Синдром фон Гиппеля–Линдау VHL Цереброретинальный ангиоматоз von Hippel-Lindau disease" data-letter="Б"><a href="../ru/von-hippellindau-disease.ru.html">Болезнь фон Гиппеля–Линдау</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Васкулит Системный васкулит Ангиит АНЦА-ассоциированный васкулит Гигантоклеточный артериит Vasculitis" data-letter="В"><a href="../ru/%D0%92%D0%B0%D1%81%D0%BA%D1%83%D0%BB%D0%B8%D1%82.html">Васкулит</a></li>
-<li data-k="Вирусные геморрагические лихорадки ГЛПС Мышиная лихорадка Крымская-Конго лихорадка Эбола Денге Ласса Viral hemorrhagic fevers" data-letter="В"><a href="../ru/%D0%93%D0%B5%D0%BC%D0%BE%D1%80%D1%80%D0%B0%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BB%D0%B8%D1%85%D0%BE%D1%80%D0%B0%D0%B4%D0%BA%D0%B8.html">Вирусные геморрагические лихорадки</a></li>
-<li data-k="Вторичный гиперпаратиреоз Вторичная гиперфункция паращитовидных желёз Почечный гиперпаратиреоз Secondary hyperparathyroidism SHPT" data-letter="В"><a href="../ru/%D0%92%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%BD%D1%8B%D0%B9%20%D0%B3%D0%B8%D0%BF%D0%B5%D1%80%D0%BF%D0%B0%D1%80%D0%B0%D1%82%D0%B8%D1%80%D0%B5%D0%BE%D0%B7.html">Вторичный гиперпаратиреоз</a></li>
+<li data-k="Васкулит Системный васкулит Ангиит АНЦА-ассоциированный васкулит Гигантоклеточный артериит Vasculitis" data-letter="В"><a href="../ru/vasculitis.ru.html">Васкулит</a></li>
+<li data-k="Вирусные геморрагические лихорадки ГЛПС Мышиная лихорадка Крымская-Конго лихорадка Эбола Денге Ласса Viral hemorrhagic fevers" data-letter="В"><a href="../ru/viral-hemorrhagic-fevers.ru.html">Вирусные геморрагические лихорадки</a></li>
+<li data-k="Вторичный гиперпаратиреоз Вторичная гиперфункция паращитовидных желёз Почечный гиперпаратиреоз Secondary hyperparathyroidism SHPT" data-letter="В"><a href="../ru/secondary-hyperparathyroidism.ru.html">Вторичный гиперпаратиреоз</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Генитоуринарный менопаузальный синдром ГУМС Урогенитальная атрофия Вульвовагинальная атрофия Атрофический вагинит Genitourinary syndrome of menopause GSM" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BD%D0%B8%D1%82%D0%BE%D1%83%D1%80%D0%B8%D0%BD%D0%B0%D1%80%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%B5%D0%BD%D0%BE%D0%BF%D0%B0%D1%83%D0%B7%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%81%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC.html">Генитоуринарный менопаузальный синдром</a></li>
-<li data-k="Гидроцеле Водянка оболочек яичка Водянка яичка Hydrocele" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D1%86%D0%B5%D0%BB%D0%B5.html">Гидроцеле</a></li>
-<li data-k="Гиперактивный мочевой пузырь ГМП Ургентное недержание мочи Гиперактивность детрузора Overactive bladder OAB" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B9%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8C.html">Гиперактивный мочевой пузырь</a></li>
-<li data-k="Гломерулонефрит Гломерулярная болезнь Гломерулопатия ГН Glomerulonephritis GN" data-letter="Г"><a href="../ru/%D0%93%D0%BB%D0%BE%D0%BC%D0%B5%D1%80%D1%83%D0%BB%D0%BE%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D1%82.html">Гломерулонефрит</a></li>
-<li data-k="Гранулематоз с полиангиитом ГПА Гранулематоз Вегенера АНЦА-ассоциированный васкулит Granulomatosis with polyangiitis GPA" data-letter="Г"><a href="../ru/%D0%93%D1%80%D0%B0%D0%BD%D1%83%D0%BB%D0%B5%D0%BC%D0%B0%D1%82%D0%BE%D0%B7%20%D1%81%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%B0%D0%BD%D0%B3%D0%B8%D0%B8%D1%82%D0%BE%D0%BC.html">Гранулематоз с полиангиитом</a></li>
+<li data-k="Генитоуринарный менопаузальный синдром ГУМС Урогенитальная атрофия Вульвовагинальная атрофия Атрофический вагинит Genitourinary syndrome of menopause GSM" data-letter="Г"><a href="../ru/genitourinary-syndrome-of-menopause.ru.html">Генитоуринарный менопаузальный синдром</a></li>
+<li data-k="Гидроцеле Водянка оболочек яичка Водянка яичка Hydrocele" data-letter="Г"><a href="../ru/hydrocele.ru.html">Гидроцеле</a></li>
+<li data-k="Гиперактивный мочевой пузырь ГМП Ургентное недержание мочи Гиперактивность детрузора Overactive bladder OAB" data-letter="Г"><a href="../ru/overactive-bladder.ru.html">Гиперактивный мочевой пузырь</a></li>
+<li data-k="Гломерулонефрит Гломерулярная болезнь Гломерулопатия ГН Glomerulonephritis GN" data-letter="Г"><a href="../ru/glomerulonephritis.ru.html">Гломерулонефрит</a></li>
+<li data-k="Гранулематоз с полиангиитом ГПА Гранулематоз Вегенера АНЦА-ассоциированный васкулит Granulomatosis with polyangiitis GPA" data-letter="Г"><a href="../ru/granulomatosis-with-polyangiitis.ru.html">Гранулематоз с полиангиитом</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Диабетическая болезнь почек (нефропатия) Диабетическая нефропатия Диабетические проблемы с почками Диабетический гломерулосклероз ХБП при диабете Diabetic kidney disease" data-letter="Д"><a href="../ru/%D0%9F%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B%20%D1%81%20%D0%BF%D0%BE%D1%87%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%BF%D1%80%D0%B8%20%D0%B4%D0%B8%D0%B0%D0%B1%D0%B5%D1%82%D0%B5.html">Диабетическая болезнь почек (нефропатия)</a></li>
+<li data-k="Диабетическая болезнь почек (нефропатия) Диабетическая нефропатия Диабетические проблемы с почками Диабетический гломерулосклероз ХБП при диабете Diabetic kidney disease" data-letter="Д"><a href="../ru/diabetic-kidney-disease-nephropathy.ru.html">Диабетическая болезнь почек (нефропатия)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Интерстициальный цистит Синдром болезненного мочевого пузыря ИЦ/СБМП Язвы Ханнера Interstitial cystitis Bladder pain syndrome" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B8%D1%81%D1%82%D0%B8%D1%82.html">Интерстициальный цистит</a></li>
-<li data-k="Инфекции мочевыводящих путей ИМП Цистит Пиелонефрит Бессимптомная бактериурия Urinary tract infection" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%D1%8F%D1%89%D0%B8%D1%85%20%D0%BF%D1%83%D1%82%D0%B5%D0%B9.html">Инфекции мочевыводящих путей</a></li>
-<li data-k="Инфекции, вызванные кишечной палочкой E. coli Эшерихиоз STEC EHEC O157:H7 Диарея путешественников Гемолитико-уремический синдром" data-letter="И"><a href="../ru/%D0%98%D0%BD%D1%84%D0%B5%D0%BA%D1%86%D0%B8%D0%B8%2C%20%D0%B2%D1%8B%D0%B7%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%BA%D0%B8%D1%88%D0%B5%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%B0%D0%BB%D0%BE%D1%87%D0%BA%D0%BE%D0%B9.html">Инфекции, вызванные кишечной палочкой</a></li>
+<li data-k="Интерстициальный цистит Синдром болезненного мочевого пузыря ИЦ/СБМП Язвы Ханнера Interstitial cystitis Bladder pain syndrome" data-letter="И"><a href="../ru/interstitial-cystitis.ru.html">Интерстициальный цистит</a></li>
+<li data-k="Инфекции мочевыводящих путей ИМП Цистит Пиелонефрит Бессимптомная бактериурия Urinary tract infection" data-letter="И"><a href="../ru/urinary-tract-infections.ru.html">Инфекции мочевыводящих путей</a></li>
+<li data-k="Инфекции, вызванные кишечной палочкой E. coli Эшерихиоз STEC EHEC O157:H7 Диарея путешественников Гемолитико-уремический синдром" data-letter="И"><a href="../ru/e-coli-infections.ru.html">Инфекции, вызванные кишечной палочкой</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Камень мочеточника Уретеролитиаз Камни мочеточника Почечная колика Мочекаменная болезнь МКБ Ureteral stone Ureterolithiasis" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D0%BC%D0%B5%D0%BD%D1%8C%20%D0%BC%D0%BE%D1%87%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0.html">Камень мочеточника</a></li>
-<li data-k="Камни мочевого пузыря Цистолитиаз Камень мочевого пузыря Конкремент мочевого пузыря Bladder stones Bladder calculi Cystolithiasis" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D0%BC%D0%BD%D0%B8%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8F.html">Камни мочевого пузыря</a></li>
-<li data-k="Кисты почек Простые кисты почек Аутосомно-доминантный поликистоз почек Аутосомно-рецессивный поликистоз Приобретённая кистозная болезнь почек" data-letter="К"><a href="../ru/%D0%9A%D0%B8%D1%81%D1%82%D1%8B%20%D0%BF%D0%BE%D1%87%D0%B5%D0%BA.html">Кисты почек</a></li>
+<li data-k="Камень мочеточника Уретеролитиаз Камни мочеточника Почечная колика Мочекаменная болезнь МКБ Ureteral stone Ureterolithiasis" data-letter="К"><a href="../ru/ureteral-stone.ru.html">Камень мочеточника</a></li>
+<li data-k="Камни мочевого пузыря Цистолитиаз Камень мочевого пузыря Конкремент мочевого пузыря Bladder stones Bladder calculi Cystolithiasis" data-letter="К"><a href="../ru/bladder-stones.ru.html">Камни мочевого пузыря</a></li>
+<li data-k="Кисты почек Простые кисты почек Аутосомно-доминантный поликистоз почек Аутосомно-рецессивный поликистоз Приобретённая кистозная болезнь почек" data-letter="К"><a href="../ru/kidney-cysts.ru.html">Кисты почек</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Мочекаменная болезнь Камни в почках Нефролитиаз Уролитиаз Kidney stones Renal calculi" data-letter="М"><a href="../ru/%D0%9A%D0%B0%D0%BC%D0%BD%D0%B8%20%D0%B2%20%D0%BF%D0%BE%D1%87%D0%BA%D0%B0%D1%85.html">Мочекаменная болезнь</a></li>
+<li data-k="Мочекаменная болезнь Камни в почках Нефролитиаз Уролитиаз Kidney stones Renal calculi" data-letter="М"><a href="../ru/urolithiasis.ru.html">Мочекаменная болезнь</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Недержание мочи Инконтиненция Стрессовое недержание мочи Ургентное недержание Проблемы с контролем мочевого пузыря Urinary incontinence" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BC%D0%BE%D1%87%D0%B8.html">Недержание мочи</a></li>
-<li data-k="Нейрогенная дисфункция мочевого пузыря Нейрогенный мочевой пузырь Нейрогенная дисфункция нижних мочевыводящих путей Нейрогенная гиперактивность детрузора НДНМП Neurogenic bladder Neurogenic lower urinary tract dysfunction" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%B3%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F%20%D0%B4%D0%B8%D1%81%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8F.html">Нейрогенная дисфункция мочевого пузыря</a></li>
-<li data-k="Несахарный диабет Дефицит аргинин-вазопрессина Резистентность к аргинин-вазопрессину Центральный несахарный диабет Нефрогенный несахарный диабет Diabetes insipidus" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D1%81%D0%B0%D1%85%D0%B0%D1%80%D0%BD%D1%8B%D0%B9%20%D0%B4%D0%B8%D0%B0%D0%B1%D0%B5%D1%82.html">Несахарный диабет</a></li>
+<li data-k="Недержание мочи Инконтиненция Стрессовое недержание мочи Ургентное недержание Проблемы с контролем мочевого пузыря Urinary incontinence" data-letter="Н"><a href="../ru/urinary-incontinence.ru.html">Недержание мочи</a></li>
+<li data-k="Нейрогенная дисфункция мочевого пузыря Нейрогенный мочевой пузырь Нейрогенная дисфункция нижних мочевыводящих путей Нейрогенная гиперактивность детрузора НДНМП Neurogenic bladder Neurogenic lower urinary tract dysfunction" data-letter="Н"><a href="../ru/neurogenic-bladder-dysfunction.ru.html">Нейрогенная дисфункция мочевого пузыря</a></li>
+<li data-k="Несахарный диабет Дефицит аргинин-вазопрессина Резистентность к аргинин-вазопрессину Центральный несахарный диабет Нефрогенный несахарный диабет Diabetes insipidus" data-letter="Н"><a href="../ru/diabetes-insipidus.ru.html">Несахарный диабет</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Опухоль Вильмса Нефробластома Вильмса опухоль Wilms tumor nephroblastoma" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D1%8C%20%D0%92%D0%B8%D0%BB%D1%8C%D0%BC%D1%81%D0%B0.html">Опухоль Вильмса</a></li>
-<li data-k="Острый бактериальный простатит Острый простатит Простатит категории I ОБП Acute bacterial prostatitis ABP" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Острый бактериальный простатит</a></li>
-<li data-k="Острый бактериальный цистит Инфекция мочевого пузыря Острый цистит Острый неосложнённый цистит ИМП Acute cystitis Bacterial cystitis Lower urinary tract infection" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%86%D0%B8%D1%81%D1%82%D0%B8%D1%82.html">Острый бактериальный цистит</a></li>
-<li data-k="Острый пиелонефрит Острая инфекция почки Инфекция верхних мочевых путей ИМП Acute pyelonephritis" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D0%BF%D0%B8%D0%B5%D0%BB%D0%BE%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D1%82.html">Острый пиелонефрит</a></li>
-<li data-k="Острый тубулоинтерстициальный нефрит Острый интерстициальный нефрит Лекарственный интерстициальный нефрит ОТИН ОИН Acute interstitial nephritis AIN" data-letter="О"><a href="../ru/%D0%9E%D1%81%D1%82%D1%80%D1%8B%D0%B9%20%D1%82%D1%83%D0%B1%D1%83%D0%BB%D0%BE%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%81%D1%82%D0%B8%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D1%82.html">Острый тубулоинтерстициальный нефрит</a></li>
+<li data-k="Опухоль Вильмса Нефробластома Вильмса опухоль Wilms tumor nephroblastoma" data-letter="О"><a href="../ru/wilms-tumor.ru.html">Опухоль Вильмса</a></li>
+<li data-k="Острый бактериальный простатит Острый простатит Простатит категории I ОБП Acute bacterial prostatitis ABP" data-letter="О"><a href="../ru/acute-bacterial-prostatitis.ru.html">Острый бактериальный простатит</a></li>
+<li data-k="Острый бактериальный цистит Инфекция мочевого пузыря Острый цистит Острый неосложнённый цистит ИМП Acute cystitis Bacterial cystitis Lower urinary tract infection" data-letter="О"><a href="../ru/acute-bacterial-cystitis.ru.html">Острый бактериальный цистит</a></li>
+<li data-k="Острый пиелонефрит Острая инфекция почки Инфекция верхних мочевых путей ИМП Acute pyelonephritis" data-letter="О"><a href="../ru/acute-pyelonephritis.ru.html">Острый пиелонефрит</a></li>
+<li data-k="Острый тубулоинтерстициальный нефрит Острый интерстициальный нефрит Лекарственный интерстициальный нефрит ОТИН ОИН Acute interstitial nephritis AIN" data-letter="О"><a href="../ru/acute-tubulointerstitial-nephritis.ru.html">Острый тубулоинтерстициальный нефрит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Перекрут яичка Перекрут семенного канатика Тестикулярная торсия Заворот яичка Testicular torsion Spermatic cord torsion" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B5%D0%BA%D1%80%D1%83%D1%82%20%D1%8F%D0%B8%D1%87%D0%BA%D0%B0.html">Перекрут яичка</a></li>
-<li data-k="Почечная недостаточность Острое повреждение почек ОПП Хроническая почечная недостаточность Терминальная ХБП Уремия Kidney failure" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D1%87%D0%B5%D1%87%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B5%D0%B4%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C.html">Почечная недостаточность</a></li>
-<li data-k="Пролапс тазовых органов Генитальный пролапс Опущение и выпадение тазовых органов Опущение стенок влагалища Выпадение матки ПТО Pelvic organ prolapse POP" data-letter="П"><a href="../ru/%D0%9F%D1%80%D0%BE%D0%BB%D0%B0%D0%BF%D1%81%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B2%D1%8B%D1%85%20%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D0%BE%D0%B2.html">Пролапс тазовых органов</a></li>
-<li data-k="Пузырно-мочеточниковый рефлюкс Везикоуретеральный рефлюкс Мочеточниковый рефлюкс ПМР Vesicoureteral reflux VUR" data-letter="П"><a href="../ru/%D0%9F%D1%83%D0%B7%D1%8B%D1%80%D0%BD%D0%BE-%D0%BC%D0%BE%D1%87%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9%20%D1%80%D0%B5%D1%84%D0%BB%D1%8E%D0%BA%D1%81.html">Пузырно-мочеточниковый рефлюкс</a></li>
+<li data-k="Перекрут яичка Перекрут семенного канатика Тестикулярная торсия Заворот яичка Testicular torsion Spermatic cord torsion" data-letter="П"><a href="../ru/testicular-torsion.ru.html">Перекрут яичка</a></li>
+<li data-k="Почечная недостаточность Острое повреждение почек ОПП Хроническая почечная недостаточность Терминальная ХБП Уремия Kidney failure" data-letter="П"><a href="../ru/kidney-failure.ru.html">Почечная недостаточность</a></li>
+<li data-k="Пролапс тазовых органов Генитальный пролапс Опущение и выпадение тазовых органов Опущение стенок влагалища Выпадение матки ПТО Pelvic organ prolapse POP" data-letter="П"><a href="../ru/pelvic-organ-prolapse.ru.html">Пролапс тазовых органов</a></li>
+<li data-k="Пузырно-мочеточниковый рефлюкс Везикоуретеральный рефлюкс Мочеточниковый рефлюкс ПМР Vesicoureteral reflux VUR" data-letter="П"><a href="../ru/vesicoureteral-reflux.ru.html">Пузырно-мочеточниковый рефлюкс</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Р"><h3 id="l-%D0%A0">Р</h3>
 <ul>
-<li data-k="Рак мочевого пузыря Рак мочевого пузыря Уротелиальная карцинома мочевого пузыря Переходноклеточный рак мочевого пузыря Bladder cancer Urothelial carcinoma of the bladder" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BC%D0%BE%D1%87%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE%20%D0%BF%D1%83%D0%B7%D1%8B%D1%80%D1%8F.html">Рак мочевого пузыря</a></li>
-<li data-k="Рак почки Рак почки Почечно-клеточный рак Почечно-клеточная карцинома Гипернефрома Renal cell carcinoma Kidney cancer" data-letter="Р"><a href="../ru/%D0%A0%D0%B0%D0%BA%20%D0%BF%D0%BE%D1%87%D0%BA%D0%B8.html">Рак почки</a></li>
+<li data-k="Рак мочевого пузыря Рак мочевого пузыря Уротелиальная карцинома мочевого пузыря Переходноклеточный рак мочевого пузыря Bladder cancer Urothelial carcinoma of the bladder" data-letter="Р"><a href="../ru/bladder-cancer.ru.html">Рак мочевого пузыря</a></li>
+<li data-k="Рак почки Рак почки Почечно-клеточный рак Почечно-клеточная карцинома Гипернефрома Renal cell carcinoma Kidney cancer" data-letter="Р"><a href="../ru/kidney-cancer.ru.html">Рак почки</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Синдром хронической тазовой боли у мужчин Хронический небактериальный простатит Хронический простатит / синдром хронической тазовой боли Простатодиния СХТБ ХП/СХТБ CP/CPPS Chronic prostatitis/chronic pelvic pain syndrome" data-letter="С"><a href="../ru/%D0%A1%D0%B8%D0%BD%D0%B4%D1%80%D0%BE%D0%BC%20%D1%85%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%BE%D0%B9%20%D1%82%D0%B0%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9%20%D0%B1%D0%BE%D0%BB%D0%B8%20%D1%83%20%D0%BC%D1%83%D0%B6%D1%87%D0%B8%D0%BD.html">Синдром хронической тазовой боли у мужчин</a></li>
-<li data-k="Системная красная волчанка СКВ Волчанка Красная волчанка Волчаночный нефрит Systemic lupus erythematosus SLE" data-letter="С"><a href="../ru/%D0%92%D0%BE%D0%BB%D1%87%D0%B0%D0%BD%D0%BA%D0%B0.html">Системная красная волчанка</a></li>
-<li data-k="Стриктура мочеточника Сужение мочеточника Стеноз мочеточника Обструкция мочеточника Ureteral stricture" data-letter="С"><a href="../ru/%D0%A1%D1%82%D1%80%D0%B8%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D0%BC%D0%BE%D1%87%D0%B5%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D0%BA%D0%B0.html">Стриктура мочеточника</a></li>
-<li data-k="Стриктура уретры Сужение мочеиспускательного канала Стриктура мочеиспускательного канала Urethral stricture" data-letter="С"><a href="../ru/%D0%A1%D1%82%D1%80%D0%B8%D0%BA%D1%82%D1%83%D1%80%D0%B0%20%D1%83%D1%80%D0%B5%D1%82%D1%80%D1%8B.html">Стриктура уретры</a></li>
+<li data-k="Синдром хронической тазовой боли у мужчин Хронический небактериальный простатит Хронический простатит / синдром хронической тазовой боли Простатодиния СХТБ ХП/СХТБ CP/CPPS Chronic prostatitis/chronic pelvic pain syndrome" data-letter="С"><a href="../ru/chronic-pelvic-pain-syndrome-in-men.ru.html">Синдром хронической тазовой боли у мужчин</a></li>
+<li data-k="Системная красная волчанка СКВ Волчанка Красная волчанка Волчаночный нефрит Systemic lupus erythematosus SLE" data-letter="С"><a href="../ru/systemic-lupus-erythematosus.ru.html">Системная красная волчанка</a></li>
+<li data-k="Стриктура мочеточника Сужение мочеточника Стеноз мочеточника Обструкция мочеточника Ureteral stricture" data-letter="С"><a href="../ru/stricture-of-the-ureter.ru.html">Стриктура мочеточника</a></li>
+<li data-k="Стриктура уретры Сужение мочеиспускательного канала Стриктура мочеиспускательного канала Urethral stricture" data-letter="С"><a href="../ru/urethral-stricture.ru.html">Стриктура уретры</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Уретрит Воспаление мочеиспускательного канала Гонококковый уретрит Негонококковый уретрит НГУ Urethritis" data-letter="У"><a href="../ru/%D0%A3%D1%80%D0%B5%D1%82%D1%80%D0%B8%D1%82.html">Уретрит</a></li>
+<li data-k="Уретрит Воспаление мочеиспускательного канала Гонококковый уретрит Негонококковый уретрит НГУ Urethritis" data-letter="У"><a href="../ru/urethritis.ru.html">Уретрит</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Хроническая болезнь почек ХБП Хроническая почечная недостаточность Нефропатия Альбуминурия Диализ Терминальная почечная недостаточность" data-letter="Х"><a href="../ru/%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B1%D0%BE%D0%BB%D0%B5%D0%B7%D0%BD%D1%8C%20%D0%BF%D0%BE%D1%87%D0%B5%D0%BA.html">Хроническая болезнь почек</a></li>
-<li data-k="Хронический бактериальный простатит Хронический инфекционный простатит Простатит категории II ХБП Chronic bacterial prostatitis CBP" data-letter="Х"><a href="../ru/%D0%A5%D1%80%D0%BE%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D1%82%D0%B0%D1%82%D0%B8%D1%82.html">Хронический бактериальный простатит</a></li>
+<li data-k="Хроническая болезнь почек ХБП Хроническая почечная недостаточность Нефропатия Альбуминурия Диализ Терминальная почечная недостаточность" data-letter="Х"><a href="../ru/chronic-kidney-disease.ru.html">Хроническая болезнь почек</a></li>
+<li data-k="Хронический бактериальный простатит Хронический инфекционный простатит Простатит категории II ХБП Chronic bacterial prostatitis CBP" data-letter="Х"><a href="../ru/chronic-bacterial-prostatitis.ru.html">Хронический бактериальный простатит</a></li>
 </ul></div>
 </div>
 

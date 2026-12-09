@@ -73,7 +73,7 @@ function examCopyBrief(kind, id) {
         return null;
     const art = (it.article || "").trim();
     return [
-        `осмотр · слайдер ${it.id} — ${it.name}`,
+        `осмотр · слайдер ${it.id} — ${Exams.examItemTitle(it)}`,
         `группа ${it.group} · #/settings/exam/${it.group}`,
         art ? `статья: docs/articles/exams/ru/${art}.md` : null,
     ].filter(Boolean).join("\n");
@@ -555,14 +555,15 @@ function itemFold(it, open) {
     const on = Exams.isEnabled(it);
     const enLbl = I18n.t("set.prov.enabled", "Включён");
     const art = Exams.itemArticleHref(it);
+    const label = Exams.examItemTitle(it);
     const nameHtml = art
-        ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.exam.article_tip", "как осматривать — статья на сайте"))}">${esc(it.name)}</a>`
-        : esc(it.name);
+        ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(Exams.examArticleTip(it))}">${esc(label)}</a>`
+        : esc(label);
     const ico = Exams.examTitleIcons(it.id);
     const title = ico
         ? `<span class="fold-title exam-title-with-ico">${ico}${nameHtml}</span>`
         : `<span class="fold-title">${nameHtml}</span>`;
-    return `<details class="fold exam-item${on ? "" : " exam-off"}"${open ? " open" : ""} data-exam="${esc(it.id)}" data-exam-name="${esc(it.name)}"${preview ? ' data-check-only="1"' : ""}>
+    return `<details class="fold exam-item${on ? "" : " exam-off"}"${open ? " open" : ""} data-exam="${esc(it.id)}" data-exam-name="${esc(label)}"${preview ? ' data-check-only="1"' : ""}>
     <summary>${title}
       <span class="fold-status">${esc(status)}${it.own ? " · " + I18n.t("set.exam.own", "своё") : ""}</span>
       <span class="fold-trail">

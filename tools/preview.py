@@ -10,7 +10,7 @@
 #
 # Посредник для провайдеров ИИ (YandexGPT и др.):
 #   /proxy/<хост>/<путь> → https://<хост>/<путь>. Только хосты из PROXY_HOSTS, только 127.0.0.1.
-import html, os, re, sys, urllib.error, urllib.parse, urllib.request
+import html, json, os, re, sys, urllib.error, urllib.parse, urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 import markdown
@@ -36,6 +36,16 @@ def front_matter(text):
 
 def render(path):
     meta, fm_block, body = front_matter(open(path, encoding="utf-8").read())
+    redir = (meta.get("redirect_to") or "").strip()
+    if redir:
+        loc = html.escape(redir, quote=True)
+        return (
+            f'<!doctype html><html><head><meta charset="utf-8">'
+            f'<meta http-equiv="refresh" content="0;url={loc}">'
+            f'<link rel="canonical" href="{loc}">'
+            f'<title>Redirect</title></head><body>'
+            f'<p><a href="{loc}">Redirect</a></p></body></html>'
+        ).encode("utf-8")
     content = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     title = meta.get("title") or meta.get("Title") or os.path.splitext(os.path.basename(path))[0]
     exam = (meta.get("exam") or "").strip()
@@ -93,7 +103,44 @@ class Handler(SimpleHTTPRequestHandler):
                     soon = os.path.join(lang_dir, "soon.en.md")
                     if os.path.isfile(soon):
                         return soon
+            # редирект старого кириллического URL → slug (карта миграции)
+            redir = self.slug_redirect_md(rel)
+            if redir:
+                return redir
         return None
+
+    def slug_redirect_md(self, rel: str):
+        """articles/<section>/<lang>/<oldStem>[.ru|.en].html → новый файл по articles-slug-map."""
+        parts = rel.replace("\\", "/").split("/")
+        if len(parts) < 4 or parts[0] != "articles":
+            return None
+        section, lang, fname = parts[1], parts[2], parts[3]
+        if lang not in ("ru", "en") or not fname.endswith(".html"):
+            return None
+        base = fname[:-5]  # без .html
+        old_stem = base
+        if old_stem.endswith(".ru") or old_stem.endswith(".en"):
+            old_stem = old_stem[:-3]
+        map_path = os.path.join(os.path.dirname(ROOT), "docs", "data", "articles-slug-map.json")
+        # ROOT = …/docs → data рядом
+        map_path = os.path.join(ROOT, "data", "articles-slug-map.json")
+        if not os.path.isfile(map_path):
+            return None
+        try:
+            doc = json.load(open(map_path, encoding="utf-8"))
+        except Exception:
+            return None
+        # section key: diagnoses-archive etc.
+        sec = (doc.get("sections") or {}).get(section) or {}
+        rec = sec.get(old_stem)
+        if not rec:
+            return None
+        slug = rec.get("slug") or ""
+        if not slug or slug == old_stem:
+            return None
+        new_name = f"{slug}.{lang}.md"
+        cand = os.path.join(ROOT, "articles", section, lang, new_name)
+        return cand if os.path.isfile(cand) else None
 
     def proxy(self, method):
         rest = self.path[len("/proxy/"):]

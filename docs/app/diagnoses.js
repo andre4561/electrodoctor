@@ -12,13 +12,14 @@ import { foldOpen, lockScroll, unlockScroll } from "./ui.js";
 export const DX_URL = "../data/diagnoses.json";
 export const DX_ARCHIVE_URL = "../data/diagnoses-archive.json";
 export const DX_ARTICLES_EN_URL = "../data/dx-articles-en.json";
+export const PROTOCOL_ARTICLES_EN_URL = "../data/protocol-articles-en.json";
 export const signsArchiveUrl = (name) => "../data/signs-archive/" + encodeURIComponent(name) + ".json";
 export const articleArchiveUrl = (name) => {
     if (I18n.getLocale() === "en") {
         // архивных en-статей пока нет — та же заглушка soon
         return "../articles/diagnoses/en/soon.en.html#stem=" + encodeURIComponent(name);
     }
-    return "../articles/diagnoses-archive/ru/" + encodeURIComponent(name) + ".html";
+    return "../articles/diagnoses-archive/ru/" + encodeURIComponent(name) + ".ru.html";
 };
 let signsReady = false;
 let data = null, loadError = "", loading = null;
@@ -32,6 +33,7 @@ export function loadDiagnoses() {
             .then(j => { if (j.format !== "electrodoctor-diagnoses")
             throw new Error("это не файл разделов диагнозов"); data = j; }),
         loadDxArticlesEn(),
+        loadProtocolArticlesEn(),
     ])
         .then(() => { })
         .catch(e => { loadError = "Не загрузились разделы диагнозов (" + DX_URL + "): " + ((e && e.message) || e); loading = null; }));
@@ -143,6 +145,27 @@ export function dxDisplayTitle(name, fallback) {
     }
     return fallback || name;
 }
+let protocolEnArticles = {};
+let protocolEnLoading = null;
+export function loadProtocolArticlesEn() {
+    return protocolEnLoading || (protocolEnLoading = fetch(PROTOCOL_ARTICLES_EN_URL, { cache: "no-cache" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(j => {
+        protocolEnArticles = (j && j.items && typeof j.items === "object") ? j.items : {};
+    })
+        .catch(() => { protocolEnArticles = {}; })
+        .then(() => { }));
+}
+/** Подпись протокола: при en — Title из <stem>.en.md, иначе канонический title группы. */
+export function protocolDisplayTitle(stem, fallback) {
+    const key = (stem || "").trim();
+    if (key && I18n.getLocale() === "en") {
+        const t = (protocolEnArticles[key]?.title || "").trim();
+        if (t)
+            return t;
+    }
+    return fallback || key;
+}
 /** Статья диагноза: …/diagnoses/ru|<en>/<stem>[.en].html (короткий путь). */
 export const articleUrl = (name) => {
     if (I18n.getLocale() === "en") {
@@ -151,7 +174,7 @@ export const articleUrl = (name) => {
         }
         return "../articles/diagnoses/en/soon.en.html#stem=" + encodeURIComponent(name);
     }
-    return "../articles/diagnoses/ru/" + encodeURIComponent(name) + ".html";
+    return "../articles/diagnoses/ru/" + encodeURIComponent(name) + ".ru.html";
 };
 function dxArtTip(name) {
     if (I18n.getLocale() === "en" && !dxEnArticles[name]) {
@@ -159,8 +182,24 @@ function dxArtTip(name) {
     }
     return I18n.t("set.dx.art_tip", "статья о диагнозе — откроется в новой вкладке");
 }
-/** Протокол: docs/articles/protocols/ru/<title>.ru.md */
-export const protocolUrl = (title) => "../articles/protocols/ru/" + encodeURIComponent(title) + ".ru.html";
+/** Протокол: protocols/ru|<en>/<title>[.ru|.en].md; нет en — soon. */
+export const protocolUrl = (title) => {
+    const stem = (title || "").trim();
+    if (I18n.getLocale() === "en") {
+        if (protocolEnArticles[stem]) {
+            return "../articles/protocols/en/" + encodeURIComponent(stem) + ".en.html";
+        }
+        return "../articles/protocols/en/soon.en.html#stem=" + encodeURIComponent(stem);
+    }
+    return "../articles/protocols/ru/" + encodeURIComponent(stem) + ".ru.html";
+};
+function protocolArtTip(stem) {
+    const key = (stem || "").trim();
+    if (I18n.getLocale() === "en" && key && !protocolEnArticles[key]) {
+        return I18n.t("set.dx.proto_soon_tip", "English protocol article coming soon");
+    }
+    return I18n.t("set.dx.proto_tip", "протокол лечения — откроется в новой вкладке");
+}
 /** Свои оверлеи без полной копии настроек (load() делает JSON deep-clone — дорого в циклах). */
 function dxSectionsOwn() {
     return (Settings.Store.getData()?.dxSections || {});
@@ -1494,9 +1533,21 @@ function causeProtocolTitles() {
     }
     return out;
 }
-function protocolLinkHtml(title) {
-    const tip = I18n.t("set.dx.proto_tip", "протокол лечения — откроется в новой вкладке");
-    return `<a class="dx-proto-link" href="${esc(protocolUrl(title))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">П</a>`;
+/** Slug файла протокола: id группы причин (viral…) или уже slug. */
+function protocolSlug(stemOrTitle) {
+    const key = (stemOrTitle || "").trim();
+    const byId = causeGroups.find(g => g.id === key);
+    if (byId)
+        return byId.id;
+    const byTitle = causeGroups.find(g => g.title === key);
+    if (byTitle)
+        return byTitle.id;
+    return key;
+}
+function protocolLinkHtml(titleOrId) {
+    const slug = protocolSlug(titleOrId);
+    const tip = protocolArtTip(slug);
+    return `<a class="dx-proto-link" href="${esc(protocolUrl(slug))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">П</a>`;
 }
 /** Одна строка списка диагноза: % · название · пр.N · роль · статус · копировать · краткие разделы · шеврон. */
 function dxItemRowHtml(name, it) {
@@ -2396,7 +2447,6 @@ export function drawProtocols(main) {
     }
     const parts = location.hash.replace(/^#\/?/, "").split("/");
     const sub = decodeURIComponent(parts[2] || "");
-    const tip = I18n.t("set.dx.proto_tip", "протокол лечения — откроется в новой вкладке");
     const protoIcoOf = {
         viral: "infect", bacterial: "infect", fungal: "infect", parasite: "infect",
         alcohol: "lifestyle", smoking: "lifestyle", trauma: "lifestyle",
@@ -2410,8 +2460,9 @@ export function drawProtocols(main) {
         <p><a href="#/settings/protocols">${esc(I18n.t("set.protocols.back", "← к протоколам"))}</a></p></div>`;
             return;
         }
-        const canon = g.title || g.id;
-        const title = causeGroupLabel(g.id, canon);
+        const canon = g.id;
+        // en-статья протокола → её Title; иначе подпись группы из locale UI
+        const title = protocolDisplayTitle(canon, causeGroupLabel(g.id, g.title || g.id));
         // дочерние протоколы категории пока не заведены — только заготовка списка
         main.innerHTML = `<div class="set-head">
       <h2><a class="muted" href="#/settings/protocols">${esc(I18n.t("set.head.protocols", "Протоколы"))}</a> · ${esc(title)}</h2>
@@ -2423,8 +2474,9 @@ export function drawProtocols(main) {
     }
     const n = causeGroups.length;
     const cards = causeGroups.map(g => {
-        const canon = g.title || g.id;
-        const title = causeGroupLabel(g.id, canon);
+        const canon = g.id;
+        const title = protocolDisplayTitle(canon, causeGroupLabel(g.id, g.title || g.id));
+        const tip = protocolArtTip(canon);
         const ico = protoIcoOf[g.id];
         const top = ico
             ? `<span class="dx-card-top">${icon(ico)}<span class="dx-name">${esc(title)}</span></span>`
@@ -2523,9 +2575,8 @@ export function drawCauses(main) {
             ? `<span class="dx-cause-mark-ico dx-cause-${mark.cls}-ico" title="${esc(mark.tip)}" aria-hidden="true">${icon(mark.ico, 16)}</span>`
             : "";
         const markCls = mark ? ` dx-cause-marked dx-cause-${mark.cls}` : "";
-        // файл протокола — по каноническому title группы из JSON (не i18n-подписи)
-        const protoTitle = g.title || g.id;
-        const proto = protocolLinkHtml(protoTitle);
+        // файл протокола — slug = id группы причин (viral…), не i18n-подпись
+        const proto = protocolLinkHtml(g.id);
         return `<details class="fold dx-cause-group${markCls}" ${causeFoldAttrs(g.id, forceOpen)}>
       <summary>
         <span class="fold-title">${esc(title)}</span>

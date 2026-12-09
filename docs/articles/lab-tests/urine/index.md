@@ -78,135 +78,135 @@ title: Моча — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="#"><h3 id="l-num">#</h3>
 <ul>
-<li data-k="5‑Гидроксииндолуксусная кислота в суточной моче 5-HIAA 24h urine" data-letter="#"><a href="../ru/5%E2%80%91%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D0%B8%D0%BD%D0%B4%D0%BE%D0%BB%D1%83%D0%BA%D1%81%D1%83%D1%81%D0%BD%D0%B0%D1%8F%20%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D0%B0%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">5‑Гидроксииндолуксусная кислота в суточной моче</a></li>
+<li data-k="5‑Гидроксииндолуксусная кислота в суточной моче 5-HIAA 24h urine" data-letter="#"><a href="../ru/urine-5hiaa-24h.ru.html">5‑Гидроксииндолуксусная кислота в суточной моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="N"><h3 id="l-N">N</h3>
 <ul>
-<li data-k="N‑ацетиласпартат в моче N‑acetylaspartate urine" data-letter="N"><a href="../ru/N%E2%80%91%D0%B0%D1%86%D0%B5%D1%82%D0%B8%D0%BB%D0%B0%D1%81%D0%BF%D0%B0%D1%80%D1%82%D0%B0%D1%82%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">N‑ацетиласпартат в моче</a></li>
+<li data-k="N‑ацетиласпартат в моче N‑acetylaspartate urine" data-letter="N"><a href="../ru/urine-naa.ru.html">N‑ацетиласпартат в моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="P"><h3 id="l-P">P</h3>
 <ul>
-<li data-k="pH мочи" data-letter="P"><a href="../ru/pH%20%D0%BC%D0%BE%D1%87%D0%B8.html">pH мочи</a></li>
+<li data-k="pH мочи" data-letter="P"><a href="../ru/u-ph.ru.html">pH мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Альбумин в моче (микроальбуминурия) Microalbuminuria Альбумин в моче (микроальбуминурия, отдельный тест)" data-letter="А"><a href="../ru/%D0%90%D0%BB%D1%8C%D0%B1%D1%83%D0%BC%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D0%BC%D0%B8%D0%BA%D1%80%D0%BE%D0%B0%D0%BB%D1%8C%D0%B1%D1%83%D0%BC%D0%B8%D0%BD%D1%83%D1%80%D0%B8%D1%8F%29.html">Альбумин в моче (микроальбуминурия)</a></li>
-<li data-k="Альбумин/креатинин в моче" data-letter="А"><a href="../ru/%D0%90%D0%BB%D1%8C%D0%B1%D1%83%D0%BC%D0%B8%D0%BD%20%D0%BA%D1%80%D0%B5%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Альбумин/креатинин в моче</a></li>
-<li data-k="Антиген Histoplasma в моче Histoplasma antigen in urine Histoplasma antigen urine Histoplasma urine antigen" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D0%B3%D0%B5%D0%BD%20Histoplasma%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Антиген Histoplasma в моче</a></li>
-<li data-k="Антиген LAM в моче (туберкулёз) LAM‑тест в моче (туберкулёз) LAM‑тест мочи (туберкулёз) Lipoarabinomannan urine test" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D0%B3%D0%B5%D0%BD%20LAM%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D1%82%D1%83%D0%B1%D0%B5%D1%80%D0%BA%D1%83%D0%BB%D1%91%D0%B7%29.html">Антиген LAM в моче (туберкулёз)</a></li>
-<li data-k="Антиген Legionella в моче Legionella urinary antigen" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D0%B3%D0%B5%D0%BD%20Legionella%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Антиген Legionella в моче</a></li>
-<li data-k="Антиген пневмококка в моче Urine pneumococcal antigen" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D0%B3%D0%B5%D0%BD%20%D0%BF%D0%BD%D0%B5%D0%B2%D0%BC%D0%BE%D0%BA%D0%BE%D0%BA%D0%BA%D0%B0%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Антиген пневмококка в моче</a></li>
-<li data-k="Антигенный тест в моче/сыворотке" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D0%B3%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%D1%81%D1%8B%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%BA%D0%B5.html">Антигенный тест в моче/сыворотке</a></li>
+<li data-k="Альбумин в моче (микроальбуминурия) Microalbuminuria Альбумин в моче (микроальбуминурия, отдельный тест)" data-letter="А"><a href="../ru/urine-albumin.ru.html">Альбумин в моче (микроальбуминурия)</a></li>
+<li data-k="Альбумин/креатинин в моче" data-letter="А"><a href="../ru/u-alb-crea.ru.html">Альбумин/креатинин в моче</a></li>
+<li data-k="Антиген Histoplasma в моче Histoplasma antigen in urine Histoplasma antigen urine Histoplasma urine antigen" data-letter="А"><a href="../ru/histo-antigen-urine.ru.html">Антиген Histoplasma в моче</a></li>
+<li data-k="Антиген LAM в моче (туберкулёз) LAM‑тест в моче (туберкулёз) LAM‑тест мочи (туберкулёз) Lipoarabinomannan urine test" data-letter="А"><a href="../ru/lam-urine.ru.html">Антиген LAM в моче (туберкулёз)</a></li>
+<li data-k="Антиген Legionella в моче Legionella urinary antigen" data-letter="А"><a href="../ru/legionella-antigen-urine.ru.html">Антиген Legionella в моче</a></li>
+<li data-k="Антиген пневмококка в моче Urine pneumococcal antigen" data-letter="А"><a href="../ru/pneumo-antigen-urine.ru.html">Антиген пневмококка в моче</a></li>
+<li data-k="Антигенный тест в моче/сыворотке" data-letter="А"><a href="../ru/urine-serum-antigen.ru.html">Антигенный тест в моче/сыворотке</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Б"><h3 id="l-%D0%91">Б</h3>
 <ul>
-<li data-k="Бактерии в моче (общий анализ)" data-letter="Б"><a href="../ru/%D0%91%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%B8%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%29.html">Бактерии в моче (общий анализ)</a></li>
-<li data-k="Бактериологический посев из влагалища/мочи" data-letter="Б"><a href="../ru/%D0%91%D0%B0%D0%BA%D1%82%D0%B5%D1%80%D0%B8%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D1%81%D0%B5%D0%B2%20%D0%B8%D0%B7%20%D0%B2%D0%BB%D0%B0%D0%B3%D0%B0%D0%BB%D0%B8%D1%89%D0%B0%20%D0%BC%D0%BE%D1%87%D0%B8.html">Бактериологический посев из влагалища/мочи</a></li>
-<li data-k="Белок в моче U_PROTEIN U_PROTEIN (протеинурия)" data-letter="Б"><a href="../ru/%D0%91%D0%B5%D0%BB%D0%BE%D0%BA%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Белок в моче</a></li>
-<li data-k="Белок в суточной моче" data-letter="Б"><a href="../ru/%D0%91%D0%B5%D0%BB%D0%BE%D0%BA%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Белок в суточной моче</a></li>
-<li data-k="Бензодиазепины в моче Urine benzodiazepines Анализ мочи на бензодиазепины" data-letter="Б"><a href="../ru/%D0%91%D0%B5%D0%BD%D0%B7%D0%BE%D0%B4%D0%B8%D0%B0%D0%B7%D0%B5%D0%BF%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Бензодиазепины в моче</a></li>
-<li data-k="Бензоилэкгонин в моче Benzoylecgonine urine" data-letter="Б"><a href="../ru/%D0%91%D0%B5%D0%BD%D0%B7%D0%BE%D0%B8%D0%BB%D1%8D%D0%BA%D0%B3%D0%BE%D0%BD%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Бензоилэкгонин в моче</a></li>
-<li data-k="Билирубин непрямой, общий, прямой Билирубин" data-letter="Б"><a href="../ru/%D0%91%D0%B8%D0%BB%D0%B8%D1%80%D1%83%D0%B1%D0%B8%D0%BD%20%D0%BD%D0%B5%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D0%B9%2C%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%2C%20%D0%BF%D1%80%D1%8F%D0%BC%D0%BE%D0%B9.html">Билирубин непрямой, общий, прямой</a></li>
+<li data-k="Бактерии в моче (общий анализ)" data-letter="Б"><a href="../ru/u-bact.ru.html">Бактерии в моче (общий анализ)</a></li>
+<li data-k="Бактериологический посев из влагалища/мочи" data-letter="Б"><a href="../ru/vaginal-urine-culture.ru.html">Бактериологический посев из влагалища/мочи</a></li>
+<li data-k="Белок в моче U_PROTEIN U_PROTEIN (протеинурия)" data-letter="Б"><a href="../ru/u-protein.ru.html">Белок в моче</a></li>
+<li data-k="Белок в суточной моче" data-letter="Б"><a href="../ru/u24-protein.ru.html">Белок в суточной моче</a></li>
+<li data-k="Бензодиазепины в моче Urine benzodiazepines Анализ мочи на бензодиазепины" data-letter="Б"><a href="../ru/benzodiazepines-urine.ru.html">Бензодиазепины в моче</a></li>
+<li data-k="Бензоилэкгонин в моче Benzoylecgonine urine" data-letter="Б"><a href="../ru/benzoylec-guine-urine.ru.html">Бензоилэкгонин в моче</a></li>
+<li data-k="Билирубин непрямой, общий, прямой Билирубин" data-letter="Б"><a href="../ru/dbil.ru.html">Билирубин непрямой, общий, прямой</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Газ в моче (пневматурия) Тест на наличие газа в моче (пневмурия)" data-letter="Г"><a href="../ru/%D0%93%D0%B0%D0%B7%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D0%BF%D0%BD%D0%B5%D0%B2%D0%BC%D0%B0%D1%82%D1%83%D1%80%D0%B8%D1%8F%29.html">Газ в моче (пневматурия)</a></li>
-<li data-k="Гемоглобин в моче Гемоглобинурия (анализ мочи)" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BC%D0%BE%D0%B3%D0%BB%D0%BE%D0%B1%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Гемоглобин в моче</a></li>
-<li data-k="Гидроксипролин в моче Уретический гидроксипролин в моче Hydroxyproline urine Urinary hydroxyproline" data-letter="Г"><a href="../ru/%D0%93%D0%B8%D0%B4%D1%80%D0%BE%D0%BA%D1%81%D0%B8%D0%BF%D1%80%D0%BE%D0%BB%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Гидроксипролин в моче</a></li>
-<li data-k="Глюкоза в моче" data-letter="Г"><a href="../ru/%D0%93%D0%BB%D1%8E%D0%BA%D0%BE%D0%B7%D0%B0%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Глюкоза в моче</a></li>
+<li data-k="Газ в моче (пневматурия) Тест на наличие газа в моче (пневмурия)" data-letter="Г"><a href="../ru/urine-gas.ru.html">Газ в моче (пневматурия)</a></li>
+<li data-k="Гемоглобин в моче Гемоглобинурия (анализ мочи)" data-letter="Г"><a href="../ru/urine-hgb.ru.html">Гемоглобин в моче</a></li>
+<li data-k="Гидроксипролин в моче Уретический гидроксипролин в моче Hydroxyproline urine Urinary hydroxyproline" data-letter="Г"><a href="../ru/urine-hydroxyproline.ru.html">Гидроксипролин в моче</a></li>
+<li data-k="Глюкоза в моче" data-letter="Г"><a href="../ru/u-glu.ru.html">Глюкоза в моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Й"><h3 id="l-%D0%99">Й</h3>
 <ul>
-<li data-k="Йод в моче Iodine urine test URINE_IODINE Urine iodine" data-letter="Й"><a href="../ru/%D0%99%D0%BE%D0%B4%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Йод в моче</a></li>
+<li data-k="Йод в моче Iodine urine test URINE_IODINE Urine iodine" data-letter="Й"><a href="../ru/urine-iodine.ru.html">Йод в моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Кальций в суточной моче 24‑hour urine calcium 24‑часовой сбор мочи – кальций Urine calcium 24h" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D0%BB%D1%8C%D1%86%D0%B8%D0%B9%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Кальций в суточной моче</a></li>
-<li data-k="Кетоновые тела в моче" data-letter="К"><a href="../ru/%D0%9A%D0%B5%D1%82%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D0%B5%20%D1%82%D0%B5%D0%BB%D0%B0%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Кетоновые тела в моче</a></li>
-<li data-k="Кетоны в моче Urine ketones Кетоны мочи кетоны мочи" data-letter="К"><a href="../ru/%D0%9A%D0%B5%D1%82%D0%BE%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Кетоны в моче</a></li>
-<li data-k="Кетоны крови Blood ketones Кетоны в крови кетоны крови" data-letter="К"><a href="../ru/%D0%9A%D0%B5%D1%82%D0%BE%D0%BD%D1%8B%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B8.html">Кетоны крови</a></li>
-<li data-k="Кортизол в суточной моче (2 измерения) 24‑hour urinary cortisol кортизол в суточной моче (2 измерения)" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D1%80%D1%82%D0%B8%D0%B7%D0%BE%D0%BB%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5%20%282%20%D0%B8%D0%B7%D0%BC%D0%B5%D1%80%D0%B5%D0%BD%D0%B8%D1%8F%29.html">Кортизол в суточной моче (2 измерения)</a></li>
-<li data-k="Котинин в моче Urine cotinine" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D1%82%D0%B8%D0%BD%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Котинин в моче</a></li>
-<li data-k="Креатинин в суточной моче" data-letter="К"><a href="../ru/%D0%9A%D1%80%D0%B5%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D0%BD%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Креатинин в суточной моче</a></li>
+<li data-k="Кальций в суточной моче 24‑hour urine calcium 24‑часовой сбор мочи – кальций Urine calcium 24h" data-letter="К"><a href="../ru/urine-calcium-24h.ru.html">Кальций в суточной моче</a></li>
+<li data-k="Кетоновые тела в моче" data-letter="К"><a href="../ru/u-ket.ru.html">Кетоновые тела в моче</a></li>
+<li data-k="Кетоны в моче Urine ketones Кетоны мочи кетоны мочи" data-letter="К"><a href="../ru/u-ketones.ru.html">Кетоны в моче</a></li>
+<li data-k="Кетоны крови Blood ketones Кетоны в крови кетоны крови" data-letter="К"><a href="../ru/blood-ketones.ru.html">Кетоны крови</a></li>
+<li data-k="Кортизол в суточной моче (2 измерения) 24‑hour urinary cortisol кортизол в суточной моче (2 измерения)" data-letter="К"><a href="../ru/cortisol-urine-24h.ru.html">Кортизол в суточной моче (2 измерения)</a></li>
+<li data-k="Котинин в моче Urine cotinine" data-letter="К"><a href="../ru/cotinine-urine.ru.html">Котинин в моче</a></li>
+<li data-k="Креатинин в суточной моче" data-letter="К"><a href="../ru/u24-crea.ru.html">Креатинин в суточной моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Лейкоцитарная эстераза в моче Leukocyte esterase urine Эстераза лейкоцитов" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D1%8D%D1%81%D1%82%D0%B5%D1%80%D0%B0%D0%B7%D0%B0%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Лейкоцитарная эстераза в моче</a></li>
-<li data-k="Лейкоциты в моче U_WBC Лейкоциты в моче Лейкоциты в моче (U_WBC)" data-letter="Л"><a href="../ru/%D0%9B%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Лейкоциты в моче</a></li>
+<li data-k="Лейкоцитарная эстераза в моче Leukocyte esterase urine Эстераза лейкоцитов" data-letter="Л"><a href="../ru/leucoesterase-urine.ru.html">Лейкоцитарная эстераза в моче</a></li>
+<li data-k="Лейкоциты в моче U_WBC Лейкоциты в моче Лейкоциты в моче (U_WBC)" data-letter="Л"><a href="../ru/u-wbc.ru.html">Лейкоциты в моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Медь в моче Copper in urine" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D0%B4%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Медь в моче</a></li>
-<li data-k="Медь в суточной моче Copper 24‑h urine" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D0%B4%D1%8C%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Медь в суточной моче</a></li>
-<li data-k="Метаболиты катехоламинов в моче (VMA, HVA) HVA VMA гомованилин метанефрин" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D1%82%D0%B0%D0%B1%D0%BE%D0%BB%D0%B8%D1%82%D1%8B%20%D0%BA%D0%B0%D1%82%D0%B5%D1%85%D0%BE%D0%BB%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%B2%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28VMA%2C%20HVA%29.html">Метаболиты катехоламинов в моче (VMA, HVA)</a></li>
-<li data-k="Метанефрины в моче за 24 ч Метанефрины мочи (24 ч)" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D1%82%D0%B0%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%D0%B7%D0%B0%2024%20%D1%87.html">Метанефрины в моче за 24 ч</a></li>
-<li data-k="Метанефрины в моче/крови Metanephrines Метанефрин" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D1%82%D0%B0%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%D0%BA%D1%80%D0%BE%D0%B2%D0%B8.html">Метанефрины в моче/крови</a></li>
-<li data-k="Метанефрины в суточной моче (фракционированные) Urinary metanephrines" data-letter="М"><a href="../ru/%D0%9C%D0%B5%D1%82%D0%B0%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D1%84%D1%80%D0%B0%D0%BA%D1%86%D0%B8%D0%BE%D0%BD%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%29.html">Метанефрины в суточной моче (фракционированные)</a></li>
-<li data-k="Миоглобин в моче urine myoglobin миоглобин в моче" data-letter="М"><a href="../ru/%D0%9C%D0%B8%D0%BE%D0%B3%D0%BB%D0%BE%D0%B1%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Миоглобин в моче</a></li>
-<li data-k="Мочевая кислота Uric acid" data-letter="М"><a href="../ru/%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D0%B0%D1%8F%20%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D0%B0.html">Мочевая кислота</a></li>
-<li data-k="Мочевина Urea" data-letter="М"><a href="../ru/%D0%9C%D0%BE%D1%87%D0%B5%D0%B2%D0%B8%D0%BD%D0%B0.html">Мочевина</a></li>
+<li data-k="Медь в моче Copper in urine" data-letter="М"><a href="../ru/urine-copper.ru.html">Медь в моче</a></li>
+<li data-k="Медь в суточной моче Copper 24‑h urine" data-letter="М"><a href="../ru/cu-urine-24h.ru.html">Медь в суточной моче</a></li>
+<li data-k="Метаболиты катехоламинов в моче (VMA, HVA) HVA VMA гомованилин метанефрин" data-letter="М"><a href="../ru/vma-hva.ru.html">Метаболиты катехоламинов в моче (VMA, HVA)</a></li>
+<li data-k="Метанефрины в моче за 24 ч Метанефрины мочи (24 ч)" data-letter="М"><a href="../ru/metanephrines-24h.ru.html">Метанефрины в моче за 24 ч</a></li>
+<li data-k="Метанефрины в моче/крови Metanephrines Метанефрин" data-letter="М"><a href="../ru/metanefrin.ru.html">Метанефрины в моче/крови</a></li>
+<li data-k="Метанефрины в суточной моче (фракционированные) Urinary metanephrines" data-letter="М"><a href="../ru/urine-metanephrines.ru.html">Метанефрины в суточной моче (фракционированные)</a></li>
+<li data-k="Миоглобин в моче urine myoglobin миоглобин в моче" data-letter="М"><a href="../ru/myoglobin-urine.ru.html">Миоглобин в моче</a></li>
+<li data-k="Мочевая кислота Uric acid" data-letter="М"><a href="../ru/ua.ru.html">Мочевая кислота</a></li>
+<li data-k="Мочевина Urea" data-letter="М"><a href="../ru/urea.ru.html">Мочевина</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нитриты в моче Nitrite urine test Нитритовый тест" data-letter="Н"><a href="../ru/%D0%9D%D0%B8%D1%82%D1%80%D0%B8%D1%82%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Нитриты в моче</a></li>
-<li data-k="Норметанефрин в суточной моче Норметанеприн (метаболит норадреналина) Normetanephrine норметанефрин" data-letter="Н"><a href="../ru/%D0%9D%D0%BE%D1%80%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%B5%D1%84%D1%80%D0%B8%D0%BD%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Норметанефрин в суточной моче</a></li>
+<li data-k="Нитриты в моче Nitrite urine test Нитритовый тест" data-letter="Н"><a href="../ru/nitrite-urine.ru.html">Нитриты в моче</a></li>
+<li data-k="Норметанефрин в суточной моче Норметанеприн (метаболит норадреналина) Normetanephrine норметанефрин" data-letter="Н"><a href="../ru/normetanephrine.ru.html">Норметанефрин в суточной моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Общий анализ мочи Urinalysis" data-letter="О"><a href="../ru/%D0%9E%D0%B1%D1%89%D0%B8%D0%B9%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D0%BC%D0%BE%D1%87%D0%B8.html">Общий анализ мочи</a></li>
-<li data-k="Оксалаты в суточной моче Оксалат мочи 24‑hour urine oxalate 24‑часовой сбор мочи – оксалат Urine oxalate" data-letter="О"><a href="../ru/%D0%9E%D0%BA%D1%81%D0%B0%D0%BB%D0%B0%D1%82%D1%8B%20%D0%B2%20%D1%81%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%BC%D0%BE%D1%87%D0%B5.html">Оксалаты в суточной моче</a></li>
-<li data-k="Опиоиды в моче (включая фентанил) Тест мочи на опиоиды (включая фентанил) Urine opioid test" data-letter="О"><a href="../ru/%D0%9E%D0%BF%D0%B8%D0%BE%D0%B8%D0%B4%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28%D0%B2%D0%BA%D0%BB%D1%8E%D1%87%D0%B0%D1%8F%20%D1%84%D0%B5%D0%BD%D1%82%D0%B0%D0%BD%D0%B8%D0%BB%29.html">Опиоиды в моче (включая фентанил)</a></li>
-<li data-k="Осмоляльность мочи Uosm" data-letter="О"><a href="../ru/%D0%9E%D1%81%D0%BC%D0%BE%D0%BB%D1%8F%D0%BB%D1%8C%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BC%D0%BE%D1%87%D0%B8.html">Осмоляльность мочи</a></li>
+<li data-k="Общий анализ мочи Urinalysis" data-letter="О"><a href="../ru/urinalysis.ru.html">Общий анализ мочи</a></li>
+<li data-k="Оксалаты в суточной моче Оксалат мочи 24‑hour urine oxalate 24‑часовой сбор мочи – оксалат Urine oxalate" data-letter="О"><a href="../ru/urine-oxalate.ru.html">Оксалаты в суточной моче</a></li>
+<li data-k="Опиоиды в моче (включая фентанил) Тест мочи на опиоиды (включая фентанил) Urine opioid test" data-letter="О"><a href="../ru/urine-opioid.ru.html">Опиоиды в моче (включая фентанил)</a></li>
+<li data-k="Осмоляльность мочи Uosm" data-letter="О"><a href="../ru/urine-osm.ru.html">Осмоляльность мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="Первая порция мочи (лейкоциты, лейкоцитарная эстераза) Анализ первой порции мочи (лейкоциты, лейкоцитарная эстераза) first urine sample analysis анализ первой порции мочи (лейкоциты, лейкоцитарная эстераза)" data-letter="П"><a href="../ru/%D0%9F%D0%B5%D1%80%D0%B2%D0%B0%D1%8F%20%D0%BF%D0%BE%D1%80%D1%86%D0%B8%D1%8F%20%D0%BC%D0%BE%D1%87%D0%B8%20%28%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D1%8B%2C%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D1%8D%D1%81%D1%82%D0%B5%D1%80%D0%B0%D0%B7%D0%B0%29.html">Первая порция мочи (лейкоциты, лейкоцитарная эстераза)</a></li>
-<li data-k="Плоский эпителий в моче" data-letter="П"><a href="../ru/%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%B8%D0%B9%20%D1%8D%D0%BF%D0%B8%D1%82%D0%B5%D0%BB%D0%B8%D0%B9%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Плоский эпителий в моче</a></li>
-<li data-k="По Нечипоренко: лейкоциты" data-letter="П"><a href="../ru/%D0%9F%D0%BE%20%D0%9D%D0%B5%D1%87%D0%B8%D0%BF%D0%BE%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%20%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D1%8B.html">По Нечипоренко: лейкоциты</a></li>
-<li data-k="По Нечипоренко: цилиндры" data-letter="П"><a href="../ru/%D0%9F%D0%BE%20%D0%9D%D0%B5%D1%87%D0%B8%D0%BF%D0%BE%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%20%D1%86%D0%B8%D0%BB%D0%B8%D0%BD%D0%B4%D1%80%D1%8B.html">По Нечипоренко: цилиндры</a></li>
-<li data-k="По Нечипоренко: эритроциты" data-letter="П"><a href="../ru/%D0%9F%D0%BE%20%D0%9D%D0%B5%D1%87%D0%B8%D0%BF%D0%BE%D1%80%D0%B5%D0%BD%D0%BA%D0%BE%20%D1%8D%D1%80%D0%B8%D1%82%D1%80%D0%BE%D1%86%D0%B8%D1%82%D1%8B.html">По Нечипоренко: эритроциты</a></li>
-<li data-k="Посев мочи Urine culture urine culture посев мочи" data-letter="П"><a href="../ru/%D0%9F%D0%BE%D1%81%D0%B5%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B8.html">Посев мочи</a></li>
-<li data-k="Прозрачность мочи" data-letter="П"><a href="../ru/%D0%9F%D1%80%D0%BE%D0%B7%D1%80%D0%B0%D1%87%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%BC%D0%BE%D1%87%D0%B8.html">Прозрачность мочи</a></li>
-<li data-k="Протеинурия (белок/креатинин в моче) Protein/creatinine ratio" data-letter="П"><a href="../ru/%D0%9F%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD%D1%83%D1%80%D0%B8%D1%8F%20%28%D0%B1%D0%B5%D0%BB%D0%BE%D0%BA%20%D0%BA%D1%80%D0%B5%D0%B0%D1%82%D0%B8%D0%BD%D0%B8%D0%BD%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%29.html">Протеинурия (белок/креатинин в моче)</a></li>
-<li data-k="Птерины в моче Urine pterins птерины в моче" data-letter="П"><a href="../ru/%D0%9F%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Птерины в моче</a></li>
-<li data-k="ПЦР к краснухе PCR Rubella Rubella PCR Rubella PCR (мазок из носоглотки/урины)" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BA%20%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D1%83%D1%85%D0%B5.html">ПЦР к краснухе</a></li>
-<li data-k="ПЦР на хламидии Chlamydia PCR Chlamydia trachomatis PCR PCR C. trachomatis PCR Chlamydia PCR Chlamydia trachomatis ПЦР на Chlamydia trachomatis ПЦР на Chlamydia trachomatis (влагалищный/уретральный/прямокишечный/глоточный мазок) Тест ПЦР хламидий Тест на хламидии (PCR)" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BD%D0%B0%20%D1%85%D0%BB%D0%B0%D0%BC%D0%B8%D0%B4%D0%B8%D0%B8.html">ПЦР на хламидии</a></li>
-<li data-k="ПЦР РНК вируса Зика в моче Zika virus RNA PCR urine" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%A0%D0%9D%D0%9A%20%D0%B2%D0%B8%D1%80%D1%83%D1%81%D0%B0%20%D0%97%D0%B8%D0%BA%D0%B0%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">ПЦР РНК вируса Зика в моче</a></li>
+<li data-k="Первая порция мочи (лейкоциты, лейкоцитарная эстераза) Анализ первой порции мочи (лейкоциты, лейкоцитарная эстераза) first urine sample analysis анализ первой порции мочи (лейкоциты, лейкоцитарная эстераза)" data-letter="П"><a href="../ru/urine-first-part.ru.html">Первая порция мочи (лейкоциты, лейкоцитарная эстераза)</a></li>
+<li data-k="Плоский эпителий в моче" data-letter="П"><a href="../ru/u-epi.ru.html">Плоский эпителий в моче</a></li>
+<li data-k="По Нечипоренко: лейкоциты" data-letter="П"><a href="../ru/un-wbc.ru.html">По Нечипоренко: лейкоциты</a></li>
+<li data-k="По Нечипоренко: цилиндры" data-letter="П"><a href="../ru/un-casts.ru.html">По Нечипоренко: цилиндры</a></li>
+<li data-k="По Нечипоренко: эритроциты" data-letter="П"><a href="../ru/un-rbc.ru.html">По Нечипоренко: эритроциты</a></li>
+<li data-k="Посев мочи Urine culture urine culture посев мочи" data-letter="П"><a href="../ru/urine-culture.ru.html">Посев мочи</a></li>
+<li data-k="Прозрачность мочи" data-letter="П"><a href="../ru/u-clarity.ru.html">Прозрачность мочи</a></li>
+<li data-k="Протеинурия (белок/креатинин в моче) Protein/creatinine ratio" data-letter="П"><a href="../ru/protein-cre-ratio.ru.html">Протеинурия (белок/креатинин в моче)</a></li>
+<li data-k="Птерины в моче Urine pterins птерины в моче" data-letter="П"><a href="../ru/urine-pterins.ru.html">Птерины в моче</a></li>
+<li data-k="ПЦР к краснухе PCR Rubella Rubella PCR Rubella PCR (мазок из носоглотки/урины)" data-letter="П"><a href="../ru/rubella-pcr.ru.html">ПЦР к краснухе</a></li>
+<li data-k="ПЦР на хламидии Chlamydia PCR Chlamydia trachomatis PCR PCR C. trachomatis PCR Chlamydia PCR Chlamydia trachomatis ПЦР на Chlamydia trachomatis ПЦР на Chlamydia trachomatis (влагалищный/уретральный/прямокишечный/глоточный мазок) Тест ПЦР хламидий Тест на хламидии (PCR)" data-letter="П"><a href="../ru/chlam-pcr.ru.html">ПЦР на хламидии</a></li>
+<li data-k="ПЦР РНК вируса Зика в моче Zika virus RNA PCR urine" data-letter="П"><a href="../ru/zika-rna-pcr-urine.ru.html">ПЦР РНК вируса Зика в моче</a></li>
 </ul></div>
 <div class="ed-group" data-letter="С"><h3 id="l-%D0%A1">С</h3>
 <ul>
-<li data-k="Слизь в моче" data-letter="С"><a href="../ru/%D0%A1%D0%BB%D0%B8%D0%B7%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Слизь в моче</a></li>
-<li data-k="Суточный объём мочи" data-letter="С"><a href="../ru/%D0%A1%D1%83%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BE%D0%B1%D1%8A%D1%91%D0%BC%20%D0%BC%D0%BE%D1%87%D0%B8.html">Суточный объём мочи</a></li>
+<li data-k="Слизь в моче" data-letter="С"><a href="../ru/u-mucus.ru.html">Слизь в моче</a></li>
+<li data-k="Суточный объём мочи" data-letter="С"><a href="../ru/u24-vol.ru.html">Суточный объём мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="ТГК-COOH в моче THC-COOH urine ТГК-COOH в моче (анализ на каннабиноиды)" data-letter="Т"><a href="../ru/%D0%A2%D0%93%D0%9A-COOH%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">ТГК-COOH в моче</a></li>
-<li data-k="Тест на амфетамины в моче Urine amphetamines" data-letter="Т"><a href="../ru/%D0%A2%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%B0%D0%BC%D1%84%D0%B5%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Тест на амфетамины в моче</a></li>
-<li data-k="Тест на беременность в моче urine pregnancy test Тест на беременность (уринальный)" data-letter="Т"><a href="../ru/%D0%A2%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%B1%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D1%8C%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Тест на беременность в моче</a></li>
-<li data-k="Тест‑полоска мочи (лейкоцитарная эстераза, нитриты) Urine dipstick" data-letter="Т"><a href="../ru/%D0%A2%D0%B5%D1%81%D1%82%E2%80%91%D0%BF%D0%BE%D0%BB%D0%BE%D1%81%D0%BA%D0%B0%20%D0%BC%D0%BE%D1%87%D0%B8%20%28%D0%BB%D0%B5%D0%B9%D0%BA%D0%BE%D1%86%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D0%B0%D1%8F%20%D1%8D%D1%81%D1%82%D0%B5%D1%80%D0%B0%D0%B7%D0%B0%2C%20%D0%BD%D0%B8%D1%82%D1%80%D0%B8%D1%82%D1%8B%29.html">Тест‑полоска мочи (лейкоцитарная эстераза, нитриты)</a></li>
-<li data-k="Токсикологический анализ мочи" data-letter="Т"><a href="../ru/%D0%A2%D0%BE%D0%BA%D1%81%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B0%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%20%D0%BC%D0%BE%D1%87%D0%B8.html">Токсикологический анализ мочи</a></li>
-<li data-k="Токсикологический скрининг мочи Urine toxicology screen" data-letter="Т"><a href="../ru/%D0%A2%D0%BE%D0%BA%D1%81%D0%B8%D0%BA%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D1%80%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20%D0%BC%D0%BE%D1%87%D0%B8.html">Токсикологический скрининг мочи</a></li>
+<li data-k="ТГК-COOH в моче THC-COOH urine ТГК-COOH в моче (анализ на каннабиноиды)" data-letter="Т"><a href="../ru/thc-cooh-urine.ru.html">ТГК-COOH в моче</a></li>
+<li data-k="Тест на амфетамины в моче Urine amphetamines" data-letter="Т"><a href="../ru/amphetamines-urine.ru.html">Тест на амфетамины в моче</a></li>
+<li data-k="Тест на беременность в моче urine pregnancy test Тест на беременность (уринальный)" data-letter="Т"><a href="../ru/pregnancy-urine.ru.html">Тест на беременность в моче</a></li>
+<li data-k="Тест‑полоска мочи (лейкоцитарная эстераза, нитриты) Urine dipstick" data-letter="Т"><a href="../ru/urine-dipstick-leu-nit.ru.html">Тест‑полоска мочи (лейкоцитарная эстераза, нитриты)</a></li>
+<li data-k="Токсикологический анализ мочи" data-letter="Т"><a href="../ru/toxicology-urine.ru.html">Токсикологический анализ мочи</a></li>
+<li data-k="Токсикологический скрининг мочи Urine toxicology screen" data-letter="Т"><a href="../ru/tox-screen-urine.ru.html">Токсикологический скрининг мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="У"><h3 id="l-%D0%A3">У</h3>
 <ul>
-<li data-k="Удельный вес мочи" data-letter="У"><a href="../ru/%D0%A3%D0%B4%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D0%B2%D0%B5%D1%81%20%D0%BC%D0%BE%D1%87%D0%B8.html">Удельный вес мочи</a></li>
+<li data-k="Удельный вес мочи" data-letter="У"><a href="../ru/u-sg.ru.html">Удельный вес мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="ХГЧ HCG Pregnancy test Quantitative β‑hCG beta‑hCG hCG urine test β-hCG количественный β‑hCG β‑hCG test β‑hCG urine test β‑ХГЧ Тест на беременность Тест на беременность (HCG)" data-letter="Х"><a href="../ru/%D0%A5%D0%93%D0%A7.html">ХГЧ</a></li>
+<li data-k="ХГЧ HCG Pregnancy test Quantitative β‑hCG beta‑hCG hCG urine test β-hCG количественный β‑hCG β‑hCG test β‑hCG urine test β‑ХГЧ Тест на беременность Тест на беременность (HCG)" data-letter="Х"><a href="../ru/hcg.ru.html">ХГЧ</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Ц"><h3 id="l-%D0%A6">Ц</h3>
 <ul>
-<li data-k="Цвет мочи" data-letter="Ц"><a href="../ru/%D0%A6%D0%B2%D0%B5%D1%82%20%D0%BC%D0%BE%D1%87%D0%B8.html">Цвет мочи</a></li>
-<li data-k="Цилиндры в моче" data-letter="Ц"><a href="../ru/%D0%A6%D0%B8%D0%BB%D0%B8%D0%BD%D0%B4%D1%80%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Цилиндры в моче</a></li>
-<li data-k="Цитрат мочи Urine citrate" data-letter="Ц"><a href="../ru/%D0%A6%D0%B8%D1%82%D1%80%D0%B0%D1%82%20%D0%BC%D0%BE%D1%87%D0%B8.html">Цитрат мочи</a></li>
+<li data-k="Цвет мочи" data-letter="Ц"><a href="../ru/u-color.ru.html">Цвет мочи</a></li>
+<li data-k="Цилиндры в моче" data-letter="Ц"><a href="../ru/u-casts.ru.html">Цилиндры в моче</a></li>
+<li data-k="Цитрат мочи Urine citrate" data-letter="Ц"><a href="../ru/urine-citrate.ru.html">Цитрат мочи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Электрофорез мочи (Bence Jones) UPEP Urine protein electrophoresis" data-letter="Э"><a href="../ru/%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D1%84%D0%BE%D1%80%D0%B5%D0%B7%20%D0%BC%D0%BE%D1%87%D0%B8%20%28Bence%20Jones%29.html">Электрофорез мочи (Bence Jones)</a></li>
-<li data-k="Эритроцитарные цилиндры в моче RBC casts urine" data-letter="Э"><a href="../ru/%D0%AD%D1%80%D0%B8%D1%82%D1%80%D0%BE%D1%86%D0%B8%D1%82%D0%B0%D1%80%D0%BD%D1%8B%D0%B5%20%D1%86%D0%B8%D0%BB%D0%B8%D0%BD%D0%B4%D1%80%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Эритроцитарные цилиндры в моче</a></li>
-<li data-k="Эритроциты (RBC) Erythrocytes" data-letter="Э"><a href="../ru/%D0%AD%D1%80%D0%B8%D1%82%D1%80%D0%BE%D1%86%D0%B8%D1%82%D1%8B%20%28RBC%29.html">Эритроциты (RBC)</a></li>
-<li data-k="Этилглюкуронид в моче EtG Ethyl glucuronide" data-letter="Э"><a href="../ru/%D0%AD%D1%82%D0%B8%D0%BB%D0%B3%D0%BB%D1%8E%D0%BA%D1%83%D1%80%D0%BE%D0%BD%D0%B8%D0%B4%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5.html">Этилглюкуронид в моче</a></li>
+<li data-k="Электрофорез мочи (Bence Jones) UPEP Urine protein electrophoresis" data-letter="Э"><a href="../ru/urine-electrophoresis-bence-jones.ru.html">Электрофорез мочи (Bence Jones)</a></li>
+<li data-k="Эритроцитарные цилиндры в моче RBC casts urine" data-letter="Э"><a href="../ru/rbc-casts.ru.html">Эритроцитарные цилиндры в моче</a></li>
+<li data-k="Эритроциты (RBC) Erythrocytes" data-letter="Э"><a href="../ru/rbc.ru.html">Эритроциты (RBC)</a></li>
+<li data-k="Этилглюкуронид в моче EtG Ethyl glucuronide" data-letter="Э"><a href="../ru/ethylglucuronide.ru.html">Этилглюкуронид в моче</a></li>
 </ul></div>
 </div>
 

@@ -77,78 +77,78 @@ title: Прочее — Электродоктор Генетер
 <div class="ed-list" id="ed-list">
 <div class="ed-group" data-letter="F"><h3 id="l-F">F</h3>
 <ul>
-<li data-k="FeNO (окислённый азот в выдыхаемом воздухе)" data-letter="F"><a href="../ru/FeNO%20%28%D0%BE%D0%BA%D0%B8%D1%81%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B0%D0%B7%D0%BE%D1%82%20%D0%B2%20%D0%B2%D1%8B%D0%B4%D1%8B%D1%85%D0%B0%D0%B5%D0%BC%D0%BE%D0%BC%20%D0%B2%D0%BE%D0%B7%D0%B4%D1%83%D1%85%D0%B5%29.html">FeNO (окислённый азот в выдыхаемом воздухе)</a></li>
+<li data-k="FeNO (окислённый азот в выдыхаемом воздухе)" data-letter="F"><a href="../ru/feno.ru.html">FeNO (окислённый азот в выдыхаемом воздухе)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="L"><h3 id="l-L">L</h3>
 <ul>
-<li data-k="Lp-PLA2 (липопротеин-связанной фосфолипазы А2) Lp-PLA2" data-letter="L"><a href="../ru/Lp-PLA2%20%28%D0%BB%D0%B8%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD-%D1%81%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D0%B9%20%D1%84%D0%BE%D1%81%D1%84%D0%BE%D0%BB%D0%B8%D0%BF%D0%B0%D0%B7%D1%8B%20%D0%902%29.html">Lp-PLA2 (липопротеин-связанной фосфолипазы А2)</a></li>
+<li data-k="Lp-PLA2 (липопротеин-связанной фосфолипазы А2) Lp-PLA2" data-letter="L"><a href="../ru/lp-pla2-lipoprotein-bound-phospholipase-a2.ru.html">Lp-PLA2 (липопротеин-связанной фосфолипазы А2)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="T"><h3 id="l-T">T</h3>
 <ul>
-<li data-k="TNF-α (фактор некроза опухоли-альфа) TNF-α" data-letter="T"><a href="../ru/TNF-%CE%B1%20%28%D1%84%D0%B0%D0%BA%D1%82%D0%BE%D1%80%20%D0%BD%D0%B5%D0%BA%D1%80%D0%BE%D0%B7%D0%B0%20%D0%BE%D0%BF%D1%83%D1%85%D0%BE%D0%BB%D0%B8-%D0%B0%D0%BB%D1%8C%D1%84%D0%B0%29.html">TNF-α (фактор некроза опухоли-альфа)</a></li>
+<li data-k="TNF-α (фактор некроза опухоли-альфа) TNF-α" data-letter="T"><a href="../ru/tnf-tumor-necrosis-factor-alpha.ru.html">TNF-α (фактор некроза опухоли-альфа)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="А"><h3 id="l-%D0%90">А</h3>
 <ul>
-<li data-k="Антитела к тиреоглобулину - АТ-ТГ AT-TG" data-letter="А"><a href="../ru/%D0%90%D0%BD%D1%82%D0%B8%D1%82%D0%B5%D0%BB%D0%B0%20%D0%BA%20%D1%82%D0%B8%D1%80%D0%B5%D0%BE%D0%B3%D0%BB%D0%BE%D0%B1%D1%83%D0%BB%D0%B8%D0%BD%D1%83%20-%20%D0%90%D0%A2-%D0%A2%D0%93.html">Антитела к тиреоглобулину - АТ-ТГ</a></li>
+<li data-k="Антитела к тиреоглобулину - АТ-ТГ AT-TG" data-letter="А"><a href="../ru/antibodies-to-thyroglobulin-at-tg.ru.html">Антитела к тиреоглобулину - АТ-ТГ</a></li>
 </ul></div>
 <div class="ed-group" data-letter="В"><h3 id="l-%D0%92">В</h3>
 <ul>
-<li data-k="Витамин B₆ (пиридоксин) Витамин B₆" data-letter="В"><a href="../ru/%D0%92%D0%B8%D1%82%D0%B0%D0%BC%D0%B8%D0%BD%20B%E2%82%86%20%28%D0%BF%D0%B8%D1%80%D0%B8%D0%B4%D0%BE%D0%BA%D1%81%D0%B8%D0%BD%29.html">Витамин B₆ (пиридоксин)</a></li>
+<li data-k="Витамин B₆ (пиридоксин) Витамин B₆" data-letter="В"><a href="../ru/vitamin-b6-pyridoxine.ru.html">Витамин B₆ (пиридоксин)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Г"><h3 id="l-%D0%93">Г</h3>
 <ul>
-<li data-k="Генетический тест на метаболизм фолатов Folate" data-letter="Г"><a href="../ru/%D0%93%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%82%D0%B0%D0%B1%D0%BE%D0%BB%D0%B8%D0%B7%D0%BC%20%D1%84%D0%BE%D0%BB%D0%B0%D1%82%D0%BE%D0%B2.html">Генетический тест на метаболизм фолатов</a></li>
-<li data-k="Глобулин Globulin" data-letter="Г"><a href="../ru/%D0%93%D0%BB%D0%BE%D0%B1%D1%83%D0%BB%D0%B8%D0%BD.html">Глобулин</a></li>
+<li data-k="Генетический тест на метаболизм фолатов Folate" data-letter="Г"><a href="../ru/genetic-test-for-folate-metabolism.ru.html">Генетический тест на метаболизм фолатов</a></li>
+<li data-k="Глобулин Globulin" data-letter="Г"><a href="../ru/globulin.ru.html">Глобулин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Д"><h3 id="l-%D0%94">Д</h3>
 <ul>
-<li data-k="Дегидротестостерон (ДГТ) Dihydrotestosterone (DHT)" data-letter="Д"><a href="../ru/%D0%94%D0%B5%D0%B3%D0%B8%D0%B4%D1%80%D0%BE%D1%82%D0%B5%D1%81%D1%82%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BE%D0%BD%20%28%D0%94%D0%93%D0%A2%29.html">Дегидротестостерон (ДГТ)</a></li>
+<li data-k="Дегидротестостерон (ДГТ) Dihydrotestosterone (DHT)" data-letter="Д"><a href="../ru/dehydrotestosterone-dht.ru.html">Дегидротестостерон (ДГТ)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="И"><h3 id="l-%D0%98">И</h3>
 <ul>
-<li data-k="Иммунофенотипирование лимфоцитов (CD3, CD4, CD8, NK и др.) CD4|CD8" data-letter="И"><a href="../ru/%D0%98%D0%BC%D0%BC%D1%83%D0%BD%D0%BE%D1%84%D0%B5%D0%BD%D0%BE%D1%82%D0%B8%D0%BF%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%BB%D0%B8%D0%BC%D1%84%D0%BE%D1%86%D0%B8%D1%82%D0%BE%D0%B2%20%28CD3%2C%20CD4%2C%20CD8%2C%20NK%20%D0%B8%20%D0%B4%D1%80.%29.html">Иммунофенотипирование лимфоцитов (CD3, CD4, CD8, NK и др.)</a></li>
+<li data-k="Иммунофенотипирование лимфоцитов (CD3, CD4, CD8, NK и др.) CD4|CD8" data-letter="И"><a href="../ru/immunophenotyping-of-lymphocytes-cd3-cd4-cd8-nk-etc.ru.html">Иммунофенотипирование лимфоцитов (CD3, CD4, CD8, NK и др.)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="К"><h3 id="l-%D0%9A">К</h3>
 <ul>
-<li data-k="Карнитин общий и свободный L-Carnitine" data-letter="К"><a href="../ru/%D0%9A%D0%B0%D1%80%D0%BD%D0%B8%D1%82%D0%B8%D0%BD%20%D0%BE%D0%B1%D1%89%D0%B8%D0%B9%20%D0%B8%20%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9.html">Карнитин общий и свободный</a></li>
-<li data-k="Коэнзим Q10 (CoQ10) CoQ10" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D1%8D%D0%BD%D0%B7%D0%B8%D0%BC%20Q10%20%28CoQ10%29.html">Коэнзим Q10 (CoQ10)</a></li>
-<li data-k="Коэффициент насыщения трансферрина железом (НТЖ) НТЖ" data-letter="К"><a href="../ru/%D0%9A%D0%BE%D1%8D%D1%84%D1%84%D0%B8%D1%86%D0%B8%D0%B5%D0%BD%D1%82%20%D0%BD%D0%B0%D1%81%D1%8B%D1%89%D0%B5%D0%BD%D0%B8%D1%8F%20%D1%82%D1%80%D0%B0%D0%BD%D1%81%D1%84%D0%B5%D1%80%D1%80%D0%B8%D0%BD%D0%B0%20%D0%B6%D0%B5%D0%BB%D0%B5%D0%B7%D0%BE%D0%BC%20%28%D0%9D%D0%A2%D0%96%29.html">Коэффициент насыщения трансферрина железом (НТЖ)</a></li>
+<li data-k="Карнитин общий и свободный L-Carnitine" data-letter="К"><a href="../ru/total-and-free-carnitine.ru.html">Карнитин общий и свободный</a></li>
+<li data-k="Коэнзим Q10 (CoQ10) CoQ10" data-letter="К"><a href="../ru/coenzyme-q10-coq10.ru.html">Коэнзим Q10 (CoQ10)</a></li>
+<li data-k="Коэффициент насыщения трансферрина железом (НТЖ) НТЖ" data-letter="К"><a href="../ru/iron-transferrin-saturation-coefficient-htf.ru.html">Коэффициент насыщения трансферрина железом (НТЖ)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Л"><h3 id="l-%D0%9B">Л</h3>
 <ul>
-<li data-k="Липопротеин Lipoproteins" data-letter="Л"><a href="../ru/%D0%9B%D0%B8%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD.html">Липопротеин</a></li>
+<li data-k="Липопротеин Lipoproteins" data-letter="Л"><a href="../ru/lipoprotein.ru.html">Липопротеин</a></li>
 </ul></div>
 <div class="ed-group" data-letter="М"><h3 id="l-%D0%9C">М</h3>
 <ul>
-<li data-k="Марганец Manganese" data-letter="М"><a href="../ru/%D0%9C%D0%B0%D1%80%D0%B3%D0%B0%D0%BD%D0%B5%D1%86.html">Марганец</a></li>
-<li data-k="Микробиота кала (16S рРНК или shotgun-метагеномика) Fecal microbiota" data-letter="М"><a href="../ru/%D0%9C%D0%B8%D0%BA%D1%80%D0%BE%D0%B1%D0%B8%D0%BE%D1%82%D0%B0%20%D0%BA%D0%B0%D0%BB%D0%B0%20%2816S%20%D1%80%D0%A0%D0%9D%D0%9A%20%D0%B8%D0%BB%D0%B8%20shotgun-%D0%BC%D0%B5%D1%82%D0%B0%D0%B3%D0%B5%D0%BD%D0%BE%D0%BC%D0%B8%D0%BA%D0%B0%29.html">Микробиота кала (16S рРНК или shotgun-метагеномика)</a></li>
+<li data-k="Марганец Manganese" data-letter="М"><a href="../ru/manganese.ru.html">Марганец</a></li>
+<li data-k="Микробиота кала (16S рРНК или shotgun-метагеномика) Fecal microbiota" data-letter="М"><a href="../ru/fecal-microbiota-16s-rrna-or-shotgun-metagenomics.ru.html">Микробиота кала (16S рРНК или shotgun-метагеномика)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Н"><h3 id="l-%D0%9D">Н</h3>
 <ul>
-<li data-k="Нейрофиламент лёгкой цепи Neurofilament" data-letter="Н"><a href="../ru/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D1%84%D0%B8%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%BB%D1%91%D0%B3%D0%BA%D0%BE%D0%B9%20%D1%86%D0%B5%D0%BF%D0%B8.html">Нейрофиламент лёгкой цепи</a></li>
+<li data-k="Нейрофиламент лёгкой цепи Neurofilament" data-letter="Н"><a href="../ru/light-chain-neurofilament.ru.html">Нейрофиламент лёгкой цепи</a></li>
 </ul></div>
 <div class="ed-group" data-letter="О"><h3 id="l-%D0%9E">О</h3>
 <ul>
-<li data-k="Омега-3 индекс Омега-3" data-letter="О"><a href="../ru/%D0%9E%D0%BC%D0%B5%D0%B3%D0%B0-3%20%D0%B8%D0%BD%D0%B4%D0%B5%D0%BA%D1%81.html">Омега-3 индекс</a></li>
-<li data-k="Органические кислоты в моче (OAT-тест) OAT Test" data-letter="О"><a href="../ru/%D0%9E%D1%80%D0%B3%D0%B0%D0%BD%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BA%D0%B8%D1%81%D0%BB%D0%BE%D1%82%D1%8B%20%D0%B2%20%D0%BC%D0%BE%D1%87%D0%B5%20%28OAT-%D1%82%D0%B5%D1%81%D1%82%29.html">Органические кислоты в моче (OAT-тест)</a></li>
+<li data-k="Омега-3 индекс Омега-3" data-letter="О"><a href="../ru/omega-3-index.ru.html">Омега-3 индекс</a></li>
+<li data-k="Органические кислоты в моче (OAT-тест) OAT Test" data-letter="О"><a href="../ru/organic-acids-in-urine-oat-test.ru.html">Органические кислоты в моче (OAT-тест)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="П"><h3 id="l-%D0%9F">П</h3>
 <ul>
-<li data-k="ПЦР ногтевых масс Nail PCR" data-letter="П"><a href="../ru/%D0%9F%D0%A6%D0%A0%20%D0%BD%D0%BE%D0%B3%D1%82%D0%B5%D0%B2%D1%8B%D1%85%20%D0%BC%D0%B0%D1%81%D1%81.html">ПЦР ногтевых масс</a></li>
+<li data-k="ПЦР ногтевых масс Nail PCR" data-letter="П"><a href="../ru/pcr-nail.ru.html">ПЦР ногтевых масс</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Т"><h3 id="l-%D0%A2">Т</h3>
 <ul>
-<li data-k="Тест на генетические полиморфизмы детоксикации Detox polymorphisms" data-letter="Т"><a href="../ru/%D0%A2%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%B3%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5%20%D0%BF%D0%BE%D0%BB%D0%B8%D0%BC%D0%BE%D1%80%D1%84%D0%B8%D0%B7%D0%BC%D1%8B%20%D0%B4%D0%B5%D1%82%D0%BE%D0%BA%D1%81%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D0%B8.html">Тест на генетические полиморфизмы детоксикации</a></li>
-<li data-k="Тест на наркотики в волосах Hair drug test" data-letter="Т"><a href="../ru/%D0%A2%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%BD%D0%B0%D1%80%D0%BA%D0%BE%D1%82%D0%B8%D0%BA%D0%B8%20%D0%B2%20%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%D0%B0%D1%85.html">Тест на наркотики в волосах</a></li>
+<li data-k="Тест на генетические полиморфизмы детоксикации Detox polymorphisms" data-letter="Т"><a href="../ru/detoxification-genetic-polymorphism-test.ru.html">Тест на генетические полиморфизмы детоксикации</a></li>
+<li data-k="Тест на наркотики в волосах Hair drug test" data-letter="Т"><a href="../ru/drugs-hair.ru.html">Тест на наркотики в волосах</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Х"><h3 id="l-%D0%A5">Х</h3>
 <ul>
-<li data-k="Хлориды пота (потовая проба) Потовая проба – определение хлоридов пота sweat chloride test Потовая проба (хлориды пота)" data-letter="Х"><a href="../ru/%D0%A5%D0%BB%D0%BE%D1%80%D0%B8%D0%B4%D1%8B%20%D0%BF%D0%BE%D1%82%D0%B0%20%28%D0%BF%D0%BE%D1%82%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%BF%D1%80%D0%BE%D0%B1%D0%B0%29.html">Хлориды пота (потовая проба)</a></li>
-<li data-k="Холестерин липопротеинов очень низкой плотности (ЛПОНП) ЛПОНП" data-letter="Х"><a href="../ru/%D0%A5%D0%BE%D0%BB%D0%B5%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%BD%20%D0%BB%D0%B8%D0%BF%D0%BE%D0%BF%D1%80%D0%BE%D1%82%D0%B5%D0%B8%D0%BD%D0%BE%D0%B2%20%D0%BE%D1%87%D0%B5%D0%BD%D1%8C%20%D0%BD%D0%B8%D0%B7%D0%BA%D0%BE%D0%B9%20%D0%BF%D0%BB%D0%BE%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%28%D0%9B%D0%9F%D0%9E%D0%9D%D0%9F%29.html">Холестерин липопротеинов очень низкой плотности (ЛПОНП)</a></li>
+<li data-k="Хлориды пота (потовая проба) Потовая проба – определение хлоридов пота sweat chloride test Потовая проба (хлориды пота)" data-letter="Х"><a href="../ru/sweat-chloride.ru.html">Хлориды пота (потовая проба)</a></li>
+<li data-k="Холестерин липопротеинов очень низкой плотности (ЛПОНП) ЛПОНП" data-letter="Х"><a href="../ru/very-low-density-lipoprotein-cholesterol-vldl.ru.html">Холестерин липопротеинов очень низкой плотности (ЛПОНП)</a></li>
 </ul></div>
 <div class="ed-group" data-letter="Э"><h3 id="l-%D0%AD">Э</h3>
 <ul>
-<li data-k="Эпигенетический возраст (тест на метилирование ДНК) Epigenetic age" data-letter="Э"><a href="../ru/%D0%AD%D0%BF%D0%B8%D0%B3%D0%B5%D0%BD%D0%B5%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%20%28%D1%82%D0%B5%D1%81%D1%82%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%82%D0%B8%D0%BB%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%20%D0%94%D0%9D%D0%9A%29.html">Эпигенетический возраст (тест на метилирование ДНК)</a></li>
+<li data-k="Эпигенетический возраст (тест на метилирование ДНК) Epigenetic age" data-letter="Э"><a href="../ru/epigenetic-age-dna-methylation-test.ru.html">Эпигенетический возраст (тест на метилирование ДНК)</a></li>
 </ul></div>
 </div>
 

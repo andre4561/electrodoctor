@@ -1,3 +1,4 @@
+import * as I18n from "./i18n.js";
 /** Стетоскоп — АД; секундомер — пульс; линейка — см/мм; весы — общее состояние. */
 export const ICON_STETHOSCOPE = `<svg class="exam-ico-steth" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></svg>`;
 export const ICON_STOPWATCH = `<svg class="exam-ico-timer" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="M12 14v-4"/><path d="M4 13a8 8 0 0 1 8-7 8 8 0 1 1-5.3 14.9"/><path d="M12 14 16 16"/></svg>`;
@@ -124,12 +125,55 @@ export function resolvedDesc(examId, line) {
 export function articleHref(_line) {
     return undefined;
 }
-/** Статья пункта осмотра: docs/articles/exams/ru/<имя>.html */
+export const EXAM_ARTICLES_EN_URL = "../data/exam-articles-en.json";
+let examEnArticles = {};
+let examEnLoading = null;
+export function loadExamArticlesEn() {
+    return examEnLoading || (examEnLoading = fetch(EXAM_ARTICLES_EN_URL, { cache: "no-cache" })
+        .then(r => (r.ok ? r.json() : null))
+        .then(j => {
+        examEnArticles = (j && j.items && typeof j.items === "object") ? j.items : {};
+    })
+        .catch(() => { examEnArticles = {}; })
+        .then(() => { }));
+}
+/** Подпись пункта осмотра: при en — Title из <stem>.en.md, иначе русское имя. */
+export function examDisplayTitle(stem, fallback) {
+    const key = (stem || "").trim();
+    if (key && I18n.getLocale() === "en") {
+        const t = (examEnArticles[key]?.title || "").trim();
+        if (t)
+            return t;
+    }
+    return fallback || key;
+}
+/** Подпись ExamItem: stem = article (slug), иначе только name. */
+export function examItemTitle(it) {
+    return examDisplayTitle((it.article || "").trim(), it.name || it.id);
+}
+function examArtTip(stem) {
+    const key = (stem || "").trim();
+    if (I18n.getLocale() === "en" && key && !examEnArticles[key]) {
+        return I18n.t("set.exam.art_soon_tip", "English exam article coming soon");
+    }
+    return I18n.t("set.exam.article_tip", "как осматривать — статья на сайте");
+}
+/** Подсказка к ссылке на статью осмотра (ru/en / soon). */
+export function examArticleTip(it) {
+    return examArtTip((it.article || "").trim());
+}
+/** Статья пункта осмотра: exams/ru|<en>/<slug>.ru|.en.html; нет en — soon. */
 export function itemArticleHref(it) {
     const name = (it.article || "").trim();
     if (!name)
         return undefined;
-    return "../articles/exams/ru/" + encodeURIComponent(name) + ".html";
+    if (I18n.getLocale() === "en") {
+        if (examEnArticles[name]) {
+            return "../articles/exams/en/" + encodeURIComponent(name) + ".en.html";
+        }
+        return "../articles/exams/en/soon.en.html#stem=" + encodeURIComponent(name);
+    }
+    return "../articles/exams/ru/" + encodeURIComponent(name) + ".ru.html";
 }
 export const DESCS_URL = "../data/exam-descs.json";
 let descs = {};
@@ -140,7 +184,10 @@ export function descsLoaded() {
 }
 export async function loadDescs() {
     try {
-        const res = await fetch(DESCS_URL, { cache: "no-cache" });
+        const [, res] = await Promise.all([
+            loadExamArticlesEn(),
+            fetch(DESCS_URL, { cache: "no-cache" }),
+        ]);
         if (!res.ok)
             throw new Error("ответ " + res.status);
         const j = await res.json();
@@ -216,609 +263,609 @@ export function flatSigns(it) {
 export const BUILTIN = [
     E("params_size", "params", "Рост, вес, тело", [
         G("base", "База", [
-            L("height", "Рост", "number", "Рост, вес, тело"),
-            L("weight", "Вес", "number", "Рост, вес, тело"),
-            L("bmi", "ИМТ", "number", "Рост, вес, тело"),
-            R("build", "Телосложение", "Рост, вес, тело", [
+            L("height", "Рост", "number", "params-size"),
+            L("weight", "Вес", "number", "params-size"),
+            L("bmi", "ИМТ", "number", "params-size"),
+            R("build", "Телосложение", "params-size", [
                 ["slim", "худощавый"], ["normal", "обычный"], ["stocky", "плотный"],
             ]),
         ]),
         G("trunk", "Окружности туловища", [
-            L("waist", "Талия", "number", "Рост, вес, тело"),
-            L("hips", "Бёдра", "number", "Рост, вес, тело"),
-            L("chest", "Грудь", "number", "Рост, вес, тело"),
-            L("neck", "Шея", "number", "Рост, вес, тело"),
-            L("whr", "Талия/бёдра", "number", "Рост, вес, тело"),
+            L("waist", "Талия", "number", "params-size"),
+            L("hips", "Бёдра", "number", "params-size"),
+            L("chest", "Грудь", "number", "params-size"),
+            L("neck", "Шея", "number", "params-size"),
+            L("whr", "Талия/бёдра", "number", "params-size"),
         ]),
         G("limbs", "Окружности конечностей", [
-            L("arm", "Плечо", "number", "Рост, вес, тело"),
-            L("forearm", "Предплечье", "number", "Рост, вес, тело"),
-            L("wrist", "Запястье", "number", "Рост, вес, тело"),
-            L("thigh", "Бедро", "number", "Рост, вес, тело"),
-            L("calf", "Голень", "number", "Рост, вес, тело"),
+            L("arm", "Плечо", "number", "params-size"),
+            L("forearm", "Предплечье", "number", "params-size"),
+            L("wrist", "Запястье", "number", "params-size"),
+            L("thigh", "Бедро", "number", "params-size"),
+            L("calf", "Голень", "number", "params-size"),
         ]),
         G("skeleton", "Костно-мышечные ориентиры", [
-            L("arm_span", "Размах рук", "number", "Рост, вес, тело"),
-            L("sit_height", "Рост сидя", "number", "Рост, вес, тело"),
-            L("shoulder_w", "Ширина плеч", "number", "Рост, вес, тело"),
-            L("pelvis_w", "Ширина таза", "number", "Рост, вес, тело"),
+            L("arm_span", "Размах рук", "number", "params-size"),
+            L("sit_height", "Рост сидя", "number", "params-size"),
+            L("shoulder_w", "Ширина плеч", "number", "params-size"),
+            L("pelvis_w", "Ширина таза", "number", "params-size"),
         ]),
-        L("note", "Комментарий", "text", "Рост, вес, тело"),
-    ], "Рост, вес, тело"),
+        L("note", "Комментарий", "text", "params-size"),
+    ], "params-size"),
     E("params_skinfolds", "params", "Жировые складки", [
         G("folds", "Складки калипером", [
-            Lmm("sf_triceps", "Трицепс", "Жировые складки"),
-            Lmm("sf_biceps", "Бицепс", "Жировые складки"),
-            Lmm("sf_subscap", "Под лопаткой", "Жировые складки"),
-            Lmm("sf_suprailiac", "Надвздошная", "Жировые складки"),
-            Lmm("sf_abdomen", "Живот", "Жировые складки"),
-            Lmm("sf_thigh", "Бедро", "Жировые складки"),
-            Lmm("sf_calf", "Голень", "Жировые складки"),
-            Lmm("sf_chest", "Грудь", "Жировые складки"),
+            Lmm("sf_triceps", "Трицепс", "params-skinfolds"),
+            Lmm("sf_biceps", "Бицепс", "params-skinfolds"),
+            Lmm("sf_subscap", "Под лопаткой", "params-skinfolds"),
+            Lmm("sf_suprailiac", "Надвздошная", "params-skinfolds"),
+            Lmm("sf_abdomen", "Живот", "params-skinfolds"),
+            Lmm("sf_thigh", "Бедро", "params-skinfolds"),
+            Lmm("sf_calf", "Голень", "params-skinfolds"),
+            Lmm("sf_chest", "Грудь", "params-skinfolds"),
         ]),
         G("sum", "Итог", [
-            Lmm("sf_sum", "Сумма складок", "Жировые складки"),
-            L("sf_fat_pct", "% жира (оценка)", "number", "Жировые складки"),
+            Lmm("sf_sum", "Сумма складок", "params-skinfolds"),
+            L("sf_fat_pct", "% жира (оценка)", "number", "params-skinfolds"),
         ]),
-        L("note", "Комментарий", "text", "Жировые складки"),
-    ], "Жировые складки"),
+        L("note", "Комментарий", "text", "params-skinfolds"),
+    ], "params-skinfolds"),
     E("params_bodycomp", "params", "Состав тела (приборы)", [
         G("comp", "Показатели", [
-            L("bc_fat_pct", "% жира", "number", "Состав тела (приборы)"),
-            L("bc_lean", "Тощая масса", "number", "Состав тела (приборы)"),
-            L("bc_muscle", "Мышечная масса", "number", "Состав тела (приборы)"),
-            L("bc_visceral", "Висцеральный жир", "number", "Состав тела (приборы)"),
-            L("bc_water", "% воды", "number", "Состав тела (приборы)"),
+            L("bc_fat_pct", "% жира", "number", "params-bodycomp"),
+            L("bc_lean", "Тощая масса", "number", "params-bodycomp"),
+            L("bc_muscle", "Мышечная масса", "number", "params-bodycomp"),
+            L("bc_visceral", "Висцеральный жир", "number", "params-bodycomp"),
+            L("bc_water", "% воды", "number", "params-bodycomp"),
         ]),
         G("method", "Метод", [
-            R("bc_method", "Прибор / метод", "Состав тела (приборы)", [
+            R("bc_method", "Прибор / метод", "params-bodycomp", [
                 ["bia", "биоимпеданс"], ["dxa", "DXA"], ["adp", "воздушная плетизмография"], ["other", "другое"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Состав тела (приборы)"),
-    ], "Состав тела (приборы)"),
+        L("note", "Комментарий", "text", "params-bodycomp"),
+    ], "params-bodycomp"),
     E("params_bp", "params", "АД, пульс, t°, SpO₂", [
-        L("sys", "Систолическое", "number", "АД, пульс, t°, SpO₂"),
-        L("dia", "Диастолическое", "number", "АД, пульс, t°, SpO₂"),
-        L("pulse", "Пульс", "number", "АД, пульс, t°, SpO₂"),
-        L("temp", "t°", "number", "АД, пульс, t°, SpO₂"),
-        L("spo2", "SpO₂", "number", "АД, пульс, t°, SpO₂"),
-        R("rhythm", "Ритм пульса", "АД, пульс, t°, SpO₂", [
+        L("sys", "Систолическое", "number", "params-bp"),
+        L("dia", "Диастолическое", "number", "params-bp"),
+        L("pulse", "Пульс", "number", "params-bp"),
+        L("temp", "t°", "number", "params-bp"),
+        L("spo2", "SpO₂", "number", "params-bp"),
+        R("rhythm", "Ритм пульса", "params-bp", [
             ["regular", "ровный"], ["irregular", "неровный"],
         ]),
-        R("filling", "Наполнение пульса", "АД, пульс, t°, SpO₂", [
+        R("filling", "Наполнение пульса", "params-bp", [
             ["full", "хорошее"], ["moderate", "удовлетворительное"], ["weak", "слабое"], ["thready", "нитевидный"],
         ]),
-        R("tension", "Напряжение пульса", "АД, пульс, t°, SpO₂", [
+        R("tension", "Напряжение пульса", "params-bp", [
             ["soft", "мягкий"], ["moderate", "умеренное"], ["hard", "твёрдый"],
         ]),
-        R("symmetry", "Симметричность пульса", "АД, пульс, t°, SpO₂", [
+        R("symmetry", "Симметричность пульса", "params-bp", [
             ["equal", "одинаковый на руках"], ["weak_l", "слабее слева"], ["weak_r", "слабее справа"],
         ]),
-        L("note", "Комментарий", "text", "АД, пульс, t°, SpO₂"),
-    ], "АД, пульс, t°, SpO₂"),
+        L("note", "Комментарий", "text", "params-bp"),
+    ], "params-bp"),
     E("gen_exam", "general", "Общий вид", [
         G("state", "Состояние", [
-            L("severity", "Тяжесть", "scale", "Общий вид", "здоров", "срочно"),
-            L("position", "Положение", "scale", "Общий вид", "активен", "нет"),
-            L("contact", "Контакт", "scale", "Общий вид", "полный", "нет"),
-            L("face", "Лицо", "scale", "Общий вид", "спокойное", "тяжёлое"),
-            L("weakness", "Слабость", "scale", "Общий вид", "нет", "адинамия"),
+            L("severity", "Тяжесть", "scale", "gen-exam", "здоров", "срочно"),
+            L("position", "Положение", "scale", "gen-exam", "активен", "нет"),
+            L("contact", "Контакт", "scale", "gen-exam", "полный", "нет"),
+            L("face", "Лицо", "scale", "gen-exam", "спокойное", "тяжёлое"),
+            L("weakness", "Слабость", "scale", "gen-exam", "нет", "адинамия"),
         ]),
         G("consciousness", "Сознание", [
-            R("level", "Уровень сознания", "Общий вид", [
+            R("level", "Уровень сознания", "gen-exam", [
                 ["clear", "ясное"], ["obtunded", "оглушение"], ["sopor", "сопор"], ["coma", "кома"],
             ]),
-            R("orientation", "Ориентация", "Общий вид", [
+            R("orientation", "Ориентация", "gen-exam", [
                 ["full", "полностью"], ["partial", "частично"], ["none", "дезориентирован"],
             ]),
-            R("to_voice", "Реакция на обращение", "Общий вид", [
+            R("to_voice", "Реакция на обращение", "gen-exam", [
                 ["prompt", "сразу"], ["slow", "замедленно"], ["none", "не реагирует"],
             ]),
-            R("to_pain", "Реакция на боль", "Общий вид", [
+            R("to_pain", "Реакция на боль", "gen-exam", [
                 ["purposeful", "целенаправленная"], ["withdraw", "отдёргивание"], ["none", "нет реакции"],
             ]),
-            R("gcs_eye", "Открывание глаз", "Общий вид", [
+            R("gcs_eye", "Открывание глаз", "gen-exam", [
                 ["e4", "сам"], ["e3", "на голос"], ["e2", "на боль"], ["e1", "нет"],
             ]),
-            R("gcs_verbal", "Речевой ответ", "Общий вид", [
+            R("gcs_verbal", "Речевой ответ", "gen-exam", [
                 ["v5", "ориентирован"], ["v4", "спутанная речь"], ["v3", "слова"], ["v2", "звуки"], ["v1", "нет"],
             ]),
-            R("gcs_motor", "Двигательный ответ", "Общий вид", [
+            R("gcs_motor", "Двигательный ответ", "gen-exam", [
                 ["m6", "команда"], ["m5", "локализует"], ["m4", "отдёргивает"],
                 ["m3", "сгибание"], ["m2", "разгибание"], ["m1", "нет"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Общий вид"),
-    ], "Общий вид"),
+        L("note", "Комментарий", "text", "gen-exam"),
+    ], "gen-exam"),
     E("gen_rr", "resp", "Параметры дыхания", [
         G("rate", "Частота", [
-            L("rate", "ЧДД", "number", "Параметры дыхания"),
+            L("rate", "ЧДД", "number", "gen-rr"),
         ]),
         G("dyspnea", "Одышка", [
-            R("dyspnea", "Одышка в покое", "Параметры дыхания", [
+            R("dyspnea", "Одышка в покое", "gen-rr", [
                 ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резко выраженная"],
             ]),
         ]),
         G("auscultation", "Характер", [
-            L("clear", "Дыхание чистое", "check", "Параметры дыхания"),
-            L("diminished", "Ослабление дыхания", "check", "Параметры дыхания"),
-            L("harsh", "Усиление дыхания", "check", "Параметры дыхания"),
-            L("bronchial", "Бронхиальное дыхание", "check", "Параметры дыхания"),
-            L("pleural", "Шум трения плевры", "check", "Параметры дыхания"),
-            L("stridor", "Стридор", "check", "Параметры дыхания"),
+            L("clear", "Дыхание чистое", "check", "gen-rr"),
+            L("diminished", "Ослабление дыхания", "check", "gen-rr"),
+            L("harsh", "Усиление дыхания", "check", "gen-rr"),
+            L("bronchial", "Бронхиальное дыхание", "check", "gen-rr"),
+            L("pleural", "Шум трения плевры", "check", "gen-rr"),
+            L("stridor", "Стридор", "check", "gen-rr"),
         ]),
         G("rales", "Хрипы", [
-            L("dry", "Сухие", "check", "Параметры дыхания"),
-            L("wet", "Влажные", "check", "Параметры дыхания"),
-            L("crepitus", "Крепитация", "check", "Параметры дыхания"),
-            L("wheeze", "Свистящие", "check", "Параметры дыхания"),
+            L("dry", "Сухие", "check", "gen-rr"),
+            L("wet", "Влажные", "check", "gen-rr"),
+            L("crepitus", "Крепитация", "check", "gen-rr"),
+            L("wheeze", "Свистящие", "check", "gen-rr"),
         ]),
         G("where", "Где слышно", [
-            L("where_insp", "Вдох", "check", "Параметры дыхания"),
-            L("where_exp", "Выдох", "check", "Параметры дыхания"),
-            L("where_left", "Слева", "check", "Параметры дыхания"),
-            L("where_right", "Справа", "check", "Параметры дыхания"),
-            L("where_upper", "Сверху", "check", "Параметры дыхания"),
-            L("where_lower", "Снизу", "check", "Параметры дыхания"),
+            L("where_insp", "Вдох", "check", "gen-rr"),
+            L("where_exp", "Выдох", "check", "gen-rr"),
+            L("where_left", "Слева", "check", "gen-rr"),
+            L("where_right", "Справа", "check", "gen-rr"),
+            L("where_upper", "Сверху", "check", "gen-rr"),
+            L("where_lower", "Снизу", "check", "gen-rr"),
         ]),
         G("percussion", "Постукивание", [
-            R("perc_sound", "Звук", "Параметры дыхания", [
+            R("perc_sound", "Звук", "gen-rr", [
                 ["clear", "ясный"], ["dull", "притупление"], ["tympanic", "тимпанит"],
             ]),
-            L("perc_left", "Слева", "check", "Параметры дыхания"),
-            L("perc_right", "Справа", "check", "Параметры дыхания"),
+            L("perc_left", "Слева", "check", "gen-rr"),
+            L("perc_right", "Справа", "check", "gen-rr"),
         ]),
-        L("note", "Комментарий", "text", "Параметры дыхания"),
-    ], "Параметры дыхания"),
+        L("note", "Комментарий", "text", "gen-rr"),
+    ], "gen-rr"),
     E("skin_exam", "skin", "Осмотр кожи", [
         G("color", "Цвет", [
-            R("tone", "Цвет", "Осмотр кожи", [
+            R("tone", "Цвет", "skin-exam", [
                 ["normal", "обычный"], ["pale", "бледный"], ["flushed", "гиперемия"],
                 ["sallow", "землистый"], ["other", "другой"],
             ]),
         ]),
         G("jaundice", "Желтуха", [
-            R("jaundice", "Желтуха", "Осмотр кожи", [
+            R("jaundice", "Желтуха", "skin-exam", [
                 ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резко выраженная"],
             ]),
         ]),
         G("cyanosis", "Цианоз", [
-            R("cyanosis", "Цианоз", "Осмотр кожи", [
+            R("cyanosis", "Цианоз", "skin-exam", [
                 ["none", "нет"], ["lips", "губы"], ["acro", "акроцианоз"], ["diffuse", "распространённый"],
             ]),
         ]),
         G("moisture", "Влажность", [
-            R("moisture", "Влажность", "Осмотр кожи", [
+            R("moisture", "Влажность", "skin-exam", [
                 ["dry", "сухая"], ["normal", "обычная"], ["moist", "влажная"], ["sweaty", "резко влажная"],
             ]),
         ]),
         G("rash", "Сыпь", [
-            L("none", "Нет сыпи", "check", "Осмотр кожи"),
-            L("macular", "Пятна / папулы", "check", "Осмотр кожи"),
-            L("petechiae", "Петехии", "check", "Осмотр кожи"),
-            L("vesicles", "Везикулы / пузыри", "check", "Осмотр кожи"),
-            L("urticaria", "Крапивница", "check", "Осмотр кожи"),
-            L("where_face", "Лицо", "check", "Осмотр кожи"),
-            L("where_trunk", "Туловище", "check", "Осмотр кожи"),
-            L("where_limbs", "Конечности", "check", "Осмотр кожи"),
+            L("none", "Нет сыпи", "check", "skin-exam"),
+            L("macular", "Пятна / папулы", "check", "skin-exam"),
+            L("petechiae", "Петехии", "check", "skin-exam"),
+            L("vesicles", "Везикулы / пузыри", "check", "skin-exam"),
+            L("urticaria", "Крапивница", "check", "skin-exam"),
+            L("where_face", "Лицо", "check", "skin-exam"),
+            L("where_trunk", "Туловище", "check", "skin-exam"),
+            L("where_limbs", "Конечности", "check", "skin-exam"),
         ]),
-        L("note", "Комментарий", "text", "Осмотр кожи"),
-    ], "Осмотр кожи"),
+        L("note", "Комментарий", "text", "skin-exam"),
+    ], "skin-exam"),
     E("lymph_exam", "lymph", "Лимфоузлы", [
         G("regions", "Регионы", [
-            L("cervical", "Шейные", "check", "Лимфоузлы"),
-            L("axillary", "Подмышечные", "check", "Лимфоузлы"),
-            L("inguinal", "Паховые", "check", "Лимфоузлы"),
-            L("other_reg", "Другие регионы", "check", "Лимфоузлы"),
+            L("cervical", "Шейные", "check", "lymph-exam"),
+            L("axillary", "Подмышечные", "check", "lymph-exam"),
+            L("inguinal", "Паховые", "check", "lymph-exam"),
+            L("other_reg", "Другие регионы", "check", "lymph-exam"),
         ]),
         G("character", "Характер", [
-            R("pain", "Болезненность", "Лимфоузлы", [
+            R("pain", "Болезненность", "lymph-exam", [
                 ["none", "безболезненные"], ["tender", "болезненные"],
             ]),
-            R("feel", "Консистенция", "Лимфоузлы", [
+            R("feel", "Консистенция", "lymph-exam", [
                 ["soft", "мягкие"], ["firm", "плотные"], ["matted", "спаянные"],
             ]),
-            R("mobile", "Подвижность", "Лимфоузлы", [
+            R("mobile", "Подвижность", "lymph-exam", [
                 ["yes", "подвижные"], ["no", "неподвижные"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Лимфоузлы"),
-    ], "Лимфоузлы"),
+        L("note", "Комментарий", "text", "lymph-exam"),
+    ], "lymph-exam"),
     E("head_exam", "head", "Голова и шея", [
         G("pharynx", "Зев и миндалины", [
-            L("hyperemia", "Гиперемия", "check", "Голова и шея"),
-            L("plaque", "Налёт", "check", "Голова и шея"),
-            L("hypertrophy", "Гипертрофия миндалин", "check", "Голова и шея"),
-            L("asymm", "Асимметрия", "check", "Голова и шея"),
+            L("hyperemia", "Гиперемия", "check", "head-exam"),
+            L("plaque", "Налёт", "check", "head-exam"),
+            L("hypertrophy", "Гипертрофия миндалин", "check", "head-exam"),
+            L("asymm", "Асимметрия", "check", "head-exam"),
         ]),
         G("eyes", "Глаза и склеры", [
-            L("injection", "Инъекция конъюнктивы", "check", "Голова и шея"),
-            L("icterus", "Иктеричность склер", "check", "Голова и шея"),
-            L("discharge", "Отделяемое", "check", "Голова и шея"),
-            L("edema_lid", "Отёк век", "check", "Голова и шея"),
+            L("injection", "Инъекция конъюнктивы", "check", "head-exam"),
+            L("icterus", "Иктеричность склер", "check", "head-exam"),
+            L("discharge", "Отделяемое", "check", "head-exam"),
+            L("edema_lid", "Отёк век", "check", "head-exam"),
         ]),
         G("thyroid", "Щитовидная железа", [
-            R("thyroid_size", "Размер", "Голова и шея", [
+            R("thyroid_size", "Размер", "head-exam", [
                 ["normal", "не увеличена"], ["enlarged", "увеличена"], ["node", "узел / узлы"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Голова и шея"),
-    ], "Голова и шея"),
+        L("note", "Комментарий", "text", "head-exam"),
+    ], "head-exam"),
     E("cardio_exam", "cardio", "Осмотр сердца", [
         G("tones", "Тоны", [
-            R("tones", "Тоны", "Осмотр сердца", [
+            R("tones", "Тоны", "cardio-exam", [
                 ["clear", "ясные"], ["muffled", "приглушены"], ["loud", "усилены"], ["split", "расщепление"],
             ]),
         ]),
         G("murmur", "Шумы", [
-            R("murmur", "Шум", "Осмотр сердца", [
+            R("murmur", "Шум", "cardio-exam", [
                 ["none", "нет"], ["sys", "систолический"], ["dia", "диастолический"], ["both", "систоло-диастолический"],
             ]),
         ]),
         G("rhythm", "Ритм", [
-            R("rhythm", "Ритм", "Осмотр сердца", [
+            R("rhythm", "Ритм", "cardio-exam", [
                 ["regular", "правильный"], ["irregular", "неправильный"], ["extrasyst", "перебои"],
             ]),
         ]),
         G("edema", "Отёки ног", [
-            R("edema_legs", "Отёки", "Осмотр сердца", [
+            R("edema_legs", "Отёки", "cardio-exam", [
                 ["none", "нет"], ["mild", "лёгкие"], ["mod", "умеренные"], ["severe", "резко выраженные"],
             ]),
         ]),
         G("peripheral", "Пульс на периферии", [
-            R("fill", "Наполнение", "Осмотр сердца", [
+            R("fill", "Наполнение", "cardio-exam", [
                 ["good", "хорошее"], ["weak", "слабое"], ["thready", "нитевидный"], ["absent", "нет"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Осмотр сердца"),
-    ], "Осмотр сердца"),
+        L("note", "Комментарий", "text", "cardio-exam"),
+    ], "cardio-exam"),
     E("abd_exam", "abdomen", "Осмотр живота", [
         G("wall", "Стенка", [
-            R("wall", "Живот", "Осмотр живота", [
+            R("wall", "Живот", "abd-exam", [
                 ["soft", "мягкий"], ["tense", "напряжён"], ["board", "доскообразный"],
             ]),
         ]),
         G("tenderness", "Болезненность", [
-            R("tenderness", "Болезненность", "Осмотр живота", [
+            R("tenderness", "Болезненность", "abd-exam", [
                 ["none", "нет"], ["mild", "лёгкая"], ["mod", "умеренная"], ["severe", "резкая"],
             ]),
-            L("where_upper", "Эпигастрий / верх", "check", "Осмотр живота"),
-            L("where_lower", "Низ", "check", "Осмотр живота"),
-            L("where_left", "Слева", "check", "Осмотр живота"),
-            L("where_right", "Справа", "check", "Осмотр живота"),
+            L("where_upper", "Эпигастрий / верх", "check", "abd-exam"),
+            L("where_lower", "Низ", "check", "abd-exam"),
+            L("where_left", "Слева", "check", "abd-exam"),
+            L("where_right", "Справа", "check", "abd-exam"),
         ]),
         G("organs", "Органы", [
-            R("liver", "Печень", "Осмотр живота", [
+            R("liver", "Печень", "abd-exam", [
                 ["not_felt", "не пальпируется"], ["edge", "у края рёбер"], ["enlarged", "увеличена"],
             ]),
-            R("spleen", "Селезёнка", "Осмотр живота", [
+            R("spleen", "Селезёнка", "abd-exam", [
                 ["not_felt", "не пальпируется"], ["enlarged", "увеличена"],
             ]),
         ]),
         G("bowel", "Перистальтика", [
-            R("sounds", "Перистальтика", "Осмотр живота", [
+            R("sounds", "Перистальтика", "abd-exam", [
                 ["normal", "обычная"], ["hyper", "усилена"], ["hypo", "ослаблена"], ["absent", "нет"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Осмотр живота"),
-    ], "Осмотр живота"),
+        L("note", "Комментарий", "text", "abd-exam"),
+    ], "abd-exam"),
     E("urine_exam", "urine", "Мочевыделительный осмотр", [
         G("tapping", "Поколачивание", [
-            R("tap", "Симптом", "Мочевыделительный осмотр", [
+            R("tap", "Симптом", "urine-exam", [
                 ["neg", "отрицательный"], ["left", "слева +"], ["right", "справа +"], ["both", "с обеих сторон"],
             ]),
         ]),
         G("face", "Отёки лица", [
-            R("face_edema", "Отёки", "Мочевыделительный осмотр", [
+            R("face_edema", "Отёки", "urine-exam", [
                 ["none", "нет"], ["mild", "лёгкие"], ["mod", "умеренные"], ["severe", "резко выраженные"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Мочевыделительный осмотр"),
-    ], "Мочевыделительный осмотр"),
+        L("note", "Комментарий", "text", "urine-exam"),
+    ], "urine-exam"),
     E("neuro_exam", "neuro", "Неврологический скрининг", [
         G("meningeal", "Менингеальные знаки", [
-            R("meningeal", "Знаки", "Неврологический скрининг", [
+            R("meningeal", "Знаки", "neuro-exam", [
                 ["none", "нет"], ["doubt", "сомнительные"], ["pos", "положительные"], ["severe", "резко положительные"],
             ]),
         ]),
         G("strength", "Сила", [
-            R("power", "Сила", "Неврологический скрининг", [
+            R("power", "Сила", "neuro-exam", [
                 ["equal", "симметрична"], ["weak_l", "слабее слева"], ["weak_r", "слабее справа"], ["para", "нижний парапарез"],
             ]),
         ]),
         G("romberg", "Проба Ромберга", [
-            R("romberg", "Результат", "Неврологический скрининг", [
+            R("romberg", "Результат", "neuro-exam", [
                 ["stable", "устойчив"], ["sway", "покачивание"], ["fall", "падает"],
             ]),
         ]),
         G("pupils", "Зрачки", [
-            R("pupils", "Зрачки", "Неврологический скрининг", [
+            R("pupils", "Зрачки", "neuro-exam", [
                 ["equal", "равные, реакция есть"], ["unequal", "анизокория"], ["pin", "узкие"], ["wide", "широкие"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Неврологический скрининг"),
-    ], "Неврологический скрининг"),
+        L("note", "Комментарий", "text", "neuro-exam"),
+    ], "neuro-exam"),
     E("msk_exam", "msk", "Опорно-двигательная", [
         G("joints", "Суставы", [
             // Боль → внешний вид → локальный осмотр (как в карточке диагноза; «Общее» — другие слайдеры).
-            L("pain_joint", "Боль в суставе / артралгия", "check", "Опорно-двигательная"),
-            L("pain_sudden", "Внезапная / острая боль", "check", "Опорно-двигательная"),
-            L("pain_night", "Ночная боль / усиливается ночью", "check", "Опорно-двигательная"),
-            L("pain_move", "Боль при движении", "check", "Опорно-двигательная"),
-            L("pain_load", "Боль при нагрузке", "check", "Опорно-двигательная"),
-            L("pain_rest", "Боль в покое", "check", "Опорно-двигательная"),
-            L("swelling", "Отёк / припухлость", "check", "Опорно-двигательная"),
-            L("redness", "Сустав красный", "check", "Опорно-двигательная"),
-            L("crepitus", "Крепитация / хруст", "check", "Опорно-двигательная"),
-            L("deformity", "Деформация сустава", "check", "Опорно-двигательная"),
-            L("hypermobility", "Гипермобильность", "check", "Опорно-двигательная"),
-            L("effusion", "Выпот / гемартроз (подозрение)", "check", "Опорно-двигательная"),
-            L("contracture", "Контрактура", "check", "Опорно-двигательная"),
-            L("mtp1", "1 ПФС стопы (боль / воспаление)", "check", "Опорно-двигательная"),
-            L("tophi", "Тофусы / узлы", "check", "Опорно-двигательная"),
-            L("pain", "Болезненность при пальпации", "check", "Опорно-двигательная"),
-            L("heat", "Сустав горячий", "check", "Опорно-двигательная"),
-            R("rom", "Объём движений", "Опорно-двигательная", [
+            L("pain_joint", "Боль в суставе / артралгия", "check", "msk-exam"),
+            L("pain_sudden", "Внезапная / острая боль", "check", "msk-exam"),
+            L("pain_night", "Ночная боль / усиливается ночью", "check", "msk-exam"),
+            L("pain_move", "Боль при движении", "check", "msk-exam"),
+            L("pain_load", "Боль при нагрузке", "check", "msk-exam"),
+            L("pain_rest", "Боль в покое", "check", "msk-exam"),
+            L("swelling", "Отёк / припухлость", "check", "msk-exam"),
+            L("redness", "Сустав красный", "check", "msk-exam"),
+            L("crepitus", "Крепитация / хруст", "check", "msk-exam"),
+            L("deformity", "Деформация сустава", "check", "msk-exam"),
+            L("hypermobility", "Гипермобильность", "check", "msk-exam"),
+            L("effusion", "Выпот / гемартроз (подозрение)", "check", "msk-exam"),
+            L("contracture", "Контрактура", "check", "msk-exam"),
+            L("mtp1", "1 ПФС стопы (боль / воспаление)", "check", "msk-exam"),
+            L("tophi", "Тофусы / узлы", "check", "msk-exam"),
+            L("pain", "Болезненность при пальпации", "check", "msk-exam"),
+            L("heat", "Сустав горячий", "check", "msk-exam"),
+            R("rom", "Объём движений", "msk-exam", [
                 ["full", "полный"], ["mild", "слегка ограничен"], ["mod", "умеренно ограничен"], ["severe", "резко ограничен"],
             ]),
         ]),
         G("bones", "Кости", [
-            L("pain_bone", "Боль в костях", "check", "Опорно-двигательная"),
-            L("bone_tender", "Болезненность кости при пальпации", "check", "Опорно-двигательная"),
-            L("bone_deformity", "Деформация / утолщение кости", "check", "Опорно-двигательная"),
-            L("low_trauma_fx", "Переломы при малой травме (анамнез / клиника)", "check", "Опорно-двигательная"),
-            R("shape", "Осанка / форма", "Опорно-двигательная", [
+            L("pain_bone", "Боль в костях", "check", "msk-exam"),
+            L("bone_tender", "Болезненность кости при пальпации", "check", "msk-exam"),
+            L("bone_deformity", "Деформация / утолщение кости", "check", "msk-exam"),
+            L("low_trauma_fx", "Переломы при малой травме (анамнез / клиника)", "check", "msk-exam"),
+            R("shape", "Осанка / форма", "msk-exam", [
                 ["normal", "без особенностей"], ["kyphosis", "кифоз"], ["scoliosis", "сколиоз"], ["other", "другое"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Опорно-двигательная"),
-    ], "Опорно-двигательная"),
+        L("note", "Комментарий", "text", "msk-exam"),
+    ], "msk-exam"),
     E("neuro_foot", "neuro", "Стопный невростатус", [
         G("sensory", "Чувствительность", [
-            R("monofilament", "Монофиламент 10 г", "Стопный невростатус", [
+            R("monofilament", "Монофиламент 10 г", "neuro-foot", [
                 ["ok", "сохранена"], ["reduced", "снижена"], ["absent", "отсутствует"],
             ]),
-            R("vibration", "Вибрация 128 Гц", "Стопный невростатус", [
+            R("vibration", "Вибрация 128 Гц", "neuro-foot", [
                 ["ok", "сохранена"], ["reduced", "снижена"], ["absent", "отсутствует"],
             ]),
         ]),
         G("reflex", "Рефлексы и стопа", [
-            R("achilles", "Ахиллов рефлекс", "Стопный невростатус", [
+            R("achilles", "Ахиллов рефлекс", "neuro-foot", [
                 ["ok", "есть"], ["reduced", "снижен"], ["absent", "нет"],
             ]),
-            L("deformity", "Деформация / мозоли", "check", "Стопный невростатус"),
-            L("ulcer", "Язва / трещины", "check", "Стопный невростатус"),
-            L("dry_skin", "Сухая кожа стоп", "check", "Стопный невростатус"),
-            L("infection", "Признаки инфекции стопы", "check", "Стопный невростатус"),
+            L("deformity", "Деформация / мозоли", "check", "neuro-foot"),
+            L("ulcer", "Язва / трещины", "check", "neuro-foot"),
+            L("dry_skin", "Сухая кожа стоп", "check", "neuro-foot"),
+            L("infection", "Признаки инфекции стопы", "check", "neuro-foot"),
         ]),
-        L("note", "Комментарий", "text", "Стопный невростатус"),
-    ], "Стопный невростатус"),
+        L("note", "Комментарий", "text", "neuro-foot"),
+    ], "neuro-foot"),
     E("gyn_exam", "gyn", "Гинекологический осмотр", [
         G("vulva", "Вульва и влагалище", [
-            L("atrophy", "Атрофия слизистой", "check", "Гинекологический осмотр"),
-            L("pallor", "Бледность / истончение", "check", "Гинекологический осмотр"),
-            L("folds_lost", "Утрата складчатости", "check", "Гинекологический осмотр"),
-            L("labia_shrink", "Уменьшение малых половых губ", "check", "Гинекологический осмотр"),
-            L("caruncle", "Карункул уретры", "check", "Гинекологический осмотр"),
-            L("prolapse", "Пролапс / опущение", "check", "Гинекологический осмотр"),
+            L("atrophy", "Атрофия слизистой", "check", "gyn-exam"),
+            L("pallor", "Бледность / истончение", "check", "gyn-exam"),
+            L("folds_lost", "Утрата складчатости", "check", "gyn-exam"),
+            L("labia_shrink", "Уменьшение малых половых губ", "check", "gyn-exam"),
+            L("caruncle", "Карункул уретры", "check", "gyn-exam"),
+            L("prolapse", "Пролапс / опущение", "check", "gyn-exam"),
         ]),
         G("uterus", "Матка и придатки", [
-            R("uterus", "Матка (бимануально)", "Гинекологический осмотр", [
+            R("uterus", "Матка (бимануально)", "gyn-exam", [
                 ["normal", "без особенностей"], ["enlarged", "увеличена"], ["nodular", "бугристая / миома"], ["tender", "болезненная"],
             ]),
-            R("pelvic_floor", "Сила тазового дна", "Гинекологический осмотр", [
+            R("pelvic_floor", "Сила тазового дна", "gyn-exam", [
                 ["ok", "достаточная"], ["weak", "снижена"], ["paradox", "парадокс при натуживании"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Гинекологический осмотр"),
-    ], "Гинекологический осмотр"),
+        L("note", "Комментарий", "text", "gyn-exam"),
+    ], "gyn-exam"),
     E("breast_exam", "gyn", "Осмотр молочных желёз", [
         G("look", "Осмотр", [
-            L("asymmetry", "Асимметрия / увеличение", "check", "Осмотр молочных желёз"),
-            L("skin_retract", "Втяжение кожи / соска", "check", "Осмотр молочных желёз"),
-            L("nipple_discharge", "Выделения из соска", "check", "Осмотр молочных желёз"),
+            L("asymmetry", "Асимметрия / увеличение", "check", "breast-exam"),
+            L("skin_retract", "Втяжение кожи / соска", "check", "breast-exam"),
+            L("nipple_discharge", "Выделения из соска", "check", "breast-exam"),
         ]),
         G("palp", "Пальпация", [
-            L("diffuse", "Диффузная уплотнённость", "check", "Осмотр молочных желёз"),
-            L("cyst", "Подвижные кисты", "check", "Осмотр молочных желёз"),
-            L("nodule", "Локальное уплотнение", "check", "Осмотр молочных желёз"),
-            L("tender", "Болезненность", "check", "Осмотр молочных желёз"),
-            L("cyclic", "Связь с циклом", "check", "Осмотр молочных желёз"),
+            L("diffuse", "Диффузная уплотнённость", "check", "breast-exam"),
+            L("cyst", "Подвижные кисты", "check", "breast-exam"),
+            L("nodule", "Локальное уплотнение", "check", "breast-exam"),
+            L("tender", "Болезненность", "check", "breast-exam"),
+            L("cyclic", "Связь с циклом", "check", "breast-exam"),
         ]),
-        L("note", "Комментарий", "text", "Осмотр молочных желёз"),
-    ], "Осмотр молочных желёз"),
+        L("note", "Комментарий", "text", "breast-exam"),
+    ], "breast-exam"),
     E("androl_exam", "androl", "Андрологический осмотр", [
         G("dre", "ПРИ", [
-            R("prostate", "Простата", "Андрологический осмотр", [
+            R("prostate", "Простата", "androl-exam", [
                 ["normal", "не увеличена"], ["enlarged_smooth", "увеличена, гладкая"], ["nodular", "узел / бугристость"], ["tender", "болезненная"],
             ]),
         ]),
         G("other", "Прочее", [
-            L("gynecomastia", "Гинекомастия", "check", "Андрологический осмотр"),
-            L("varicocele", "Варикоцеле (осмотр)", "check", "Андрологический осмотр"),
+            L("gynecomastia", "Гинекомастия", "check", "androl-exam"),
+            L("varicocele", "Варикоцеле (осмотр)", "check", "androl-exam"),
         ]),
-        L("note", "Комментарий", "text", "Андрологический осмотр"),
-    ], "Андрологический осмотр"),
+        L("note", "Комментарий", "text", "androl-exam"),
+    ], "androl-exam"),
     E("oral_exam", "oral", "Осмотр полости рта", [
         G("teeth", "Зубы", [
-            L("caries", "Кариес / полость", "check", "Осмотр полости рта"),
-            L("white_spot", "Белое пятно эмали", "check", "Осмотр полости рта"),
-            L("plaque", "Налёт / плохая гигиена", "check", "Осмотр полости рта"),
-            L("sensitivity", "Чувствительность зубов", "check", "Осмотр полости рта"),
+            L("caries", "Кариес / полость", "check", "oral-exam"),
+            L("white_spot", "Белое пятно эмали", "check", "oral-exam"),
+            L("plaque", "Налёт / плохая гигиена", "check", "oral-exam"),
+            L("sensitivity", "Чувствительность зубов", "check", "oral-exam"),
         ]),
         G("gums", "Дёсны и слизистая", [
-            L("bleeding", "Кровоточивость дёсен", "check", "Осмотр полости рта"),
-            L("recession", "Рецессия десны", "check", "Осмотр полости рта"),
-            L("xerostomia", "Сухость во рту", "check", "Осмотр полости рта"),
-            L("candida", "Кандидоз / налёт", "check", "Осмотр полости рта"),
-            L("halitosis", "Галитоз", "check", "Осмотр полости рта"),
+            L("bleeding", "Кровоточивость дёсен", "check", "oral-exam"),
+            L("recession", "Рецессия десны", "check", "oral-exam"),
+            L("xerostomia", "Сухость во рту", "check", "oral-exam"),
+            L("candida", "Кандидоз / налёт", "check", "oral-exam"),
+            L("halitosis", "Галитоз", "check", "oral-exam"),
         ]),
-        L("note", "Комментарий", "text", "Осмотр полости рта"),
-    ], "Осмотр полости рта"),
+        L("note", "Комментарий", "text", "oral-exam"),
+    ], "oral-exam"),
     E("eye_exam", "eye", "Офтальмологический осмотр", [
         G("front", "Передний отдел", [
-            L("redness", "Покраснение глаза", "check", "Офтальмологический осмотр"),
-            L("pain", "Боль в глазу", "check", "Офтальмологический осмотр"),
-            L("cataract", "Помутнение хрусталика", "check", "Офтальмологический осмотр"),
-            L("rubeosis", "Рубеоз радужки", "check", "Офтальмологический осмотр"),
-            L("lid_edema", "Отёк век", "check", "Офтальмологический осмотр"),
+            L("redness", "Покраснение глаза", "check", "eye-exam"),
+            L("pain", "Боль в глазу", "check", "eye-exam"),
+            L("cataract", "Помутнение хрусталика", "check", "eye-exam"),
+            L("rubeosis", "Рубеоз радужки", "check", "eye-exam"),
+            L("lid_edema", "Отёк век", "check", "eye-exam"),
         ]),
         G("fundus", "Давление и дно", [
-            R("iop", "Внутриглазное давление", "Офтальмологический осмотр", [
+            R("iop", "Внутриглазное давление", "eye-exam", [
                 ["normal", "норма"], ["high", "повышено"], ["unknown", "не измерено"],
             ]),
-            R("fundus", "Глазное дно", "Офтальмологический осмотр", [
+            R("fundus", "Глазное дно", "eye-exam", [
                 ["normal", "без особенностей"], ["retinopathy", "ретинопатия"], ["other", "другие находки"], ["unknown", "не смотрели"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Офтальмологический осмотр"),
-    ], "Офтальмологический осмотр"),
+        L("note", "Комментарий", "text", "eye-exam"),
+    ], "eye-exam"),
     E("comp_general", "complaints", "Общие жалобы", [
         G("systemic", "Системные", [
-            L("fatigue", "Слабость / утомляемость", "check", "Общие жалобы"),
-            L("fever", "Лихорадка / озноб", "check", "Общие жалобы"),
-            L("weight_loss", "Потеря веса", "check", "Общие жалобы"),
-            L("weight_gain", "Набор веса", "check", "Общие жалобы"),
-            L("thirst", "Жажда / полидипсия", "check", "Общие жалобы"),
-            L("polyuria", "Полиурия", "check", "Общие жалобы"),
-            L("anemia_sx", "Симптомы анемии", "check", "Общие жалобы"),
-            L("syncope", "Потеря сознания / судороги", "check", "Общие жалобы"),
+            L("fatigue", "Слабость / утомляемость", "check", "comp-general"),
+            L("fever", "Лихорадка / озноб", "check", "comp-general"),
+            L("weight_loss", "Потеря веса", "check", "comp-general"),
+            L("weight_gain", "Набор веса", "check", "comp-general"),
+            L("thirst", "Жажда / полидипсия", "check", "comp-general"),
+            L("polyuria", "Полиурия", "check", "comp-general"),
+            L("anemia_sx", "Симптомы анемии", "check", "comp-general"),
+            L("syncope", "Потеря сознания / судороги", "check", "comp-general"),
         ]),
-        L("note", "Комментарий", "text", "Общие жалобы"),
-    ], "Общие жалобы"),
+        L("note", "Комментарий", "text", "comp-general"),
+    ], "comp-general"),
     E("comp_lifestyle", "complaints", "Образ жизни", [
         G("habits", "Привычки и режим", [
-            L("smoking", "Курение", "check", "Образ жизни"),
-            L("alcohol", "Алкоголь", "check", "Образ жизни"),
-            L("low_activity", "Низкая физическая активность", "check", "Образ жизни"),
-            L("short_sleep", "Недосып / короткий сон", "check", "Образ жизни"),
-            L("sweet_drinks", "Сладкие напитки часто", "check", "Образ жизни"),
-            L("diet", "Особенности питания", "check", "Образ жизни"),
-            L("stress", "Хронический стресс", "check", "Образ жизни"),
+            L("smoking", "Курение", "check", "comp-lifestyle"),
+            L("alcohol", "Алкоголь", "check", "comp-lifestyle"),
+            L("low_activity", "Низкая физическая активность", "check", "comp-lifestyle"),
+            L("short_sleep", "Недосып / короткий сон", "check", "comp-lifestyle"),
+            L("sweet_drinks", "Сладкие напитки часто", "check", "comp-lifestyle"),
+            L("diet", "Особенности питания", "check", "comp-lifestyle"),
+            L("stress", "Хронический стресс", "check", "comp-lifestyle"),
         ]),
-        L("note", "Комментарий", "text", "Образ жизни"),
-    ], "Образ жизни"),
+        L("note", "Комментарий", "text", "comp-lifestyle"),
+    ], "comp-lifestyle"),
     E("comp_resp", "complaints", "Дыхание и ЛОР (жалобы)", [
         G("airway", "Дыхание и нос", [
-            L("cough", "Кашель", "check", "Дыхание и ЛОР (жалобы)"),
-            L("sneeze", "Чихание", "check", "Дыхание и ЛОР (жалобы)"),
-            L("nasal", "Заложенность / насморк", "check", "Дыхание и ЛОР (жалобы)"),
-            L("epistaxis", "Носовое кровотечение", "check", "Дыхание и ЛОР (жалобы)"),
-            L("snore", "Храп / дневная сонливость", "check", "Дыхание и ЛОР (жалобы)"),
-            L("sore_throat", "Боль в горле / осиплость", "check", "Дыхание и ЛОР (жалобы)"),
-            L("smell_taste", "Нарушение вкуса / обоняния", "check", "Дыхание и ЛОР (жалобы)"),
-            L("swallow", "Нарушение глотания", "check", "Дыхание и ЛОР (жалобы)"),
+            L("cough", "Кашель", "check", "comp-resp"),
+            L("sneeze", "Чихание", "check", "comp-resp"),
+            L("nasal", "Заложенность / насморк", "check", "comp-resp"),
+            L("epistaxis", "Носовое кровотечение", "check", "comp-resp"),
+            L("snore", "Храп / дневная сонливость", "check", "comp-resp"),
+            L("sore_throat", "Боль в горле / осиплость", "check", "comp-resp"),
+            L("smell_taste", "Нарушение вкуса / обоняния", "check", "comp-resp"),
+            L("swallow", "Нарушение глотания", "check", "comp-resp"),
         ]),
-        L("note", "Комментарий", "text", "Дыхание и ЛОР (жалобы)"),
-    ], "Дыхание и ЛОР (жалобы)"),
+        L("note", "Комментарий", "text", "comp-resp"),
+    ], "comp-resp"),
     E("comp_cardio", "complaints", "Сердце и сосуды (жалобы)", [
         G("cx", "Жалобы", [
-            L("chest_pain", "Боль / дискомфорт в груди", "check", "Сердце и сосуды (жалобы)"),
-            L("palpitations", "Сердцебиение", "check", "Сердце и сосуды (жалобы)"),
-            L("claudication", "Боль в ногах при ходьбе / стоянии", "check", "Сердце и сосуды (жалобы)"),
+            L("chest_pain", "Боль / дискомфорт в груди", "check", "comp-cardio"),
+            L("palpitations", "Сердцебиение", "check", "comp-cardio"),
+            L("claudication", "Боль в ногах при ходьбе / стоянии", "check", "comp-cardio"),
         ]),
-        L("note", "Комментарий", "text", "Сердце и сосуды (жалобы)"),
-    ], "Сердце и сосуды (жалобы)"),
+        L("note", "Комментарий", "text", "comp-cardio"),
+    ], "comp-cardio"),
     E("comp_abd", "complaints", "Живот и пищеварение (жалобы)", [
         G("gi", "ЖКТ", [
-            L("nausea", "Тошнота / рвота", "check", "Живот и пищеварение (жалобы)"),
-            L("heartburn", "Изжога / рефлюкс", "check", "Живот и пищеварение (жалобы)"),
-            L("abd_pain", "Боль в животе", "check", "Живот и пищеварение (жалобы)"),
-            L("bloating", "Вздутие", "check", "Живот и пищеварение (жалобы)"),
-            L("constipation", "Запор", "check", "Живот и пищеварение (жалобы)"),
-            L("diarrhea", "Диарея", "check", "Живот и пищеварение (жалобы)"),
-            L("appetite", "Изменение аппетита", "check", "Живот и пищеварение (жалобы)"),
-            L("early_satiety", "Раннее насыщение", "check", "Живот и пищеварение (жалобы)"),
-            L("hemorrhoid_sx", "Жалобы при геморрое", "check", "Живот и пищеварение (жалобы)"),
+            L("nausea", "Тошнота / рвота", "check", "comp-abd"),
+            L("heartburn", "Изжога / рефлюкс", "check", "comp-abd"),
+            L("abd_pain", "Боль в животе", "check", "comp-abd"),
+            L("bloating", "Вздутие", "check", "comp-abd"),
+            L("constipation", "Запор", "check", "comp-abd"),
+            L("diarrhea", "Диарея", "check", "comp-abd"),
+            L("appetite", "Изменение аппетита", "check", "comp-abd"),
+            L("early_satiety", "Раннее насыщение", "check", "comp-abd"),
+            L("hemorrhoid_sx", "Жалобы при геморрое", "check", "comp-abd"),
         ]),
-        L("note", "Комментарий", "text", "Живот и пищеварение (жалобы)"),
-    ], "Живот и пищеварение (жалобы)"),
+        L("note", "Комментарий", "text", "comp-abd"),
+    ], "comp-abd"),
     E("comp_urine", "complaints", "Мочевыделение (жалобы)", [
         G("void", "Мочеиспускание", [
-            L("frequency", "Частые позывы", "check", "Мочевыделение (жалобы)"),
-            L("urgency", "Ургентность", "check", "Мочевыделение (жалобы)"),
-            L("nocturia", "Никтурия", "check", "Мочевыделение (жалобы)"),
-            L("weak_stream", "Слабая струя", "check", "Мочевыделение (жалобы)"),
-            L("incomplete", "Неполное опорожнение", "check", "Мочевыделение (жалобы)"),
-            L("incontinence", "Недержание", "check", "Мочевыделение (жалобы)"),
-            L("oliguria", "Мало мочи / олигурия", "check", "Мочевыделение (жалобы)"),
-            L("retention", "Задержка мочи", "check", "Мочевыделение (жалобы)"),
-            L("foam", "Пенистая моча", "check", "Мочевыделение (жалобы)"),
-            L("uti_recur", "Повторные ИМП (жалоба/анамнез)", "check", "Мочевыделение (жалобы)"),
-            L("ed", "Эректильная дисфункция", "check", "Мочевыделение (жалобы)"),
+            L("frequency", "Частые позывы", "check", "comp-urine"),
+            L("urgency", "Ургентность", "check", "comp-urine"),
+            L("nocturia", "Никтурия", "check", "comp-urine"),
+            L("weak_stream", "Слабая струя", "check", "comp-urine"),
+            L("incomplete", "Неполное опорожнение", "check", "comp-urine"),
+            L("incontinence", "Недержание", "check", "comp-urine"),
+            L("oliguria", "Мало мочи / олигурия", "check", "comp-urine"),
+            L("retention", "Задержка мочи", "check", "comp-urine"),
+            L("foam", "Пенистая моча", "check", "comp-urine"),
+            L("uti_recur", "Повторные ИМП (жалоба/анамнез)", "check", "comp-urine"),
+            L("ed", "Эректильная дисфункция", "check", "comp-urine"),
         ]),
-        L("note", "Комментарий", "text", "Мочевыделение (жалобы)"),
-    ], "Мочевыделение (жалобы)"),
+        L("note", "Комментарий", "text", "comp-urine"),
+    ], "comp-urine"),
     E("comp_skin", "complaints", "Кожа (жалобы)", [
         G("sx", "Жалобы", [
-            L("itch", "Зуд", "check", "Кожа (жалобы)"),
-            L("burn", "Жжение кожи", "check", "Кожа (жалобы)"),
-            L("irritation", "Раздражение после трения", "check", "Кожа (жалобы)"),
+            L("itch", "Зуд", "check", "comp-skin"),
+            L("burn", "Жжение кожи", "check", "comp-skin"),
+            L("irritation", "Раздражение после трения", "check", "comp-skin"),
         ]),
-        L("note", "Комментарий", "text", "Кожа (жалобы)"),
-    ], "Кожа (жалобы)"),
+        L("note", "Комментарий", "text", "comp-skin"),
+    ], "comp-skin"),
     E("comp_neuro", "complaints", "Неврология и боль (жалобы)", [
         G("sx", "Жалобы", [
-            L("headache", "Головная боль", "check", "Неврология и боль (жалобы)"),
-            L("dizziness", "Головокружение", "check", "Неврология и боль (жалобы)"),
-            L("chronic_pain", "Хроническая боль (>3 мес)", "check", "Неврология и боль (жалобы)"),
-            L("neuropathic", "Жгучая / стреляющая / онемение", "check", "Неврология и боль (жалобы)"),
-            L("allodynia", "Аллодиния / гипералгезия", "check", "Неврология и боль (жалобы)"),
-            L("tremor", "Тремор", "check", "Неврология и боль (жалобы)"),
-            L("memory", "Нарушение памяти / когниции", "check", "Неврология и боль (жалобы)"),
+            L("headache", "Головная боль", "check", "comp-neuro"),
+            L("dizziness", "Головокружение", "check", "comp-neuro"),
+            L("chronic_pain", "Хроническая боль (>3 мес)", "check", "comp-neuro"),
+            L("neuropathic", "Жгучая / стреляющая / онемение", "check", "comp-neuro"),
+            L("allodynia", "Аллодиния / гипералгезия", "check", "comp-neuro"),
+            L("tremor", "Тремор", "check", "comp-neuro"),
+            L("memory", "Нарушение памяти / когниции", "check", "comp-neuro"),
         ]),
-        L("note", "Комментарий", "text", "Неврология и боль (жалобы)"),
-    ], "Неврология и боль (жалобы)"),
+        L("note", "Комментарий", "text", "comp-neuro"),
+    ], "comp-neuro"),
     E("comp_gyn", "complaints", "Женское здоровье (жалобы)", [
         G("sx", "Жалобы", [
-            L("dyspareunia", "Боль при половом акте", "check", "Женское здоровье (жалобы)"),
-            L("dryness", "Сухость влагалища", "check", "Женское здоровье (жалобы)"),
-            L("vulvar_burn", "Жжение / зуд вульвы", "check", "Женское здоровье (жалобы)"),
-            L("menses_pain", "Менструальная боль", "check", "Женское здоровье (жалобы)"),
-            L("menses_heavy", "Обильные менструации", "check", "Женское здоровье (жалобы)"),
-            L("pelvic_heaviness", "Тяжесть / давление внизу живота", "check", "Женское здоровье (жалобы)"),
-            L("mastalgia", "Масталгия", "check", "Женское здоровье (жалобы)"),
-            L("pms", "ПМС-симптомы", "check", "Женское здоровье (жалобы)"),
-            L("infertility", "Бесплодие / выкидыши (анамнез)", "check", "Женское здоровье (жалобы)"),
+            L("dyspareunia", "Боль при половом акте", "check", "comp-gyn"),
+            L("dryness", "Сухость влагалища", "check", "comp-gyn"),
+            L("vulvar_burn", "Жжение / зуд вульвы", "check", "comp-gyn"),
+            L("menses_pain", "Менструальная боль", "check", "comp-gyn"),
+            L("menses_heavy", "Обильные менструации", "check", "comp-gyn"),
+            L("pelvic_heaviness", "Тяжесть / давление внизу живота", "check", "comp-gyn"),
+            L("mastalgia", "Масталгия", "check", "comp-gyn"),
+            L("pms", "ПМС-симптомы", "check", "comp-gyn"),
+            L("infertility", "Бесплодие / выкидыши (анамнез)", "check", "comp-gyn"),
         ]),
-        L("note", "Комментарий", "text", "Женское здоровье (жалобы)"),
-    ], "Женское здоровье (жалобы)"),
+        L("note", "Комментарий", "text", "comp-gyn"),
+    ], "comp-gyn"),
     E("comp_psych", "complaints", "Настроение и сон (жалобы)", [
         G("sx", "Жалобы", [
-            L("anxiety", "Тревога / раздражительность", "check", "Настроение и сон (жалобы)"),
-            L("depression", "Сниженное настроение", "check", "Настроение и сон (жалобы)"),
-            L("insomnia", "Бессонница / нарушения сна", "check", "Настроение и сон (жалобы)"),
-            L("suicidality", "Суицидальные мысли", "check", "Настроение и сон (жалобы)"),
-            L("catastrophizing", "Катастрофизация боли", "check", "Настроение и сон (жалобы)"),
+            L("anxiety", "Тревога / раздражительность", "check", "comp-psych"),
+            L("depression", "Сниженное настроение", "check", "comp-psych"),
+            L("insomnia", "Бессонница / нарушения сна", "check", "comp-psych"),
+            L("suicidality", "Суицидальные мысли", "check", "comp-psych"),
+            L("catastrophizing", "Катастрофизация боли", "check", "comp-psych"),
         ]),
-        L("note", "Комментарий", "text", "Настроение и сон (жалобы)"),
-    ], "Настроение и сон (жалобы)"),
+        L("note", "Комментарий", "text", "comp-psych"),
+    ], "comp-psych"),
     E("comp_eye", "complaints", "Зрение (жалобы)", [
         G("sx", "Жалобы", [
-            L("blur", "Снижение остроты зрения", "check", "Зрение (жалобы)"),
-            L("floaters", "Мушки / плавающие пятна", "check", "Зрение (жалобы)"),
-            L("metamorphopsia", "Искажение линий", "check", "Зрение (жалобы)"),
-            L("night", "Ухудшение ночного зрения", "check", "Зрение (жалобы)"),
-            L("curtain", "«Занавес» в поле зрения", "check", "Зрение (жалобы)"),
-            L("diplopia", "Двоение", "check", "Зрение (жалобы)"),
-            L("halos", "Ореолы / щурение", "check", "Зрение (жалобы)"),
+            L("blur", "Снижение остроты зрения", "check", "comp-eye"),
+            L("floaters", "Мушки / плавающие пятна", "check", "comp-eye"),
+            L("metamorphopsia", "Искажение линий", "check", "comp-eye"),
+            L("night", "Ухудшение ночного зрения", "check", "comp-eye"),
+            L("curtain", "«Занавес» в поле зрения", "check", "comp-eye"),
+            L("diplopia", "Двоение", "check", "comp-eye"),
+            L("halos", "Ореолы / щурение", "check", "comp-eye"),
         ]),
-        L("note", "Комментарий", "text", "Зрение (жалобы)"),
-    ], "Зрение (жалобы)"),
+        L("note", "Комментарий", "text", "comp-eye"),
+    ], "comp-eye"),
     E("other_exam", "other", "Локальный статус и прочее", [
         G("local", "Локальный статус", [
-            R("local_findings", "Находки", "Локальный статус и прочее", [
+            R("local_findings", "Находки", "other-exam", [
                 ["none", "без особенностей"], ["yes", "есть находки"],
             ]),
         ]),
         G("misc", "Прочее", [
-            R("other_findings", "Находки", "Локальный статус и прочее", [
+            R("other_findings", "Находки", "other-exam", [
                 ["none", "нет"], ["yes", "есть"],
             ]),
         ]),
-        L("note", "Комментарий", "text", "Локальный статус и прочее"),
-    ], "Локальный статус и прочее"),
+        L("note", "Комментарий", "text", "other-exam"),
+    ], "other-exam"),
 ];
 const byId = new Map(BUILTIN.map(x => [x.id, x]));
 /** Есть ли у пункта измерения в мм (поле unit: "мм"). */

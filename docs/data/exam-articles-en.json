@@ -1,0 +1,6 @@
+{
+ "format": "electrodoctor-exam-articles-en",
+ "version": 1,
+ "about": "Английские статьи осмотра: stem → title. Файлы в docs/articles/exams/en/<stem>.en.md (кроме soon.en.md); stem = имя русской статьи в exams/ru/ без .md. Сборка: tools/exam_articles_en_build.py. Нет файла — кабинет ведёт на exams/en/soon.en.html#stem=…",
+ "items": {}
+}

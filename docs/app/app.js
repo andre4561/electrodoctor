@@ -2218,7 +2218,8 @@ function renderClient(id, stepId) {
                 if (!fill)
                     return;
                 Exams.applyOwn(Settings.load().exams);
-                const nm = Exams.get(fill.examId)?.name || fill.name;
+                const itRm = Exams.get(fill.examId);
+                const nm = itRm ? Exams.examItemTitle(itRm) : fill.name;
                 if (!confirm(I18n.t("params.exam.rm_confirm", "Убрать осмотр «{name}»?", { name: nm })))
                     return;
                 c.examFills = (c.examFills || []).filter(x => x.id !== fid);
@@ -3058,7 +3059,7 @@ function examFillsListHtml(c) {
         const it = Exams.get(f.examId);
         if (it && f.name !== it.name)
             f.name = it.name;
-        const title = it?.name || f.name;
+        const title = it ? Exams.examItemTitle(it) : f.name;
         const form = it
             ? ExamPick.fillFormHtml(it, f.id, f.values)
             : `<p class="muted">${esc(ExamPick.fillSummary(f))}</p>`;
@@ -3070,8 +3071,8 @@ function examFillsListHtml(c) {
         const rm = I18n.t("params.exam.rm", "убрать");
         const ico = it ? Exams.examTitleIcons(it.id) : "";
         const art = it ? Exams.itemArticleHref(it) : undefined;
-        const nameHtml = art
-            ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(I18n.t("set.exam.article_tip", "как осматривать — статья на сайте"))}">${esc(title)}</a>`
+        const nameHtml = art && it
+            ? `<a class="art-link" href="${esc(art)}" target="_blank" rel="noopener" title="${esc(Exams.examArticleTip(it))}">${esc(title)}</a>`
             : esc(title);
         const titleHtml = ico
             ? `<span class="fold-title exam-title-with-ico">${ico}${nameHtml}</span>`
@@ -3885,7 +3886,13 @@ Settings.setClientFolderHooks({
     clientsWord,
 });
 window.addEventListener("hashchange", route);
-Promise.all([FS.init().catch(folderError), Settings.Store.init(), Norms.loadNorms(), Labs.loadLabs()])
+Promise.all([
+    FS.init().catch(folderError),
+    Settings.Store.init(),
+    Norms.loadNorms(),
+    Labs.loadLabs(),
+    Exams.loadExamArticlesEn(),
+])
     .then(() => Labs.applyOwn(Settings.load().labs))
     .finally(route);
 // настройки дочитались из папки, открылся доступ или введён пароль — перерисовать страницу настроек

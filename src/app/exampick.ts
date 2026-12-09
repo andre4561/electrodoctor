@@ -452,6 +452,8 @@ export function openExamPicker(opts: ExamPickOpts): void {
     byGroup.get(g)!.push(it);
   }
   const activeGroups = Exams.GROUPS.filter(g => (byGroup.get(g.id) || []).length > 0);
+  // en-индекс статей осмотра (подписи / soon) — до отрисовки списка
+  void Exams.loadExamArticlesEn();
 
   const plural = (n: number): string => {
     if (I18n.getLocale() === "en") return n === 1 ? "item" : "items";
@@ -517,7 +519,7 @@ export function openExamPicker(opts: ExamPickOpts): void {
     titleEl.textContent = g ? I18n.t("set.exam.g." + g.id, g.title) : gid;
     body.innerHTML = `<p class="muted exampick-lead">${esc(I18n.t("params.exam.pick_lead", "Выберите осмотр — он появится в карточке, заполнять можно там."))}</p>
       <div class="exampick-list">${items.map(it =>
-        `<button type="button" class="btn exampick-item" data-exam="${esc(it.id)}">${esc(it.name)}</button>`
+        `<button type="button" class="btn exampick-item" data-exam="${esc(it.id)}">${esc(Exams.examItemTitle(it))}</button>`
       ).join("")}</div>
       <div class="exam-actions" style="margin-top:14px">
         <button type="button" class="btn" data-back>${esc(I18n.t("params.exam.back_cats", "← К разделам"))}</button>
