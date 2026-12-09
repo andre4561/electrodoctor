@@ -1647,19 +1647,75 @@ html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-excess { color: #f9a8
 }
 
 .exam-param-grid {
-  display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; row-gap: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: 0;
+  min-width: 0;
+  max-width: 100%;
 }
 .exam-param-grid .exam-sign-row {
-  min-width: 0; gap: 6px 8px; padding: 8px 0;
+  min-width: 0;
+  max-width: 100%;
+  gap: 6px 8px;
+  padding: 8px 0;
+  /* не даём длинным подписям/радио раздувать колонку и вылезать за .wrap */
+  overflow: hidden;
 }
-.exam-param-grid .exam-sign-row > b {
-  flex: 0 0 5.5em; font-size: 13px;
+/* подписи теперь button.exam-sign-link / span, не только <b> */
+.exam-param-grid .exam-sign-row > b,
+.exam-param-grid .exam-sign-row > .exam-sign-link,
+.exam-param-grid .exam-sign-row > span:not(.muted):not(.exam-sign-scale):not(.exam-sign-radios) {
+  flex: 0 1 6.5em;
+  max-width: 7.5em;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exam-param-grid .exam-sign-row > .exam-sign-link {
+  flex: 0 1 6.5em;
+  /* иначе базовый flex:1 у .exam-sign-link раздувает строку */
+  max-width: 7.5em;
 }
 .exam-param-grid .exam-sign-scale {
-  font-size: 11px; gap: 4px; min-width: 0; flex: 1 1 auto;
+  font-size: 11px;
+  gap: 4px;
+  min-width: 0;
+  flex: 1 1 auto;
+  width: auto;
+  max-width: 100%;
+}
+.exam-param-grid .exam-sign-scale > .muted {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 4.5em;
+}
+.exam-param-grid .exam-sign-scale input[type=range] {
+  min-width: 0;
+  width: 100%;
 }
 .exam-param-grid .exam-sign-radios {
-  flex: 1 1 auto; min-width: 0; gap: 4px 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  gap: 4px 10px;
+}
+/* радио с длинными опциями — подпись сверху, варианты ниже, иначе 2 колонки не влезают */
+.exam-param-grid .exam-radio-row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.exam-param-grid .exam-radio-row > b,
+.exam-param-grid .exam-radio-row > .exam-sign-link,
+.exam-param-grid .exam-radio-row > span:not(.muted):not(.exam-sign-radios) {
+  flex: none;
+  max-width: 100%;
 }
 @media (max-width: 720px) {
   .exam-param-grid { grid-template-columns: 1fr; }
@@ -1682,9 +1738,10 @@ html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-excess { color: #f9a8
 .exam-fill-ends { font-size: 12px; }
 .params-exam-top { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
 .params-body-h { margin-top: 14px; }
-.exam-fill-list { display: grid; gap: 10px; margin-top: 4px; }
-.exam-fill-list > .fold.exam-item { margin: 0; }
-.exam-fill-card-b { font-size: 13px; line-height: 1.4; color: var(--ink); }
+.exam-fill-list { display: grid; gap: 10px; margin-top: 4px; min-width: 0; }
+.exam-fill-list > .fold.exam-item { margin: 0; min-width: 0; max-width: 100%; overflow: hidden; }
+.exam-fill-list > .fold.exam-item > summary { min-width: 0; }
+.exam-fill-card-b { font-size: 13px; line-height: 1.4; color: var(--ink); min-width: 0; max-width: 100%; overflow-x: auto; }
 .exam-fill-card-b .exam-signs-preview { padding-top: 0; }
 .exam-fill-card-b .exam-sign-row:first-child { border-top: 0; padding-top: 4px; }
 .exam-fill-list .fold-trail .btn.n-icon.danger:hover {
