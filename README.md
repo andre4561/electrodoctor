@@ -49,17 +49,18 @@ Stack today: static site + TypeScript cabinet, local/offline-friendly storage
 - Research prototype: coefficients are **provisional**, not clinically
   calibrated. **Not a medical device.** Not for self-diagnosis or treatment
   decisions. See [DISCLAIMER.md](DISCLAIMER.md).
-- Solo-maintained open project with a public site and corporate-style domain
-  presence suitable for cloud startup credit applications that require a
-  website and product URL.
+- Solo-maintained open project with a public site and product URL.
 
-## Why cloud / AI credits matter
+## Cloud and AI credits needed
 
 Credits (Cloudflare, Google Cloud, AWS Activate Founders, Azure, Neon, MongoDB,
 PostHog, Sentry, etc.) would go to:
 
 - reliable hosting and edge delivery of the static site and assets;
 - AI APIs for lab recognition and doctor-agent chats (outside the core formula);
+- calibrating coefficients and diagnosis signs against data;
+- aligning articles with WHO guidance and other major authoritative medical
+  organizations;
 - observability and databases if we grow beyond pure static + browser storage.
 
 We are not asking anyone to treat the calculator as a regulated clinical product
