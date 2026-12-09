@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекции, вызванные лямблиями",
+ "name": "giardiasis",
  "labs": [
   {
    "code": "ALB",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Ортостатическая гипотензия",
+ "name": "orthostatic-hypotension",
  "labs": [
   {
    "code": "CREA",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Травмы спинного мозга",
+ "name": "spinal-cord-injuries",
  "labs": [
   {
    "code": "CRP",

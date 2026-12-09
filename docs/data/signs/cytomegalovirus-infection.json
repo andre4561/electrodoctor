@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Цитомегаловирусная инфекция",
+ "name": "cytomegalovirus-infection",
  "labs": [
   {
    "code": "LYMPH_PCT",

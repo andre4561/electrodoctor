@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Болезнь Альцгеймера",
+ "name": "alzheimer-s-disease",
  "labs": [
   {
    "code": "B12",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Аллергия на латекс",
+ "name": "latex-allergy",
  "labs": [
   {
    "code": "IGE",

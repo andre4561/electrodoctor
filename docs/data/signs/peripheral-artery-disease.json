@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Заболевания периферических артерий",
+ "name": "peripheral-artery-disease",
  "labs": [
   {
    "code": "CHOL",

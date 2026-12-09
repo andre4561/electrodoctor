@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Аутоиммунный тиреоидит Хашимото",
+ "name": "hashimoto-s-autoimmune-thyroiditis",
  "labs": [
   {
    "code": "TSH",

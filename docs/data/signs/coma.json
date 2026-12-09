@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Кома",
+ "name": "coma",
  "labs": [
   {
    "code": "GLU",

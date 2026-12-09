@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Интерстициальные заболевания легких",
+ "name": "interstitial-lung-diseases",
  "labs": [
   {
    "code": "CRP",

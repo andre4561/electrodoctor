@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Заболевания плевры",
+ "name": "diseases-of-the-pleura",
  "labs": [
   {
    "code": "LDH",

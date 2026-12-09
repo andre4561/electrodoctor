@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекционный мононуклеоз",
+ "name": "infectious-mononucleosis",
  "labs": [
   {
    "code": "LYMPH_PCT",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Бронхоэктатическая болезнь",
+ "name": "bronchiectatic-disease",
  "labs": [
   {
    "code": "EOS_PCT",

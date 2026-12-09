@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Биполярное расстройство",
+ "name": "bipolar-affective-disorder",
  "labs": [
   {
    "code": "TSH",

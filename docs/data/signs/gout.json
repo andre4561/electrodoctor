@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Подагра",
+ "name": "gout",
  "labs": [
   {
    "code": "UA",
@@ -70,7 +70,11 @@
    "note": "болезненный ограниченный движ",
    "examId": "msk_exam",
    "lineId": "rom",
-   "pos": ["mild", "mod", "severe"]
+   "pos": [
+    "mild",
+    "mod",
+    "severe"
+   ]
   },
   {
    "name": "Боль усиливается после употребления алкоголя или богатой еды",

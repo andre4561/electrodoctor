@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Болезнь фон Гиппеля-Линдау",
+ "name": "von-hippellindau-disease",
  "labs": [
   {
    "code": "CRP",

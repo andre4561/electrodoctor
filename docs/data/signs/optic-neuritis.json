@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Неврит зрительного нерва",
+ "name": "optic-neuritis",
  "labs": [
   {
    "code": "CRP",

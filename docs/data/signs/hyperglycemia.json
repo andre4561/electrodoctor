@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Гипергликемия",
+ "name": "hyperglycemia",
  "labs": [
   {
    "code": "GLU",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекции мочевыводящих путей",
+ "name": "urinary-tract-infections",
  "labs": [
   {
    "code": "U_WBC",

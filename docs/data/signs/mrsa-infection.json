@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Метициллинрезистентный золотистый стафилококк",
+ "name": "mrsa-infection",
  "labs": [
   {
    "code": "CRP",

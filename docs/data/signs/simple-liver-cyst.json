@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Простая киста печени",
+ "name": "simple-liver-cyst",
  "labs": [
   {
    "code": "ALP",

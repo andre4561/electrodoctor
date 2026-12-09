@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Дыхательная недостаточность",
+ "name": "respiratory-failure",
  "labs": [
   {
    "code": "CRP",

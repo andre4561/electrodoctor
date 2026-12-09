@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак головы и шеи",
+ "name": "head-and-neck-cancer",
  "labs": [
   {
    "code": "ESR",

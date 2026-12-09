@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Болезнь Аддисона",
+ "name": "addison-s-disease",
  "labs": [
   {
    "code": "ACTH",

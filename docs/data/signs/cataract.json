@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Катаракта",
+ "name": "cataract",
  "labs": [
   {
    "code": "GLU",

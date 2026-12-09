@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Пищевая аллергия",
+ "name": "food-allergies",
  "labs": [
   {
    "code": "IGE",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Расстройство желудка",
+ "name": "indigestion-dyspepsia",
  "labs": [
   {
    "code": "HGB",

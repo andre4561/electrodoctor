@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак носа",
+ "name": "nasal-cancer",
  "labs": [
   {
    "code": "ESR",

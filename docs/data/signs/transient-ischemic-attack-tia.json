@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Транзиторная ишемическая атака",
+ "name": "transient-ischemic-attack-tia",
  "labs": [
   {
    "code": "HBA1C",

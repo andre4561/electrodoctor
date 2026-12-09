@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Нервные проблемы при диабете",
+ "name": "diabetic-neuropathy",
  "labs": [
   {
    "code": "HBA1C",

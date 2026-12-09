@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Микобактериальные инфекции",
+ "name": "non-tuberculosis-mycobacterial-infections",
  "labs": [
   {
    "code": "CRP",

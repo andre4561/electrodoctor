@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Лекарственное поражение печени",
+ "name": "medicinal-liver-damage",
  "labs": [
   {
    "code": "ALT",

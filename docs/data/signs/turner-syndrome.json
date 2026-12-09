@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Синдром Тернера",
+ "name": "turner-syndrome",
  "labs": [
   {
    "code": "FSH",

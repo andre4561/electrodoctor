@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Опухоли головного мозга у детей",
+ "name": "brain-tumors-in-children",
  "labs": [
   {
    "code": "AFP",

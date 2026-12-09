@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак щитовидной железы",
+ "name": "thyroid-cancer",
  "labs": [
   {
    "code": "FT4",

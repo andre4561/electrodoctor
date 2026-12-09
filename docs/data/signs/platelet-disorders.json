@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Тромбоцитарные нарушения",
+ "name": "platelet-disorders",
  "labs": [
   {
    "code": "PLT",

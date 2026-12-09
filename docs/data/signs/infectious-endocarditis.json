@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Эндокардит",
+ "name": "infectious-endocarditis",
  "labs": [
   {
    "code": "CRP",

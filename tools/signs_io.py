@@ -22,8 +22,8 @@ FORMAT_ONE = "electrodoctor-signs-one"
 
 ABOUT = (
   "Признаки диагнозов. Исходники — docs/data/signs/<имя>.json (по файлу на диагноз); "
-  "этот файл собирает tools/signs_build.py. Ключ items — имя статьи в docs/articles/diagnoses/ "
-  "без .md. Поля: prior %, labs[{code,dir:up|down|any,w:0..10,normal?:lower}], "
+  "этот файл собирает tools/signs_build.py. Ключ items — латинский slug статьи "
+  "(docs/articles/diagnoses/ru/<slug>.ru.md). Поля: prior %, labs[{code,dir:up|down|any,w:0..10,normal?:lower}], "
   "exam/instr[{name,w?,note?,examId?,lineId?,bind?,pos?}], nolist. "
   "lineId — строка бланка осмотра (расчёт); bind: ready|slider|orphan|todo. "
   "Архив (не в сборке и не в расчёте): docs/data/signs-archive/ + diagnoses-archive.json. "
@@ -136,7 +136,14 @@ def read_all_ones() -> dict[str, dict]:
       # имя только из файла — опасно при sanitizing; требуем name в JSON
       raise ValueError(f"{path.name}: нет поля name")
     name, signs = signs_from_one(obj)
+    # ключ в signs.json = id статьи (латинский slug) = имя файла без .json
+    if name != path.stem:
+      raise ValueError(
+        f"{path.name}: поле name={name!r} должно совпадать со slug файла ({path.stem!r})"
+      )
     key = safe_filename(name)
+    if key != path.stem:
+      raise ValueError(f"{path.name}: safe_filename(name)={key!r} ≠ stem")
     if key in by_file and by_file[key] != name:
       raise ValueError(f"коллизия имени файла «{key}.json»: «{by_file[key]}» и «{name}»")
     by_file[key] = name

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Детская лейкемия",
+ "name": "acute-leukemia-in-children",
  "labs": [
   {
    "code": "LDH",

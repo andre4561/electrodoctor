@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "ХОБЛ",
+ "name": "chronic-obstructive-pulmonary-disease-copd",
  "labs": [
   {
    "code": "EOS_PCT",

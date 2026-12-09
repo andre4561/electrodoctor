@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Диабетическая ретинопатия",
+ "name": "diabetic-retinopathy",
  "labs": [
   {
    "code": "HBA1C",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Дефекты нервной трубки",
+ "name": "neural-tube-defects",
  "labs": [
   {
    "code": "AFP",

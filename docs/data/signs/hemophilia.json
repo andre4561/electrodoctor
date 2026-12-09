@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Гемофилия",
+ "name": "hemophilia",
  "labs": [
   {
    "code": "APTT",

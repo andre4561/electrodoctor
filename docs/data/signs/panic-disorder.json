@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Паническое расстройство",
+ "name": "panic-disorder",
  "labs": [
   {
    "code": "TSH",

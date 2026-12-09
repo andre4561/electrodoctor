@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Ишемический колит",
+ "name": "ischemic-colitis",
  "labs": [
   {
    "code": "LACTATE",

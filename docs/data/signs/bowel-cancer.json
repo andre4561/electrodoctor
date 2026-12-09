@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак кишечника",
+ "name": "bowel-cancer",
  "labs": [
   {
    "code": "HGB",

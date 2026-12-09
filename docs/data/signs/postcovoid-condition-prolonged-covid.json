@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Состояния после COVID (длительный период COVID)",
+ "name": "postcovoid-condition-prolonged-covid",
  "labs": [
   {
    "code": "CRP",

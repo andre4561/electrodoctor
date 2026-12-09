@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Тромбоэмболия легочной артерии",
+ "name": "pulmonary-embolism",
  "labs": [
   {
    "code": "DDIMER",

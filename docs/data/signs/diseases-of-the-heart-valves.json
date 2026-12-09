@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Заболевания сердечных клапанов",
+ "name": "diseases-of-the-heart-valves",
  "labs": [
   {
    "code": "NT_PROBNP",

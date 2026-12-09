@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак мочевого пузыря",
+ "name": "bladder-cancer",
  "labs": [
   {
    "code": "CREA",

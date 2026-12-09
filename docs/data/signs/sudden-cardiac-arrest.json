@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Внезапная остановка сердца",
+ "name": "sudden-cardiac-arrest",
  "labs": [
   {
    "code": "K",

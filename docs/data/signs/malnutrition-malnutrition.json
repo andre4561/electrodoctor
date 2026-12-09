@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Недоедание",
+ "name": "malnutrition-malnutrition",
  "labs": [
   {
    "code": "B12",

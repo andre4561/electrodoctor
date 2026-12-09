@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекции, вызванные сальмонеллой",
+ "name": "salmonellosis",
  "labs": [
   {
    "code": "WBC",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Острый пиелонефрит",
+ "name": "acute-pyelonephritis",
  "labs": [
   {
    "code": "WBC",

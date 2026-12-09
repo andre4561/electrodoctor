@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Ишемический инсульт",
+ "name": "ischemic-stroke",
  "labs": [
   {
    "code": "GLU",

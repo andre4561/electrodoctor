@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Анафилаксия",
+ "name": "anaphylaxis",
  "labs": [
   {
    "code": "LACTATE",

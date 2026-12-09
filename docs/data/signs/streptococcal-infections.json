@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Стрептококковые инфекции",
+ "name": "streptococcal-infections",
  "labs": [
   {
    "code": "CRP",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Синдром раздраженного кишечника",
+ "name": "irritable-bowel-syndrome",
  "labs": [
   {
    "code": "CRP",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Пептическая язва",
+ "name": "peptic-ulcer",
  "labs": [
   {
    "code": "FERRITIN",

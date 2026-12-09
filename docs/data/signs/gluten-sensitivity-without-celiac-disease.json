@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Чувствительность к глютену",
+ "name": "gluten-sensitivity-without-celiac-disease",
  "labs": [
   {
    "code": "B12",

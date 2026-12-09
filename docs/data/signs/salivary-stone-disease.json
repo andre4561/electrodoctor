@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Слюннокаменная болезнь",
+ "name": "salivary-stone-disease",
  "labs": [
   {
    "code": "CRP",

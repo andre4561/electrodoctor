@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Сердечная недостаточность",
+ "name": "heart-failure",
  "labs": [
   {
    "code": "NT_PROBNP",

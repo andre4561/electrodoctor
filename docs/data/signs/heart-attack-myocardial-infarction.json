@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Сердечный приступ",
+ "name": "heart-attack-myocardial-infarction",
  "labs": [
   {
    "code": "TROPONIN",

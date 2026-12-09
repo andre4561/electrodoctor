@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Экзокринная недостаточность поджелудочной железы",
+ "name": "exocrine-pancreatic-insufficiency",
  "labs": [
   {
    "code": "VITD",

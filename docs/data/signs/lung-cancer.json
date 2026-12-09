@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак легких",
+ "name": "lung-cancer",
  "labs": [
   {
    "code": "CA",

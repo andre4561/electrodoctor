@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак глаза",
+ "name": "eye-cancer",
  "labs": [
   {
    "code": "ALT",

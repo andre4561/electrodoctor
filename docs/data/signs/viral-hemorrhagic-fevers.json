@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Геморрагические лихорадки",
+ "name": "viral-hemorrhagic-fevers",
  "labs": [
   {
    "code": "PLT",

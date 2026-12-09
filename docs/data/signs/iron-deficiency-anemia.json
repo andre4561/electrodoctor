@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Железодефицитная анемия",
+ "name": "iron-deficiency-anemia",
  "labs": [
   {
    "code": "HGB",

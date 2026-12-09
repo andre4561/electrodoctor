@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Фибрилляция предсердий",
+ "name": "atrial-fibrillation",
  "labs": [
   {
    "code": "NT_PROBNP",

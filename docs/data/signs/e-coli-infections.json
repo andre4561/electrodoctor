@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекции, вызванные кишечной палочкой",
+ "name": "e-coli-infections",
  "labs": [
   {
    "code": "PLT",

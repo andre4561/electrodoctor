@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Серповидноклеточная анемия",
+ "name": "sickle-cell-disease-anemia",
  "labs": [
   {
    "code": "HGB",

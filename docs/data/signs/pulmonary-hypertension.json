@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Легочная гипертензия",
+ "name": "pulmonary-hypertension",
  "labs": [
   {
    "code": "BNP",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Экзема",
+ "name": "eczema-and-atopic-dermatitis",
  "labs": [],
  "exam": [
   {
@@ -16,7 +16,9 @@
    "note": "Базовый механизм нарушения барьерной функции",
    "examId": "skin_exam",
    "lineId": "moisture",
-   "pos": ["dry"]
+   "pos": [
+    "dry"
+   ]
   },
   {
    "name": "типичное распределение поражений (лицо у младенцев, складки у детей, руки/шея/веко у взрослых)",

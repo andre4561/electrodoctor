@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Сахарный диабет 2 типа",
+ "name": "type-2-diabetes-mellitus",
  "labs": [
   {
    "code": "GLU",

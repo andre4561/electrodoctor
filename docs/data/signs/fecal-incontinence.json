@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Недержание кишечника",
+ "name": "fecal-incontinence",
  "labs": [
   {
    "code": "CALPROTECTIN",

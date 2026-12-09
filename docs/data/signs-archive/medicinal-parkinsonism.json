@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Лекарственный паркинсонизм",
+ "name": "medicinal-parkinsonism",
  "labs": [
   {
    "code": "CK",

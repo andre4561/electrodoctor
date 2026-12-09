@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Окклюзия вен сетчатки",
+ "name": "retinal-vein-occlusion",
  "labs": [
   {
    "code": "CRP",

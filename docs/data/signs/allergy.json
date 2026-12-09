@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Аллергия",
+ "name": "allergy",
  "labs": [
   {
    "code": "EOS_PCT",

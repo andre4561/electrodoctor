@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Ретенция зуба",
+ "name": "tooth-retention",
  "labs": [
   {
    "code": "WBC",

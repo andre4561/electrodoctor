@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Хронический бронхит",
+ "name": "chronic-bronchitis",
  "labs": [
   {
    "code": "CRP",

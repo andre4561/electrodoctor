@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Желудочно-кишечное кровотечение",
+ "name": "gastrointestinal-bleeding",
  "labs": [
   {
    "code": "HGB",

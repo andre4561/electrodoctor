@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Синдром запястного канала",
+ "name": "carpal-tunnel-syndrome",
  "labs": [
   {
    "code": "CRP",

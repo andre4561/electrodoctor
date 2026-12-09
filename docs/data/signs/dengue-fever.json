@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Лихорадка денге",
+ "name": "dengue-fever",
  "labs": [
   {
    "code": "PLT",

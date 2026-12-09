@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Низкое кровяное давление",
+ "name": "low-blood-pressure-hypotension",
  "labs": [
   {
    "code": "CREA",

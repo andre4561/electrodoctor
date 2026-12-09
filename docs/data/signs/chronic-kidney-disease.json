@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Хроническая болезнь почек",
+ "name": "chronic-kidney-disease",
  "labs": [
   {
    "code": "U_ALB_CREA",

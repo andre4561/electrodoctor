@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак полости рта",
+ "name": "oral-cancer",
  "labs": [
   {
    "code": "ESR",

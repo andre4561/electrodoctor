@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак желчного пузыря",
+ "name": "gallbladder-cancer",
  "labs": [
   {
    "code": "ALP",

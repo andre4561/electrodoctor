@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Кисты яичников",
+ "name": "ovarian-cysts",
  "labs": [
   {
    "code": "CA125",

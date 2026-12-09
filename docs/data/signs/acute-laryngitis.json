@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Острый ларингит",
+ "name": "acute-laryngitis",
  "labs": [
   {
    "code": "CRP",

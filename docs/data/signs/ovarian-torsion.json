@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Перекрут яичника",
+ "name": "ovarian-torsion",
  "labs": [
   {
    "code": "CRP",

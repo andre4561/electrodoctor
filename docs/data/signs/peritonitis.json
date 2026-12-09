@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Перитонит",
+ "name": "peritonitis",
  "labs": [
   {
    "code": "LACTATE",

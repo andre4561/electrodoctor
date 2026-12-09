@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Послеродовое кровотечение",
+ "name": "postpartum-bleeding",
  "labs": [
   {
    "code": "FIBRINOGEN",

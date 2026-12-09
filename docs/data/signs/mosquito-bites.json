@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Укусы комаров",
+ "name": "mosquito-bites",
  "labs": [
   {
    "code": "PLT",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Пищевое отравление Bacillus cereus",
+ "name": "bacillus-cereus-food-poisoning",
  "labs": [
   {
    "code": "ALT",

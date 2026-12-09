@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Астма",
+ "name": "bronchial-asthma",
  "labs": [
   {
    "code": "EOS_PCT",

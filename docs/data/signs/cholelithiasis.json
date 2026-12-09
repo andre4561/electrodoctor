@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Камни в желчном пузыре",
+ "name": "cholelithiasis",
  "labs": [
   {
    "code": "ALP",

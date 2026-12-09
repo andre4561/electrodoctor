@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Инфекции, вызванные Helicobacter pylori",
+ "name": "infection-with-helicobacter-pylori",
  "labs": [
   {
    "code": "B12",

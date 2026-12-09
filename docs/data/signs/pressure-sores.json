@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Пролежни",
+ "name": "pressure-sores",
  "labs": [
   {
    "code": "CRP",

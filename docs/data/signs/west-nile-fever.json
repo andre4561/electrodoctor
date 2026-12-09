@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Вирус Западного Нила",
+ "name": "west-nile-fever",
  "labs": [
   {
    "code": "LYMPH_PCT",

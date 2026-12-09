@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Потеря конечностей",
+ "name": "loss-of-limbs-amputation",
  "labs": [
   {
    "code": "HBA1C",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Отравление",
+ "name": "poisoning",
  "labs": [
   {
    "code": "GLU",

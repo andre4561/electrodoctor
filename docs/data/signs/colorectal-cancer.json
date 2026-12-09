@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Колоректальный рак",
+ "name": "colorectal-cancer",
  "labs": [
   {
    "code": "CEA",

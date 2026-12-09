@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Почечная недостаточность",
+ "name": "kidney-failure",
  "labs": [
   {
    "code": "CREA",

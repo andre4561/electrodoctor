@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Грыжа межпозвонкового диска",
+ "name": "herniated-disc",
  "labs": [
   {
    "code": "CRP",

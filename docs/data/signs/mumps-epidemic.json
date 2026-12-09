@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Эпидемический паротит",
+ "name": "mumps-epidemic",
  "labs": [
   {
    "code": "AMYLASE_P",

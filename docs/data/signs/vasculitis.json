@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Васкулит",
+ "name": "vasculitis",
  "labs": [
   {
    "code": "CRP",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Заболевания десен",
+ "name": "gum-diseases-gingivitis-and-periodontitis",
  "labs": [
   {
    "code": "HBA1C",

@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Заболевания сонных артерий",
+ "name": "carotid-artery-disease",
  "labs": [
   {
    "code": "GLU",

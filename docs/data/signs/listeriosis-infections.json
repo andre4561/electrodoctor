@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Листериозные инфекции",
+ "name": "listeriosis-infections",
  "labs": [
   {
    "code": "CRP",

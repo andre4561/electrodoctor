@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Рак яичников",
+ "name": "ovarian-cancer",
  "labs": [
   {
    "code": "CA125",

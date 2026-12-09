@@ -1,6 +1,6 @@
 {
  "format": "electrodoctor-signs-one",
- "name": "Черепно-мозговая травма",
+ "name": "traumatic-brain-injury",
  "labs": [
   {
    "code": "CRP",
