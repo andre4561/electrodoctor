@@ -299,6 +299,8 @@ function maybeFirstStoreDialog(): void {
 const DX_SHOW_MIN = 5;      // показываем диагнозы с вероятностью от 5%,
 const DX_LIFT_MIN = 10;     // выросшей по анализам хотя бы на 10 пунктов от распространённости, и с признаком «за»
 const DX_PAGE = 25;
+/** Выбранная на вкладке «Диагнозы» дата визита (анализы и/или осмотр). Не путать с labSel/examSel — иначе дата только с «О» снова прыгает на дату анализов. */
+let dxVisitDate = "";
 const pct = (p: number) => p >= 99.5 ? ">99" : p >= 10 ? String(Math.round(p)) : p >= 1 ? p.toFixed(1).replace(".", ",") : "<1";
 const pctCls = (p: number) => p >= 70 ? "p4" : p >= 40 ? "p3" : p >= 20 ? "p2" : "p1";
 function openOverlayDialog(title: string, bodyHtml: string, dlgClass = ""): { ov: HTMLElement; close: () => void } {
@@ -382,24 +384,45 @@ function dxMarksHtml(labs: boolean, exam: boolean): string {
   if (labs) parts.push(`<span class="dxt-mark" title="${esc(I18n.t("dx.src.mark_labs_tip", "анализы"))}">${esc(I18n.t("dx.src.mark_labs", "А"))}</span>`);
   return parts.length ? `<span class="dxt-marks">${parts.join("")}</span>` : "";
 }
+function resolveDxVisitDate(c: Client): string {
+  const dates = dxVisitDates(c);
+  if (dxVisitDate && dates.includes(dxVisitDate)) return dxVisitDate;
+  const ed = examDates(c).length ? examSelDate(c) : "";
+  const labD = labDateIso(c);
+  const sel = (labD && dates.includes(labD)) ? labD : (ed && dates.includes(ed) ? ed : (dates[dates.length - 1] || ""));
+  dxVisitDate = sel;
+  return sel;
+}
 function switchDxVisit(c: Client, date: string): void {
   if (!date) return;
+  if (dxVisitDate === date && resolveDxVisitDate(c) === date) return;
   const labsOn = sortedSets(c).filter(s => s.date === date);
   const hasExam = examDates(c).includes(date);
   const targetLab = labsOn.length ? labsOn[labsOn.length - 1]! : null;
-  const labNeed = !!(targetLab && targetLab.id !== (c.labSel || ""));
-  const examNeed = hasExam && date !== (c.examSel || "");
-  if (!labNeed && !examNeed) return;
-  if (labNeed) {
-    if (labDirty(c) && !confirm(I18n.t("labs.confirm_switch_date", "Анализы не сохранены. Переключить дату без сохранения? Несохранённые изменения пропадут."))) return;
-    loadBuf(c, targetLab!.values);
-    c.labSel = targetLab!.id;
-    c.labMeta = { date: targetLab!.date, ...(targetLab!.time ? { time: targetLab!.time } : {}) };
+  const curLab = selSet(c);
+  const leavingLabs = !targetLab && !!(curLab || Object.keys(bufValues(c)).length || ((c.labMeta?.date || "") && c.labMeta!.date !== date));
+  const takingLabs = !!(targetLab && targetLab.id !== (c.labSel || ""));
+  if ((takingLabs || leavingLabs) && labDirty(c)
+    && !confirm(I18n.t("labs.confirm_switch_date", "Анализы не сохранены. Переключить дату без сохранения? Несохранённые изменения пропадут."))) {
+    return;
   }
-  if (examNeed) {
+  if (targetLab) {
+    if (takingLabs) {
+      loadBuf(c, targetLab.values);
+      c.labSel = targetLab.id;
+      c.labMeta = { date: targetLab.date, ...(targetLab.time ? { time: targetLab.time } : {}) };
+    }
+  } else {
+    // дата только с осмотром (или без сохранённых анализов) — иначе шапка снова покажет чужую дату «А»
+    loadBuf(c, {});
+    c.labSel = "";
+    c.labMeta = { date };
+  }
+  if (hasExam) {
     c.examSel = date;
-    c.examMeta = { date };
+    c.examMeta = examMetaFromDate(c, date);
   }
+  dxVisitDate = date;
   putClient(c);
   drawDxTab(c, "");
 }
@@ -407,15 +430,16 @@ function dxSrcHtml(c: Client): string {
   ensureExamSel(c);
   const dates = dxVisitDates(c);
   const filled = labFieldsOf(c).filter(f => (f.type === "number" || f.type === "select") && isFilled(f, c.values[f.code])).length;
-  const ed = examDates(c).length ? examSelDate(c) : "";
+  const selDate = resolveDxVisitDate(c);
+  const marks = selDate ? dxMarksOnDate(c, selDate) : { labs: false, exam: false };
   const labD = labDateIso(c);
-  const selDate = (labD && dates.includes(labD)) ? labD : (ed && dates.includes(ed) ? ed : (dates[dates.length - 1] || ""));
-  const mis = !!(labD && ed && labD !== ed);
+  const ed = examDates(c).length ? examSelDate(c) : "";
+  // «разъезд» только если на выбранной дате есть и то и другое, а текущие sel смотрят в разные дни
+  const mis = !!(selDate && marks.labs && marks.exam && labD && ed && labD !== ed);
   if (!dates.length) {
     if (!filled) return "";
     return `<div class="dxt-srcs"><span class="muted dxt-src">${esc(I18n.t("dx.src.date", "Дата"))}: ${esc(I18n.t("dx.src.unsaved_blank", "по новому, ещё не сохранённому бланку анализов"))}</span></div>`;
   }
-  const marks = dxMarksOnDate(c, selDate);
   const tipParts: string[] = [];
   if (marks.labs) tipParts.push(I18n.t("dx.src.tip_labs", "анализы от {date}{time}", { date: ruDate(selDate), time: "" }));
   if (marks.exam) {
@@ -468,7 +492,8 @@ function drawDxTab(c: Client, err: string): void {
   const values = c.values as Record<string, unknown>;
   const filled = labFieldsOf(c).filter(f => (f.type === "number" || f.type === "select") && isFilled(f, c.values[f.code])).length;
   ensureExamSel(c);
-  const examFillsSel = examFillsOnDate(c, examSelDate(c));
+  const visit = resolveDxVisitDate(c);
+  const examFillsSel = examFillsOnDate(c, visit || examSelDate(c));
   const hasExamFill = (c.examFills || []).some(f => Object.keys(f.values || {}).length > 0);
   const src = dxSrcHtml(c);
   const head = (withSort: boolean) => `<div class="dxt-head"><div class="dxt-title"><h2>${esc(I18n.t("dx.title", "Вероятные диагнозы"))}</h2><button type="button" class="dxt-info" aria-label="${esc(I18n.t("dx.about_aria", "О расчёте"))}" title="${esc(I18n.t("dx.about_aria", "О расчёте"))}">!</button>${dxScopeUi()}${withSort ? dxSortUi() : ""}${filled ? dxMethodUi() : ""}</div>${src}</div>`;
