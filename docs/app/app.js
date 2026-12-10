@@ -232,8 +232,6 @@ function renderClients() {
     renderNav();
     const all = Object.values(loadAll().clients).sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
     const store = Settings.clientFolderStatus();
-    const expTip = I18n.t("clients.export", "Выгрузить всех");
-    const impTip = I18n.t("clients.import", "Загрузить из файла");
     view.innerHTML = `
     <div class="clients-head">
       <h1 class="clients-title">${esc(I18n.t("clients.title", "Клиенты"))}</h1>
@@ -243,9 +241,6 @@ function renderClients() {
     <div class="bar clients-bar">
       <input class="search" id="q" type="search" placeholder="${esc(I18n.t("clients.search", "Поиск по имени"))}" aria-label="${esc(I18n.t("clients.search_aria", "Поиск"))}">
       <div class="grp">
-        <button class="btn n-icon" id="exp" ${all.length ? "" : "disabled"} title="${esc(expTip)}" aria-label="${esc(expTip)}">${ICON_UP}</button>
-        <button class="btn n-icon" id="imp" title="${esc(impTip)}" aria-label="${esc(impTip)}">${ICON_DOWN}</button>
-        <input type="file" id="impfile" accept=".json,application/json" hidden>
         <a class="btn primary" href="#/client/new">${esc(I18n.t("clients.add", "Добавить клиента"))}</a>
       </div>
     </div>
@@ -256,7 +251,7 @@ function renderClients() {
         const q = $("#q").value.trim().toLowerCase();
         const rows = all.filter(c => !q || displayName(c).toLowerCase().includes(q));
         if (!all.length) {
-            $("#list").innerHTML = `<div class="empty">${esc(I18n.t("clients.empty", "Клиентов пока нет."))}<br><br><a class="btn primary" href="#/client/new">${esc(I18n.t("clients.add", "Добавить клиента"))}</a></div>`;
+            $("#list").innerHTML = "";
             return;
         }
         if (!rows.length) {
@@ -277,31 +272,6 @@ function renderClients() {
             renderClients(); })
             .catch(e => { folderError(e); if (location.hash === "#/clients")
             renderClients(); });
-    $("#exp").onclick = () => download("electrodoctor-clients.json", JSON.stringify(loadAll(), null, 2), "application/json");
-    $("#imp").onclick = () => $("#impfile").click();
-    $("#impfile").onchange = async (ev) => {
-        const f = ev.target.files?.[0];
-        if (!f)
-            return;
-        try {
-            const inc = JSON.parse(await f.text());
-            if (!inc || !inc.clients)
-                throw new Error();
-            const data = loadAll();
-            let n = 0;
-            for (const c of Object.values(inc.clients))
-                if (c && c.id && c.values) {
-                    data.clients[c.id] = c;
-                    n++;
-                }
-            saveAll(data);
-            alert(I18n.t("clients.import_ok", "Загружено клиентов: {n}", { n }));
-            renderClients();
-        }
-        catch (e) {
-            alert(I18n.t("clients.import_err"));
-        }
-    };
 }
 /** Первый вход: спросить, где хранить клиентов; потом только ссылка в настройках. */
 function maybeFirstStoreDialog() {
@@ -3164,7 +3134,7 @@ function fieldHtml(f, v, own) {
     if (f.type === "aiimport")
         return aiImportHtml();
     const la = Labs.LABS[f.code]; // название — статья; рядом иконка — норма/кривая в настройках
-    const art = articleUrl(f.code) || (la && la.article ? "../articles/lab-tests/ru/" + encodeURIComponent(la.article) + ".html" : undefined);
+    const art = articleUrl(f.code) || (la && la.article ? "../articles/lab-tests/ru/" + encodeURIComponent(la.article) + ".ru.html" : undefined);
     const title = art
         ? `<a class="art-link" href="${art}" target="_blank" rel="noopener" title="${esc(I18n.t("field.article_title", "статья «{name}» — откроется в новой вкладке", { name: flabel }))}">${esc(flabel)}</a>`
         : esc(flabel);
@@ -3910,6 +3880,22 @@ Settings.setClientFolderHooks({
         saveAll(data);
     },
     clientsWord,
+    clientsCount: () => Object.keys(loadAll().clients || {}).length,
+    exportClients: () => download("electrodoctor-clients.json", JSON.stringify(loadAll(), null, 2), "application/json"),
+    importClientsFile: async (file) => {
+        const inc = JSON.parse(await file.text());
+        if (!inc || !inc.clients)
+            throw new Error();
+        const data = loadAll();
+        let n = 0;
+        for (const c of Object.values(inc.clients))
+            if (c && c.id && c.values) {
+                data.clients[c.id] = c;
+                n++;
+            }
+        saveAll(data);
+        alert(I18n.t("clients.import_ok", "Загружено клиентов: {n}", { n }));
+    },
 });
 window.addEventListener("hashchange", route);
 Promise.all([
@@ -3921,7 +3907,7 @@ Promise.all([
 ])
     .then(() => Labs.applyOwn(Settings.load().labs))
     .finally(route);
-// настройки дочитались из папки, открылся доступ или введён пароль — перерисовать страницу настроек
+// настройки дочитались из папки или открылся доступ — перерисовать страницу настроек
 Settings.Store.onChange(() => { if (location.hash.startsWith("#/settings"))
     route(); });
 // кнопка языка в шапке — обновить подпись; полный перевод UI — позже

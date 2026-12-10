@@ -5,7 +5,7 @@
 //   адрес API, ключ, модель по умолчанию.
 // Агент — роль со своей инструкцией (терапевт, психолог…): какой провайдер и модель использует,
 //   какие этапы анкеты клиента читает.
-// Хранятся у пользователя: в этом браузере или в выбранной папке, ключи — по желанию зашифрованы паролем (setstore.ts).
+// Хранятся у пользователя: в этом браузере или в выбранной папке (setstore.ts).
 // Ключ уходит только своему провайдеру — когда кабинет отправляет ему фото анализов (aicall.ts).
 import * as Dx from "./diagnoses.js";
 import * as SetLabs from "./setlabs.js";
@@ -21,6 +21,7 @@ import { NORMS, defaultNorm, fmtNum } from "./norms.js";
 import { openEditor, safeText, sameCurve, defaultCurve, SAFE_MAX } from "./curve.js";
 import { curveFor, baseCurve, normsRaw, normsError } from "./norms.js";
 import * as I18n from "./i18n.js";
+import { articleUrlFor } from "./articles.js";
 export { Store };
 let clientFolderHooks = null;
 export function setClientFolderHooks(h) { clientFolderHooks = h; }
@@ -33,9 +34,7 @@ export function clientFolderStatus() {
         return { label: I18n.t("clients.store.write_err", "Не удалось записать в папку: {err}", { err }), needAttention: true };
     if (FS.ready()) {
         return {
-            label: st.path
-                ? I18n.t("clients.store.status_folder_path", "в папке «{name}» · {path}", { name: st.name, path: st.path })
-                : I18n.t("clients.store.status_folder", "в папке «{name}»", { name: st.name }),
+            label: I18n.t("clients.store.status_folder", "в папке «{name}»", { name: st.name }),
             needAttention: false,
         };
     }
@@ -57,13 +56,23 @@ function groupLabel(group, sec) {
     return group.startsWith(p) ? group.slice(p.length) : group;
 }
 function weightArtUrl(code) {
-    const name = Labs.LABS[code] && Labs.LABS[code].article;
-    return name ? "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".html" : null;
+    const lab = Labs.LABS[code];
+    return articleUrlFor(code, lab && lab.article) || null;
 }
-const weightSecOf = (code) => SetLabs.secOfLab(code);
 function weightFieldsIn(sec) {
-    return weightFields().filter(f => weightSecOf(f.code).id === sec.id)
-        .sort((a, b) => a.label.localeCompare(b.label, "ru"));
+    const out = [];
+    for (const [code, l] of Object.entries(Labs.LABS)) {
+        const g = l.group || "Прочее — прочее";
+        if (!g.startsWith(sec.prefix))
+            continue;
+        out.push({ code, label: l.name, unit: l.unit || undefined, group: g });
+    }
+    return out.sort((a, b) => {
+        // «да ⇄ нет» (наличие) — ниже числовых и текстовых
+        const pa = valueKindOf(a.code) === "presence" ? 1 : 0;
+        const pb = valueKindOf(b.code) === "presence" ? 1 : 0;
+        return pa - pb || a.label.localeCompare(b.label, "ru");
+    });
 }
 function pluralPok(n) {
     if (I18n.getLocale() === "en")
@@ -533,8 +542,8 @@ export function agentsForSections(sections, s = load()) {
 export function talkAgent(s = load()) {
     return s.agents.find(a => a.id === TALK_AGENT_ID) || DEFAULT_AGENTS.find(a => a.id === TALK_AGENT_ID);
 }
-// Ключи пока недоступны: зашифрованы и пароль не введён, или нет доступа к папке настроек
-export const blocked = () => Store.state.locked || (Store.state.where === "folder" && !Store.state.loaded);
+// Ключи пока недоступны: нет доступа к папке настроек
+export const blocked = () => Store.state.where === "folder" && !Store.state.loaded;
 export function providerConf(s, p) {
     return s.providers[p.id] || { enabled: false, apiKey: "", baseUrl: p.baseUrl, model: p.model };
 }
@@ -960,7 +969,7 @@ function providerBlock(s, p) {
     <div class="set-row"><span><small class="err" data-connerr>${esc(c.check && !c.check.ok ? c.check.msg || "" : "")}</small></span><span class="mp-row"><span data-conn>${connHtml(c)}</span><button type="button" class="btn" data-act="check">${esc(I18n.t("set.prov.conn.check", "Проверить связь"))}</button>${custom ? `<button class="btn danger" type="button" data-act="del">${esc(I18n.t("set.prov.del", "Удалить"))}</button>` : ""}</span></div>
     ${custom ? `<label class="set-row"><span>${esc(I18n.t("set.prov.name_lbl", "Название"))}</span><input type="text" name="pname" value="${esc(c.name || "")}"></label>` : ""}
     ${p.kind === "local" ? "" : `<label class="set-row" data-keyrow${wantKey ? "" : " hidden"}><span>${esc(I18n.t("set.prov.key", "Ключ API"))}${p.keyUrl ? ` <a href="${esc(p.keyUrl)}" target="_blank" rel="noopener" data-keylink>${esc(keyLink)}</a>` : `<a href="#" target="_blank" rel="noopener" data-keylink hidden>${esc(keyLink)}</a>`}</span>
-      <span class="ctl"><input type="password" name="apiKey" value="${esc(c.apiKey)}" autocomplete="off" spellcheck="false"${Store.state.locked ? ` disabled placeholder="${esc(I18n.t("set.prov.key_locked", "зашифрован — введите пароль"))}"` : ""}><button class="btn" type="button" data-act="show">${esc(I18n.t("set.prov.show", "Показать"))}</button></span></label>`}
+      <span class="ctl"><input type="password" name="apiKey" value="${esc(c.apiKey)}" autocomplete="off" spellcheck="false"><button class="btn" type="button" data-act="show">${esc(I18n.t("set.prov.show", "Показать"))}</button></span></label>`}
     ${p.kind === "local" ? `<input type="hidden" name="apiKey" value="">` : ""}
     ${p.id === "yandexgpt" ? `<label class="set-row"><span>${esc(I18n.t("set.prov.folder", "Каталог (folder ID)"))}<small>${esc(I18n.t("set.prov.folder_hint", "в консоли Yandex Cloud, вида b1g…"))}</small></span><input type="text" name="folder" value="${esc(c.folder || "")}" spellcheck="false" placeholder="b1g…"></label>` : ""}
     ${M.proxyAllowed(p) ? `<div class="set-row"><span>${esc(I18n.t("set.prov.proxy", "Через посредника"))}<small>${esc(I18n.t("set.prov.proxy_hint", "для сервисов, которые не принимают запросы прямо из браузера (YandexGPT). Работает, когда кабинет открыт через tools/preview.py"))}</small></span><span>${switchHtml("viaProxy", M.proxyOn(p, c), I18n.t("set.prov.proxy", "Через посредника"))}</span></div>` : ""}
@@ -1366,12 +1375,11 @@ function openAgentTextEditor(opts) {
 // ---------- хранение ----------
 function whereText() {
     const st = Store.state;
-    const w = st.where === "folder"
+    return st.where === "folder"
         ? I18n.t("set.where.folder", "Настройки хранятся в папке «{name}» на этом компьютере.", { name: st.folderName })
         : I18n.t("set.where.browser", "Настройки хранятся в этом браузере.");
-    return w + (st.encrypted ? " " + I18n.t("set.where.encrypted", "Ключи зашифрованы паролем.") : "");
 }
-// Плашка над провайдерами и агентами (и во вкладке распознавания): нужен пароль или доступ к папке
+// Плашка над провайдерами и агентами (и во вкладке распознавания): нужен доступ к папке
 export function gateHtml() {
     const st = Store.state;
     if (st.where === "folder" && !st.loaded)
@@ -1379,26 +1387,12 @@ export function gateHtml() {
       <b>${esc(I18n.t("set.gate.folder_title", "Нет доступа к папке настроек «{name}».", { name: st.folderName }))}</b> ${esc(I18n.t("set.gate.folder_hint", "Браузер спрашивает разрешение заново после перезапуска."))}
       <div class="grp"><button type="button" class="btn primary" data-gate="grant">${esc(I18n.t("set.gate.grant", "Разрешить доступ к папке"))}</button></div>
       ${st.error ? `<div class="err">${esc(st.error)}</div>` : ""}</div>`;
-    if (st.locked)
-        return `<form class="note gate" data-gate-form>
-      <b>${esc(I18n.t("set.gate.locked_title", "Ключи API зашифрованы."))}</b> ${esc(I18n.t("set.gate.locked_hint", "Введите пароль, чтобы ими пользоваться в этой вкладке."))}
-      <div class="grp"><input type="password" name="pw" autocomplete="current-password" placeholder="${esc(I18n.t("set.gate.pw_ph", "пароль"))}" aria-label="${esc(I18n.t("set.gate.pw_ph", "пароль"))}"><button type="submit" class="btn primary">${esc(I18n.t("set.gate.unlock", "Открыть"))}</button></div>
-      <div class="err" data-gate-err></div></form>`;
     return st.error ? `<div class="note gate err">${esc(st.error)}</div>` : "";
 }
 export function bindGate(root, after) {
     const g = root.querySelector('[data-gate="grant"]');
     if (g)
         g.onclick = () => Store.grant().then(after).catch(e => alert((e instanceof Error && e.message) || e));
-    const f = root.querySelector("[data-gate-form]");
-    if (f)
-        f.onsubmit = ev => {
-            ev.preventDefault();
-            const pw = f.querySelector("[name=pw]").value;
-            const err = f.querySelector("[data-gate-err]");
-            err.textContent = I18n.t("set.gate.checking", "Проверяю…");
-            Store.unlock(pw).then(after).catch(e => { err.textContent = (e instanceof Error && e.message) || String(e); });
-        };
 }
 /** Простая подсветка CSS для редактора в Прочее (без внешних библиотек). */
 function highlightCss(code) {
@@ -1808,45 +1802,54 @@ function drawLang(main) {
     };
     paint();
 }
+const ICON_UP = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/><path d="M5 19h14"/></svg>`;
+const ICON_DOWN = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/><path d="M5 5h14"/></svg>`;
 function drawMisc(main, redraw) {
     const paint = () => {
         const st = Store.state;
+        const whereTip = [
+            I18n.t("set.store.where_lead", "Провайдеры, ключи API, агенты — всё, что есть в настройках, хранится одним файлом у вас. На сервер ничего не уходит."),
+            I18n.t("set.store.folder_hint", "В папке настройки переживут очистку браузера, и их легко перенести на другой компьютер. После перезапуска браузер может один раз спросить разрешение на доступ к папке. Выберите отдельную папку — не ту, где лежат клиенты."),
+        ].join("\n\n");
         const nowFolder = I18n.t("set.store.now_folder", "в папке «{name}», файл {file}", { name: st.folderName, file: Store.FILE })
             + (st.loaded ? "" : ' — <span class="err">' + esc(I18n.t("set.store.no_access", "нет доступа")) + "</span>");
-        const folderCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.where_title", "Где хранить настройки"))}</h2>
-      <p class="muted">${esc(I18n.t("set.store.where_lead", "Провайдеры, ключи API, агенты — всё, что есть в настройках, хранится одним файлом у вас. На сервер ничего не уходит."))}</p>
-      <p><b>${esc(I18n.t("set.store.now", "Сейчас:"))}</b> ${st.where === "folder" ? nowFolder : esc(I18n.t("set.store.now_browser", "в этом браузере"))}.</p>
-      ${Store.folderSupported ? `<div class="grp">
-        <button type="button" class="btn primary" data-st="folder">${esc(st.where === "folder"
+        const nowStatus = st.where === "folder"
+            ? `${esc(I18n.t("set.store.now", "Сейчас:"))} ${nowFolder}`
+            : esc(`${I18n.t("set.store.now", "Сейчас:")} ${I18n.t("set.store.now_browser", "в этом браузере")}`);
+        const pickLabel = st.where === "folder"
             ? I18n.t("set.store.pick_other", "Выбрать другую папку")
-            : I18n.t("set.store.pick", "Хранить в папке на компьютере"))}</button>
-        ${st.where === "folder" && !st.loaded ? `<button type="button" class="btn" data-gate="grant">${esc(I18n.t("set.gate.grant", "Разрешить доступ к папке"))}</button>` : ""}
-        ${st.where === "folder" ? `<button type="button" class="btn" data-st="browser">${esc(I18n.t("set.store.to_browser", "Хранить в браузере"))}</button>` : ""}
+            : I18n.t("set.store.pick", "Указать папку");
+        const toBrowserBtn = st.where === "folder"
+            ? `<button type="button" class="btn store-to-browser" data-st="browser">${esc(I18n.t("set.store.to_browser", "Хранить в браузере"))}</button>`
+            : "";
+        const grantBtn = st.where === "folder" && !st.loaded
+            ? `<div class="grp"><button type="button" class="btn" data-gate="grant">${esc(I18n.t("set.gate.grant", "Разрешить доступ к папке"))}</button></div>`
+            : "";
+        const fileTip = [
+            I18n.t("set.store.file_lead", "Чтобы перенести настройки на другой компьютер, в другой браузер или в будущее приложение."),
+            I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."),
+        ].join("\n\n");
+        const folderCard = `<div class="card store-card">
+      <div class="store-head">
+        <h2><span class="store-title-tip" data-tip="${esc(whereTip)}" tabindex="0">${esc(I18n.t("set.store.where_title", "Где хранить настройки"))}<span class="store-help" aria-hidden="true">?</span></span>${Store.folderSupported ? `<button type="button" class="btn primary store-pick" data-st="folder">${esc(pickLabel)}</button>` : ""}</h2>
+        ${toBrowserBtn}
       </div>
-      <p class="muted small">${esc(I18n.t("set.store.folder_hint", "В папке настройки переживут очистку браузера, и их легко перенести на другой компьютер. После перезапуска браузер может один раз спросить разрешение на доступ к папке. Выберите отдельную папку — не ту, где лежат клиенты."))}</p>`
-            : noFsNoteHtml()}
-    </div>`;
-        const encLabel = I18n.t("set.store.enc_label", "Шифровать ключи API");
-        const encCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.enc_title", "Шифрование ключей паролем"))}</h2>
-      <div class="set-row"><span>${esc(encLabel)}<small>${esc(I18n.t("set.store.enc_hint", "если кто-то получит доступ к компьютеру или папке, ключи без пароля бесполезны"))}</small></span><span>${switchHtml("enc", st.encrypted, encLabel)}</span></div>
-      <form class="enc-form" data-enc-on hidden>
-        <p class="muted small">${esc(I18n.t("set.store.enc_note", "Пароль нигде не сохраняется. После перезагрузки страницы кабинет попросит его снова. Если пароль забыть, ключи придётся ввести заново."))}</p>
-        <div class="grp"><input type="password" name="p1" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}" aria-label="${esc(I18n.t("set.store.enc_p1", "новый пароль"))}"><input type="password" name="p2" autocomplete="new-password" placeholder="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}" aria-label="${esc(I18n.t("set.store.enc_p2", "ещё раз"))}"><button type="submit" class="btn primary">${esc(I18n.t("set.store.enc_go", "Зашифровать"))}</button><button type="button" class="btn" data-enc-cancel>${esc(I18n.t("common.cancel", "Отмена"))}</button></div>
-      </form>
-      ${st.locked ? `<p class="muted small">${esc(I18n.t("set.store.enc_locked", "Сейчас ключи закрыты — введите пароль на вкладке «Провайдеры» или здесь:"))}</p>${gateHtml()}` : ""}
-      <div class="err" data-enc-err></div>
-    </div>`;
-        const fileCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.store.file_title", "Перенос настроек файлом"))}</h2>
-      <p class="muted">${esc(I18n.t("set.store.file_lead", "Чтобы перенести настройки на другой компьютер, в другой браузер или в будущее приложение.") + (st.encrypted ? I18n.t("set.store.file_enc", " Ключи в файле останутся зашифрованными — понадобится тот же пароль.") : ""))}</p>
-      <p class="muted small">${esc(I18n.t("set.store.file_what", "В файл попадают: провайдеры и ключи API, агенты (врачи и помощник), общий провайдер и распознавание анализов, свои нормы и кривые, признаки диагнозов и привязки разделов, каталог анализов, правки языка и CSS статей. Клиенты и анкеты — нет, они хранятся отдельно."))}</p>
-      <div class="grp"><button type="button" class="btn" data-st="export">${esc(I18n.t("set.store.export", "Сохранить настройки в файл"))}</button><label class="btn">${esc(I18n.t("set.store.import", "Загрузить из файла"))}<input type="file" data-st-import accept=".json,application/json" hidden></label></div>
+      <div class="store-now">${nowStatus}</div>
+      ${Store.folderSupported ? grantBtn : noFsNoteHtml()}
+      <div class="store-head store-file-head">
+        <h2 class="store-subhead"><span class="store-title-tip" data-tip="${esc(fileTip)}" tabindex="0">${esc(I18n.t("set.store.file_title", "Перенос настроек файлом"))}<span class="store-help" aria-hidden="true">?</span></span></h2>
+        <div class="grp store-file-btns">
+          <button type="button" class="btn n-icon" data-st="export" title="${esc(I18n.t("set.store.export", "Сохранить в файл"))}" aria-label="${esc(I18n.t("set.store.export", "Сохранить в файл"))}">${ICON_UP}</button>
+          <button type="button" class="btn n-icon" data-st="import" title="${esc(I18n.t("set.store.import", "Загрузить из файла"))}" aria-label="${esc(I18n.t("set.store.import", "Загрузить из файла"))}">${ICON_DOWN}</button>
+          <input type="file" data-st-import accept=".json,application/json" hidden>
+        </div>
+      </div>
     </div>`;
         const countersCard = `<div class="card store-card">
-      <h2>${esc(I18n.t("set.misc.counters", "Счётчики сайта"))}</h2>
-      <p class="muted">${esc(I18n.t("set.misc.counters_lead", "Яндекс.Метрику, Google Analytics и другой код шапки вставляйте в docs/assets/site-inject.html в репозитории (или на хостинге), затем выгружайте сайт. Из кабинета это не пишется — на статическом хосте нет защиты от правок гостей."))}</p>
+      <div class="store-counters-row">
+        <h3>${esc(I18n.t("set.misc.counters", "Счётчики сайта"))}</h3>
+        <p class="muted">${esc(I18n.t("set.misc.counters_lead", "Яндекс.Метрику, Google Analytics и другой код шапки — в assets/site-inject.html"))}</p>
+      </div>
     </div>`;
         const cssCard = `<div class="card store-card">
       <div class="misc-css-row">
@@ -1858,7 +1861,7 @@ function drawMisc(main, redraw) {
     </div>`;
         main.innerHTML = `<div class="set-head"><h2>${esc(I18n.t("set.head.misc", "Прочее"))}</h2><span class="muted">${esc(whereText())}</span></div>
       ${st.error ? `<div class="note err">${esc(st.error)}</div>` : ""}
-      ${folderCard}${clientsFolderCardHtml()}${encCard}${fileCard}${countersCard}${cssCard}`;
+      ${folderCard}${clientsFolderCardHtml()}${countersCard}${cssCard}`;
         bindStorageControls(main, redraw);
         q(main, '[data-css="edit"]').onclick = () => openArticlesCssEditor(paint);
         const resetCard = q(main, '[data-css="reset-card"]');
@@ -1880,67 +1883,69 @@ function drawMisc(main, redraw) {
 function noFsNoteHtml() {
     return `<div class="note">${esc(I18n.t("set.store.no_fs", "Этот браузер не умеет работать с папками на компьютере — нужен Chrome, Edge, Vivaldi, Яндекс.Браузер, Opera или другой браузер на Chromium. Откройте кабинет в одном из них — на этой странице появятся кнопки выбора папки."))}</div>`;
 }
-function clientsFolderPathHtml() {
-    const st = FS.state;
-    if (!st.handle)
-        return "";
-    return `<label class="store-path-lab">${esc(I18n.t("clients.store.path", "Путь к папке"))}
-    <input type="text" name="clientpath" value="${esc(st.path)}" placeholder="${esc(I18n.t("clients.store.path_ph", "например, D:\\{name} — браузер путь не сообщает, можно вписать сами", { name: st.name }))}" spellcheck="false" autocomplete="off">
-  </label>`;
-}
 function clientsFolderCardHtml() {
     const st = FS.state;
     const hooks = clientFolderHooks;
     const err = hooks ? hooks.folderErr() : "";
-    let body = "";
-    if (FS.ready()) {
-        body += `<p>${esc(I18n.t("clients.store.ready", "", { name: st.name }))}</p>${clientsFolderPathHtml()}`;
-    }
-    else if (st.handle) {
-        body += `<p>${esc(I18n.t("clients.store.need_pick", "", { name: st.name }))}</p>${clientsFolderPathHtml()}`;
-    }
-    else if (FS.supported) {
-        body += `<p>${esc(I18n.t("clients.store.browser"))}</p>`;
-    }
-    else {
-        body += `<p>${esc(I18n.t("clients.store.no_fs"))}</p>${noFsNoteHtml()}`;
-    }
-    if (FS.supported) {
-        const unpickTitle = st.handle ? "" : I18n.t("clients.store.unpick_title", "уже сохраняется в браузере");
-        body += `<div class="grp">
-      <button type="button" class="btn${FS.ready() ? "" : " primary"}" data-cf="pick">${esc(I18n.t("clients.store.pick", "Выбрать папку"))}</button>
-      <button type="button" class="btn" data-cf="unpick"${st.handle ? "" : " disabled"} title="${esc(unpickTitle)}">${esc(I18n.t("clients.store.unpick", "Сохранять в браузере"))}</button>
-    </div>`;
-    }
-    if (err)
-        body += `<p class="err">${esc(I18n.t("clients.store.write_err", "Не удалось записать в папку: {err}", { err }))}</p>`;
-    const now = clientFolderStatus().label;
-    const folderHint = FS.supported
-        ? `<p class="muted small">${esc(I18n.t("set.store.clients_hint", "Выберите другую папку, не ту, где лежит файл настроек. После перезапуска браузер может снова спросить доступ к папке клиентов."))}</p>`
+    const status = clientFolderStatus();
+    const whereTip = [
+        I18n.t("set.store.clients_lead", "Анкеты клиентов — отдельно от файла настроек. Можно держать только в браузере или ещё копировать в папку на компьютере (у каждого клиента своя подпапка)."),
+        I18n.t("set.store.clients_hint", "Выберите другую папку, не ту, где лежит файл настроек. После перезапуска браузер может снова спросить доступ к папке клиентов."),
+    ].join("\n\n");
+    const pickLabel = st.handle
+        ? I18n.t("clients.store.pick_other", "Выбрать другую папку")
+        : I18n.t("clients.store.pick", "Указать папку");
+    const toBrowserBtn = st.handle
+        ? `<button type="button" class="btn store-to-browser" data-cf="unpick">${esc(I18n.t("clients.store.unpick", "Хранить в браузере"))}</button>`
         : "";
+    const nowStatus = `${esc(I18n.t("set.store.now", "Сейчас:"))} ${esc(status.label)}`;
+    const expTip = I18n.t("clients.export", "Выгрузить всех");
+    const impTip = I18n.t("clients.import", "Загрузить из файла");
+    const nClients = hooks ? hooks.clientsCount() : 0;
     return `<div class="card store-card" data-clients-folder>
-      <h2>${esc(I18n.t("set.store.clients_title", "Где хранить клиентов"))}</h2>
-      <p class="muted">${esc(I18n.t("set.store.clients_lead", "Анкеты клиентов — отдельно от файла настроек. Можно держать только в браузере или ещё копировать в папку на компьютере (у каждого клиента своя подпапка)."))}</p>
-      <p><b>${esc(I18n.t("set.store.now", "Сейчас:"))}</b> ${esc(now)}.</p>
-      ${body}
-      ${folderHint}
+      <div class="store-head">
+        <h2><span class="store-title-tip" data-tip="${esc(whereTip)}" tabindex="0">${esc(I18n.t("set.store.clients_title", "Где хранить клиентов"))}<span class="store-help" aria-hidden="true">?</span></span>${FS.supported ? `<button type="button" class="btn primary store-pick" data-cf="pick">${esc(pickLabel)}</button>` : ""}</h2>
+        ${toBrowserBtn}
+      </div>
+      <div class="store-now-row">
+        <div class="store-now${status.needAttention ? " err" : ""}">${nowStatus}</div>
+        <div class="grp store-clients-io">
+          <button type="button" class="btn n-icon" data-cf="export" ${nClients ? "" : "disabled"} title="${esc(expTip)}" aria-label="${esc(expTip)}">${ICON_UP}</button>
+          <button type="button" class="btn n-icon" data-cf="import" title="${esc(impTip)}" aria-label="${esc(impTip)}">${ICON_DOWN}</button>
+          <input type="file" data-cf-import accept=".json,application/json" hidden>
+        </div>
+      </div>
+      ${err ? `<p class="err">${esc(I18n.t("clients.store.write_err", "Не удалось записать в папку: {err}", { err }))}</p>` : ""}
+      ${FS.supported ? "" : noFsNoteHtml()}
     </div>`;
 }
 function bindClientsFolder(main, redraw) {
     const hooks = clientFolderHooks;
     if (!hooks)
         return;
-    const pathInp = main.querySelector("[name=clientpath]");
-    if (pathInp) {
-        const savePath = () => { void FS.setPath(pathInp.value).then(() => redraw()); };
-        pathInp.onchange = savePath;
-        pathInp.onkeydown = e => { if (e.key === "Enter") {
-            e.preventDefault();
-            pathInp.blur();
-        } };
-    }
     const pick = main.querySelector('[data-cf="pick"]');
     const unpick = main.querySelector('[data-cf="unpick"]');
+    const exp = main.querySelector('[data-cf="export"]');
+    const imp = main.querySelector('[data-cf="import"]');
+    const impFile = main.querySelector("[data-cf-import]");
+    if (exp)
+        exp.onclick = () => hooks.exportClients();
+    if (imp && impFile) {
+        imp.onclick = () => impFile.click();
+        impFile.onchange = async () => {
+            const f = impFile.files && impFile.files[0];
+            impFile.value = "";
+            if (!f)
+                return;
+            try {
+                await hooks.importClientsFile(f);
+                redraw();
+            }
+            catch (e) {
+                alert(I18n.t("clients.import_err", "Не удалось загрузить файл клиентов."));
+            }
+        };
+    }
     if (pick)
         pick.onclick = async () => {
             const prev = { handle: FS.state.handle, name: FS.state.name, path: FS.state.path, granted: FS.state.granted };
@@ -1982,7 +1987,6 @@ function bindClientsFolder(main, redraw) {
         };
 }
 function bindStorageControls(main, redraw) {
-    const st = Store.state;
     bindGate(main, redraw);
     bindClientsFolder(main, redraw);
     const fail = (e) => { if (e instanceof DOMException && e.name === "AbortError")
@@ -1997,51 +2001,11 @@ function bindStorageControls(main, redraw) {
                 return;
             Store.toBrowser().then(redraw).catch(fail);
         };
-    const sw = main.querySelector("[name=enc]");
-    const onForm = main.querySelector("[data-enc-on]");
-    const encErr = main.querySelector("[data-enc-err]");
-    if (sw && onForm && encErr) {
-        sw.addEventListener("change", () => {
-            encErr.textContent = "";
-            if (sw.checked && !st.encrypted) {
-                onForm.hidden = false;
-                onForm.querySelector("[name=p1]").focus();
-                return;
-            }
-            if (!sw.checked && st.encrypted) {
-                if (st.locked) {
-                    sw.checked = true;
-                    encErr.textContent = I18n.t("set.store.need_unlock", "Сначала введите пароль — иначе ключи не расшифровать.");
-                    return;
-                }
-                if (!confirm(I18n.t("set.store.confirm_plain", "Выключить шифрование? Ключи будут храниться открытым текстом."))) {
-                    sw.checked = true;
-                    return;
-                }
-                Store.disableEncryption().then(redraw).catch(fail);
-            }
-        });
-        main.querySelector("[data-enc-cancel]").onclick = () => { onForm.hidden = true; sw.checked = false; };
-        onForm.onsubmit = ev => {
-            ev.preventDefault();
-            const p1 = onForm.querySelector("[name=p1]").value, p2 = onForm.querySelector("[name=p2]").value;
-            if (p1.length < 6) {
-                encErr.textContent = I18n.t("set.store.pw_short", "Пароль — не короче 6 символов.");
-                return;
-            }
-            if (p1 !== p2) {
-                encErr.textContent = I18n.t("set.store.pw_mismatch", "Пароли не совпадают.");
-                return;
-            }
-            encErr.textContent = I18n.t("set.store.encrypting", "Шифрую…");
-            Store.enableEncryption(p1).then(redraw).catch(fail);
-        };
-    }
     const exp = main.querySelector('[data-st="export"]');
     if (exp)
         exp.onclick = async () => {
-            if (!st.encrypted && Object.values(load().providers).some(c => c && c.apiKey)
-                && !confirm(I18n.t("set.store.export_warn", "Ключи API попадут в файл открытым текстом. Храните файл в надёжном месте (или сначала включите шифрование). Сохранить?")))
+            if (Object.values(load().providers).some(c => c && c.apiKey)
+                && !confirm(I18n.t("set.store.export_warn", "Ключи API попадут в файл открытым текстом. Храните файл в надёжном месте. Сохранить?")))
                 return;
             const text = await Store.exportText();
             const a = document.createElement("a");
@@ -2052,8 +2016,10 @@ function bindStorageControls(main, redraw) {
             a.remove();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
         };
+    const impBtn = main.querySelector('[data-st="import"]');
     const imp = main.querySelector("[data-st-import]");
-    if (imp)
+    if (impBtn && imp) {
+        impBtn.onclick = () => imp.click();
         imp.onchange = async () => {
             const f = imp.files && imp.files[0];
             imp.value = "";
@@ -2069,6 +2035,7 @@ function bindStorageControls(main, redraw) {
                 fail(e);
             }
         };
+    }
 }
 // ---------- нормы и веса ----------
 // Все числовые показатели анализов (качественные «обнаружено / не обнаружено» не считаются).
@@ -2178,6 +2145,8 @@ function bindWeightsFiles(main) {
 function bindWeightsTable(main, fields, onChanged, skipSearch = false) {
     const byCode = new Map(fields.map(f => [f.code, f]));
     const safeCell = (code, unit) => {
+        if (valueKindOf(code) === "presence")
+            return "";
         if (valueKindOf(code) !== "norm" || !NORMS[code]) {
             return `<span class="muted">${esc(weightKindLabel(code))}</span>`;
         }
@@ -2206,11 +2175,16 @@ function bindWeightsTable(main, fields, onChanged, skipSearch = false) {
         if (!f)
             return;
         const safe = tr.querySelector("[data-safe]");
+        const curveBtn = tr.querySelector("[data-curve]");
+        if (!curveBtn)
+            return; // наличие — без редактора
         const show = () => {
             const st = load();
             const changed = typeof (st.norms || {})[code] === "number" || !!(st.curves || {})[code];
             safe.innerHTML = safeCell(code, f.unit || "");
             const cb = tr.querySelector("[data-curve]");
+            if (!cb)
+                return;
             cb.classList.toggle("own", changed);
             const tag = tr.querySelector(".w-own");
             if (changed && !tag)
@@ -2219,7 +2193,7 @@ function bindWeightsTable(main, fields, onChanged, skipSearch = false) {
                 tag.remove();
             onChanged && onChanged();
         };
-        tr.querySelector("[data-curve]").onclick = () => {
+        curveBtn.onclick = () => {
             const hasN = !!NORMS[code];
             const base = hasN ? baseCurve(code) : dummyCurve();
             openEditor({
@@ -2242,8 +2216,23 @@ function bindWeightsTable(main, fields, onChanged, skipSearch = false) {
                         st.curves = cs;
                         save(st);
                     }
+                    // смена типа на «наличие» — перерисовать раздел (кнопка → «да ⇄ нет»)
+                    if (kind === "presence") {
+                        onChanged && onChanged();
+                        const path = location.hash.replace(/^#/, "") || "/settings/weights";
+                        const m = path.match(/^\/settings\/weights\/([^/]+)/);
+                        if (m) {
+                            const sec = SetLabs.SECS.find(s => s.id === decodeURIComponent(m[1]));
+                            if (sec) {
+                                drawWeightsSection(main, sec);
+                                return;
+                            }
+                        }
+                        drawWeights(main);
+                        return;
+                    }
                     show();
-                    tr.querySelector("[data-curve]").focus();
+                    tr.querySelector("[data-curve]")?.focus();
                 },
             });
         };
@@ -2293,7 +2282,10 @@ function weightRowHtml(f) {
     const refsBtn = weightRefsHtml(f.code);
     const search = weightSearchKey(f);
     let mid;
-    if (kind !== "norm" || !n) {
+    if (kind === "presence") {
+        mid = "";
+    }
+    else if (kind !== "norm" || !n) {
         mid = `<span class="muted">${esc(weightKindLabel(f.code))}</span>`;
     }
     else {
@@ -2303,16 +2295,21 @@ function weightRowHtml(f) {
             ? `${nb}<small>${esc(I18n.t("set.weights.curve_off", "кривая не применяется — норма 0"))}</small>`
             : `${nb}<small>${esc(I18n.t("set.weights.safe", "безопасно {range}", { range: safeText(c, nv, f.unit || "").range }))}</small>`;
     }
-    const tip = n
-        ? I18n.t("set.weights.norm_tip", "норма и безопасный диапазон; интервал {range}", { range: n.range })
-        : I18n.t("set.weights.type_tip", "тип: {kind}", { kind: weightKindLabel(f.code) });
+    const tip = kind === "presence"
+        ? ""
+        : n
+            ? I18n.t("set.weights.norm_tip", "норма и безопасный диапазон; интервал {range}", { range: n.range })
+            : I18n.t("set.weights.type_tip", "тип: {kind}", { kind: weightKindLabel(f.code) });
     const ownMark = myCurve || mine
         ? `<span class="w-own" title="${esc(I18n.t("set.weights.own_tip", "норма или кривая изменены"))}">${esc(I18n.t("set.weights.own", "своя"))}</span>`
         : "";
+    const action = kind === "presence"
+        ? `<span class="w-presence" title="${esc(I18n.t("set.weights.presence_tip", "только наличие: обнаружено или нет"))}">${esc(I18n.t("set.weights.presence_mark", "да ⇄ нет"))}</span>`
+        : `<span class="w-curvecell"><button type="button" class="btn w-curve${myCurve || mine ? " own" : ""}" data-curve>${esc(I18n.t("set.weights.edit", "Настроить"))}</button>${ownMark}</span>`;
     return `<tr data-w="${esc(f.code)}" data-g="${esc(f.group)}" data-k="${esc(search)}">
     <td><span class="lab-name">${nameHtml}${unit}${refsBtn}</span><small>${esc(f.code)}${n && n.note ? " · " + esc(n.note) : ""}</small></td>
-    <td class="w-safe" title="${esc(tip)}" data-safe>${mid}</td>
-    <td><span class="w-curvecell"><button type="button" class="btn w-curve${myCurve || mine ? " own" : ""}" data-curve>${esc(I18n.t("set.weights.edit", "Настроить"))}</button>${ownMark}</span></td>
+    <td class="w-safe"${tip ? ` title="${esc(tip)}"` : ""} data-safe>${mid}</td>
+    <td>${action}</td>
   </tr>`;
 }
 function openDxRefsPopup(code, label) {
@@ -2348,6 +2345,7 @@ function openDxRefsPopup(code, label) {
     ov.querySelectorAll("[data-close]").forEach(b => b.onclick = close);
     ov.querySelector("[data-close]")?.focus();
 }
+const WEIGHTS_PAGE = 50;
 function drawWeightsSection(main, sec, focusCode = "") {
     Labs.applyOwn(load().labs);
     const fields = weightFieldsIn(sec);
@@ -2356,21 +2354,21 @@ function drawWeightsSection(main, sec, focusCode = "") {
         counts.set(f.group, (counts.get(f.group) || 0) + 1);
     const groups = [...counts.keys()].sort((a, b) => (counts.get(b) - counts.get(a))
         || groupLabel(a, sec).localeCompare(groupLabel(b, sec), "ru"));
+    const focusField = focusCode ? fields.find(f => f.code === focusCode) : undefined;
+    // По умолчанию «Все»; при переходе к коду — его группа, чтобы сразу увидеть строку
+    let group = focusField?.group || "";
+    let page = 1;
     const chip = (g, label, n, on = false) => `<button type="button" class="dx-chip${on ? " on" : ""}" data-g="${esc(g)}">${esc(label)} <span class="dx-chip-n">${n}</span></button>`;
-    const emptyMsg = fields.length
-        ? I18n.t("set.weights.none_found", "Ничего не найдено")
-        : I18n.t("set.weights.sec_empty", "В этом разделе пока нет анализов.");
     main.innerHTML = `<div class="dx-secbar">
-      <a href="#/settings/weights">${esc(I18n.t("set.weights.back", "← Все разделы"))}</a>
       ${SetLabs.secIcon(sec, 32)}
       <h2>${esc(weightSecTitle(sec))}</h2>
-      <span class="muted" id="wcount">${fields.length} ${pluralPok(fields.length)}</span>
+      <span class="muted" id="wcount"></span>
       <button type="button" class="btn primary" id="lab-new">${esc(I18n.t("set.weights.add", "+ Добавить анализ"))}</button>
       <input type="search" id="wq" placeholder="${esc(I18n.t("set.weights.search_ph", "Поиск по названию, коду, синониму"))}" aria-label="${esc(I18n.t("set.weights.search_aria", "поиск показателя"))}">
     </div>
     <div class="lab-chips" role="group" aria-label="${esc(I18n.t("set.weights.groups", "Группы"))}">
-      ${chip("", I18n.t("set.weights.all", "Все"), fields.length, true)}
-      ${groups.map(g => chip(g, groupLabel(g, sec), counts.get(g) || 0)).join("")}
+      ${chip("", I18n.t("set.weights.all", "Все"), fields.length, !group)}
+      ${groups.map(g => chip(g, groupLabel(g, sec), counts.get(g) || 0, g === group)).join("")}
     </div>
     <div class="lab-newform card" id="labnewform" hidden>
       <div class="lab-newgrid">
@@ -2384,45 +2382,66 @@ function drawWeightsSection(main, sec, focusCode = "") {
       <p class="muted">${esc(I18n.t("set.weights.add_note", "Анализ попадёт в справочник и станет доступен в кабинете и признаках диагнозов."))}</p>
       <div class="grp"><button type="button" class="btn primary" data-lab-save>${esc(I18n.t("common.save", "Сохранить"))}</button><button type="button" class="btn" data-lab-cancel>${esc(I18n.t("common.cancel", "Отмена"))}</button><span class="err" data-lab-err></span></div>
     </div>
-    <p class="muted set-hint">${esc(I18n.t("set.weights.sec_hint", "Тип показателя — «Настроить». Цифра у названия — в скольких диагнозах анализ в признаках (клик — список со ссылками на статьи)."))}</p>
     ${normsError ? `<div class="note err">${esc(normsError)}</div>` : ""}
     <div class="card tblwrap w-card"><table class="w-table">
       <thead><tr><th>${esc(I18n.t("set.weights.col.marker", "Показатель"))}</th><th>${esc(I18n.t("set.weights.col.norm", "Норма / тип"))}</th><th></th></tr></thead>
-      <tbody>${fields.map(weightRowHtml).join("")}</tbody>
+      <tbody id="wtbody"></tbody>
     </table>
-    <p class="muted empty" id="wempty"${fields.length ? " hidden" : ""}>${esc(emptyMsg)}</p></div>`;
+    <p class="muted empty" id="wempty" hidden></p>
+    <div class="w-pages" id="wpages" hidden role="navigation" aria-label="${esc(I18n.t("set.weights.pages_aria", "Страницы списка"))}"></div></div>`;
     const form = main.querySelector("#labnewform");
-    let group = "";
-    const applyFilter = () => {
+    const tbody = main.querySelector("#wtbody");
+    const pagesEl = main.querySelector("#wpages");
+    const filtered = () => {
         const s = (main.querySelector("#wq")?.value || "").trim().toLowerCase();
-        let n = 0;
-        main.querySelectorAll("tr[data-w]").forEach(tr => {
-            const ok = (!group || tr.dataset.g === group) && (!s || (tr.dataset.k || "").includes(s));
-            tr.hidden = !ok;
-            if (ok)
-                n++;
-        });
+        return fields.filter(f => (!group || f.group === group) && (!s || weightSearchKey(f).includes(s)));
+    };
+    const paint = () => {
+        const list = filtered();
+        const pages = Math.max(1, Math.ceil(list.length / WEIGHTS_PAGE));
+        if (page > pages)
+            page = pages;
+        if (page < 1)
+            page = 1;
+        const slice = list.slice((page - 1) * WEIGHTS_PAGE, page * WEIGHTS_PAGE);
+        tbody.innerHTML = slice.map(weightRowHtml).join("");
         const empty = main.querySelector("#wempty");
-        if (empty) {
-            empty.hidden = n > 0;
-            empty.textContent = fields.length
-                ? I18n.t("set.weights.none_found", "Ничего не найдено")
-                : I18n.t("set.weights.sec_empty", "В этом разделе пока нет анализов.");
-        }
+        empty.hidden = list.length > 0;
+        empty.textContent = fields.length
+            ? I18n.t("set.weights.none_found", "Ничего не найдено")
+            : I18n.t("set.weights.sec_empty", "В этом разделе пока нет анализов.");
         const wc = main.querySelector("#wcount");
         if (wc) {
-            wc.textContent = n !== fields.length
-                ? I18n.t("set.weights.count_of", "{n} {word} из {total}", { n, word: pluralPok(n), total: fields.length })
-                : `${n} ${pluralPok(n)}`;
+            const n = list.length;
+            wc.textContent = n !== fields.length ? `${n} / ${fields.length}` : String(n);
         }
+        if (list.length > WEIGHTS_PAGE) {
+            pagesEl.hidden = false;
+            pagesEl.innerHTML = Array.from({ length: pages }, (_, i) => {
+                const p = i + 1;
+                return `<button type="button" class="w-page${p === page ? " on" : ""}" data-page="${p}">${p}</button>`;
+            }).join("");
+            pagesEl.querySelectorAll(".w-page").forEach(b => {
+                b.onclick = () => { page = Number(b.dataset.page) || 1; paint(); };
+            });
+        }
+        else {
+            pagesEl.hidden = true;
+            pagesEl.innerHTML = "";
+        }
+        bindWeightsTable(main, slice, undefined, true);
+        bindWeightRefButtons(main, slice);
+        if (weightsDxReady)
+            refreshWeightRefBadges(main, slice);
     };
     main.querySelectorAll(".lab-chips .dx-chip").forEach(b => b.addEventListener("click", () => {
         group = b.dataset.g || "";
+        page = 1;
         main.querySelectorAll(".lab-chips .dx-chip").forEach(x => x.classList.toggle("on", x === b));
         const gs = form.querySelector("[name=group]");
         if (gs && group)
             gs.value = group;
-        applyFilter();
+        paint();
     }));
     main.querySelector("#lab-new").onclick = () => {
         form.hidden = false;
@@ -2462,29 +2481,32 @@ function drawWeightsSection(main, sec, focusCode = "") {
         Labs.applyOwn(st.labs);
         drawWeightsSection(main, sec);
     };
-    bindWeightsTable(main, fields, undefined, true);
-    main.querySelector("#wq")?.addEventListener("input", applyFilter);
-    bindWeightRefButtons(main, fields);
-    // Цифры «в диагнозах» — в фоне; без полной перерисовки (не сбиваем открытый редактор кривой).
-    if (!weightsDxReady) {
-        ensureWeightsDx().then(() => refreshWeightRefBadges(main, fields));
+    main.querySelector("#wq")?.addEventListener("input", () => { page = 1; paint(); });
+    if (focusCode) {
+        const list = filtered();
+        const idx = list.findIndex(f => f.code === focusCode);
+        if (idx >= 0)
+            page = Math.floor(idx / WEIGHTS_PAGE) + 1;
     }
-    // переход из кабинета: #/settings/weights/<раздел>/<КОД> — прокрутить к строке, подсветить и открыть редактор
+    paint();
+    // Признаки (signs.json ~3 МБ) — после первой отрисовки, не блокируя таблицу
+    if (!weightsDxReady) {
+        const kick = () => ensureWeightsDx().then(() => {
+            if (main.querySelector("#wtbody"))
+                refreshWeightRefBadges(main, fields);
+        });
+        if (typeof requestIdleCallback === "function")
+            requestIdleCallback(() => kick(), { timeout: 2000 });
+        else
+            setTimeout(kick, 0);
+    }
     if (focusCode) {
         const tr = main.querySelector(`tr[data-w="${CSS.escape(focusCode)}"]`);
         if (tr) {
-            const g = tr.dataset.g || "";
-            if (g) {
-                const chipBtn = [...main.querySelectorAll(".lab-chips .dx-chip")].find(b => b.dataset.g === g);
-                if (chipBtn)
-                    chipBtn.click();
-            }
             tr.classList.add("w-focus");
             requestAnimationFrame(() => {
                 tr.scrollIntoView({ block: "center", behavior: "smooth" });
-                const btn = tr.querySelector("[data-curve]");
-                if (btn)
-                    btn.click();
+                tr.querySelector("[data-curve]")?.click();
             });
         }
     }
@@ -2559,7 +2581,7 @@ function drawWeights(main) {
         drawWeightsSection(main, sec, focusCode);
         return;
     }
-    // Главный экран: только карточки разделов. Таблицу поиска строим по запросу, signs — в фоне.
+    // Главный экран: только карточки разделов. Признаки — в фоне (для цифр внутри раздела).
     const all = weightFields();
     const counts = SetLabs.SECS.map(s => ({ s, n: weightFieldsIn(s).length }));
     const totalLabel = I18n.t("set.weights.count", "{n} {word}", { n: all.length, word: pluralPok(all.length) });
@@ -2567,7 +2589,6 @@ function drawWeights(main) {
     <div class="set-head w-head">
       <h2>${esc(I18n.t("set.head.weights", "Нормы и веса"))}</h2>
       <span class="muted" id="wcount">${esc(totalLabel)}</span>
-      <input type="search" id="wq" placeholder="${esc(I18n.t("set.weights.search_ph", "Поиск по названию, коду, синониму"))}" aria-label="${esc(I18n.t("set.weights.search_aria", "поиск показателя"))}">
     </div>
     ${normsError ? `<div class="note err">${esc(normsError)}</div>` : ""}
     <div class="w-bar">
@@ -2577,56 +2598,13 @@ function drawWeights(main) {
         <label class="btn" title="${esc(I18n.t("set.weights.import_tip", "применить нормы и кривые из файла как свои"))}">${esc(I18n.t("set.weights.import", "Загрузить из файла"))}<input type="file" id="wimport" accept=".json,application/json" hidden></label>
         <button type="button" class="btn" id="wresetall">${esc(I18n.t("set.weights.reset", "Вернуть всё исходное"))}</button>
       </span></div>
-    <div class="dx-grid" id="wgrid">${counts.map(({ s, n }) => `<a class="dx-card" href="#/settings/weights/${esc(s.id)}">${SetLabs.secIcon(s)}<span class="dx-name">${esc(weightSecTitle(s))}</span><span class="dx-desc">${esc(weightSecDesc(s))}</span><span class="dx-count">${n} ${pluralPok(n)}</span></a>`).join("")}</div>
-    <div class="card tblwrap w-card" id="wsearchhits" hidden>
-      <table class="w-table">
-        <thead><tr><th>${esc(I18n.t("set.weights.col.marker", "Показатель"))}</th><th>${esc(I18n.t("set.weights.col.norm", "Норма / тип"))}</th><th></th></tr></thead>
-        <tbody id="wsearchbody"></tbody>
-      </table>
-      <p class="muted empty" id="wempty" hidden>${esc(I18n.t("set.weights.none_found", "Ничего не найдено"))}</p>
-    </div>`;
+    <div class="dx-grid" id="wgrid">${counts.map(({ s, n }) => {
+        const desc = weightSecDesc(s);
+        return `<div class="dx-card">
+        <a class="dx-card-link" href="#/settings/weights/${esc(s.id)}"><span class="dx-card-top">${SetLabs.secIcon(s, 20)}<span class="dx-name">${esc(weightSecTitle(s))}</span></span><span class="dx-desc" title="${esc(desc)}">${esc(desc)}</span></a>
+        <div class="dx-card-foot"><span class="dx-count">${n}</span></div>
+      </div>`;
+    }).join("")}</div>`;
     bindWeightsFiles(main);
-    const grid = main.querySelector("#wgrid");
-    const hits = main.querySelector("#wsearchhits");
-    const body = main.querySelector("#wsearchbody");
-    const empty = main.querySelector("#wempty");
-    const wc = main.querySelector("#wcount");
-    let painted = [];
-    const paintHits = (list) => {
-        painted = list;
-        if (body)
-            body.innerHTML = list.map(weightRowHtml).join("");
-        bindWeightsTable(main, list, undefined, true);
-        bindWeightRefButtons(main, list);
-    };
-    ensureWeightsDx().then(() => {
-        if (painted.length)
-            refreshWeightRefBadges(main, painted);
-    });
-    const applySearch = () => {
-        const s = (main.querySelector("#wq")?.value || "").trim().toLowerCase();
-        const searching = !!s;
-        if (grid)
-            grid.hidden = searching;
-        if (hits)
-            hits.hidden = !searching;
-        if (!searching) {
-            if (wc)
-                wc.textContent = totalLabel;
-            if (body)
-                body.innerHTML = "";
-            painted = [];
-            return;
-        }
-        const list = all.filter(f => weightSearchKey(f).includes(s));
-        paintHits(list);
-        if (empty)
-            empty.hidden = list.length > 0;
-        if (wc) {
-            wc.textContent = I18n.t("set.weights.count_of", "{n} {word} из {total}", {
-                n: list.length, word: pluralPok(list.length), total: all.length,
-            });
-        }
-    };
-    main.querySelector("#wq")?.addEventListener("input", applySearch);
+    void ensureWeightsDx();
 }

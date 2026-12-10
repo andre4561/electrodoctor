@@ -4,9 +4,7 @@
 // Где:   в этом браузере (localStorage) — по умолчанию;
 //        или в выбранной папке на компьютере — файл electrodoctor-settings.json
 //        (тогда в браузере остаётся только пометка, что настройки в папке).
-// Как:   ключи API открытым текстом — по умолчанию;
-//        или зашифрованы паролем (AES-GCM, ключ из пароля через PBKDF2). Пароль нигде не хранится:
-//        после перезагрузки страницы кабинет попросит его снова, пока не попросит — ключей нет.
+// Как:   ключи API открытым текстом в том же файле настроек.
 // Файл одного формата и в папке, и при выгрузке «Сохранить настройки в файл».
 import { tx } from "./db.js";
 export const FILE = "electrodoctor-settings.json";
@@ -14,21 +12,15 @@ export const FORMAT = "electrodoctor-settings";
 const LS_KEY = "electrodoctor.settings.v1";
 const LS_WHERE = "electrodoctor.settings.where"; // "folder" — настройки в папке
 const IDB_KEY = "settingsFolder";
-const ITER = 250000;
 export const folderSupported = typeof window.showDirectoryPicker === "function" && typeof indexedDB !== "undefined";
 export const state = {
     where: "browser",
     folderName: "",
     folderGranted: false,
-    encrypted: false,
-    locked: false, // зашифровано и пароль ещё не введён
     loaded: false, // настройки прочитаны (для папки — асинхронно)
     error: "",
 };
 let handle = null;
-let cryptoKey = null;
-let salt = null;
-let lockedVault = null; // зашифрованные ключи, пока пароль не введён — сохраняем как есть
 let data = null;
 const listeners = [];
 export const onChange = (f) => { listeners.push(f); };
@@ -38,60 +30,16 @@ const changed = () => listeners.forEach(f => { try {
 catch (e) {
     console.error(e);
 } });
-// ---------- шифрование ----------
-const b64 = (u) => { let s = ""; u.forEach(x => { s += String.fromCharCode(x); }); return btoa(s); };
-const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function derive(password, saltBytes, iter) {
-    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({ name: "PBKDF2", salt: saltBytes, iterations: iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
-}
-async function seal(keys) {
-    const iv = crypto.getRandomValues(new Uint8Array(12));
-    const enc = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, cryptoKey, new TextEncoder().encode(JSON.stringify(keys)));
-    return { salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(enc)), iter: ITER };
-}
-async function open(v, key) {
-    const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(v.iv) }, key, unb64(v.data));
-    return JSON.parse(new TextDecoder().decode(dec));
-}
 // ---------- сериализация ----------
-async function toFile() {
+function toFile() {
     const d = data || { providers: {}, agents: [] };
     const providers = JSON.parse(JSON.stringify(d.providers));
-    const out = { format: FORMAT, version: 1, providers, agents: d.agents, norms: d.norms || {}, curves: d.curves || {}, agentDefaults: d.agentDefaults, agentsRev: d.agentsRev, signs: d.signs || {}, dxSections: d.dxSections || {}, ownDiagnoses: d.ownDiagnoses || {}, sectionAgents: d.sectionAgents || {}, sectionAgentsRev: d.sectionAgentsRev, signMethod: d.signMethod, dxSets: d.dxSets || [], favoriteDiagnoses: [], dxScope: d.dxScope || "all", favoriteSections: d.favoriteSections || [], dxSecFilter: d.dxSecFilter === "fav" ? "fav" : "all", recognizer: d.recognizer, labs: d.labs || {}, exams: d.exams || {}, articlesCss: d.articlesCss || "", i18n: d.i18n || {}, savedAt: new Date().toISOString() };
-    if (state.encrypted) {
-        if (state.locked)
-            out.vault = lockedVault || undefined; // ключи не знаем — оставляем старые зашифрованными
-        else {
-            const keys = {};
-            for (const [id, c] of Object.entries(providers))
-                if (c && c.apiKey)
-                    keys[id] = c.apiKey;
-            out.vault = await seal(keys);
-        }
-        for (const c of Object.values(providers))
-            if (c)
-                c.apiKey = "";
-    }
-    return out;
+    return { format: FORMAT, version: 1, providers, agents: d.agents, norms: d.norms || {}, curves: d.curves || {}, agentDefaults: d.agentDefaults, agentsRev: d.agentsRev, signs: d.signs || {}, dxSections: d.dxSections || {}, ownDiagnoses: d.ownDiagnoses || {}, sectionAgents: d.sectionAgents || {}, sectionAgentsRev: d.sectionAgentsRev, signMethod: d.signMethod, dxSets: d.dxSets || [], favoriteDiagnoses: [], dxScope: d.dxScope || "all", favoriteSections: d.favoriteSections || [], dxSecFilter: d.dxSecFilter === "fav" ? "fav" : "all", recognizer: d.recognizer, labs: d.labs || {}, exams: d.exams || {}, articlesCss: d.articlesCss || "", i18n: d.i18n || {}, savedAt: new Date().toISOString() };
 }
 function fromFile(f) {
     if (!f || !f.providers || !Array.isArray(f.agents))
         throw new Error("это не файл настроек «Электродоктор Генетер»");
     data = { providers: f.providers, agents: f.agents, norms: f.norms || {}, curves: f.curves || {}, agentDefaults: f.agentDefaults, agentsRev: f.agentsRev, signs: f.signs || {}, dxSections: f.dxSections || {}, ownDiagnoses: f.ownDiagnoses || {}, sectionAgents: f.sectionAgents || {}, sectionAgentsRev: f.sectionAgentsRev, signMethod: f.signMethod, dxSets: f.dxSets || [], favoriteDiagnoses: f.favoriteDiagnoses || [], dxScope: f.dxScope || "all", favoriteSections: f.favoriteSections || [], dxSecFilter: f.dxSecFilter === "fav" ? "fav" : "all", recognizer: f.recognizer, labs: f.labs || {}, exams: f.exams || {}, articlesCss: f.articlesCss || "", i18n: f.i18n || {} };
-    cryptoKey = null;
-    salt = null;
-    if (f.vault) {
-        state.encrypted = true;
-        state.locked = true;
-        lockedVault = f.vault;
-        salt = unb64(f.vault.salt);
-    }
-    else {
-        state.encrypted = false;
-        state.locked = false;
-        lockedVault = null;
-    }
 }
 // ---------- запись (с задержкой, чтобы не писать на каждую букву) ----------
 let timer = 0;
@@ -102,7 +50,7 @@ export function persist() {
 }
 export function flush() { window.clearTimeout(timer); writing = writing.then(writeNow); return writing; }
 async function writeNow() {
-    const f = await toFile();
+    const f = toFile();
     if (state.where === "folder") {
         if (!handle || !state.folderGranted)
             throw new Error("нет доступа к папке настроек — изменения пока только в памяти этой вкладки");
@@ -177,17 +125,12 @@ else {
 window.addEventListener("storage", ev => {
     if (ev.key !== LS_KEY || state.where !== "browser" || !ev.newValue)
         return;
-    const keepKey = cryptoKey, wasLocked = state.locked;
     try {
         fromFile({ format: FORMAT, version: 1, ...JSON.parse(ev.newValue) });
     }
     catch (e) {
         return;
     }
-    if (keepKey && state.encrypted && lockedVault)
-        unlockWith(keepKey).catch(() => { });
-    else if (!wasLocked && !state.encrypted)
-        state.locked = false;
     changed();
 });
 export async function init() {
@@ -284,51 +227,8 @@ export async function toBrowser() {
     await writeNow();
     changed();
 }
-// ---------- пароль ----------
-export async function enableEncryption(password) {
-    salt = crypto.getRandomValues(new Uint8Array(16));
-    cryptoKey = await derive(password, salt, ITER);
-    state.encrypted = true;
-    state.locked = false;
-    lockedVault = null;
-    await flush();
-    changed();
-}
-export async function disableEncryption() {
-    if (state.locked)
-        throw new Error("сначала введите пароль");
-    state.encrypted = false;
-    cryptoKey = null;
-    salt = null;
-    await flush();
-    changed();
-}
-export async function unlock(password) {
-    if (!lockedVault)
-        return;
-    const key = await derive(password, unb64(lockedVault.salt), lockedVault.iter || ITER);
-    try {
-        await unlockWith(key);
-    }
-    catch (e) {
-        throw new Error("неверный пароль");
-    }
-}
-async function unlockWith(key) {
-    if (!lockedVault)
-        return;
-    const keys = await open(lockedVault, key);
-    cryptoKey = key;
-    salt = unb64(lockedVault.salt);
-    for (const [id, k] of Object.entries(keys))
-        if (data && data.providers[id])
-            data.providers[id].apiKey = k;
-    state.locked = false;
-    lockedVault = null;
-    changed();
-}
 // ---------- выгрузка / загрузка файлом ----------
-export async function exportText() { return JSON.stringify(await toFile(), null, 2); }
+export async function exportText() { return JSON.stringify(toFile(), null, 2); }
 export async function importText(text) {
     let j;
     try {

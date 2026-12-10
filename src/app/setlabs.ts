@@ -90,7 +90,7 @@ function entriesFor(sec: LabSec): [string, Labs.Lab][] {
 
 function artUrl(l: Labs.Lab): string | null {
   const name = l.article; if (!name) return null;
-  return "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".html";
+  return "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".ru.html";
 }
 
 /** Короткая подпись кнопки: «Кровь — биохимия» → «биохимия» */

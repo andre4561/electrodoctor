@@ -83,7 +83,7 @@ function artUrl(l) {
     const name = l.article;
     if (!name)
         return null;
-    return "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".html";
+    return "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".ru.html";
 }
 /** Короткая подпись кнопки: «Кровь — биохимия» → «биохимия» */
 function groupLabel(group, sec) {

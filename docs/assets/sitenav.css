@@ -50,7 +50,7 @@
 }
 
 #ed-sitenav .n-in {
-  max-width: 980px;
+  max-width: var(--content-max, 980px);
   margin: 0 auto;
   padding: 10px 16px;
   display: flex;

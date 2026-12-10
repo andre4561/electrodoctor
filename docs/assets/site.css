@@ -38,6 +38,8 @@
   --fs-lead: 17px;
   --fs-small: 13px;
   --fs-ui: 14px;
+  /* Ширина колонки сайта / шапки / статей */
+  --content-max: 980px;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
@@ -71,7 +73,7 @@ html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink);
   font: 300 var(--fs)/var(--lh) Lato, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
 a { color: var(--accent); }
-.wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px; }
+.wrap { max-width: var(--content-max); margin: 0 auto; padding: 20px 16px; }
 .muted { color: var(--muted); }
 button { font: inherit; cursor: pointer; }
 .btn { text-decoration: none; display: inline-block; border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 7px 14px; border-radius: 8px; font-size: var(--fs-ui); }
@@ -84,7 +86,8 @@ button { font: inherit; cursor: pointer; }
 .btn.big { padding: 12px 34px; font-size: var(--fs-lead); border-radius: 10px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
 .card + .card { margin-top: 16px; }
-/* Единые заголовки для всего сайта (статьи/help/кабинет наследуют их) */
+/* Типографика h1–h3 — только здесь (+ токены в :root). Локально — отступы/flex, не font-size.
+   Исключение: .sec h2 — подпись секции бланка. */
 h1 { font-size: var(--fs-h1); font-weight: var(--fw-h); line-height: var(--lh-h1); margin: 0 0 8px; }
 h2 { font-size: var(--fs-h2); font-weight: var(--fw-h); line-height: var(--lh-h2); margin: 0 0 10px; }
 h3 { font-size: var(--fs-h3); font-weight: var(--fw-h); line-height: var(--lh-h3); margin: 16px 0 8px; }
@@ -558,7 +561,7 @@ textarea { width: 100%; min-height: 80px; resize: vertical; }
 .rows input { width: 100%; }
 .rows th { padding: 4px; }
 .nav2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 16px; }
-.other-tab h2 { margin: 0 0 6px; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.other-tab h2 { margin: 0 0 6px; }
 .other-tab > .muted { margin: 0 0 18px; font-size: var(--fs-ui); }
 .other-danger { display: grid; gap: 8px; justify-items: start; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .other-danger .muted { margin: 0; font-size: 13px; max-width: 42em; }
@@ -687,24 +690,21 @@ textarea { width: 100%; min-height: 80px; resize: vertical; }
 .set { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 20px; align-items: start; }
 .set-side { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 12px; }
 /* «Настройки» и заголовок вкладки справа — одна линия */
+/* «Настройки» слева — не <h2>, но тот же уровень */
 .set-side .set-title {
-  margin: 0 0 8px; padding: 0; line-height: var(--lh-h2); font-size: var(--fs-h2);
+  margin: 0 0 8px; padding: 0;
+  font-size: var(--fs-h2); font-weight: var(--fw-h); line-height: var(--lh-h2);
 }
 .set-tab { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid transparent; }
 .set-tab:hover { background: var(--accent-soft); }
 .set-tab.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; border-color: var(--accent-soft); }
 .set-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; min-height: calc(var(--fs-h2) * var(--lh-h2)); }
-.set-head h2 { margin: 0; line-height: var(--lh-h2); }
+.set-head h2 { margin: 0; }
 .set-head .muted { font-size: var(--fs-ui); }
 .set-head-trail { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; }
 .set-head-trail .dx-card-copy { align-self: center; }
 .set-head.w-head { align-items: center; }
 .set-head.w-head #wcount { flex: none; }
-.set-head.w-head input[type=search] {
-  flex: 1 1 200px; min-width: 140px; max-width: 420px; margin-left: auto;
-  font: inherit; font-size: 14px; padding: 7px 12px;
-  border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink);
-}
 .set-hint { margin: 6px 0 14px; font-size: 14px; }
 .set-tpls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .set-tpls .btn { padding: 4px 10px; font-size: 13px; }
@@ -893,19 +893,87 @@ select.prov-sel optgroup { color: var(--muted); font-style: normal; }
 /* карточки настроек (хранение, прочее…) */
 .store-card { margin-top: 14px; }
 .store-card h2 { margin: 0 0 8px; }
+.store-card .store-counters-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px;
+}
+.store-card .store-counters-row h3 { margin: 0; flex: none; }
+.store-card .store-counters-row p {
+  margin: 0; flex: 1 1 12rem; min-width: 0;
+}
+.store-card .store-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 4px; }
+.store-card .store-head h2 { margin: 0; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+.store-card .store-pick,
+.store-card .store-to-browser { flex: none; padding: 4px 10px; font-size: 13px; }
+.store-card .store-to-browser { margin-left: auto; }
+.store-card .btn.n-icon {
+  width: 28px; height: 28px;
+}
+.store-card .btn.n-icon svg { width: 14px; height: 14px; }
+.store-card .store-now-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 2px;
+  min-height: 28px;
+}
+.store-card .store-now {
+  margin: 0; text-align: left; color: var(--warn);
+  font-size: var(--fs-ui); font-weight: 500; line-height: 1.35;
+}
+.store-card > .store-now { margin: 0 0 2px; }
+.store-card .store-now.err { color: var(--danger); }
+.store-card .grp.store-clients-io {
+  flex: none; margin: 0 0 0 auto; gap: 2px;
+}
+.store-card .store-file-head { margin-top: 8px; margin-bottom: 0; }
+.store-card .store-subhead {
+  margin: 0; display: inline-flex; align-items: center; gap: 6px;
+}
+.store-card .grp.store-file-btns {
+  flex: none; margin: 0 0 0 auto; justify-content: flex-end; gap: 2px;
+}
+.store-card .store-title-tip {
+  position: relative; display: inline-flex; align-items: center; gap: 6px;
+  min-width: 0; cursor: help; outline: none;
+}
+.store-card .store-help {
+  flex: none; color: var(--warn); font-size: 15px; font-weight: 600;
+  line-height: 1; opacity: .85;
+}
+.store-card .store-title-tip:hover .store-help,
+.store-card .store-title-tip:focus-visible .store-help { opacity: 1; }
+.store-card .store-title-tip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.store-card .store-title-tip:hover::after,
+.store-card .store-title-tip:focus-visible::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 40;
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0,0,0,.14);
+  pointer-events: none;
+}
 .store-card p { margin: 0 0 10px; font-size: var(--fs-ui); }
 .store-card .note { margin: 0 0 10px; }
 .store-card .grp { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .store-card .small, .gate .small { font-size: 13px; }
 .store-path-lab { display: grid; gap: 6px; font-size: 13px; color: var(--muted); margin: 0 0 12px; }
 .store-path-lab input { width: 100%; font: 13px/1.4 ui-monospace, Consolas, monospace; }
-.enc-form[hidden] { display: none; }
-.enc-form input[type=password] { flex: 1 1 160px; }
 .gate { display: grid; gap: 8px; }
 .gate .grp { display: flex; flex-wrap: wrap; gap: 8px; }
-.gate input[type=password] { flex: 1 1 180px; max-width: 280px; }
 .gate .err:empty { display: none; }
-[data-enc-err]:empty { display: none; }
 
 /* анализы: значение · ед. изм. · норма · отклонение · критичность — одинаковые плашки в колонках */
 input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
@@ -953,6 +1021,10 @@ button.norm:hover { border-color: var(--accent); }
 /* настройки → веса */
 .w-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin: 10px 0; }
 .w-card { padding: 4px 8px; }
+.w-pages { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 4px 6px; }
+.w-pages[hidden] { display: none; }
+.w-page { min-width: 2em; padding: 4px 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 8px; font: inherit; font-size: 13px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.w-page.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .w-table td, .w-table th { padding: 7px 8px; }
 .w-table td small { display: block; color: var(--muted); font-size: 11px; }
 .w-table tr.w-sec th { padding-top: 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-top: 0; }
@@ -972,6 +1044,7 @@ tbody[hidden], tr[hidden] { display: none; }
 .w-curve.own { border-color: var(--accent); color: var(--accent); }
 .w-curve:disabled { opacity: .45; cursor: default; }
 .w-own { font-size: 11px; color: var(--accent); }
+.w-presence { color: var(--muted); font-size: 13px; white-space: nowrap; }
 
 /* критичность в анкете: от зелёного к красному */
 .crit.k0 { color: var(--ok); background: rgba(31,138,76,.10); border-color: rgba(31,138,76,.35); }
@@ -1119,7 +1192,6 @@ html[data-theme="dark"] .attn-item.k4 { color: #ff7b72; }
 .fx-opt span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .fx-opt strong { font-weight: 600; }
 .fx-opt small { color: var(--muted); font-size: 13px; }
-.fx-desc h3 { margin: 16px 0 8px; }
 .fx-desc h3:first-child { margin-top: 0; }
 .fx-desc p { margin: 0 0 8px; font-size: 14px; line-height: 1.45; }
 .fx-math { margin: 0 0 10px; padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font: 13px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow: auto; }
@@ -1753,7 +1825,7 @@ html[data-theme="dark"] .dx-cause-part-badge.dx-cause-part-excess { color: #f9a8
 /* Карточка клиента → Диагнозы: вероятные диагнозы по анализам */
 .dxt-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
 .dxt-title { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.dxt-head h2 { margin: 0; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.dxt-head h2 { margin: 0; }
 .dxt-head .muted { font-size: 13px; }
 .dxt-srcs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .dxt-src { position: relative; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 13px; }
@@ -1872,7 +1944,7 @@ html[data-theme="dark"] .dxt-src-mis { color: #fbbf24; }
 
 /* «Дополнительные анализы» из справочника */
 .lab-extra { margin-top: 12px; }
-.lab-extra h3 { margin: 0 0 8px; text-transform: none; letter-spacing: 0; }
+.lab-extra h3 { margin: 0 0 8px; }
 .lab-extra h3 small { font-weight: 400; font-size: 12px; }
 .lab-extra-row { display: flex; align-items: center; gap: 6px; }
 .lab-extra-row .field { flex: 1; min-width: 0; }
@@ -1922,9 +1994,8 @@ button.labpick-card { text-align: left; cursor: pointer; font: inherit; }
 button.dxt-chip { font: inherit; font-size: 13px; cursor: pointer; color: var(--ink); }
 button.dxt-chip.miss:hover { border-color: var(--accent); background: var(--accent-soft); }
 
-/* ——— статьи (markdown в .pv-wrap) ——— */
-/* Размеры h1–h3 — общие; здесь только оформление длинного текста */
-.pv-wrap { max-width: 1012px; margin: 0 auto; padding: 24px 16px 48px; }
+/* ——— статьи (markdown в .pv-wrap): отступы и оформление; ширина = сайт ——— */
+.pv-wrap { max-width: var(--content-max); margin: 0 auto; padding: 24px 16px 48px; }
 .pv-wrap a { color: var(--accent); }
 .pv-wrap h1, .pv-wrap h2 { border-bottom: 1px solid var(--line); padding-bottom: .3em; }
 .pv-wrap h1 { margin: 0 0 16px; }
@@ -2123,7 +2194,7 @@ body.page-home .note { margin: 32px 0 0; }
     }
     html.help-nav-lock, html.help-nav-lock body { overflow: hidden; height: 100%; }
     .help-main section:has(> h2 + p) > h2 {
-      display: inline; margin: 0; font-size: var(--fs-h2); line-height: 1.45;
+      display: inline; margin: 0; line-height: 1.45;
     }
     .help-main section:has(> h2 + p) > h2::after { content: " — "; font-weight: 400; }
     .help-main section > h2 + p {

@@ -78,8 +78,15 @@ export const LAB_ARTICLES = {
     HCY: "hcy",
     LDH: "ldh",
 };
-// Адрес статьи относительно кабинета: ../articles/lab-tests/ru/<slug>.ru.html
+/** Адрес статьи относительно кабинета: ../articles/lab-tests/ru/<slug>.ru.html */
+export function labArticleHref(slug) {
+    return "../articles/lab-tests/ru/" + encodeURIComponent(slug) + ".ru.html";
+}
 export function articleUrl(code) {
     const name = LAB_ARTICLES[code];
-    return name ? "../articles/lab-tests/ru/" + encodeURIComponent(name) + ".ru.html" : undefined;
+    return name ? labArticleHref(name) : undefined;
+}
+/** Словарь LAB_ARTICLES, иначе поле article из labs.json. */
+export function articleUrlFor(code, fallbackSlug) {
+    return articleUrl(code) || (fallbackSlug ? labArticleHref(fallbackSlug) : undefined);
 }
